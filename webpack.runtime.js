@@ -20,6 +20,7 @@ const config = {
 		hints: false,
 	},
 	plugins: [
+		liteGraph.notice,
 		// three.js TTFLoader imports opentype.js from a CDN, bundle the local package instead (works offline)
 		new Webpack.NormalModuleReplacementPlugin(/^https:\/\/cdn\.jsdelivr\.net\/npm\/opentype\.js@[^/]+\/\+esm$/, "opentype.js"),
 		new Webpack.ProvidePlugin({
@@ -35,7 +36,7 @@ const config = {
 		// Importing a name a module does not export (e.g. removed three.js APIs) is a build error
 		parser: {javascript: {exportsPresence: "error"}},
 		rules: [
-			liteGraph,
+			liteGraph.rule,
 			{
 				test: /\.glsl$/i,
 				use: "raw-loader"

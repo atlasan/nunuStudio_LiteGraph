@@ -96,6 +96,11 @@ test("edits, plays, stops and reopens a legacy LiteGraphScript", async ({page}) 
 	const archive = await JSZip.loadAsync(await readFile(await (await download).path()));
 	const runtime = await archive.file("nunu.min.js").async("string");
 	expect(runtime.includes("LiteGraphScript")).toBe(true);
+	const notice = (await readFile("source/lib/litegraph/LICENSE", "utf8")).trim();
+	expect(runtime).toContain(notice);
+	const editorBundle = await page.request.get("/bundle.js");
+	expect(editorBundle.ok()).toBe(true);
+	expect(await editorBundle.text()).toContain(notice);
 
 	const published = await page.context().newPage();
 	const publishedErrors = [];

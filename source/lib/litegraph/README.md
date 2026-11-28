@@ -2,6 +2,8 @@
 
 The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is based on Atlasan LiteGraph `f80ca96` with the host-driven start option. Its MIT license is included here.
 
+The build embeds the full [LiteGraph MIT notice](LICENSE) in the editor and standalone runtime JavaScript. Project exports carry the notice in the runtime script they copy.
+
 To refresh the bundle and stylesheet, run `npm run build` in the LiteGraph checkout and copy the generated files into this directory. Check the editor, Play and Stop, and exported playback after refreshing.
 
 ```sh
