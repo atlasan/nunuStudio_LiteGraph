@@ -96,6 +96,17 @@ Use **Export Graph** to share the authored defaults with WebGLStudio. Use **Expo
 
 The **PBR Metallic/Roughness** node uses a GGX BRDF with a single graph-controlled directional light in view space. It takes linear base color and can use the mesh normal or the output of **Normal Map**. Metallic is clamped to `0–1` and roughness to `0.12–1` to keep the direct highlight finite.
 
+### Runnable shader examples
+
+Open **File → Examples → Shader Examples** in nunuStudio to load an editable copy of one of these projects.
+
+| Project | What to try |
+| --- | --- |
+| [Shader Material Lab](../../files/examples/shader-material-lab.isp) | Compare copper PBR, ridged ceramic, and view-angle glaze. Open each material graph to edit its controls. |
+| [ShaderCode Gallery](../../files/examples/shadercode-gallery.isp) | Compare two fog depths, a probe-lit sphere, and a ribbon of perspective point sprites. In the scene editor, select the right side of the Picking Marker and lower its **Signal** to widen the selectable area. |
+| [Shadow Filter Studio](../../files/examples/shader-shadow-studio.isp) | Move the caster to compare the hard shadow in red with soft filtering in green. |
+| [Depth Effects Workbench](../../files/examples/shader-depth-workbench.isp) | Run the scene to see both live texture passes. In the **Depth of field** graph, change focus distance from `4` to `12`. In **Depth-aware upscale**, set depth sharpness to `0` to see bilinear blending at the edge. |
+
 ### Standalone WebGLStudio shaders
 
 Import [Painted Tiles](../../../test/harness/painted-tiles.png) as a texture, then choose **Import → WebGLStudio Shader (.glsl)** and select [Canvas Weave](../../../test/harness/canvas-weave.glsl). Open the material, choose **Cube** in its preview, and change **Glaze red** from `0.22` to `0.74`. The **Weave** picker can bind another texture. Drag the material onto a scene mesh and save the project to keep the binding and edits.
