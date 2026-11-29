@@ -2,6 +2,7 @@ const Fs = require("fs");
 const Path = require("path");
 const Webpack = require("webpack");
 const liteGraph = require("./webpack.litegraph.js");
+const notices = require("./webpack.notices.js");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MergeIntoSingleFilePlugin = require("webpack-merge-and-include-globally");
 const CopyPlugin = require("copy-webpack-plugin");
@@ -70,7 +71,7 @@ module.exports = [
 			path: output
 		},
 		plugins: [
-			liteGraph.notice,
+			notices,
 			// three.js TTFLoader imports opentype.js from a CDN, bundle the local package instead (works offline)
 			new Webpack.NormalModuleReplacementPlugin(/^https:\/\/cdn\.jsdelivr\.net\/npm\/opentype\.js@[^/]+\/\+esm$/, "opentype.js"),
 			new CopyPlugin({

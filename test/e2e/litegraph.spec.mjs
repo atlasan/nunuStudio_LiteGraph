@@ -1,7 +1,9 @@
 import {readFile} from "node:fs/promises";
+import {createRequire} from "node:module";
 import JSZip from "jszip";
 import {test, expect} from "./fixtures.mjs";
 
+const require = createRequire(import.meta.url);
 const project = "/harness/legacy-litegraph.isp";
 
 test("edits, plays, stops and reopens a legacy LiteGraphScript", async ({page}) =>
@@ -96,11 +98,19 @@ test("edits, plays, stops and reopens a legacy LiteGraphScript", async ({page}) 
 	const archive = await JSZip.loadAsync(await readFile(await (await download).path()));
 	const runtime = await archive.file("nunu.min.js").async("string");
 	expect(runtime.includes("LiteGraphScript")).toBe(true);
-	const notice = (await readFile("source/lib/litegraph/LICENSE", "utf8")).trim();
-	expect(runtime).toContain(notice);
 	const editorBundle = await page.request.get("/bundle.js");
 	expect(editorBundle.ok()).toBe(true);
-	expect(await editorBundle.text()).toContain(notice);
+	const editor = await editorBundle.text();
+	for (const path of [
+		"source/lib/litegraph/LICENSE",
+		require.resolve("@esotericsoftware/spine-core/LICENSE"),
+		require.resolve("@esotericsoftware/spine-threejs/LICENSE")
+	])
+	{
+		const notice = (await readFile(path, "utf8")).trim();
+		expect(runtime).toContain(notice);
+		expect(editor).toContain(notice);
+	}
 
 	const published = await page.context().newPage();
 	const publishedErrors = [];
