@@ -89,6 +89,69 @@ async function reopenSavedProject(page)
 	await page.waitForFunction(() => window.Editor.program.getObjectByName("Texture Baker"), null, {timeout: 10000});
 }
 
+for (const {name, size, columns, edit, bypass} of [
+	{name: "tilt-shift-signals", size: [64, 16], columns: [10, 11, 50, 51], edit: ["focus_distance", 12], bypass: ["max_blur", 0]},
+	{name: "depth-edge-upscale", size: [32, 8], columns: [2, 14, 15, 16, 17, 19, 29], edit: ["depth_sharpness", 0], bypass: ["enabled", false]}
+])
+{
+	test(`renders ${name}, edits it and reopens the material binding`, {tag: "@shader-parity"}, async ({page}, testInfo) =>
+	{
+		const graph = JSON.parse(await readFile(fixture(name + ".GRAPH.json"), "utf8"));
+		const binding = JSON.parse(await readFile(fixture("shader-texture-legacy.json"), "utf8"));
+		graph.nodes = graph.nodes.filter(({type}) => type !== "texture/preview").concat(binding.nodes.slice(2));
+		graph.links = graph.links.filter(([id]) => id !== 2).concat(binding.links.slice(1));
+		graph.nodes.find(({id}) => id === 2).outputs[0].links = [3];
+		await openTextureScript(page, graph);
+		await play(page);
+		const sample = async () =>
+		{
+			const result = await renderedTexture(page, columns.map(column => [(column + 0.5) / size[0], 0.5]));
+			expect(result.size).toEqual(size);
+			expect(result.bound && result.stateRestored).toBe(true);
+			return {size: result.size, pixels: result.pixels};
+		};
+		const initial = await sample();
+		await page.evaluate(([property, value]) =>
+		{
+			for (const program of [window.Editor.program, window.texturePreview])
+			{
+				const script = program.getObjectByName("Texture Baker");
+				script.graph.getNodeById(2).setProperty(property, value);
+			}
+			window.texturePreview.getObjectByName("Texture Baker").graph.runStep();
+		}, edit);
+		const edited = await sample();
+		expect(edited.pixels).not.toEqual(initial.pixels);
+		if (name === "tilt-shift-signals")
+		{
+			const contrast = ({pixels}, offset) => Math.abs(pixels[offset][0] - pixels[offset + 1][0]);
+			expect(contrast(initial, 0)).toBeGreaterThan(contrast(initial, 2) + 60);
+			expect(contrast(edited, 2)).toBeGreaterThan(contrast(edited, 0) + 60);
+			expect(edited.pixels.every((pixel) => pixel[3] === 191)).toBe(true);
+		}
+		else
+		{
+			expect(initial.pixels[3]).toEqual([220, 40, 20, 100]);
+			expect(initial.pixels[4]).toEqual([20, 80, 220, 200]);
+			expect(edited.pixels[3][0]).toBeLessThan(190);
+			expect(edited.pixels[3][2]).toBeGreaterThan(40);
+		}
+		await reopenSavedProject(page);
+		await play(page);
+		const reopened = await sample();
+		expect(reopened).toEqual(edited);
+		const passedThrough = await page.evaluate(([property, value]) =>
+		{
+			const graph = window.texturePreview.getObjectByName("Texture Baker").graph;
+			graph.getNodeById(2).setProperty(property, value);
+			graph.runStep();
+			return graph.getNodeById(2).getOutputData(0) === graph.getNodeById(1).getOutputData(0);
+		}, bypass);
+		expect(passedThrough).toBe(true);
+		await writeFile(testInfo.outputPath(name + ".depth-effect-pixels.json"), JSON.stringify({initial, edited, reopened, passedThrough}));
+	});
+}
+
 test("loads, edits and reopens a WebGLStudio shader texture graph and applies its live texture", async ({page}) =>
 {
 	const graph = JSON.parse(await readFile(fixture("shader-texture-legacy.json"), "utf8"));

@@ -40,6 +40,7 @@ The importer accepts named color, default, shadow, and FX stages and declarative
 | Filters and compositing FX | `texture/matte`, `texture/edges`, `texture/blur`, `texture/lensfx`, `texture/kuwahara`, `texture/xDoG`, `texture/glow`, `fx/lens`, `fx/vigneting`, `fx/generic`, `fx/bokeh`, `texture/fxstack` | Green Screen Outline, Lens and Paint, Ink Filter, Emissive Glow, Retro Lens, Film Lab, Night Aperture, Film Grade Stack |
 | Live sources and viewport | `texture/canvas2D`, `texture/canvas2DfromScript`, `texture/webcam`, `texture/toviewport` | Signal Canvas, Service Sign, Camera Feed, Signal Overlay |
 | Camera and depth effects | `nunu/camera/depth_texture`, `texture/linear_depth`, `texture/depth_range`, `texture/motionBlur`, `texture/reproj.depth`, `texture/SSAO`, `texture/volumetric_light` | Depth Focus, Camera Tracking, Depth Parallax, Recessed Panel, Hangar Light |
+| Full-screen depth passes | `fx/DOF`, `texture/depthaware_upscale` | [Tilt-Shift Signals](../../../test/harness/tilt-shift-signals.GRAPH.json), [Depth Edge Upscale](../../../test/harness/depth-edge-upscale.GRAPH.json) |
 
 **FX Stack** implements brightness and contrast, hue and saturation, inversion, threshold, colorize, color add, fog, vignette, chromatic aberration, color and monochrome halftone, lens distortion, image overlay, warp, LUT, pixelate, quantize, edges, depth, logarithmic grading, color and monochrome dithering, gamma, and monochrome noise. It also has a final FXAA option. See the [effect registry](../../core/objects/script/litegraph_nodes/FXStackEffects.js) and the [Film Grade Stack example](../../../test/harness/film-grade-stack.GRAPH.json).
 
@@ -47,19 +48,17 @@ The importer accepts named color, default, shadow, and FX stages and declarative
 
 | Status | Capability | Scope |
 | --- | --- | --- |
-| Missing node | `texture/depthaware_upscale` | WebGLStudio registers a depth-aware upscaler. nunuStudio has depth capture and reprojection, plus ordinary resizing, so this node needs a port and a color/depth edge fixture. |
-| Missing node | `fx/DOF` | WebGLStudio registers its LiteGraph Depth of Field effect under this ID. nunuStudio has a renderer depth-of-field pass and LiteGraph Bokeh, but the equivalent graph node and saved-graph round trip are open. |
 | ShaderCode porting gaps | Fog, point particles, irradiance, and explicit 2D shadow variants | Dedicated pragmas such as `fog`, `pointparticles`, `applyIrradiance`, `testShadow2D_hard`, and `testShadow2D_soft` need adapters and dedicated fixtures. Native scene lights and direct `testShadow()` have their own verified paths. |
 | ShaderCode format gaps | Includes, authored picking passes, and programmable initializer sections | The importer supports a fixed stage and block set plus declarative controls. Additional sections and legacy script-driven material setup need explicit translation. |
 | Verification gap | WebGLStudio stock Flat, Textured, Fake Light, and FX templates | Textured has a nunuStudio rendering regression check. A stock-template matrix with native editing, save, and reopen across both runtimes is still open. Duotone FX covers the shared surface and full-screen pass workflow. |
 
-The two missing graph nodes above are the unmatched active `texture/*` and `fx/*` registration IDs in the compared WebGLStudio and nunuStudio checkouts. This comparison covers node registration. Semantic parity and host-specific shader blocks have separate verification requirements.
-
 ## Compatibility checkpoint
 
-Verified on 29 November 2026 with Chromium and SwiftShader. nunuStudio passed 64 shader graph and texture browser tests with zero failures, flakes, or skips. Static checks passed across 456 files. WebGLStudio passed code, shader, texture, and integration with both bundled LiteGraph and the modern classic build.
+The [shared depth effects comparison](../../../../webglstudio.js/test/legacy-compat/depth-effects-comparison.json) records matching rendered RGBA samples at the initial, edited, and reopened settings in nunuStudio and both WebGLStudio runtimes. Both nodes were disabled drafts in WebGLStudio before this implementation.
 
-The 21 cross-studio cases are Operation, Animated Screen, Shifted Panel, Viewport Mask, Clockwork Panel, Band Finish, Copper Finish, Copper Finish Tuned, Painted Tiles, Ridged Ceramic, View Angle Glaze, Screen-Printed Enamel, Viewport Grid, Environment Swatch, Transform Finish, Canvas Weave, Duotone FX, Legacy Skybox, Light and Deformers, Planar Foil, and Planar Reflection. The [planar reflection record in the sibling WebGLStudio checkout](../../../../webglstudio.js/test/legacy-compat/planar-reflection-comparison.json) includes pixels and the SHA-256 of the fresh nunuStudio graph export. The full-suite passes cover additional examples. The parity count applies to the named cases.
+Verified on 29 November 2026 with Chromium and SwiftShader. nunuStudio passed 66 shader graph and texture browser tests with zero failures, flakes, or skips. Static checks passed across 457 files. WebGLStudio passed code, shader, texture, and integration with both bundled LiteGraph and the modern classic build.
+
+The 23 cross-studio cases are Operation, Animated Screen, Shifted Panel, Viewport Mask, Clockwork Panel, Band Finish, Copper Finish, Copper Finish Tuned, Painted Tiles, Ridged Ceramic, View Angle Glaze, Screen-Printed Enamel, Viewport Grid, Environment Swatch, Transform Finish, Canvas Weave, Duotone FX, Legacy Skybox, Light and Deformers, Planar Foil, Planar Reflection, Tilt-Shift Signals, and Depth Edge Upscale. The [planar reflection record in the sibling WebGLStudio checkout](../../../../webglstudio.js/test/legacy-compat/planar-reflection-comparison.json) includes pixels and the SHA-256 of the fresh nunuStudio graph export. The full-suite passes cover additional examples. The parity count applies to the named cases.
 
 ```sh
 npm run test:static

@@ -81,13 +81,15 @@ if (failures.length) throw new AggregateError(failures, "Shader parity verificat
 
 const shaderCases = {"canvas-weave": "shader-code", "duotone-fx": "shader-fx", "legacy-skybox": "shader-skybox",
 	"legacy-light-and-deformers": "shader-lighting", "planar-foil": "shader-planar", "planar-reflection": "shader-planar-graph"};
+const depthEffectNames = ["tilt-shift-signals", "depth-edge-upscale"];
 const planarGraph = exportedFiles.find((file) => basename(file) === "portable-planar-reflection.GRAPH.json");
 assert.ok(planarGraph, "Missing the exported Planar Reflection graph");
 const shaderReport = join(runDirectory, "shader-code-webglstudio.json");
 await run(verifier, [
 	"--runtime", "all", "--classic", classic, "--chromium", browser,
 	"--planar-graph", join(exports, planarGraph),
-	...Object.values(shaderCases).flatMap((suite) => ["--suite", suite]), "--report", shaderReport
+	...Object.values(shaderCases).flatMap((suite) => ["--suite", suite]),
+	"--suite", "texture-depth-effects", "--report", shaderReport
 ], webglStudio);
 const {runtimes} = JSON.parse(await readFile(shaderReport, "utf8"));
 for (const [name, suite] of Object.entries(shaderCases))
@@ -108,4 +110,21 @@ for (const [name, suite] of Object.entries(shaderCases))
 		if (suite === "shader-code") assert.deepEqual(exported, samples.reopened, `${name} offline playback differed on WebGLStudio ${runtime}`);
 	}
 }
-console.log(`nunuStudio and both WebGLStudio runtimes matched for ${[...caseNames, ...Object.keys(shaderCases)].join(", ")}.`);
+for (const name of depthEffectNames)
+{
+	const path = exportedFiles.find((file) => basename(file) === name + ".depth-effect-pixels.json");
+	assert.ok(path, `Missing the ${name} samples from nunuStudio`);
+	const samples = JSON.parse(await readFile(join(exports, path), "utf8"));
+	const fixtureName = name + ".GRAPH.json";
+	const [nunuGraph, webglGraph] = await Promise.all([
+		readFile(join(root, "test/harness", fixtureName)),
+		readFile(join(webglStudio, "test/legacy-compat/fixtures", fixtureName))
+	]);
+	assert.deepEqual(nunuGraph, webglGraph, `${name} fixtures differ`);
+	for (const runtime of ["bundled", "classic"])
+	{
+		assert.deepEqual(runtimes[runtime].suites["texture-depth-effects"].evidence[name], samples,
+			`${name} differed on WebGLStudio ${runtime}`);
+	}
+}
+console.log(`nunuStudio and both WebGLStudio runtimes matched for ${[...caseNames, ...Object.keys(shaderCases), ...depthEffectNames].join(", ")}.`);

@@ -29,6 +29,7 @@ import "./litegraph_nodes/LiteGraphTextureUploadNodes.js";
 import "./litegraph_nodes/LiteGraphTextureNoise.js";
 import "./litegraph_nodes/LiteGraphTextureGlow.js";
 import "./litegraph_nodes/LiteGraphDepthTextureNodes.js";
+import "./litegraph_nodes/LiteGraphDepthEffects.js";
 
 function getSceneObject(node, uuid)
 {
