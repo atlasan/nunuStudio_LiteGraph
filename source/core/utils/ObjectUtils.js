@@ -1,4 +1,4 @@
-import {Vector3, Object3D, Box3, Matrix4, BufferGeometry, Math as MathUtils} from "three";
+import {Vector3, Object3D, Box3, Matrix4, BufferGeometry} from "three";
 
 /**
  * Object utils is a collection of methods to apply operations to Object3D instances.
@@ -28,34 +28,6 @@ ObjectUtils.getRoot = function(obj)
 	}
 
 	return node;
-};
-
-/**
- * Assign fresh UUIDs to a pasted selection and remap its visual-script links.
- *
- * All objects are mapped first, including siblings pasted together. References
- * to objects outside the selection deliberately retain their existing UUIDs.
- */
-ObjectUtils.regenerateUUIDs = function(objects)
-{
-	var uuids = new Map();
-	for (var object of objects)
-	{
-		object.traverse(function(child)
-		{
-			var uuid = child.uuid;
-			child.uuid = MathUtils.generateUUID();
-			uuids.set(uuid, child.uuid);
-		});
-	}
-	for (var root of objects)
-	{
-		root.traverse(function(child)
-		{
-			if (typeof child.remapReferences === "function") { child.remapReferences(uuids); }
-		});
-	}
-	return uuids;
 };
 
 /**

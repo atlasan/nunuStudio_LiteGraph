@@ -1,9 +1,3 @@
-/* LiteGraph menus measure body height; editor panels are absolutely positioned. */
-html, body
-{
-	height: 100%;
-}
-
 body
 {
 	-webkit-touch-callout: none;
@@ -74,69 +68,43 @@ input[type=number]::-webkit-outer-spin-button
 	margin: 0;
 }
 
-/* Embedded visual scripting controls. */
-.visual-script-toolbar
-{
-	/* Component.updateInterface() sets display inline; keep one scrollable row. */
-	display: flex !important;
-	flex-wrap: nowrap;
-	align-items: center;
-	gap: 6px;
-	padding: 4px 8px;
+.live-graph-controls,
+.live-graph-values {
+	position: absolute;
+	left: 0;
+	right: 0;
 	box-sizing: border-box;
-	overflow-x: auto !important;
-	background: var(--bar-color);
-}
-.visual-script-toolbar button
-{
-	flex: 0 0 auto;
-	color: var(--font-color, #ddd);
+	padding: 5px 8px;
+	color: var(--font-main-color);
 	background: var(--panel-color);
-	border: 1px solid #666;
-	border-radius: 3px;
-	padding: 4px 8px;
-	cursor: pointer;
-}
-.visual-script-toolbar button:disabled
-{
-	opacity: 0.45;
-	cursor: default;
-}
-.visual-script-toolbar button:focus-visible
-{
-	outline: 2px solid #80bfff;
-}
-.visual-script-status
-{
-	padding: 4px 8px;
-	box-sizing: border-box;
+	font: 12px system-ui, sans-serif;
 	white-space: nowrap;
-	text-overflow: ellipsis;
-	font-size: 12px;
-	background: var(--bar-color);
 }
 
-.visual-script-palette input[type="search"]
-{
-	flex: 0 1 180px;
-	min-width: 110px;
-	color: #ddd;
-	background: var(--panel-color);
-	border: 1px solid #666;
-	border-radius: 3px;
-	padding: 4px 6px;
+.live-graph-controls {
+	top: 0;
+	height: 34px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
 }
-.visual-script-palette select:disabled
-{
-	opacity: 0.45;
-}
-.visual-script-palette select
-{
-	flex: 0 0 auto;
-	max-width: 220px;
-	color: #ddd;
+
+.live-graph-controls select,
+.live-graph-controls button {
+	max-width: 55%;
+	color: var(--font-main-color);
 	background: var(--panel-color);
-	border: 1px solid #666;
-	border-radius: 3px;
-	padding: 4px 6px;
+	border: 1px solid var(--bar-color);
+	padding: 3px 5px;
+}
+
+.live-graph-controls span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.live-graph-values {
+	bottom: 0;
+	height: 26px;
+	overflow-x: auto;
 }

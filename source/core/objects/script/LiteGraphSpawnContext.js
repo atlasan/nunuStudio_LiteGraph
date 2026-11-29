@@ -1,5 +1,5 @@
-import {Group, Mesh, BoxBufferGeometry, SphereBufferGeometry, MeshStandardMaterial, Vector3, Matrix4} from "three";
-import {LGraph} from "../../../lib/litegraph.js";
+import {Group, Mesh, BoxGeometry, SphereGeometry, MeshStandardMaterial, Vector3, Matrix4} from "three";
+import {LGraph} from "../../../lib/litegraph/litegraph.mini.js";
 import {scriptContext, vectorComponents} from "./LiteGraphContext.js";
 
 // Runtime ownership never enters userData or saved graph properties.
@@ -87,7 +87,7 @@ function spawnPrimitive(node)
 	if (node.properties.shape === "group") { object = new Group(); }
 	else
 	{
-		var geometry = node.properties.shape === "sphere" ? new SphereBufferGeometry(size / 2, 16, 12) : new BoxBufferGeometry(size, size, size);
+		var geometry = node.properties.shape === "sphere" ? new SphereGeometry(size / 2, 16, 12) : new BoxGeometry(size, size, size);
 		var material = new MeshStandardMaterial({color: node.properties.color});
 		resources.add(geometry); resources.add(material);
 		object = new Mesh(geometry, material);

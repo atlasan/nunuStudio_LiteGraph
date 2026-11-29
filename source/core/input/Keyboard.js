@@ -1,6 +1,35 @@
 import {EventManager} from "../utils/EventManager.js";
 import {Key} from "./Key.js";
 
+const keyCodes = new Map(Object.entries({
+	Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18,
+	Pause: 19, CapsLock: 20, Escape: 27, " ": 32, Space: 32, PageUp: 33,
+	PageDown: 34, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39,
+	ArrowDown: 40, Insert: 45, Delete: 46
+}));
+
+function getKeyCode(event)
+{
+	if (event.keyCode)
+	{
+		return event.keyCode;
+	}
+
+	const key = event.key;
+	const code = event.code;
+	if (/^[a-z0-9]$/i.test(key))
+	{
+		return key.toUpperCase().charCodeAt(0);
+	}
+	if (/^Key[A-Z]$/.test(code) || /^Digit[0-9]$/.test(code))
+	{
+		return code.charCodeAt(code.length - 1);
+	}
+
+	const name = key && key !== "Unidentified" ? key : code;
+	return /^F([1-9]|1[0-2])$/.test(name) ? 111 + Number(name.slice(1)) : keyCodes.get(name);
+}
+
 /**
  * Keyboard instance for input in sync with the running application, internally stores the key transitions provided by the browser.
  * 
@@ -12,165 +41,154 @@ import {Key} from "./Key.js";
  * @module Input
  * @param {boolean} dontInitialize If true the mouse events are not created.
  */
-function Keyboard(dontInitialize)
+class Keyboard
 {
-	/**
-	 * Array with keyboard keys status.
-	 *
-	 * @property keys
-	 * @type {Array}
-	 */
-	this.keys = [];
+	constructor(dontInitialize)
+	{
+		/**
+		 * Array with keyboard keys status.
+		 *
+		 * @property keys
+		 * @type {Array}
+		 */
+		this.keys = [];
+		this.inputTarget = null;
+
+		/**
+		 * The actions array serves as a buffer for the key input actions.
+		 *
+		 * Until the update method is called it stores all the key stroke actions.
+		 *
+		 * On update the key strokes are updated and the keys array stores the correct values.
+		 *
+		 * @property actions
+		 * @type {Array}
+		 */
+		this.actions = [];
+
+		/**
+		 * Event manager used to handle the keyup, keydown and focus events.
+		 *
+		 * On each event actions are added to the actions array.
+		 *
+		 * @property events
+		 * @type {EventManager}
+		 */
+		this.events = new EventManager();
+		const queue = (event, action) =>
+		{
+			if (this.inputTarget !== null && event.target !== this.inputTarget)
+			{
+				return;
+			}
+			const key = getKeyCode(event);
+			if (key !== undefined)
+			{
+				this.actions.push(key, action);
+			}
+		};
+		this.events.add(window, "keydown", (event) => queue(event, Key.DOWN));
+		this.events.add(window, "keyup", (event) => queue(event, Key.UP));
+		this.events.add(window, "blur", () => this.reset());
+
+		if (dontInitialize !== true)
+		{
+			this.create();
+		}
+	}
 
 	/**
-	 * The actions array serves as a buffer for the key input actions.
-	 *
-	 * Until the update method is called it stores all the key stroke actions.
-	 *
-	 * On update the key strokes are updated and the keys array stores the correct values.
-	 *
-	 * @property actions
-	 * @type {Array}
+	 * Update key flags synchronously.
+	 * 
+	 * @method update
 	 */
-	this.actions = [];
+	update()
+	{
+		this.keys.forEach((key) => key.update(Key.RESET));
 
-	var self = this;
-	var actions = this.actions;
+		for (let i = 0; i < this.actions.length; i += 2)
+		{
+			const code = this.actions[i];
+			const down = this.actions[i + 1] === Key.DOWN;
+			const key = this.keys[code] ?? (this.keys[code] = new Key());
+			// A quick tap can produce both edges before the next frame.
+			key.set(key.justPressed || (down && !key.pressed), down,
+				key.justReleased || (!down && key.pressed));
+		}
+		this.actions.length = 0;
+	}
 
 	/**
-	 * Event manager used to handle the keyup, keydown and focus events.
+	 * Reset keyboard status to default.
 	 *
-	 * On each event actions are added to the actions array.
-	 *
-	 * @property events
-	 * @type {EventManager}
+	 * @method reset
 	 */
-	this.events = new EventManager();
-	this.events.add(window, "keydown", function(event)
+	reset()
 	{
-		actions.push(event.keyCode);
-		actions.push(Key.DOWN);
-	});
-	this.events.add(window, "keyup", function(event)
-	{
-		actions.push(event.keyCode);
-		actions.push(Key.UP);
-	});
-	this.events.add(window, "focus", function(event)
-	{
-		self.reset();
-	});
+		this.actions.length = 0;
+		for (var i = 0; i < this.keys.length; i++)
+		{
+			if (this.keys[i] !== undefined)
+			{
+				this.keys[i].reset();
+			}
+		}
+	}
 
-	if (dontInitialize !== true)
+	/**
+	 * Check if a key is pressed.
+	 * 
+	 * @method keyPressed
+	 * @return {boolean} True is the key is currently pressed
+	 */
+	keyPressed(key)
 	{
-		this.create();
+		return this.keys[key] !== undefined && this.keys[key].pressed;
+	}
+
+	/**
+	 * Check is a key as just pressed.
+	 * 
+	 * @method keyJustPressed
+	 * @return {boolean} True is the key was just pressed
+	 */
+	keyJustPressed(key)
+	{
+		return this.keys[key] !== undefined && this.keys[key].justPressed;
+	}
+
+	/**
+	 * Check if a key was just released.
+	 * 
+	 * @method keyJustReleased
+	 * @return {boolean} True is the key was just pressed
+	 */
+	keyJustReleased(key)
+	{
+		return this.keys[key] !== undefined && this.keys[key].justReleased;
+	}
+
+	/**
+	 * Create keyboard events.
+	 * 
+	 * @method dispose
+	 */
+	create()
+	{
+		this.events.create();
+	}
+
+	/**
+	 * Dispose keyboard events.
+	 * 
+	 * @method dispose
+	 */
+	dispose()
+	{
+		this.events.destroy();
+		this.reset();
 	}
 }
-
-Keyboard.prototype = Keyboard;
-Keyboard.prototype.constructor = Keyboard;
-
-/**
- * Update key flags synchronously.
- * 
- * @method update
- */
-Keyboard.update = function()
-{
-	var end = 0;
-
-	while (this.actions.length > end)
-	{
-		var key = this.actions.shift();
-		var action = this.actions.shift();
-
-		if (this.keys[key] === undefined)
-		{
-			this.keys[key] = new Key();
-		}
-
-		this.keys[key].update(action);
-
-		if (this.keys[key].justReleased || this.keys[key].justPressed)
-		{
-			this.actions.push(key);
-			this.actions.push(Key.RESET);
-			end += 2;
-		}
-	}
-};
-
-/**
- * Reset keyboard status to default.
- *
- * Does not clean the action list.
- * 
- * @method reset
- */
-Keyboard.reset = function()
-{
-	// Reset all keys
-	for (var i = 0; i < this.keys.length; i++)
-	{
-		if (this.keys[i] !== undefined)
-		{
-			this.keys[i].reset();
-		}
-	}
-};
-
-/**
- * Check if a key is pressed.
- * 
- * @method keyPressed
- * @return {boolean} True is the key is currently pressed
- */
-Keyboard.keyPressed = function(key)
-{
-	return this.keys[key] !== undefined && this.keys[key].pressed;
-};
-
-/**
- * Check is a key as just pressed.
- * 
- * @method keyJustPressed
- * @return {boolean} True is the key was just pressed
- */
-Keyboard.keyJustPressed = function(key)
-{
-	return this.keys[key] !== undefined && this.keys[key].justPressed;
-};
-
-/**
- * Check if a key was just released.
- * 
- * @method keyJustReleased
- * @return {boolean} True is the key was just pressed
- */
-Keyboard.keyJustReleased = function(key)
-{
-	return this.keys[key] !== undefined && this.keys[key].justReleased;
-};
-
-/**
- * Create keyboard events.
- * 
- * @method dispose
- */
-Keyboard.create = function()
-{
-	this.events.create();
-};
-
-/**
- * Dispose keyboard events.
- * 
- * @method dispose
- */
-Keyboard.dispose = function()
-{
-	this.events.destroy();
-};
 
 /**
  * TAB key
@@ -699,5 +717,14 @@ Keyboard.F11 = 122;
  * @type {number}
  */
 Keyboard.F12 = 123;
+
+// Values set on Keyboard are also read from instances (e.g. Keyboard.A in scripts)
+for (var key of Object.keys(Keyboard))
+{
+	if (!(key in Keyboard.prototype))
+	{
+		Keyboard.prototype[key] = Keyboard[key];
+	}
+}
 
 export {Keyboard};

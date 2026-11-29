@@ -1,6 +1,5 @@
-import {Object3D, Material, Texture, Geometry, BufferGeometry, Shape, Math, BoxBufferGeometry, MeshStandardMaterial, SpriteMaterial} from "three";
+import {Object3D, Material, Texture, BufferGeometry, Shape, MathUtils, BoxGeometry, MeshStandardMaterial, SpriteMaterial} from "three";
 import {StaticPair} from "@as-com/pson";
-import {ObjectUtils} from "../core/utils/ObjectUtils.js";
 import {EventManager} from "../core/utils/EventManager.js";
 import {Video} from "../core/resources/Video.js";
 import {TextFile} from "../core/resources/TextFile.js";
@@ -195,14 +194,17 @@ Editor.initialize = function()
 	// Check is some project file passed as argument
 	for (var i = 0; i < Editor.args.length; i++)
 	{
-		if (Editor.args[i].endsWith(".isp"))
+		const file = Editor.args[i];
+		const example = !Nunu.runningOnDesktop() && file.match(/^(?:(?:\.{1,2})?\/)*(?:files\/)?examples\/([^/]+)$/);
+		if (example && Global.EXAMPLE_PROJECTS.includes(example[1]))
 		{
-			Editor.loadProgram(Editor.args[i], false);
+			Editor.loadExample(example[1]);
 			break;
 		}
-		else if (Editor.args[i].endsWith(".nsp"))
+		const extension = FileSystem.getFileExtension(file);
+		if (extension === "isp" || extension === "nsp")
 		{
-			Editor.loadProgram(Editor.args[i], true);
+			Editor.loadProgram(file, extension === "nsp");
 			break;
 		}
 	}
@@ -217,14 +219,13 @@ Editor.initialize = function()
 	Editor.manager = new EventManager();
 	Editor.manager.add(document.body, "keydown", function(event)
 	{
-		var key = event.keyCode;
-		var target = event.target;
-		var editingText = target && (target.localName === "input" || target.localName === "textarea" || target.isContentEditable);
-		// Text edits in graph/property dialogs must never undo or delete scene objects.
-		if (editingText && (key === Keyboard.DEL || event.ctrlKey && (key === Keyboard.Z || key === Keyboard.Y)))
+		const run = Editor.gui.tab.getTab(RunProject, Editor.program);
+		if (run && event.target === run.canvas.canvas ||
+			event.target instanceof Element && event.target.closest(".live-graph"))
 		{
 			return;
 		}
+		var key = event.keyCode;
 
 		if (event.ctrlKey)
 		{
@@ -601,7 +602,6 @@ Editor.addObjects = function(objects, parent)
 	Editor.addAction(new ActionBundle(actions));
 };
 
-
 /**
  * Rename object, if none passed as argument selected object is used.
  *
@@ -632,7 +632,6 @@ Editor.renameObject = function(object)
 		}
 	}
 };
-
 
 /**
  * Delete object from the editor, and creates an action in the editor history.
@@ -681,7 +680,7 @@ Editor.deleteObject = function(object)
 			Editor.addAction(new RemoveResourceAction(selected[i], Editor.program, "videos"));
 		}
 		// Geometries
-		else if (selected[i] instanceof Geometry || selected[i] instanceof BufferGeometry)
+		else if (selected[i] instanceof BufferGeometry)
 		{
 			Editor.addAction(new RemoveResourceAction(selected[i], Editor.program, "geometries"));
 		}
@@ -741,7 +740,6 @@ Editor.copyObject = function(object)
 		"text"
 	);
 
-
 };
 
 /**
@@ -798,10 +796,12 @@ Editor.pasteObject = function(target)
 		for (var i = 0; i < data.length; i++) 
 		{
 			var obj = new ObjectLoader().parse(data[i]);
+			obj.traverse(function(child) 
+			{
+				child.uuid = MathUtils.generateUUID();
+			});
 			objs.push(obj);
 		}
-
-		ObjectUtils.regenerateUUIDs(objs);
 
 		// Add objs to target
 		if (target !== undefined && !target.locked) 
@@ -827,17 +827,6 @@ Editor.pasteObject = function(target)
  */
 Editor.redo = function()
 {
-	// Graph history is independent of scene/object history.
-	var tabs = Editor.gui.tab.getActiveTab();
-	for (var tab of tabs)
-	{
-		if (typeof tab.ownsKeyboardFocus === "function" && tab.ownsKeyboardFocus())
-		{
-			tab.changeHistory(true);
-			return;
-		}
-	}
-
 	if (Editor.history.redo())
 	{
 		Editor.updateObjectsViewsGUI();
@@ -855,17 +844,6 @@ Editor.redo = function()
  */
 Editor.undo = function()
 {
-	// Graph history is independent of scene/object history.
-	var tabs = Editor.gui.tab.getActiveTab();
-	for (var tab of tabs)
-	{
-		if (typeof tab.ownsKeyboardFocus === "function" && tab.ownsKeyboardFocus())
-		{
-			tab.changeHistory(false);
-			return;
-		}
-	}
-
 	if (Editor.history.undo())
 	{
 		Editor.updateObjectsViewsGUI();
@@ -897,7 +875,7 @@ Editor.createDefaultResouces = function()
 	Editor.defaultImageTerrain = new Image(Global.FILE_PATH + "terrain.png");
 	Editor.defaultImageTerrain.name = "terrain";
 
-	Editor.defaultGeometry = new BoxBufferGeometry(1, 1, 1);
+	Editor.defaultGeometry = new BoxGeometry(1, 1, 1);
 	Editor.defaultGeometry.name = "box";
 
 	Editor.defaultMaterial = new MeshStandardMaterial({roughness: 0.6, metalness: 0.2});
@@ -1004,7 +982,7 @@ Editor.addDefaultScene = function(material)
 	scene.add(model);
 
 	// Floor
-	var ground = new BoxBufferGeometry(20, 1, 20);
+	var ground = new BoxGeometry(20, 1, 20);
 	ground.name = "ground";
 
 	model = new Mesh(ground, material);
@@ -1159,51 +1137,45 @@ Editor.setProgram = function(program)
  *
  * @static
  * @method loadProgram
- * @param {File} file
+ * @param {File|string} file Project file or path.
  * @param {boolean} binary Indicates if the file is binary.
+ * @param {Object} options Set asCopy to save a bundled project under a new path.
  */
-Editor.loadProgram = function(file, binary)
+Editor.loadProgram = function(file, binary, {asCopy = false} = {})
 {
 	var modal = new LoadingModal(DocumentBody);
 	modal.show();
 
-	function onload()
+	function onerror(error)
+	{
+		modal.destroy();
+		Editor.alert(Locale.errorLoadingFile + "\n(" + error + ")");
+		console.error("nunuStudio: Error loading file", error);
+	}
+
+	function onload(data)
 	{
 		try
 		{
-			var loader = new ObjectLoader();
-
-			var program;
-
-			if (binary === true)
-			{
-				var pson = new StaticPair();
-				var data = pson.decode(reader.result);
-				program = loader.parse(data);
-			}
-			else
-			{
-				program = loader.parse(JSON.parse(reader.result));
-			}
-
-			Editor.setOpenFile(file);
-			Editor.setProgram(program);
-
-			Editor.alert(Locale.projectLoaded);
+			const projectData = binary ? new StaticPair().decode(data) : JSON.parse(data);
+			Editor.setProgram(new ObjectLoader().parse(projectData));
+			Editor.setOpenFile(asCopy ? null : file);
 		}
-		catch (e)
+		catch (error)
 		{
-			Editor.alert(Locale.errorLoadingFile + "\n(" + e + ")");
-			console.error("nunuStudio: Error loading file", e);
+			onerror(error);
+			return;
 		}
 
 		modal.destroy();
+		Editor.alert(Locale.projectLoaded);
 	};
 
 	if (file instanceof File)
 	{
-		var reader = new FileReader();
-		reader.onload = onload;
+		const reader = new FileReader();
+		reader.onload = () => onload(reader.result);
+		reader.onerror = () => onerror(reader.error);
 		if (binary === true)
 		{
 			reader.readAsArrayBuffer(file);
@@ -1215,17 +1187,38 @@ Editor.loadProgram = function(file, binary)
 	}
 	else if (typeof file === "string")
 	{
-		var reader = {};
-		if (binary === true)
+		if (asCopy && !FileSystem.fs)
 		{
-			reader.result = FileSystem.readFileArrayBuffer(file);
+			const url = new URL(file, document.baseURI);
+			url.searchParams.set("v", TIMESTAMP);
+			return fetch(url).then((response) =>
+			{
+				if (!response.ok)
+				{
+					throw new Error("Could not open " + file + " (HTTP " + response.status + ")");
+				}
+				return binary ? response.arrayBuffer() : response.text();
+			}).then(onload, onerror);
 		}
-		else
+
+		let data;
+		try
 		{
-			reader.result = FileSystem.readFile(file);
+			data = binary ? FileSystem.readFileArrayBuffer(file) : FileSystem.readFile(file);
 		}
-		onload();
+		catch (error)
+		{
+			onerror(error);
+			return;
+		}
+		onload(data);
 	}
+};
+
+Editor.loadExample = function(name)
+{
+	const path = Global.FILE_PATH + "examples/" + (FileSystem.fs ? name : encodeURIComponent(name));
+	Editor.loadProgram(path, FileSystem.getFileExtension(name) === "nsp", {asCopy: true});
 };
 
 /**

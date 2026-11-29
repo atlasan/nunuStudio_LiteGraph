@@ -255,6 +255,55 @@
       }
     },
     {
+      "type": "nunu/input/monitor",
+      "title": "Keyboard and Mouse Monitor",
+      "description": "Observe every key and mouse button in this run, as well as movement and scrolling.",
+      "since": 1,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "keyboard status",
+          "type": "string"
+        },
+        {
+          "name": "buttons status",
+          "type": "string"
+        },
+        {
+          "name": "pointer status",
+          "type": "string"
+        },
+        {
+          "name": "key pressed",
+          "type": -1
+        },
+        {
+          "name": "key released",
+          "type": -1
+        },
+        {
+          "name": "button pressed",
+          "type": -1
+        },
+        {
+          "name": "button released",
+          "type": -1
+        },
+        {
+          "name": "pointer moved",
+          "type": -1
+        },
+        {
+          "name": "scrolled",
+          "type": -1
+        }
+      ],
+      "properties": {}
+    },
+    {
       "type": "nunu/mouse",
       "title": "Mouse",
       "description": "Read the running program's mouse; position and movement use canvas pixels.",
@@ -721,6 +770,27 @@
       }
     },
     {
+      "type": "nunu/text/display",
+      "title": "Display Text",
+      "description": "Set the text on a scene TextSprite.",
+      "since": 1,
+      "category": "Scene",
+      "accepts": "TextSprite",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "text object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "outputs": [],
+      "properties": {}
+    },
+    {
       "type": "nunu/objects/find",
       "title": "Find Object",
       "description": "Find exact names under a root (default: current scene). First match and all matches; UUID bindings are more stable.",
@@ -750,29 +820,6 @@
       ],
       "properties": {
         "name": "Spinning box"
-      }
-    },
-    {
-      "type": "nunu/object",
-      "title": "Nunu Object",
-      "description": "Reference a scene object by UUID. Drag an object from the scene tree onto the graph, or use selected. Right-click for quick actions; double-click selects it in the scene.",
-      "since": 1,
-      "category": "Scene",
-      "accepts": "Object3D",
-      "effect": "read",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "object",
-          "type": "nunu_object"
-        },
-        {
-          "name": "found",
-          "type": "boolean"
-        }
-      ],
-      "properties": {
-        "nunu_uuid": null
       }
     },
     {
@@ -859,6 +906,29 @@
       ],
       "properties": {
         "radius": 2
+      }
+    },
+    {
+      "type": "nunu/object",
+      "title": "Scene Object",
+      "description": "Resolve a scene object by its saved UUID.",
+      "since": 1,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "object",
+          "type": "nunu_object"
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "nunu_uuid": ""
       }
     },
     {

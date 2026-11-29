@@ -1,18 +1,22 @@
-/** Runtime-only ownership and object helpers, also used by editor diagnostics. */
-function ownerGraph(node)
+/** Runtime-only ownership and object helpers. */
+const owners = new WeakMap();
+const inputFrames = new WeakMap();
+
+// A nested graph can run more than once during the same program input sample.
+function firstInputFrame(node, program)
 {
-	var graph = node.graph;
-	while (graph && !graph.nunu_lgscript)
+	if (!program || node.graph.ancestorsCall || inputFrames.get(node) === program.inputFrame)
 	{
-		graph = graph._subgraph_node ? graph._subgraph_node.graph : null;
+		return false;
 	}
-	return graph;
+	inputFrames.set(node, program.inputFrame);
+	return true;
 }
 
 function scriptContext(node)
 {
-	var graph = ownerGraph(node);
-	var self = graph ? graph.nunu_lgscript : null;
+	const graph = node.graph && node.graph.rootGraph;
+	const self = graph && owners.get(graph);
 	return {
 		self: self,
 		parent: self ? self.parent : null,
@@ -43,4 +47,4 @@ function updateObjectMatrix(object)
 	object.matrixWorldNeedsUpdate = true;
 }
 
-export {ownerGraph, scriptContext, canBindObject, vectorComponents, updateObjectMatrix};
+export {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix, firstInputFrame};

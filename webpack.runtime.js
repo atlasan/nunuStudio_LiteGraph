@@ -1,5 +1,7 @@
 const Path = require("path");
 const Webpack = require("webpack");
+const liteGraph = require("./webpack.litegraph.js");
+const notices = require("./webpack.notices.js");
 
 const source = Path.resolve(__dirname, "source");
 const output = Path.resolve(__dirname, "dist");
@@ -8,27 +10,34 @@ const config = {
 	context: source,
 	entry: source + "/core/Main.js",
 	target: "web",
+	// URL imports are not left as externals, so the CDN import of opentype.js can be replaced by the local package
+	externalsPresets: {web: false},
 	devtool: false,
+	// Force a single three.js instance, some dependencies (spine-threejs) ship their own copy
+	resolve: {alias: {three$: Path.resolve(__dirname, "node_modules/three/build/three.module.js")}},
 	mode: "production",
 	optimization: {minimize: true},
 	performance: {
 		hints: false,
 	},
 	plugins: [
-		new Webpack.DefinePlugin({VERSION: JSON.stringify(require("./package.json").version)}),
+		notices,
+		// three.js TTFLoader imports opentype.js from a CDN, bundle the local package instead (works offline)
+		new Webpack.NormalModuleReplacementPlugin(/^https:\/\/cdn\.jsdelivr\.net\/npm\/opentype\.js@[^/]+\/\+esm$/, "opentype.js"),
 		new Webpack.ProvidePlugin({
 			THREE: "three",
 			"window.THREE": "three"
+		}),
+		// Used by the core when serializing (e.g. Object3D.toJSON), the editor build defines its own
+		new Webpack.DefinePlugin({
+			"VERSION": JSON.stringify(require("./package.json").version)
 		})
 	],
 	module: {
+		// Importing a name a module does not export (e.g. removed three.js APIs) is a build error
+		parser: {javascript: {exportsPresence: "error"}},
 		rules: [
-			{
-				// Preserve LiteGraph library imports as native imports. Its optional
-				// Node modules must not be resolved into the browser distribution.
-				test: /[\\/]lib[\\/]litegraph\.js$/,
-				parser: {import: false}
-			},
+			liteGraph.rule,
 			{
 				test: /\.glsl$/i,
 				use: "raw-loader"

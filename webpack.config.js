@@ -1,5 +1,8 @@
+const Fs = require("fs");
 const Path = require("path");
 const Webpack = require("webpack");
+const liteGraph = require("./webpack.litegraph.js");
+const notices = require("./webpack.notices.js");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MergeIntoSingleFilePlugin = require("webpack-merge-and-include-globally");
 const CopyPlugin = require("copy-webpack-plugin");
@@ -8,25 +11,39 @@ const runtime = require("./webpack.runtime.js");
 
 const source = Path.resolve(__dirname, "source");
 const output = Path.resolve(__dirname, "docs/editor");
+const websiteExamples = Path.resolve(__dirname, "docs/examples");
+const editorExamples = Path.join(source, "files/examples");
 
+function listProjects(directory)
+{
+	return Fs.existsSync(directory) ? Fs.readdirSync(directory, {withFileTypes: true})
+		.filter((entry) => entry.isFile() && /\.(isp|nsp)$/i.test(entry.name))
+		.map((entry) => entry.name) : [];
+}
+
+const localProjects = new Set(listProjects(editorExamples));
+const websiteProjects = listProjects(websiteExamples).filter((name) => !localProjects.has(name));
+const bundledProjects = [...localProjects, ...websiteProjects].sort();
 
 module.exports = [
 	{
 		context: source,
 		entry: source + "/editor/Main.js",
 		target: "web",
+		// URL imports are not left as externals, so the CDN import of opentype.js can be replaced by the local package
+		externalsPresets: {web: false},
 		devtool: false,
+		// Force a single three.js instance, some dependencies (spine-threejs) ship their own copy
+		resolve: {alias: {three$: Path.resolve(__dirname, "node_modules/three/build/three.module.js")}},
 		performance: {
 			hints: false,
 		},
 		module: {
+			// Importing a name a module does not export (e.g. removed three.js APIs) is a build error
+			parser: {javascript: {exportsPresence: "error"}},
 			rules: [
-				{
-					// Preserve LiteGraph library imports as native imports. Its optional
-					// Node modules must not be resolved into the browser distribution.
-					test: /[\\/]lib[\\/]litegraph\.js$/,
-					parser: {import: false}
-				},
+				liteGraph.rule,
+				{test: /litegraph\.css$/, use: ["style-loader", "css-loader"]},
 				{
 					test: /\.glsl$/i,
 					use: "raw-loader"
@@ -54,17 +71,25 @@ module.exports = [
 			path: output
 		},
 		plugins: [
+			notices,
+			// three.js TTFLoader imports opentype.js from a CDN, bundle the local package instead (works offline)
+			new Webpack.NormalModuleReplacementPlugin(/^https:\/\/cdn\.jsdelivr\.net\/npm\/opentype\.js@[^/]+\/\+esm$/, "opentype.js"),
 			new CopyPlugin({
 				patterns: [
 					{
 						from: source + "/files",
 						to: output + "/files",
 						force: true
-					}
+					},
+					...websiteProjects.map((name) => ({
+						from: Path.join(websiteExamples, name),
+						to: Path.join(output, "files/examples", name)
+					}))
 				],
 				options: {concurrency: 100}
 			}),
-			new HtmlWebpackPlugin({template: source + "/editor/index.html", filename: "index.html"}),
+			new Webpack.DefinePlugin({BUNDLED_PROJECTS: JSON.stringify(bundledProjects)}),
+			new HtmlWebpackPlugin({template: source + "/editor/index.html", filename: "index.html", hash: true}),
 			new Webpack.ProgressPlugin(),
 			new Webpack.ProvidePlugin({
 				THREE: "three",
@@ -77,8 +102,7 @@ module.exports = [
 					],
 					"styles.css": [
 						"source/editor/style.css",
-						"source/editor/theme/dark.css",
-						"source/lib/litegraph.css"
+						"source/editor/theme/dark.css"
 					],
 					"draco_encoder.js": [
 						"source/lib/draco_encoder.js"

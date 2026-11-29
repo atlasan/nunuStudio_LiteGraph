@@ -1,192 +1,234 @@
-/* eslint-disable camelcase -- LiteGraph public API and persisted UUID property names. */
-import {Group, Object3D} from "three";
-import {LiteGraph} from "../../../lib/litegraph.js";
-import {LiteGraphRuntime} from "./LiteGraphRuntime.js";
-import "./litegraph_nodes/LiteGraphNunuNodes.js";
+import {Group} from "three";
+import {LGraph, LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
+import {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix} from "./LiteGraphContext.js";
+import {authoredChildren, releaseSpawns} from "./LiteGraphSpawnContext.js";
+import {registerNunuNode} from "./LiteGraphNodeCatalog.js";
 import "./litegraph_nodes/LiteGraphEngineNodes.js";
+import "./litegraph_nodes/LiteGraphInputNodes.js";
 import "./litegraph_nodes/LiteGraphObjectNodes.js";
 import "./litegraph_nodes/LiteGraphLifecycleNodes.js";
 import "./litegraph_nodes/LiteGraphInteractionNodes.js";
-import {authoredChildren} from "./LiteGraphSpawnContext.js";
 
-/**
- * Visual script stored with the scene and executed by its frame lifecycle.
- *
- * @class LiteGraphScript
- * @module Script
- */
-function LiteGraphScript(dataGraph, graphVersion)
+function getSceneObject(node, uuid)
 {
-	Group.call(this);
-	this.type = "LiteGraphScript";
-	this.name = "Visual Script";
-	this.graphVersion = graphVersion === undefined ? 1 : graphVersion;
-	this.graph = new LiteGraphRuntime();
-	this.graph.nunu_lgscript = this;
-	this.ready = Promise.resolve(false);
-	this.pendingAppData = [];
-	this.initializing = false;
-	this.lastError = null;
-	var self = this;
-	this.graph.events.on("node-error", function(event) { self.lastError = event.detail.error; });
-	if (dataGraph) { this.configure(dataGraph); }
+	const {scene} = scriptContext(node);
+	return uuid && scene ? scene.getObjectByProperty("uuid", uuid) : undefined;
 }
 
-LiteGraphScript.prototype = Object.create(Group.prototype);
-
-LiteGraphScript.prototype.configure = function(dataGraph)
+class NunuObject
 {
-	this.graph.configure(dataGraph);
-};
+	static get title() {return "Scene Object";}
+	static get desc() {return "Resolve a scene object by its saved UUID.";}
 
-LiteGraphScript.prototype.getProgram = function()
-{
-	var node = this.parent;
-	while (node !== null)
+	constructor()
 	{
-		if (node.type === "Program") { return node; }
-		node = node.parent;
+		this.addOutput("object", "nunu_object");
+		this.addOutput("found", "boolean");
+		this.addProperty("nunu_uuid", "", "string");
 	}
-	return null;
-};
 
-LiteGraphScript.prototype.initialize = function()
-{
-	Object3D.prototype.initialize.call(this);
-	this.initializing = true;
-	var request = {};
-	this.startRequest = request;
-	this.lastError = null;
-	var self = this;
-	var startup = this.graphVersion === 1 ? this.graph.start() : Promise.reject(new Error("Unsupported visual script version " + this.graphVersion));
-	this.ready = startup.then(function(started)
+	onExecute()
 	{
-		if (self.startRequest !== request) { return false; }
-		self.initializing = false;
-		if (started)
+		const object = getSceneObject(this, this.properties.nunu_uuid) ?? null;
+		this.setOutputData(0, object);
+		this.setOutputData(1, object !== null);
+	}
+
+	bindObject(object)
+	{
+		const {self} = scriptContext(this);
+		if (!self || !canBindObject(self, object))
 		{
-			if (self.viewportSize) { self.resize(self.viewportSize[0], self.viewportSize[1]); }
-			var messages = self.pendingAppData;
-			self.pendingAppData = [];
-			for (var message of messages) { self.appData(message); }
+			return false;
 		}
+
+		this.setProperty("nunu_uuid", object.uuid);
+		return true;
+	}
+}
+
+class NunuPosition
+{
+	static get title() {return "Set Position";}
+	static get desc() {return "Set a scene object's position from a three-component vector.";}
+
+	constructor()
+	{
+		this.addInput("object", "nunu_object,object");
+		this.addInput("vec3", "vec3");
+	}
+
+	onExecute()
+	{
+		const object = this.getInputData(0);
+		const position = vectorComponents(this.getInputData(1));
+		if (object && object.isObject3D && position)
+		{
+			object.position.set(position[0], position[1], position[2]);
+			updateObjectMatrix(object);
+		}
+	}
+}
+
+registerNunuNode("nunu/object", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
+registerNunuNode("nunu/position_set", NunuPosition, {category: "Transforms", accepts: "Object3D", effect: "write"});
+
+function setGraphFrame(graph, time, delta, program)
+{
+	graph.starttime = 0;
+	graph.last_update_time = (time - delta) * 1000;
+	graph.globaltime = time;
+	graph.elapsed_time = delta;
+	graph.fixedtime_lapse = delta;
+	for (const node of graph._nodes)
+	{
+		// Publish input values before event nodes can dispatch actions in this step.
+		if (program && node.mode === LiteGraph.ALWAYS && node.samplePreviewInput)
+		{
+			node.samplePreviewInput(program);
+		}
+		if (node.subgraph)
+		{
+			setGraphFrame(node.subgraph, time, delta, program);
+		}
+	}
+}
+
+/**
+ * A scene object whose behavior is driven by a saved LiteGraph document.
+ * @class LiteGraphScript
+ * @extends Group
+ */
+class LiteGraphScript extends Group
+{
+	constructor(data, graphVersion = 1)
+	{
+		super();
+
+		this.type = "LiteGraphScript";
+		this.name = "LiteGraph Script";
+		this.graphVersion = graphVersion;
+		this.engineTime = 0;
+		this.viewportSize = null;
+		this.graph = new LGraph();
+		owners.set(this.graph, this);
+		if (data !== undefined)
+		{
+			// The loader may reuse its input when cloning a project for Play.
+			const result = this.graph.configureValidated(data, {repair: true});
+			if (!result.ok)
+			{
+				const issue = result.report.issues.find((entry) => entry.severity === "error");
+				throw new Error("Invalid LiteGraph script: " + (issue ? issue.message : "graph validation failed"));
+			}
+		}
+	}
+
+	initialize()
+	{
+		super.initialize();
+		if (this.graphVersion !== 1)
+		{
+			throw new Error("Unsupported visual script version " + this.graphVersion);
+		}
+		this.engineTime = 0;
+		setGraphFrame(this.graph, 0, 0);
+		const started = this.graph.start(0, {manual: true});
+		const resize = () =>
+		{
+			if (this.viewportSize !== null && this.graph.status === LGraph.STATUS_RUNNING)
+			{
+				this.graph.sendEventToAllNodes("onResize", this.viewportSize, null);
+			}
+		};
+		if (started instanceof Promise)
+		{
+			return started.then((running) =>
+			{
+				if (running) {resize();}
+				return running;
+			});
+		}
+		resize();
 		return started;
-	});
-	// Scene initialization is synchronous. Preserve rejection for callers while
-	// also reporting it when the host does not await script.ready.
-	this.ready.catch(function(error)
-	{
-		if (self.startRequest !== request) { return; }
-		self.initializing = false;
-		self.pendingAppData = [];
-		self.lastError = error;
-		console.error("nunuStudio: Visual script initialization failed: " + self.name, error);
-	});
-	return this.ready;
-};
-
-LiteGraphScript.prototype.update = function(delta)
-{
-	try
-	{
-		this.graph.tick(delta);
-		if (this.graph.errors_in_execution) { throw this.lastError || new Error("Graph execution failed"); }
 	}
-	catch (error)
-	{
-		this.lastError = error;
-		throw new Error("Visual script \"" + this.name + "\"" + (error.node ? " node " + error.node.id : "") + ": " + error.message);
-	}
-	Object3D.prototype.update.call(this, delta);
-};
 
-LiteGraphScript.prototype.dispose = function()
-{
-	this.initializing = false;
-	this.startRequest = null;
-	this.pendingAppData = [];
-	try
+	getProgram()
 	{
-		this.graph.stop({dropQueued: true});
-	}
-	finally
-	{
-		Object3D.prototype.dispose.call(this);
-	}
-};
-
-LiteGraphScript.prototype.resize = function(x, y)
-{
-	this.viewportSize = [x, y];
-	if (!this.initializing) { this.graph.sendEventToAllNodes("onResize", [x, y], null); }
-};
-
-LiteGraphScript.prototype.appData = function(data)
-{
-	if (this.initializing) { this.pendingAppData.push(data); }
-	else { this.graph.sendEventToAllNodes("onAppData", [data], null); }
-};
-
-/** Remap references internal to a pasted selection, preserving external UUIDs. */
-LiteGraphScript.prototype.remapReferences = function(uuids)
-{
-	function remap(graph)
-	{
-		for (var node of graph._nodes)
+		for (let parent = this.parent; parent !== null; parent = parent.parent)
 		{
-			if (node.type === "nunu/object" && uuids.has(node.properties.nunu_uuid))
+			if (parent.type === "Program")
 			{
-				node.setProperty("nunu_uuid", uuids.get(node.properties.nunu_uuid));
+				return parent;
 			}
-			if (node.subgraph) { remap(node.subgraph); }
+		}
+		return null;
+	}
+
+	resize(width, height)
+	{
+		this.viewportSize = [width, height];
+		if (this.graph.status === LGraph.STATUS_RUNNING)
+		{
+			this.graph.sendEventToAllNodes("onResize", this.viewportSize, null);
 		}
 	}
-	remap(this.graph);
-};
 
-/** Diagnose documents without running them or mutating the scene. */
-LiteGraphScript.prototype.getDiagnostics = function()
-{
-	var issues = [];
-	var scene = this.getScene();
-	if (this.graphVersion !== 1)
+	appData(data)
 	{
-		issues.push({severity: "error", message: "Unsupported visual script version " + this.graphVersion});
-	}
-	function visit(graph, path)
-	{
-		for (var node of graph._nodes)
+		if (this.graph.status === LGraph.STATUS_RUNNING)
 		{
-			var nodePath = path.concat(node.id).join("/");
-			var message = null;
-			var severity = "warning";
-			if (!LiteGraph.registered_node_types[node.type]) { message = "Missing node type: " + node.type; severity = "error"; }
-			else if (node.initialization_error) { message = "Node dependency failed: " + node.initialization_error.message; severity = "error"; }
-			else if (node.type === "nunu/object")
-			{
-				if (!node.properties.nunu_uuid) { message = "Object reference is unbound. Select a scene object and use Bind selected."; }
-				else if (scene && !scene.getObjectByProperty("uuid", node.properties.nunu_uuid)) { message = "Referenced object is missing from this scene."; }
-			}
-			else if (node.type === "nunu/keyboard" && (!Number.isInteger(Number(node.properties.key)) || node.properties.key < 0 || node.properties.key > 255))
-			{
-				message = "Keyboard key code must be between 0 and 255.";
-			}
-			if (message) { issues.push({severity: severity, node: nodePath, message: message}); }
-			if (node.subgraph) { visit(node.subgraph, path.concat(node.id)); }
+			this.graph.sendEventToAllNodes("onAppData", [data], null);
 		}
 	}
-	visit(this.graph, []);
-	return issues;
-};
 
-LiteGraphScript.prototype.toJSON = function(meta)
-{
-	var view = Object.create(this);
-	view.children = authoredChildren(this);
-	var data = Object3D.prototype.toJSON.call(view, meta);
-	data.object.graph = this.graph.serialize();
-	data.object.graphVersion = this.graphVersion;
-	return data;
-};
+	update(delta)
+	{
+		if (this.graph.status === LGraph.STATUS_RUNNING)
+		{
+			const step = Number.isFinite(delta) && delta >= 0 ? delta : 0;
+			this.engineTime += step;
+			setGraphFrame(this.graph, this.engineTime, step, this.getProgram());
+			// Time nodes and nested graphs read the same simulation clock during this frame.
+			const previousClock = LiteGraph.getTime;
+			LiteGraph.getTime = () => this.engineTime * 1000;
+			try
+			{
+				this.graph.processCallbackHandlers("onBeforeStep", {def_cb: this.graph.onBeforeStep});
+				this.graph.runStep();
+				this.graph.globaltime = this.engineTime;
+				this.graph.processCallbackHandlers("onAfterStep", {def_cb: this.graph.onAfterStep});
+			}
+			finally
+			{
+				LiteGraph.getTime = previousClock;
+			}
+		}
+		super.update(delta);
+	}
+
+	dispose()
+	{
+		try
+		{
+			this.graph.stop({dropQueued: true});
+		}
+		finally
+		{
+			releaseSpawns(this);
+			super.dispose();
+		}
+	}
+
+	toJSON(meta)
+	{
+		const children = authoredChildren(this);
+		const view = children === this.children ? this : Object.assign(Object.create(this), {children});
+		const data = super.toJSON.call(view, meta);
+		data.object.graph = this.graph.serialize();
+		data.object.graphVersion = this.graphVersion;
+		return data;
+	}
+}
 
 export {LiteGraphScript};

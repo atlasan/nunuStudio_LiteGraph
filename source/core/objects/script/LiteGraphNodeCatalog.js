@@ -1,4 +1,4 @@
-import {LiteGraph} from "../../../lib/litegraph.js";
+import {LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
 
 const catalog = new Map();
 const schemas = new Map();
