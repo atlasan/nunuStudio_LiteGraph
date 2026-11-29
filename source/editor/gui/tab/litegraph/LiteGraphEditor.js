@@ -102,7 +102,7 @@ class LiteGraphEditor extends TabComponent
 		if (this.stopStatus) this.stopStatus();
 		this.graph = graph;
 		this.graphCanvas.setGraph(graph);
-		this.stopRecording = recordGraphHistory(graph).stop;
+		this.stopRecording = recordGraphHistory(graph, this.graphCanvas).stop;
 		this.stopStatus = graph.events.on("graph-changed", () => this.updateStatus());
 		this.updateStatus();
 	}
