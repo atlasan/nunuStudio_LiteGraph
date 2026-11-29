@@ -1,4 +1,5 @@
 import {PCFShadowMap, PCFSoftShadowMap, NoToneMapping, WebGLRenderer, ColorManagement, LinearSRGBColorSpace} from "three";
+import {installShaderGraphShadows} from "./ShaderGraphShadows.js";
 
 // Keep the pre r152 color pipeline (no automatic sRGB conversion) so existing projects render as before.
 ColorManagement.enabled = false;
@@ -281,6 +282,7 @@ class RendererConfiguration
 		};
 
 		var renderer = new WebGLRenderer(parameters);
+		installShaderGraphShadows(renderer);
 
 		this.apply(renderer);
 

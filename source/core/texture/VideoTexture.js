@@ -22,6 +22,7 @@ class VideoTexture extends Texture
 	{
 		super(document.createElement("video"), mapping, wrapS, wrapT, LinearFilter, LinearFilter, RGBAFormat, type, anisotropy);
 
+		this.isVideoTexture = true;
 		this.disposed = false;
 		this.generateMipmaps = false;
 
@@ -85,21 +86,31 @@ class VideoTexture extends Texture
 		this.video = null;
 		this.setVideo(video);
 
-		// Video update loop
-		var self = this;
-		function update()
+		this.updateVideoFrame = () =>
 		{
-			if (!self.disposed)
-			{
-				if (self.image.readyState >= self.image.HAVE_CURRENT_DATA)
-				{
-					self.needsUpdate = true;
-				}
-
-				requestAnimationFrame(update);
-			}
+			if (this.disposed) return;
+			this.needsUpdate = true;
+			this.scheduleVideoFrame();
 		};
-		update();
+		this.scheduleVideoFrame();
+	}
+
+	scheduleVideoFrame()
+	{
+		const {image} = this;
+		if (typeof image.requestVideoFrameCallback === "function")
+		{
+			this.videoFrame = image.requestVideoFrameCallback(this.updateVideoFrame);
+		}
+	}
+
+	update()
+	{
+		const {image} = this;
+		if (!this.disposed && typeof image.requestVideoFrameCallback !== "function" && image.readyState >= image.HAVE_CURRENT_DATA)
+		{
+			this.needsUpdate = true;
+		}
 	}
 
 	/**
@@ -112,6 +123,9 @@ class VideoTexture extends Texture
 	 */
 	setVideo(video)
 	{
+		if (this.playbackRestore) this.playbackRestore.abort();
+		this.playbackRestore = null;
+		this.image.autoplay = this.autoplay;
 		if (video === null || video === undefined)
 		{
 			this.video = null;
@@ -219,13 +233,46 @@ class VideoTexture extends Texture
 	 */
 	dispose()
 	{
-		super.dispose();
-
+		if (!this.disposed && !this.playbackRestore)
+		{
+			this.suspendedPlayback = {time: this.image.currentTime, paused: this.image.paused};
+		}
 		this.disposed = true;
-		
+		if (this.videoFrame !== undefined)
+		{
+			this.image.cancelVideoFrameCallback(this.videoFrame);
+			this.videoFrame = undefined;
+		}
+		if (this.playbackRestore) this.playbackRestore.abort();
+		this.playbackRestore = null;
+		super.dispose();
 		this.image.pause();
-		this.image.src = "";
+		this.image.removeAttribute("src");
 		this.image.load();
+	}
+
+	restore()
+	{
+		if (!this.disposed) return;
+		this.disposed = false;
+		if (this.video)
+		{
+			const {time, paused} = this.suspendedPlayback;
+			this.setVideo(this.video);
+			this.image.autoplay = false;
+			this.playbackRestore = new AbortController();
+			this.image.addEventListener("loadedmetadata", () =>
+			{
+				this.playbackRestore = null;
+				const duration = this.image.duration;
+				this.image.currentTime = Number.isFinite(duration) ? Math.min(time, duration) : time;
+				this.image.autoplay = this.autoplay;
+				this.image.playbackRate = this.playbackRate;
+				if (paused) this.image.pause();
+				else this.image.play().catch(() => {});
+			}, {once: true, signal: this.playbackRestore.signal});
+		}
+		this.scheduleVideoFrame();
 	}
 
 	/**
@@ -238,9 +285,7 @@ class VideoTexture extends Texture
 	toJSON(meta)
 	{
 		var data = super.toJSON(meta);
-		var video = this.video.toJSON(meta);
-
-		data.video = video.uuid;
+		if (this.video) data.video = this.video.toJSON(meta).uuid;
 		data.loop = this.loop;
 		data.autoplay = this.autoplay;
 		data.playbackRate = this.playbackRate;

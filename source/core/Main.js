@@ -69,6 +69,7 @@ export {ImageLoader} from "./loaders/ImageLoader.js";
 export {VideoLoader} from "./loaders/VideoLoader.js";
 export {AudioLoader} from "./loaders/AudioLoader.js";
 export {MaterialLoader} from "./loaders/MaterialLoader.js";
+export {ShaderGraphMaterial} from "./materials/ShaderGraphMaterial.js";
 export {TextureLoader} from "./loaders/TextureLoader.js";
 export {GeometryLoader} from "./loaders/GeometryLoader.js";
 export {LegacyGeometryLoader} from "./loaders/LegacyGeometryLoader.js";

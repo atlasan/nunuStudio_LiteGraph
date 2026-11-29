@@ -3,6 +3,8 @@ import {EventManager} from "../utils/EventManager.js";
 import {ResourceManager} from "../resources/ResourceManager.js";
 import {ResourceContainer} from "../resources/ResourceContainer.js";
 import {RendererConfiguration} from "../renderer/RendererConfiguration.js";
+import {renderGraphViewportOverlays} from "../renderer/GraphViewportOverlays.js";
+import {renderSceneWithGraphGeometry} from "../renderer/GraphSceneGeometry.js";
 import {TargetConfig} from "../platform/TargetConfig.js";
 import {App} from "../App.js";
 import {VRHandler} from "../xr/VRHandler.js";
@@ -386,7 +388,8 @@ class Program extends ResourceManager
 	 */
 	render(renderer)
 	{
-		this.scene.render(renderer);
+		renderSceneWithGraphGeometry(this.scene, renderer);
+		renderGraphViewportOverlays(this, renderer);
 	}
 
 	/**

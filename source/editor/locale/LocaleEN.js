@@ -111,6 +111,7 @@ var LocaleEN = {
 	// Textures
 	spriteSheetTexture: "SpriteSheet Texture",
 	cubeTexture: "Cube Texture",
+	cubemapCross: "Import Cubemap Cross",
 	canvasTexture: "Canvas Texture",
 	videoTexture: "Video Texture",
 	webcamTexture: "Webcam Texture",
@@ -537,6 +538,10 @@ var LocaleEN = {
 	file: "File",
 	material: "Material",
 	geometry: "Geometry",
+	previewDrag: "Preview drag",
+	rotateModel: "Rotate model",
+	orbitCamera: "Orbit camera",
+	resetPreview: "Reset view",
 	font: "Font",
 	models3D: "3D Models",
 

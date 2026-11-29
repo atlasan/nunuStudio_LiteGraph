@@ -1,6 +1,7 @@
 import {Color, Material, MeshPhongMaterial, MeshToonMaterial, MeshLambertMaterial, MeshMatcapMaterial, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, SpriteMaterial, ShaderMaterial, LineDashedMaterial, LineBasicMaterial, PointsMaterial, MathUtils} from "three";
 import {Locale} from "../../../../locale/LocaleManager.js";
 import {MaterialLoader} from "../../../../../core/loaders/MaterialLoader.js";
+import {ShaderGraphMaterial} from "../../../../../core/materials/ShaderGraphMaterial.js";
 import {RemoveResourceAction} from "../../../../history/action/resources/RemoveResourceAction.js";
 import {AddResourceAction} from "../../../../history/action/resources/AddResourceAction.js";
 import {ChangeAction} from "../../../../history/action/ChangeAction.js";
@@ -155,7 +156,7 @@ class MaterialAsset extends Asset
 				Editor.clearSelection();
 				Editor.program.traverse(function(child)
 				{
-					if (child.material === self.asset)
+					if (child.material === self.asset || (Array.isArray(child.material) && child.material.includes(self.asset)))
 					{
 						Editor.addToSelection(child);
 					}
@@ -187,16 +188,18 @@ class MaterialAsset extends Asset
 			{
 				try
 				{
-				// Serialize
-					var json = self.asset.toJSON();
-
-					// Loader
-					var loader = new MaterialLoader();
-					loader.setTextures(Editor.program.textures);
-
-					// Load
-					var material = loader.parse(json); 
-					material.uuid = MathUtils.generateUUID();
+					let material;
+					if (self.asset instanceof ShaderGraphMaterial)
+					{
+						material = self.asset.clone();
+					}
+					else
+					{
+						const loader = new MaterialLoader();
+						loader.setTextures(Editor.program.textures);
+						material = loader.parse(self.asset.toJSON());
+						material.uuid = MathUtils.generateUUID();
+					}
 					material.name += "*";
 				
 					Editor.addAction(new AddResourceAction(material, Editor.program, "materials"));

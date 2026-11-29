@@ -133,6 +133,7 @@ ResourceCrawler.removeDuplicated = function(object)
 ResourceCrawler.addResource = function(manager, resource, category)
 {
 	manager[category][resource.uuid] = resource;
+	if (category === "textures" && typeof resource.restore === "function") resource.restore();
 };
 
 /**
@@ -150,11 +151,11 @@ ResourceCrawler.removeResource = function(manager, resource, category)
 {
 	if (category === "materials")
 	{
-		manager.removeMaterial(resource, Editor.defaultMaterial, Editor.defaultSpriteMaterial);
+		return manager.removeMaterial(resource, Editor.defaultMaterial, Editor.defaultSpriteMaterial);
 	}
 	else if (category === "textures")
 	{
-		manager.removeTexture(resource, Editor.defaultTexture);
+		return manager.removeTexture(resource, Editor.defaultTexture);
 	}
 	else if (category === "fonts")
 	{
@@ -329,6 +330,13 @@ ResourceCrawler.searchObject = function(object, manager, target)
 		addTexture(material.roughnessMap);
 		addTexture(material.metalnessMap);
 		addTexture(material.envMap);
+		if (material.isShaderMaterial)
+		{
+			for (const {value} of Object.values(material.uniforms))
+			{
+				if (value instanceof Texture) addTexture(value);
+			}
+		}
 	}
 
 	function addTexture(texture)

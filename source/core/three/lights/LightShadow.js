@@ -41,17 +41,20 @@ LightShadowPrototype.fromJSON = function(data)
 	}
 	if (data.mapSize !== undefined)
 	{
-		var mapSize = data.mapSize;
-		this.mapSize.set(mapSize.x, mapSize.y);
+		const mapSize = data.mapSize;
+		const [width, height] = Array.isArray(mapSize) ? mapSize : [mapSize.x, mapSize.y];
+		if (Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0)
+		{
+			this.mapSize.set(width, height);
+		}
 	}
 	if (data.camera !== undefined)
 	{
 		var camera = data.camera;
-		this.camera.top = camera.top;
-		this.camera.bottom = camera.bottom;
-		this.camera.left = camera.left;
-		this.camera.right = camera.right;
-		this.camera.near = camera.near;
-		this.camera.far = camera.far;
+		for (const property of ["top", "bottom", "left", "right", "near", "far", "fov", "aspect", "zoom"])
+		{
+			if (camera[property] !== undefined) this.camera[property] = camera[property];
+		}
+		this.camera.updateProjectionMatrix();
 	}
 };

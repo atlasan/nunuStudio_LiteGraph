@@ -84,10 +84,7 @@ class DropdownList extends Component
 	clearValues() 
 	{
 		this.values = [];
-		for (var i = 0; i < this.select.children.length; i++)
-		{
-			this.select.removeChild(this.select.children[i]);
-		}
+		this.select.replaceChildren();
 	}
 
 	/**

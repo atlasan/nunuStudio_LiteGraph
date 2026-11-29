@@ -1,5 +1,7 @@
 import {DefaultLoadingManager, MaterialLoader as TMaterialLoader} from "three";
 import {LightConverter} from "../utils/LightConverter.js";
+import {ShaderGraphMaterial} from "../materials/ShaderGraphMaterial.js";
+import {WebGLStudioShaderMaterial} from "../materials/WebGLStudioShaderMaterial.js";
 
 /**
  * MaterialLoader can be used to load external materials.
@@ -58,7 +60,10 @@ class MaterialLoader
 	{
 		const loader = new TMaterialLoader();
 		loader.setTextures(this.textures);
-		var material = loader.parse(json);
+		let material;
+		if (json.type === "ShaderGraphMaterial") material = new ShaderGraphMaterial().fromJSON(json, this.textures);
+		else if (json.type === "WebGLStudioShaderMaterial") material = new WebGLStudioShaderMaterial().fromJSON(json, this.textures);
+		else material = loader.parse(json);
 
 		if (json.legacyEnvMapLighting === true)
 		{

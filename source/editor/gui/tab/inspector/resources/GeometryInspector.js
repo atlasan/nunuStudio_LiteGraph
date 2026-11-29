@@ -106,6 +106,7 @@ class GeometryInspector extends ResourceInspector
 		this.scene.add(this.grid);
 
 		this.mesh.geometry = geometry;
+		this.mesh.updateMorphTargets();
 		this.mesh.position.copy(center);
 
 		this.controls.focusObject(this.mesh);
