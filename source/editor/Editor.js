@@ -1,6 +1,7 @@
 import {Object3D, Material, Texture, BufferGeometry, Shape, MathUtils, BoxGeometry, MeshStandardMaterial, SpriteMaterial} from "three";
 import {StaticPair} from "@as-com/pson";
 import {EventManager} from "../core/utils/EventManager.js";
+import {Base64Utils} from "../core/utils/binary/Base64Utils.js";
 import {Video} from "../core/resources/Video.js";
 import {TextFile} from "../core/resources/TextFile.js";
 import {Resource} from "../core/resources/Resource.js";
@@ -256,8 +257,12 @@ Editor.initialize = function()
 			{
 				Editor.gui.tab.selectPreviousTab();
 			}
-			else if (key === Keyboard.Z)
+			else if (key === Keyboard.Z || key === Keyboard.Y)
 			{
+				if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable]:not([contenteditable='false'])"))
+				{
+					return;
+				}
 				var tabs = Editor.gui.tab.getActiveTab();
 				for (var i = 0; i < tabs.length; i++)
 				{
@@ -267,20 +272,15 @@ Editor.initialize = function()
 					}
 				}
 
-				Editor.undo();
-			}
-			else if (key === Keyboard.Y)
-			{
-				var tabs = Editor.gui.tab.getActiveTab();
-				for (var i = 0; i < tabs.length; i++)
+				event.preventDefault();
+				if (key === Keyboard.Y || event.shiftKey)
 				{
-					if (tabs[i] instanceof CodeEditor)
-					{
-						return;
-					}
+					Editor.redo();
 				}
-
-				Editor.redo();
+				else
+				{
+					Editor.undo();
+				}
 			}
 		}
 		else if (key === Keyboard.DEL)
@@ -511,10 +511,11 @@ Editor.clearSelection = function()
  *
  * @method addAction
  * @param {Action} action Action to add to the history.
+ * @param {boolean} options.alreadyApplied Whether to record a change that has already been made.
  */
-Editor.addAction = function(action)
+Editor.addAction = function(action, {alreadyApplied = false} = {})
 {
-	Editor.history.add(action);
+	Editor.history.add(action, undefined, alreadyApplied);
 };
 
 /**
@@ -583,19 +584,19 @@ Editor.addObjects = function(objects, parent)
 	}
 
 	var actions = [];
+	const resources = new ResourceContainer();
 
 	for (var i = 0; i < objects.length; i++) 
 	{
 		actions.push(new AddAction(objects[i], parent));
+		ResourceCrawler.searchObject(objects[i], Editor.program, resources);
+	}
 
-		var resources = ResourceCrawler.searchObject(objects[i], Editor.program);
-
-		for (var category in resources) 
+	for (const category in resources)
+	{
+		for (const resource in resources[category])
 		{
-			for (var resource in resources[category]) 
-			{
-				actions.push(new AddResourceAction(resources[category][resource], Editor.program, category));
-			}
+			actions.push(new AddResourceAction(resources[category][resource], Editor.program, category));
 		}
 	}
 
@@ -708,6 +709,22 @@ Editor.deleteObject = function(object)
 	}
 };
 
+function encodeJSONMedia(data)
+{
+	for (const [library, mimeType] of [["images", "image"], ["videos", "video"]])
+	{
+		for (const media of data[library] || [])
+		{
+			if (media.data instanceof ArrayBuffer)
+			{
+				media.data = "data:" + mimeType + "/" + media.encoding + ";base64," + Base64Utils.fromArraybuffer(media.data);
+				media.format = "base64";
+			}
+		}
+	}
+	return data;
+}
+
 /**
  * Copy selected object to the clipboard.
  *
@@ -733,10 +750,7 @@ Editor.copyObject = function(object)
 	}
 
 	Editor.clipboard.set(
-		JSON.stringify(objects.map(function(object) 
-		{
-			return object.toJSON();
-		})),
+		JSON.stringify(objects.map((object) => encodeJSONMedia(object.toJSON()))),
 		"text"
 	);
 
@@ -767,11 +781,9 @@ Editor.cutObject = function(object)
 	}
 
 	Editor.clipboard.set(
-		JSON.stringify(objects.map(function(object) 
-		{
-			return object.toJSON();
-		})
-		));
+		JSON.stringify(objects.map((object) => encodeJSONMedia(object.toJSON()))),
+		"text"
+	);
 
 	Editor.deleteObject();
 
@@ -791,11 +803,22 @@ Editor.pasteObject = function(target)
 		var content = Editor.clipboard.get("text");
 		var data = JSON.parse(content);
 
-		// Create object from data(objects)
+		// Use the destination's assets and share newly loaded assets across this paste.
+		const loader = new ObjectLoader();
+		const libraries = ["materials", "textures", "images", "videos", "geometries"];
+		for (const library of libraries) Object.assign(loader[library], Editor.program[library]);
+
 		var objs = [];
-		for (var i = 0; i < data.length; i++) 
+		for (const entry of data)
 		{
-			var obj = new ObjectLoader().parse(data[i]);
+			for (const library of libraries)
+			{
+				if (entry[library])
+				{
+					entry[library] = Object.values(entry[library]).filter(({uuid}) => !Object.hasOwn(loader[library], uuid));
+				}
+			}
+			const obj = loader.parse(entry);
 			obj.traverse(function(child) 
 			{
 				child.uuid = MathUtils.generateUUID();
@@ -816,6 +839,7 @@ Editor.pasteObject = function(target)
 	}
 	catch (e) 
 	{
+		console.error("Could not paste objects.", e);
 		Editor.alert(Locale.errorPaste);
 	}
 };
@@ -1069,7 +1093,8 @@ Editor.saveProgram = function(fname, binary, keepDirectory, suppressMessage)
 		{
 			fname = fname.replace(".nsp", ".isp");
 
-			var json = JSON.stringify(Editor.program.toJSON(), null, "\t");
+			const project = encodeJSONMedia(Editor.program.toJSON());
+			var json = JSON.stringify(project, null, "\t");
 			FileSystem.writeFile(fname, json);
 		}
 

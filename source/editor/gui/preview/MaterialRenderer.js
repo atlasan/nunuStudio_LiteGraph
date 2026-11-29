@@ -2,6 +2,7 @@ import {SphereGeometry, Mesh, Points, Line, Sprite, AmbientLight, PointLight, Ma
 import {OrthographicCamera} from "../../../core/objects/cameras/OrthographicCamera.js";
 import {PreviewRenderer} from "./PreviewRenderer.js";
 import {LightConverter} from "../../../core/utils/LightConverter.js";
+import {ShaderGraphMaterial} from "../../../core/materials/ShaderGraphMaterial.js";
 
 /** 
  * The material renderer is used to generate preview thumbnails.
@@ -51,6 +52,11 @@ class MaterialRenderer extends PreviewRenderer
 
 	render(material, onRender) 
 	{
+		if (material instanceof ShaderGraphMaterial)
+		{
+			material.updateShader();
+			if (material.compileError) return;
+		}
 		if (material instanceof SpriteMaterial)
 		{
 			this.mesh.visible = false;

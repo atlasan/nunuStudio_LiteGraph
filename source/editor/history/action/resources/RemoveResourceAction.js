@@ -28,7 +28,7 @@ class RemoveResourceAction extends Action
 
 	apply() 
 	{
-		ResourceCrawler.removeResource(this.manager, this.resource, this.category);
+		this.references = ResourceCrawler.removeResource(this.manager, this.resource, this.category);
 
 		if (this.resource.dispose !== undefined)
 		{
@@ -41,6 +41,7 @@ class RemoveResourceAction extends Action
 	revert() 
 	{
 		ResourceCrawler.addResource(this.manager, this.resource, this.category);
+		for (const {object, property, value} of this.references || []) object[property] = value;
 
 		AddResourceAction.updateGUI();
 	}

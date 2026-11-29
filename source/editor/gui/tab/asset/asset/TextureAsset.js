@@ -83,7 +83,6 @@ class TextureAsset extends Asset
 			{
 				if (self.asset !== null && Editor.confirm(Locale.deleteTexture))
 				{
-					self.asset.dispose();
 					Editor.addAction(new RemoveResourceAction(self.asset, Editor.program, "textures"));
 				}
 			});

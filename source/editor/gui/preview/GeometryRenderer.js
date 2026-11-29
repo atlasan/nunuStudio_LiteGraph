@@ -39,6 +39,7 @@ class GeometryRenderer extends PreviewRenderer
 		center.multiplyScalar(-0.5);
 
 		this.mesh.geometry = geometry;
+		this.mesh.updateMorphTargets();
 		this.mesh.position.copy(center);
 
 		var x = box.max.x - box.min.x;

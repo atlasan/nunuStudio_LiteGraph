@@ -1,6 +1,7 @@
 import {World, NaiveBroadphase, SplitSolver, GSSolver} from "cannon-es";
 import {Color, Texture, Camera, Raycaster, Vector2, Scene as TScene, Object3D, Fog, FogExp2, Vector3, Quaternion} from "three";
 import {PointOctree} from "sparse-octree";
+import {WebGLStudioFog} from "../materials/WebGLStudioFog.js";
 import {Program} from "./Program.js";
 
 /**
@@ -95,6 +96,7 @@ class Scene extends TScene
 		 * @type {number}
 		 */
 		this.delta = 0;
+		this.elapsedTime = 0;
 
 		/**
 		 * Raycaster used for mouse interaction with 3D objects.
@@ -171,6 +173,7 @@ class Scene extends TScene
 
 	initialize()
 	{
+		this.elapsedTime = 0;
 		this.program = this.parent;
 		this.canvas = this.parent.canvas;
 
@@ -195,6 +198,7 @@ class Scene extends TScene
 	 */
 	update(delta)
 	{
+		this.elapsedTime += delta;
 		const width = this.canvas.clientWidth || this.canvas.width;
 		const height = this.canvas.clientHeight || this.canvas.height;
 		this.mouse.set(this.program.mouse.position.x / width * 2 - 1, -2 * this.program.mouse.position.y / height + 1);
@@ -421,6 +425,10 @@ class Scene extends TScene
 		else if (mode === Fog.EXPONENTIAL)
 		{
 			this.fog = new FogExp2(color, 0.01);
+		}
+		else if (mode === WebGLStudioFog.mode)
+		{
+			this.fog = new WebGLStudioFog(color);
 		}
 		else if (mode === Fog.NONE)
 		{

@@ -21,6 +21,8 @@ import {RemoveAction} from "../../../history/action/objects/RemoveAction.js";
 import {MoveAction} from "../../../history/action/objects/MoveAction.js";
 import {AddAction} from "../../../history/action/objects/AddAction.js";
 import {ChangeAction} from "../../../history/action/ChangeAction.js";
+import {graphMaterialAssignment} from "../../../history/action/GraphMaterialAssignment.js";
+import {ShaderGraphMaterial} from "../../../../core/materials/ShaderGraphMaterial.js";
 import {ActionBundle} from "../../../history/action/ActionBundle.js";
 import {SceneEditor} from "../scene-editor/SceneEditor.js";
 import {ParticleEditor} from "../particle-editor/ParticleEditor.js";
@@ -590,7 +592,12 @@ class TreeNode extends Component
 				var actions = [];
 				self.object.traverse(function(children)
 				{
-					if (children.material !== undefined)
+					if (children.isMesh && object instanceof ShaderGraphMaterial)
+					{
+						const action = graphMaterialAssignment(children, object);
+						if (action) actions.push(action);
+					}
+					else if (children.material !== undefined)
 					{
 						actions.push(new ChangeAction(children, "material", object));
 					}

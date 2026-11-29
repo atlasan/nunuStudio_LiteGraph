@@ -1,0 +1,284 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "texture/texture",
+      "pos": [
+        55,
+        95
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tex",
+          "type": "texture",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "name": "painted-tiles"
+      }
+    },
+    {
+      "id": 2,
+      "type": "texture/shaderGraph",
+      "pos": [
+        280,
+        95
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "width": 0,
+        "height": 0,
+        "alpha": false,
+        "precision": 2
+      },
+      "subgraph": {
+        "last_node_id": 4,
+        "last_link_id": 3,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "input/uniform",
+            "pos": [
+              65,
+              125
+            ],
+            "flags": {},
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "sampler2D",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "properties": {
+              "name": "in",
+              "type": "texture"
+            }
+          },
+          {
+            "id": 2,
+            "type": "texture/sampler2D",
+            "pos": [
+              250,
+              125
+            ],
+            "flags": {},
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "tex",
+                "type": "sampler2D",
+                "link": 1
+              },
+              {
+                "name": "uv",
+                "type": "vec2",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "rgba",
+                "type": "vec4",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 3,
+            "type": "utils/snippet",
+            "pos": [
+              435,
+              125
+            ],
+            "flags": {},
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 2
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "code": "C = vec4(A.rgb, 0.25)",
+              "type": "vec4"
+            }
+          },
+          {
+            "id": 4,
+            "type": "output/fragcolor",
+            "pos": [
+              705,
+              125
+            ],
+            "flags": {},
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 3
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "sampler2D"
+          ],
+          [
+            2,
+            2,
+            0,
+            3,
+            0,
+            "vec4"
+          ],
+          [
+            3,
+            3,
+            0,
+            4,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "version": 0.4
+      }
+    },
+    {
+      "id": 3,
+      "type": "nunu/object",
+      "pos": [
+        280,
+        310
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "object",
+          "type": "nunu_object",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "nunu_uuid": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "nunu/material/texture_set",
+      "pos": [
+        560,
+        145
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object",
+          "link": 2
+        },
+        {
+          "name": "texture",
+          "type": "texture",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "uniform": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "texture"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "nunu_object"
+    ],
+    [
+      3,
+      2,
+      0,
+      4,
+      1,
+      "texture"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "version": 0.4
+}

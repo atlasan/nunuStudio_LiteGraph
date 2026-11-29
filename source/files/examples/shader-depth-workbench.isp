@@ -1,0 +1,1071 @@
+{
+  "metadata": {
+    "version": 4.5,
+    "type": "Object",
+    "generator": "Object3D.toJSON"
+  },
+  "object": {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "type": "Program",
+    "name": "Depth Effects Workbench",
+    "layers": 1,
+    "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "children": [
+      {
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "type": "Scene",
+        "name": "Depth Effects Workbench",
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "children": [
+          {
+            "uuid": "9ddad612-e579-443c-8a82-fa2b20cbdc87",
+            "type": "PerspectiveCamera",
+            "name": "Camera",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              8,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "fov": 40,
+            "zoom": 1,
+            "near": 0.1,
+            "far": 40,
+            "focus": 10,
+            "aspect": 1.6,
+            "filmGauge": 35,
+            "filmOffset": 0
+          },
+          {
+            "uuid": "690d9118-7dbb-4721-bf7d-78c4e7f9d2b4",
+            "type": "TextSprite",
+            "name": "Title",
+            "visible": true,
+            "text": "Depth Effects Workbench",
+            "color": "#edf5ff",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              2.27,
+              0
+            ],
+            "scale": [
+              5.796000000000001,
+              0.4,
+              1
+            ]
+          },
+          {
+            "uuid": "2134a476-5383-4a3d-bfae-e7345e553aa6",
+            "type": "Mesh",
+            "name": "Focus monitor",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0.84,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "98711cbc-ba6d-45d5-ab02-d45cf425e773",
+            "material": "2ab6053a-78c1-49f5-97ea-9c84254be3e2"
+          },
+          {
+            "uuid": "ac6f806b-e3de-4f5d-96b6-cb5d35aeb01a",
+            "type": "Mesh",
+            "name": "Focus monitor frame",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0.84,
+              -0.04,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "8b811157-0806-46f5-90fe-8aaaa46be28d",
+            "material": "1417acad-7b2c-421d-926c-86f940414544"
+          },
+          {
+            "uuid": "7722947c-cfb7-4381-80c0-9dbdede160cb",
+            "type": "TextSprite",
+            "name": "Depth of field label",
+            "visible": true,
+            "text": "Depth of field · Focus distance",
+            "color": "#7ce3d5",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              0.020000000000000018,
+              0
+            ],
+            "scale": [
+              4.296600000000001,
+              0.22,
+              1
+            ]
+          },
+          {
+            "uuid": "e2ed7387-b321-4e95-8471-69d0b4512b9f",
+            "type": "LiteGraphScript",
+            "name": "Depth of field",
+            "visible": true,
+            "graph": {
+              "last_node_id": 5,
+              "last_link_id": 4,
+              "nodes": [
+                {
+                  "id": 1,
+                  "type": "texture/shader",
+                  "title": "High-frequency signal",
+                  "pos": [
+                    60,
+                    100
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(mix(0.125, 0.875, mod(floor(v_coord.x * 64.0), 2.0)), 0.4, 0.6, 0.75);\n}",
+                    "width": 64,
+                    "height": 16,
+                    "precision": 3
+                  },
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "texture",
+                      "links": [
+                        1
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 5,
+                  "type": "texture/shader",
+                  "title": "Two focal planes",
+                  "pos": [
+                    60,
+                    260
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(vec3(mix(0.25, 0.75, step(0.5, v_coord.x))), 1.0);\n}",
+                    "width": 64,
+                    "height": 16,
+                    "precision": 3
+                  },
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "texture",
+                      "links": [
+                        4
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "type": "fx/DOF",
+                  "pos": [
+                    340,
+                    140
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "focus_distance": 4,
+                    "max_blur": 8,
+                    "far": 16,
+                    "high_precision": false
+                  },
+                  "inputs": [
+                    {
+                      "name": "Color",
+                      "type": "texture",
+                      "link": 1
+                    },
+                    {
+                      "name": "Linear Depth",
+                      "type": "texture",
+                      "link": 4
+                    },
+                    {
+                      "name": "Camera",
+                      "type": "camera",
+                      "link": null
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "Texture",
+                      "type": "texture",
+                      "links": [
+                        3
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 3,
+                  "type": "nunu/object",
+                  "pos": [
+                    280,
+                    310
+                  ],
+                  "flags": {},
+                  "mode": 0,
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object",
+                      "links": [
+                        2
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "nunu_uuid": "2134a476-5383-4a3d-bfae-e7345e553aa6"
+                  }
+                },
+                {
+                  "id": 4,
+                  "type": "nunu/material/texture_set",
+                  "pos": [
+                    560,
+                    145
+                  ],
+                  "flags": {},
+                  "mode": 0,
+                  "inputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object,object",
+                      "link": 2
+                    },
+                    {
+                      "name": "texture",
+                      "type": "texture",
+                      "link": 3
+                    }
+                  ],
+                  "outputs": [],
+                  "properties": {
+                    "uniform": ""
+                  }
+                }
+              ],
+              "links": [
+                [
+                  1,
+                  1,
+                  0,
+                  2,
+                  0,
+                  "texture"
+                ],
+                [
+                  4,
+                  5,
+                  0,
+                  2,
+                  1,
+                  "texture"
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  4,
+                  0,
+                  "nunu_object"
+                ],
+                [
+                  3,
+                  2,
+                  0,
+                  4,
+                  1,
+                  "texture"
+                ]
+              ],
+              "groups": [],
+              "config": {},
+              "extra": {
+                "label": "Tilt-Shift Signals"
+              },
+              "version": 0.4
+            }
+          },
+          {
+            "uuid": "bd804dab-3162-4254-af1c-2587aa74cb86",
+            "type": "Mesh",
+            "name": "Upscale monitor",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1.05,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "d35700a5-f535-4ac0-97d5-3eaeb9aa2132",
+            "material": "c6f7a57f-f916-4c31-bab2-c913891782e7"
+          },
+          {
+            "uuid": "fa690305-e684-48f4-b552-4b8aae61aca9",
+            "type": "Mesh",
+            "name": "Upscale monitor frame",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1.05,
+              -0.04,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "6ec721b6-6df8-4a06-944f-3d7a542a3256",
+            "material": "35090fb7-e3df-4110-b98d-a37ad0078f82"
+          },
+          {
+            "uuid": "7201879a-8ee9-48f4-b1cc-ba7687dcb0c1",
+            "type": "TextSprite",
+            "name": "Depth-aware upscale label",
+            "visible": true,
+            "text": "Depth-aware upscale · Depth sharpness",
+            "color": "#7ce3d5",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              -1.87,
+              0
+            ],
+            "scale": [
+              5.1282000000000005,
+              0.22,
+              1
+            ]
+          },
+          {
+            "uuid": "907b9f7f-4e18-4399-8483-330d1e1c02c0",
+            "type": "LiteGraphScript",
+            "name": "Depth-aware upscale",
+            "visible": true,
+            "graph": {
+              "last_node_id": 6,
+              "last_link_id": 5,
+              "nodes": [
+                {
+                  "id": 1,
+                  "type": "texture/shader",
+                  "title": "Coarse color",
+                  "pos": [
+                    60,
+                    100
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = mix(vec4(220.0, 40.0, 20.0, 100.0), vec4(20.0, 80.0, 220.0, 200.0), step(0.5, v_coord.x)) / 255.0;\n}",
+                    "width": 4,
+                    "height": 2,
+                    "precision": 3
+                  },
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "texture",
+                      "links": [
+                        1
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 5,
+                  "type": "texture/shader",
+                  "title": "Coarse depth",
+                  "pos": [
+                    60,
+                    260
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(vec3(mix(0.2, 0.8, step(0.5, v_coord.x))), 1.0);\n}",
+                    "width": 4,
+                    "height": 2,
+                    "precision": 3
+                  },
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "texture",
+                      "links": [
+                        4
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 6,
+                  "type": "texture/shader",
+                  "title": "Fine depth",
+                  "pos": [
+                    60,
+                    420
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(vec3(mix(0.2, 0.8, step(0.53125, v_coord.x))), 1.0);\n}",
+                    "width": 32,
+                    "height": 8,
+                    "precision": 3
+                  },
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "texture",
+                      "links": [
+                        5
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "type": "texture/depthaware_upscale",
+                  "pos": [
+                    340,
+                    140
+                  ],
+                  "mode": 0,
+                  "properties": {
+                    "enabled": true,
+                    "depth_sharpness": 64,
+                    "precision": 3
+                  },
+                  "inputs": [
+                    {
+                      "name": "tex",
+                      "type": "texture",
+                      "link": 1
+                    },
+                    {
+                      "name": "lowdepth",
+                      "type": "texture",
+                      "link": 4
+                    },
+                    {
+                      "name": "highdepth",
+                      "type": "texture",
+                      "link": 5
+                    },
+                    {
+                      "name": "camera",
+                      "type": "camera",
+                      "link": null
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "texture",
+                      "links": [
+                        3
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 3,
+                  "type": "nunu/object",
+                  "pos": [
+                    280,
+                    310
+                  ],
+                  "flags": {},
+                  "mode": 0,
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object",
+                      "links": [
+                        2
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "nunu_uuid": "bd804dab-3162-4254-af1c-2587aa74cb86"
+                  }
+                },
+                {
+                  "id": 4,
+                  "type": "nunu/material/texture_set",
+                  "pos": [
+                    560,
+                    145
+                  ],
+                  "flags": {},
+                  "mode": 0,
+                  "inputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object,object",
+                      "link": 2
+                    },
+                    {
+                      "name": "texture",
+                      "type": "texture",
+                      "link": 3
+                    }
+                  ],
+                  "outputs": [],
+                  "properties": {
+                    "uniform": ""
+                  }
+                }
+              ],
+              "links": [
+                [
+                  1,
+                  1,
+                  0,
+                  2,
+                  0,
+                  "texture"
+                ],
+                [
+                  4,
+                  5,
+                  0,
+                  2,
+                  1,
+                  "texture"
+                ],
+                [
+                  5,
+                  6,
+                  0,
+                  2,
+                  2,
+                  "texture"
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  4,
+                  0,
+                  "nunu_object"
+                ],
+                [
+                  3,
+                  2,
+                  0,
+                  4,
+                  1,
+                  "texture"
+                ]
+              ],
+              "groups": [],
+              "config": {},
+              "extra": {
+                "label": "Depth Edge Upscale"
+              },
+              "version": 0.4
+            }
+          }
+        ],
+        "background": 1055273,
+        "visible": true,
+        "matrixAutoUpdate": true,
+        "usePhysics": false,
+        "cameras": [
+          "9ddad612-e579-443c-8a82-fa2b20cbdc87"
+        ]
+      }
+    ],
+    "visible": true,
+    "matrixAutoUpdate": true,
+    "author": "nunuStudio",
+    "description": "Two live LiteGraph texture passes. Move the focus distance and change the depth sharpness to compare the output.",
+    "version": "1.0.0",
+    "ar": false,
+    "vr": false,
+    "vrScale": 1,
+    "rendererConfig": {
+      "backgroundColor": null,
+      "backend": 2,
+      "autoClear": true,
+      "autoClearColor": true,
+      "autoClearDepth": true,
+      "autoClearStencil": true,
+      "antialiasing": true,
+      "shadows": false,
+      "stencil": true,
+      "shadowsType": 2,
+      "shadowsAutoUpdate": true,
+      "toneMapping": 0,
+      "toneMappingExposure": 1,
+      "sortObjects": true,
+      "checkShaderErrors": true,
+      "gammaFactor": 2,
+      "precision": "highp",
+      "alpha": true,
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance",
+      "logarithmicDepthBuffer": false,
+      "physicallyCorrectLights": false,
+      "maxMorphTargets": 8,
+      "maxMorphNormals": 4
+    }
+  },
+  "geometries": [
+    {
+      "uuid": "98711cbc-ba6d-45d5-ab02-d45cf425e773",
+      "type": "PlaneGeometry",
+      "name": "",
+      "width": 4.6,
+      "height": 1.13,
+      "widthSegments": 1,
+      "heightSegments": 1
+    },
+    {
+      "uuid": "8b811157-0806-46f5-90fe-8aaaa46be28d",
+      "type": "PlaneGeometry",
+      "name": "",
+      "width": 4.78,
+      "height": 1.31,
+      "widthSegments": 1,
+      "heightSegments": 1
+    },
+    {
+      "uuid": "d35700a5-f535-4ac0-97d5-3eaeb9aa2132",
+      "type": "PlaneGeometry",
+      "name": "",
+      "width": 4.6,
+      "height": 1.13,
+      "widthSegments": 1,
+      "heightSegments": 1
+    },
+    {
+      "uuid": "6ec721b6-6df8-4a06-944f-3d7a542a3256",
+      "type": "PlaneGeometry",
+      "name": "",
+      "width": 4.78,
+      "height": 1.31,
+      "widthSegments": 1,
+      "heightSegments": 1
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "2ab6053a-78c1-49f5-97ea-9c84254be3e2",
+      "type": "MeshBasicMaterial",
+      "blending": 1,
+      "side": 2,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 16777215,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "fog": true
+    },
+    {
+      "uuid": "1417acad-7b2c-421d-926c-86f940414544",
+      "type": "MeshBasicMaterial",
+      "blending": 1,
+      "side": 2,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 2505558,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "fog": true
+    },
+    {
+      "uuid": "c6f7a57f-f916-4c31-bab2-c913891782e7",
+      "type": "MeshBasicMaterial",
+      "blending": 1,
+      "side": 2,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 16777215,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "fog": true
+    },
+    {
+      "uuid": "35090fb7-e3df-4110-b98d-a37ad0078f82",
+      "type": "MeshBasicMaterial",
+      "blending": 1,
+      "side": 2,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 2505558,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "fog": true
+    }
+  ]
+}

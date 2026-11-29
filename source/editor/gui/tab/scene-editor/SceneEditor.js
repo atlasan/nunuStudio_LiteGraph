@@ -5,6 +5,8 @@ import {Audio} from "../../../../core/resources/Audio.js";
 import {AudioEmitter} from "../../../../core/objects/audio/AudioEmitter.js";
 import {ButtonIcon} from "../../../components/buttons/ButtonIcon.js";
 import {ChangeAction} from "../../../history/action/ChangeAction.js";
+import {graphMaterialAssignment} from "../../../history/action/GraphMaterialAssignment.js";
+import {ShaderGraphMaterial} from "../../../../core/materials/ShaderGraphMaterial.js";
 import {Component} from "../../../components/Component.js";
 import {CubeCamera} from "../../../../core/objects/cameras/CubeCamera.js";
 import {CubeTexture} from "../../../../core/texture/CubeTexture.js";
@@ -204,7 +206,13 @@ class SceneEditor extends TabComponent
 							// Shader material
 							else if (draggedObject instanceof ShaderMaterial)
 							{
-								if (object.material !== undefined)
+								if (object.isMesh && draggedObject instanceof ShaderGraphMaterial)
+								{
+									const face = intersections[0].face;
+									const action = graphMaterialAssignment(object, draggedObject, face ? face.materialIndex : undefined);
+									if (action) Editor.addAction(action);
+								}
+								else if (object.material !== undefined)
 								{
 									Editor.addAction(new ChangeAction(object, "material", draggedObject));
 								}
@@ -1188,30 +1196,17 @@ class SceneEditor extends TabComponent
 	 *
 	 * @method selectObjectWithMouse
 	 */
-	selectObjectWithMouse() 
+	selectObjectWithMouse()
 	{
 		this.updateRaycasterFromMouse();
-
-		var intersects = this.raycaster.intersectObjects(this.scene.children, true);
-
-		if (intersects.length > 0)
-		{	
-			if (this.keyboard.keyPressed(Keyboard.CTRL))
-			{	
-				if (Editor.isSelected(intersects[0].object))
-				{
-					Editor.unselectObject(intersects[0].object);
-				}
-				else
-				{
-					Editor.addToSelection(intersects[0].object);
-				}
-			}
-			else
-			{
-				Editor.selectObject(intersects[0].object);
-			}
+		const picked = this.canvas.pickShaderObject(this.scene, this.camera, this.normalized);
+		const object = picked === undefined ? (this.raycaster.intersectObjects(this.scene.children, true)[0] || {}).object : picked;
+		if (!object) return;
+		if (this.keyboard.keyPressed(Keyboard.CTRL) && Editor.isSelected(object))
+		{
+			Editor.unselectObject(object);
 		}
+		else Editor.selectObject(object);
 	}
 
 	/**

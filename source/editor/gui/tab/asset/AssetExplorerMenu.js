@@ -7,6 +7,8 @@ import {CanvasTexture} from "../../../../core/texture/CanvasTexture.js";
 import {TextFile} from "../../../../core/resources/TextFile.js";
 import {Image} from "../../../../core/resources/Image.js";
 import {Nunu} from "../../../../core/Nunu.js";
+import {ShaderGraphMaterial} from "../../../../core/materials/ShaderGraphMaterial.js";
+import {readShaderFiles, WebGLStudioShaderMaterial} from "../../../../core/materials/WebGLStudioShaderMaterial.js";
 import {FileSystem} from "../../../../core/FileSystem.js";
 import {Loaders} from "../../../Loaders.js";
 import {AddResourceAction} from "../../../history/action/resources/AddResourceAction.js";
@@ -41,6 +43,54 @@ class AssetExplorerMenu extends Component
 				}
 			}, ".obj, .dae, .gltf, .glb, .awd, .ply, .vtk, .vtp, .wrl, .vrml, .fbx, .pcd, .json, .3ds, .stl, .x, .js");
 		}, Global.FILE_PATH + "icons/models/models.png");
+
+		// Import a shader graph as a material asset.
+		menu.addOption("Shader Graph (.GRAPH.json)", function()
+		{
+			FileSystem.chooseFile(async function(files)
+			{
+				const file = files[0];
+				if (!file)
+				{
+					return;
+				}
+				const program = Editor.program;
+				try
+				{
+					const material = ShaderGraphMaterial.fromWebGLStudio(JSON.parse(await file.text()), program.textures);
+					material.name = file.name.replace(/(?:\.nunu)?\.graph\.json$/i, "");
+					if (Editor.program === program)
+					{
+						Editor.addAction(new AddResourceAction(material, program, "materials"));
+					}
+				}
+				catch (error)
+				{
+					Editor.alert("Could not import the shader graph.\n" + error.message);
+				}
+			}, ".json");
+		}, Global.FILE_PATH + "icons/script/workflow.png");
+
+		menu.addOption("WebGLStudio Shader (.glsl)", function()
+		{
+			const program = Editor.program;
+			FileSystem.chooseFile(async function(files)
+			{
+				if (!files.length || Editor.program !== program) return;
+				try
+				{
+					const {name, source, sources} = await readShaderFiles(files);
+					if (Editor.program !== program) return;
+					const material = WebGLStudioShaderMaterial.fromSource(source, program.textures, sources);
+					material.name = name.replace(/\.glsl$/i, "");
+					Editor.addAction(new AddResourceAction(material, program, "materials"));
+				}
+				catch (error)
+				{
+					Editor.alert("Could not import the WebGLStudio shader.\n" + error.message);
+				}
+			}, ".glsl", false, true);
+		}, Global.FILE_PATH + "icons/misc/material.png");
 
 		// Load Font
 		menu.addOption(Locale.font, function()
@@ -144,6 +194,40 @@ class AssetExplorerMenu extends Component
 			var texture = new CubeTexture([Editor.defaultImage, Editor.defaultImage, Editor.defaultImage, Editor.defaultImage, Editor.defaultImage, Editor.defaultImage]);
 			texture.name = "cube";
 			Editor.addAction(new AddResourceAction(texture, Editor.program, "textures"));
+		}, Global.FILE_PATH + "icons/misc/cube.png");
+
+		texture.addOption(Locale.cubemapCross, function()
+		{
+			const program = Editor.program;
+			FileSystem.chooseFile(async (files) =>
+			{
+				for (const file of files)
+				{
+					try
+					{
+						const image = new Image(await file.arrayBuffer(), FileSystem.getFileExtension(file.name));
+						const probe = document.createElement("img");
+						probe.src = image.data;
+						await probe.decode();
+						const faceSize = probe.naturalWidth / 4;
+						if (!Number.isInteger(faceSize) || probe.naturalHeight !== faceSize * 3)
+						{
+							throw new Error("Choose a horizontal 4×3 cross with square faces.");
+						}
+						if (Editor.program !== program) return;
+						const cubemap = new CubeTexture();
+						cubemap.name = FileSystem.getFileName(file.name);
+						cubemap.setImages([image], CubeTexture.CROSS);
+						cubemap.setSize(2 ** Math.floor(Math.log2(faceSize)));
+						cubemap.updateImages();
+						Editor.addAction(new AddResourceAction(cubemap, program, "textures"));
+					}
+					catch (error)
+					{
+						Editor.alert("Could not import " + file.name + ".\n" + error.message);
+					}
+				}
+			}, "image/*");
 		}, Global.FILE_PATH + "icons/misc/cube.png");
 
 		// Canvas texture
@@ -259,6 +343,12 @@ class AssetExplorerMenu extends Component
 			material.name = "line";
 			Editor.addAction(new AddResourceAction(material, Editor.program, "materials"));
 		}, Global.FILE_PATH + "icons/misc/nodes.png");
+
+		material.addOption("Shader Graph", function()
+		{
+			const graphMaterial = ShaderGraphMaterial.create();
+			Editor.addAction(new AddResourceAction(graphMaterial, Editor.program, "materials"));
+		}, Global.FILE_PATH + "icons/script/workflow.png");
 
 		material.addOption(Locale.shaderMaterial, function()
 		{

@@ -1,3 +1,4 @@
+import {pickLegacyShaderObject} from "../gui/tab/scene-editor/utils/LegacyShaderPicking.js";
 import {Vector2, WebGLRenderer} from "three";
 import {RendererConfiguration} from "../../core/renderer/RendererConfiguration.js";
 import {CSS3DRenderer} from "../../core/renderer/css/CSS3DRenderer.js";
@@ -18,6 +19,11 @@ import {Component} from "./Component.js";
  */
 class RendererCanvas extends Component 
 {
+	pickShaderObject(scene, camera, position)
+	{
+		return pickLegacyShaderObject(this.renderer, scene, camera, position);
+	}
+
 	constructor(parent, options, useCSSRenderer) 
 	{
 		super(parent, "div");

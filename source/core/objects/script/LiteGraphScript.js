@@ -8,6 +8,28 @@ import "./litegraph_nodes/LiteGraphInputNodes.js";
 import "./litegraph_nodes/LiteGraphObjectNodes.js";
 import "./litegraph_nodes/LiteGraphLifecycleNodes.js";
 import "./litegraph_nodes/LiteGraphInteractionNodes.js";
+import "./litegraph_nodes/LiteGraphShaderTextureNodes.js";
+import "./litegraph_nodes/LiteGraphTextureCompositionNodes.js";
+import "./litegraph_nodes/LiteGraphTextureColorNodes.js";
+import "./litegraph_nodes/LiteGraphTextureCurve.js";
+import "./litegraph_nodes/LiteGraphTextureFilterNodes.js";
+import "./litegraph_nodes/LiteGraphTextureBokeh.js";
+import "./litegraph_nodes/LiteGraphCanvasTexture.js";
+import "./litegraph_nodes/LiteGraphViewportTexture.js";
+import "./litegraph_nodes/LiteGraphWebcamTexture.js";
+import "./litegraph_nodes/LiteGraphHistogram.js";
+import "./litegraph_nodes/LiteGraphMotionBlur.js";
+import "./litegraph_nodes/LiteGraphDepthReprojection.js";
+import "./litegraph_nodes/LiteGraphSSAO.js";
+import "./litegraph_nodes/LiteGraphVolumetricLight.js";
+import "./litegraph_nodes/LiteGraphFXStack.js";
+import "./litegraph_nodes/LiteGraphTexturePreview.js";
+import "./litegraph_nodes/LiteGraphTextureStatisticsNodes.js";
+import "./litegraph_nodes/LiteGraphTextureUploadNodes.js";
+import "./litegraph_nodes/LiteGraphTextureNoise.js";
+import "./litegraph_nodes/LiteGraphTextureGlow.js";
+import "./litegraph_nodes/LiteGraphDepthTextureNodes.js";
+import "./litegraph_nodes/LiteGraphDepthEffects.js";
 
 function getSceneObject(node, uuid)
 {
@@ -110,18 +132,24 @@ class LiteGraphScript extends Group
 		this.graphVersion = graphVersion;
 		this.engineTime = 0;
 		this.viewportSize = null;
-		this.graph = new LGraph();
-		owners.set(this.graph, this);
+		this.graph = this.createGraph(data);
+	}
+
+	createGraph(data)
+	{
+		const graph = new LGraph();
+		owners.set(graph, this);
 		if (data !== undefined)
 		{
 			// The loader may reuse its input when cloning a project for Play.
-			const result = this.graph.configureValidated(data, {repair: true});
+			const result = graph.configureValidated(data, {repair: true});
 			if (!result.ok)
 			{
 				const issue = result.report.issues.find((entry) => entry.severity === "error");
 				throw new Error("Invalid LiteGraph script: " + (issue ? issue.message : "graph validation failed"));
 			}
 		}
+		return graph;
 	}
 
 	initialize()

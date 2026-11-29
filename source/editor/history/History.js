@@ -42,8 +42,9 @@ class History
 	 * @method add
 	 * @param {Actions} action Actions that represent the change.
 	 * @param {EditorScreen} editor Editor instance for the action to update status of.
+	 * @param {boolean} alreadyApplied Whether the change has already been made.
 	 */
-	add(action, editor) 
+	add(action, editor, alreadyApplied = false)
 	{	
 	// If there are more recent changes remove them
 		while (this.actions.length > this.position + 1)
@@ -56,7 +57,10 @@ class History
 		this.position++;
 
 		// Apply action
-		action.apply(editor, true);
+		if (!alreadyApplied)
+		{
+			action.apply(editor, true);
+		}
 
 		// Limit actions size
 		while (this.actions.length > this.limit)
