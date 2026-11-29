@@ -30,6 +30,19 @@ async function previewColor(page, useProjectMesh = false, gradient = false)
 	}, {meshName, gradient});
 }
 
+async function importShaderFiles(page, files)
+{
+	await page.mouse.move(500, 100);
+	await page.getByText("Import", {exact: true}).filter({visible: true}).first().hover();
+	await page.getByText("WebGLStudio Shader (.glsl)", {exact: true}).locator("xpath=../..").dispatchEvent("click");
+	await page.locator('input[type="file"][accept=".glsl"]').setInputFiles(files);
+}
+
+function shaderFile(name, source)
+{
+	return {name, mimeType: "text/plain", buffer: Buffer.from(source)};
+}
+
 test("imports and reopens a ShaderCode material with a lib/demo.glsl include", async ({page}) =>
 {
 	await page.addInitScript(() =>
@@ -39,33 +52,25 @@ test("imports and reopens a ShaderCode material with a lib/demo.glsl include", a
 	});
 	await page.goto("/");
 	await page.waitForFunction(() => window.Editor?.program);
-	const file = (name, source) => ({name, mimeType: "text/plain", buffer: Buffer.from(source)});
-	const main = file("folder-include.glsl", String.raw`
+	const main = shaderFile("folder-include.glsl", String.raw`
 \color.fs
 #pragma include "lib/demo.glsl"
 void main() {
 	gl_FragColor = vec4(demoColor(), 1.0);
 }`);
-	const demo = file("demo.glsl", String.raw`
+	const demo = shaderFile("demo.glsl", String.raw`
 #pragma include "lib/palette.glsl:color"
 vec3 demoColor() {
 	return paletteColor();
 }`);
-	const palette = file("palette.glsl", String.raw`
+	const palette = shaderFile("palette.glsl", String.raw`
 \color
 vec3 paletteColor() {
 	return vec3(0.25, 0.5, 0.75);
 }`);
-	const importFiles = async (files) =>
-	{
-		await page.mouse.move(500, 100);
-		await page.getByText("Import", {exact: true}).filter({visible: true}).first().hover();
-		await page.getByText("WebGLStudio Shader (.glsl)", {exact: true}).locator("xpath=../..").dispatchEvent("click");
-		await page.locator('input[type="file"][accept=".glsl"]').setInputFiles(files);
-	};
-	await importFiles([demo, main]);
+	await importShaderFiles(page, [demo, main]);
 	await expect.poll(() => page.evaluate(() => window.editorAlerts[0])).toContain("Select the shader include file lib/palette.glsl");
-	await importFiles([palette, demo, main]);
+	await importShaderFiles(page, [palette, demo, main]);
 	const asset = page.getByText("folder-include", {exact: true}).first().locator("..");
 	await expect(asset).toBeVisible();
 	await asset.dispatchEvent("dblclick");
@@ -85,6 +90,34 @@ vec3 paletteColor() {
 	await expect(asset).toBeVisible();
 	await asset.dispatchEvent("dblclick");
 	expect(await previewColor(page)).toEqual([64, 128, 191, 255]);
+});
+
+test("rejects ambiguous folder-qualified ShaderCode includes", async ({page}) =>
+{
+	await page.addInitScript(() =>
+	{
+		window.editorAlerts = [];
+		window.alert = (message) => window.editorAlerts.push(message);
+	});
+	await page.goto("/");
+	await page.waitForFunction(() => window.Editor?.program);
+	const main = shaderFile("ambiguous-includes.glsl", String.raw`
+\default.vs
+#pragma include "lighting/demo.glsl"
+void main() {
+	gl_Position = vec4(0.0, 0.0, 0.0, 1.0);
+}
+\color.fs
+#pragma include "post/demo.glsl"
+void main() {
+	gl_FragColor = vec4(demoColor(), 1.0);
+}`);
+	const demo = shaderFile("demo.glsl", "vec3 demoColor() { return vec3(0.25); }");
+	await importShaderFiles(page, [demo, main]);
+	await expect.poll(() => page.evaluate(() => window.editorAlerts[0])).toContain(
+		'Ambiguous shader includes "lighting/demo.glsl" and "post/demo.glsl" match the same selected file "demo.glsl".');
+	expect(await page.evaluate(() => Object.values(window.Editor.program.materials)
+		.some(({name}) => name === "ambiguous-includes"))).toBe(false);
 });
 
 test("imports a WebGLStudio ShaderCode material and reopens its edited scene", {tag: "@shader-parity"}, async ({page}, testInfo) =>
