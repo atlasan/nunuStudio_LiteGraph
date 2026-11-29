@@ -1196,30 +1196,17 @@ class SceneEditor extends TabComponent
 	 *
 	 * @method selectObjectWithMouse
 	 */
-	selectObjectWithMouse() 
+	selectObjectWithMouse()
 	{
 		this.updateRaycasterFromMouse();
-
-		var intersects = this.raycaster.intersectObjects(this.scene.children, true);
-
-		if (intersects.length > 0)
-		{	
-			if (this.keyboard.keyPressed(Keyboard.CTRL))
-			{	
-				if (Editor.isSelected(intersects[0].object))
-				{
-					Editor.unselectObject(intersects[0].object);
-				}
-				else
-				{
-					Editor.addToSelection(intersects[0].object);
-				}
-			}
-			else
-			{
-				Editor.selectObject(intersects[0].object);
-			}
+		const picked = this.canvas.pickShaderObject(this.scene, this.camera, this.normalized);
+		const object = picked === undefined ? (this.raycaster.intersectObjects(this.scene.children, true)[0] || {}).object : picked;
+		if (!object) return;
+		if (this.keyboard.keyPressed(Keyboard.CTRL) && Editor.isSelected(object))
+		{
+			Editor.unselectObject(object);
 		}
+		else Editor.selectObject(object);
 	}
 
 	/**

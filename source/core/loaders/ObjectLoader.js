@@ -1,5 +1,6 @@
 import {AnimationClip, Bone, Color, DefaultLoadingManager, FileLoader, Fog, FogExp2, InstancedBufferAttribute, LOD, Line, LineLoop, LineSegments, Points, Skeleton} from "three";
 import {Object2D} from "escher.js/build/escher.module.js";
+import {WebGLStudioFog} from "../materials/WebGLStudioFog.js";
 import {AmbientLight} from "../objects/lights/AmbientLight.js";
 import {AudioEmitter} from "../objects/audio/AudioEmitter.js";
 import {CubeCamera} from "../objects/cameras/CubeCamera.js";
@@ -665,6 +666,10 @@ class ObjectLoader extends ResourceContainer
 					else if (data.fog.type === "FogExp2")
 					{
 						object.fog = new FogExp2(data.fog.color, data.fog.density);
+					}
+					else if (data.fog.type === "WebGLStudioFog")
+					{
+						object.fog = new WebGLStudioFog(data.fog.color, data.fog.density, data.fog.start);
 					}
 				}
 

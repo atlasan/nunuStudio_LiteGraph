@@ -8,7 +8,7 @@ import {TextFile} from "../../../../core/resources/TextFile.js";
 import {Image} from "../../../../core/resources/Image.js";
 import {Nunu} from "../../../../core/Nunu.js";
 import {ShaderGraphMaterial} from "../../../../core/materials/ShaderGraphMaterial.js";
-import {WebGLStudioShaderMaterial} from "../../../../core/materials/WebGLStudioShaderMaterial.js";
+import {readShaderFiles, WebGLStudioShaderMaterial} from "../../../../core/materials/WebGLStudioShaderMaterial.js";
 import {FileSystem} from "../../../../core/FileSystem.js";
 import {Loaders} from "../../../Loaders.js";
 import {AddResourceAction} from "../../../history/action/resources/AddResourceAction.js";
@@ -74,22 +74,22 @@ class AssetExplorerMenu extends Component
 		menu.addOption("WebGLStudio Shader (.glsl)", function()
 		{
 			const program = Editor.program;
-			FileSystem.chooseFile(async function([file])
+			FileSystem.chooseFile(async function(files)
 			{
-				if (!file || Editor.program !== program) return;
+				if (!files.length || Editor.program !== program) return;
 				try
 				{
-					const source = await file.text();
+					const {name, source, sources} = await readShaderFiles(files);
 					if (Editor.program !== program) return;
-					const material = WebGLStudioShaderMaterial.fromSource(source, program.textures);
-					material.name = file.name.replace(/\.glsl$/i, "");
+					const material = WebGLStudioShaderMaterial.fromSource(source, program.textures, sources);
+					material.name = name.replace(/\.glsl$/i, "");
 					Editor.addAction(new AddResourceAction(material, program, "materials"));
 				}
 				catch (error)
 				{
 					Editor.alert("Could not import the WebGLStudio shader.\n" + error.message);
 				}
-			}, ".glsl");
+			}, ".glsl", false, true);
 		}, Global.FILE_PATH + "icons/misc/material.png");
 
 		// Load Font
