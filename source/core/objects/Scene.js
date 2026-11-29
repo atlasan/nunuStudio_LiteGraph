@@ -95,6 +95,7 @@ class Scene extends TScene
 		 * @type {number}
 		 */
 		this.delta = 0;
+		this.elapsedTime = 0;
 
 		/**
 		 * Raycaster used for mouse interaction with 3D objects.
@@ -171,6 +172,7 @@ class Scene extends TScene
 
 	initialize()
 	{
+		this.elapsedTime = 0;
 		this.program = this.parent;
 		this.canvas = this.parent.canvas;
 
@@ -195,6 +197,7 @@ class Scene extends TScene
 	 */
 	update(delta)
 	{
+		this.elapsedTime += delta;
 		const width = this.canvas.clientWidth || this.canvas.width;
 		const height = this.canvas.clientHeight || this.canvas.height;
 		this.mouse.set(this.program.mouse.position.x / width * 2 - 1, -2 * this.program.mouse.position.y / height + 1);

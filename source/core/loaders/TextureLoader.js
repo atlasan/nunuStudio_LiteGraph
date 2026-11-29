@@ -305,6 +305,8 @@ class TextureLoader
 		// Texture encoding was replaced by color space, sRGBEncoding (3001) maps to SRGBColorSpace
 		if (json.encoding === 3001) {texture.colorSpace = SRGBColorSpace;}
 		if (json.colorSpace !== undefined) {texture.colorSpace = json.colorSpace;}
+		if (json.channel !== undefined) {texture.channel = json.channel;}
+		if (json.generateMipmaps !== undefined) {texture.generateMipmaps = json.generateMipmaps;}
 
 		texture.minFilter = json.minFilter;
 		texture.magFilter = json.magFilter;

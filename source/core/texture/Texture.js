@@ -49,8 +49,6 @@ class Texture extends TTexture
 		 */
 		this.sourceImage = resolvedSource;
 
-		var self = this;
-
 		/**
 		 * Name of the texture (doesn't need to be unique).
 		 *
@@ -82,15 +80,12 @@ class Texture extends TTexture
 			this.magFilter = LinearFilter;
 			this.minFilter = LinearFilter;
 
-			function update()
+			this.updateGIFFrame = () =>
 			{
-				if (!self.disposed)
-				{
-					self.needsUpdate = true;
-					requestAnimationFrame(update);
-				}
-			}
-			update();
+				this.needsUpdate = true;
+				this.gifFrame = requestAnimationFrame(this.updateGIFFrame);
+			};
+			this.updateGIFFrame();
 		}
 	}
 
@@ -141,6 +136,14 @@ class Texture extends TTexture
 		super.dispose();
 
 		this.disposed = true;
+		cancelAnimationFrame(this.gifFrame);
+	}
+
+	restore()
+	{
+		if (!this.disposed) return;
+		this.disposed = false;
+		if (this.updateGIFFrame) this.updateGIFFrame();
 	}
 
 	/**
@@ -152,7 +155,11 @@ class Texture extends TTexture
 	 */
 	toJSON(meta)
 	{
+		const sourceId = this.source.uuid;
+		const hadSource = Object.hasOwn(meta.images, sourceId);
 		var data = super.toJSON(meta);
+		// Use the project image as the texture source in the serialized resource table.
+		if (!hadSource) delete meta.images[sourceId];
 		var image = this.sourceImage.toJSON(meta);
 
 		data.image = image.uuid;

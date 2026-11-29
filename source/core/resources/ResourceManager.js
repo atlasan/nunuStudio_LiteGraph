@@ -224,7 +224,8 @@ class ResourceManager extends Object3D
 	 * @method removeMaterial
 	 * @param {Material} material Material to be removed from manager.
 	 * @param {Material} defaultMeshMaterial Default mesh material to replace objects mesh materials.
-	 * @param {Material} defaultSpriteMaterial Defaul sprite material.
+	 * @param {Material} defaultSpriteMaterial Default sprite material.
+	 * @return {Array} Scene material references replaced during removal.
 	 */
 	removeMaterial(material, defaultMeshMaterial, defaultSpriteMaterial)
 	{
@@ -238,25 +239,25 @@ class ResourceManager extends Object3D
 			defaultSpriteMaterial = new SpriteMaterial();
 		}
 
+		const references = [];
 		if (material instanceof Material)
 		{
 			delete this.materials[material.uuid];
-			
-			this.traverse(function(child)
+
+			const matches = (entry) => entry && entry.uuid === material.uuid;
+			this.traverse((child) =>
 			{
-				if (child.material !== undefined && child.material.uuid === material.uuid)
-				{
-					if (child instanceof Sprite)
-					{
-						child.material = defaultSpriteMaterial;
-					}
-					else
-					{
-						child.material = defaultMeshMaterial;
-					}
-				}
+				const current = child.material;
+				const fallback = child instanceof Sprite ? defaultSpriteMaterial : defaultMeshMaterial;
+				if (Array.isArray(current) ? !current.some(matches) : !matches(current)) return;
+
+				references.push({object: child, property: "material", value: current});
+				child.material = Array.isArray(current)
+					? current.map((entry) => matches(entry) ? fallback : entry)
+					: fallback;
 			});
 		}
+		return references;
 	}
 
 	/**
@@ -300,7 +301,7 @@ class ResourceManager extends Object3D
 	 * @method removeTexture
 	 * @param {Texture} texture
 	 * @param {Texture} defaultTexture
-	 * @return {Texture} Texture if found, else null
+	 * @return {Array} Shader uniform bindings cleared by removal.
 	 */
 	removeTexture(texture, defaultTexture)
 	{
@@ -309,15 +310,35 @@ class ResourceManager extends Object3D
 			defaultTexture = new Texture();
 		}
 
+		const references = [];
 		if (texture instanceof Texture)
 		{
 			delete this.textures[texture.uuid];
+
+			const visited = new Set();
+			const clearShaderBindings = (material) =>
+			{
+				if (!material || !material.isShaderMaterial || visited.has(material)) return;
+				visited.add(material);
+				for (const uniform of Object.values(material.uniforms))
+				{
+					const value = uniform.value;
+					if (value instanceof Texture && value.uuid === texture.uuid)
+					{
+						references.push({object: uniform, property: "value", value});
+						uniform.value = null;
+					}
+				}
+			};
+			Object.values(this.materials).forEach(clearShaderBindings);
 			
 			this.traverse(function(child)
 			{
 				if (child.material !== undefined)
 				{
 					var material = child.material;
+					if (Array.isArray(material)) material.forEach(clearShaderBindings);
+					else clearShaderBindings(material);
 					
 					if (material.map && material.map.uuid === texture.uuid)
 					{
@@ -379,6 +400,7 @@ class ResourceManager extends Object3D
 				}
 			});
 		}
+		return references;
 	}
 
 	/**

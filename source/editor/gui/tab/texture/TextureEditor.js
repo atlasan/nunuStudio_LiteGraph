@@ -1,4 +1,4 @@
-import {Scene, RepeatWrapping, NearestFilter, PlaneGeometry, Mesh, MeshBasicMaterial, ClampToEdgeWrapping, MirroredRepeatWrapping, LinearFilter, NearestMipMapNearestFilter, NearestMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipMapLinearFilter} from "three";
+import {Scene, RepeatWrapping, NearestFilter, PlaneGeometry, Mesh, MeshBasicMaterial, ClampToEdgeWrapping, MirroredRepeatWrapping, LinearFilter, NearestMipMapNearestFilter, NearestMipMapLinearFilter, LinearMipMapNearestFilter, LinearMipMapLinearFilter, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace} from "three";
 import {Locale} from "../../../locale/LocaleManager.js";
 import {Texture} from "../../../../core/texture/Texture.js";
 import {OrthographicCamera} from "../../../../core/objects/cameras/OrthographicCamera.js";
@@ -87,6 +87,21 @@ class TextureEditor extends TabComponent
 			}
 		});
 		this.form.add(this.name);
+		this.form.nextRow();
+
+		this.form.addText("Color space");
+		this.colorSpace = new DropdownList(this.form);
+		this.colorSpace.select.setAttribute("aria-label", "Texture color space");
+		this.colorSpace.size.set(150, 18);
+		this.colorSpace.addValue("Data (no conversion)", NoColorSpace);
+		this.colorSpace.addValue("sRGB", SRGBColorSpace);
+		this.colorSpace.addValue("Linear sRGB", LinearSRGBColorSpace);
+		this.colorSpace.setOnChange(() =>
+		{
+			Editor.addAction(new ChangeAction(this.texture, "colorSpace", this.colorSpace.getValue()));
+			this.updatePreview();
+		});
+		this.form.add(this.colorSpace);
 		this.form.nextRow();
 
 		// WrapS
@@ -243,6 +258,7 @@ class TextureEditor extends TabComponent
 
 		var texture = this.texture;
 		this.name.setText(texture.name);
+		this.colorSpace.setValue(texture.colorSpace);
 		this.wrapT.setValue(texture.wrapT);
 		this.wrapS.setValue(texture.wrapS);
 		this.repeat.setValue(texture.repeat);
@@ -281,6 +297,7 @@ class TextureEditor extends TabComponent
 	{
 		if (this.texture !== null)
 		{
+			this.colorSpace.setValue(this.texture.colorSpace);
 		// Set name
 			if (this.texture.name !== undefined)
 			{

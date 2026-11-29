@@ -413,18 +413,21 @@ class MaterialEditor extends TabComponent
 		// Move material view
 		if (this.mouse.insideCanvas())
 		{
-		// Zoom
-			this.camera.position.z += this.camera.position.z * this.mouse.wheel * 0.001;
-
-			// Rotate object
-			if (this.mouse.buttonPressed(Mouse.LEFT))
+			if (this.mouse.wheel !== 0)
 			{
-				var delta = new Quaternion();
-				delta.setFromEuler(new Euler(this.mouse.delta.y * 0.005, this.mouse.delta.x * 0.005, 0, 'XYZ'));
-			
-				this.interactive.quaternion.multiplyQuaternions(delta, this.interactive.quaternion);
+				const distance = this.camera.position.length();
+				const zoom = Math.min(50, Math.max(0.3, distance * Math.exp(this.mouse.wheel * 0.001)));
+				this.camera.position.setLength(zoom);
 			}
+			const {x, y} = this.mouse.delta;
+			if (this.mouse.buttonPressed(Mouse.LEFT) && (x || y)) this.rotatePreview(x, y);
 		}
+	}
+
+	rotatePreview(x, y)
+	{
+		const delta = new Quaternion().setFromEuler(new Euler(y * 0.005, x * 0.005, 0, "XYZ"));
+		this.interactive.quaternion.multiplyQuaternions(delta, this.interactive.quaternion);
 	}
 
 	// Update elements
