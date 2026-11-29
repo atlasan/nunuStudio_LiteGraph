@@ -227,6 +227,9 @@ Editor.initialize = function()
 			return;
 		}
 		var key = event.keyCode;
+		// Graph canvases, their search boxes and dialogs, and text fields own Delete and F2, also when nothing is selected there.
+		const ownsEditKeys = event.target instanceof Element &&
+			event.target.closest(".litegraph, input, textarea, select, [contenteditable]:not([contenteditable='false'])") !== null;
 
 		if (event.ctrlKey)
 		{
@@ -285,6 +288,10 @@ Editor.initialize = function()
 		}
 		else if (key === Keyboard.DEL)
 		{
+			if (ownsEditKeys)
+			{
+				return;
+			}
 			var tabs = Editor.gui.tab.getActiveTab();
 			for (var i = 0; i < tabs.length; i++)
 			{
@@ -303,7 +310,7 @@ Editor.initialize = function()
 				}
 			}
 		}
-		else if (key === Keyboard.F2)
+		else if (key === Keyboard.F2 && !ownsEditKeys)
 		{
 			Editor.renameObject();
 		}
@@ -809,6 +816,7 @@ Editor.pasteObject = function(target)
 		for (const library of libraries) Object.assign(loader[library], Editor.program[library]);
 
 		var objs = [];
+		const uuids = new Map();
 		for (const entry of data)
 		{
 			for (const library of libraries)
@@ -819,11 +827,22 @@ Editor.pasteObject = function(target)
 				}
 			}
 			const obj = loader.parse(entry);
-			obj.traverse(function(child) 
+			obj.traverse(function(child)
 			{
-				child.uuid = MathUtils.generateUUID();
+				const uuid = MathUtils.generateUUID();
+				uuids.set(child.uuid, uuid);
+				child.uuid = uuid;
 			});
 			objs.push(obj);
+		}
+
+		// Scripts pasted with their targets point at the copies; references to other objects keep their UUIDs.
+		for (const obj of objs)
+		{
+			obj.traverse((child) =>
+			{
+				if (typeof child.remapReferences === "function") child.remapReferences(uuids);
+			});
 		}
 
 		// Add objs to target

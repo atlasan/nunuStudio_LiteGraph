@@ -95,6 +95,22 @@ class NunuPosition
 registerNunuNode("nunu/object", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
 registerNunuNode("nunu/position_set", NunuPosition, {category: "Transforms", accepts: "Object3D", effect: "write"});
 
+/** Fixes the validated loader made to each graph, shown until the project is saved and reopened. */
+const loadIssues = new WeakMap();
+
+/** Call a function for every node of a graph and its subgraphs. */
+function visitNodes(graph, callback)
+{
+	for (const node of graph._nodes)
+	{
+		callback(node);
+		if (node.subgraph && node.subgraph !== graph)
+		{
+			visitNodes(node.subgraph, callback);
+		}
+	}
+}
+
 function setGraphFrame(graph, time, delta, program)
 {
 	graph.starttime = 0;
@@ -139,15 +155,24 @@ class LiteGraphScript extends Group
 	{
 		const graph = new LGraph();
 		owners.set(graph, this);
+		// Execution errors stop the graph. Report them where the project's other script errors appear.
+		graph.events.on("node-error", ({detail}) =>
+		{
+			const node = detail.node ? " node " + (detail.node.title || detail.node.type) + " (" + detail.node.id + ")" : "";
+			console.error("nunuStudio: LiteGraph script \"" + this.name + "\"" + node + " stopped: " + (detail.error instanceof Error ? detail.error.message : detail.error), detail.error);
+		});
 		if (data !== undefined)
 		{
-			// The loader may reuse its input when cloning a project for Play.
-			const result = graph.configureValidated(data, {repair: true});
+			// Validate first and configure the repaired copy: the loader may reuse its input when cloning a project
+			// for Play, and a refused document is reported once, by the error below.
+			const result = LiteGraph.validateGraphData(data, {repair: true});
 			if (!result.ok)
 			{
 				const issue = result.report.issues.find((entry) => entry.severity === "error");
 				throw new Error("Invalid LiteGraph script: " + (issue ? issue.message : "graph validation failed"));
 			}
+			graph.configure(result.data);
+			loadIssues.set(graph, result.report.issues.map(({message}) => "Repaired when loaded: " + message));
 		}
 		return graph;
 	}
@@ -160,6 +185,12 @@ class LiteGraphScript extends Group
 			throw new Error("Unsupported visual script version " + this.graphVersion);
 		}
 		this.engineTime = 0;
+		const blocked = this.graph.getExecutionBlockReason();
+		if (blocked)
+		{
+			console.warn("nunuStudio: LiteGraph script \"" + this.name + "\" does not run. " + blocked);
+			return false;
+		}
 		setGraphFrame(this.graph, 0, 0);
 		const started = this.graph.start(0, {manual: true});
 		const resize = () =>
@@ -246,6 +277,60 @@ class LiteGraphScript extends Group
 			releaseSpawns(this);
 			super.dispose();
 		}
+	}
+
+	/**
+	 * Point Scene Object nodes at the copies made by a paste. References to objects outside the pasted selection keep their UUIDs.
+	 *
+	 * @param {Map<string, string>} uuids Original UUID to new UUID.
+	 */
+	remapReferences(uuids)
+	{
+		visitNodes(this.graph, (node) =>
+		{
+			const uuid = node.properties && node.properties.nunu_uuid;
+			if (uuids.has(uuid))
+			{
+				node.properties.nunu_uuid = uuids.get(uuid);
+			}
+		});
+	}
+
+	/**
+	 * Problems that keep the graph from running as authored, without running it.
+	 *
+	 * @return {{severity: string, message: string, node?: LGraphNode}[]}
+	 */
+	getDiagnostics()
+	{
+		const issues = [];
+		const blocked = this.graph.getExecutionBlockReason();
+		if (blocked)
+		{
+			issues.push({severity: "error", message: blocked});
+		}
+		for (const {type, count} of this.graph.getMissingNodes())
+		{
+			issues.push({severity: "error", message: "Unavailable node type " + type + (count > 1 ? " (" + count + " nodes)" : "") + "."});
+		}
+		const scene = this.getScene();
+		visitNodes(this.graph, (node) =>
+		{
+			if (node.type !== "nunu/object") return;
+			if (!node.properties.nunu_uuid)
+			{
+				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " is not bound to an object."});
+			}
+			else if (scene && !scene.getObjectByProperty("uuid", node.properties.nunu_uuid))
+			{
+				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " refers to an object that is not in this scene."});
+			}
+		});
+		for (const message of loadIssues.get(this.graph) ?? [])
+		{
+			issues.push({severity: "info", message});
+		}
+		return issues;
 	}
 
 	toJSON(meta)

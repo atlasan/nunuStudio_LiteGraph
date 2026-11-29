@@ -7,6 +7,9 @@ import {Editor} from "../../../Editor.js";
 import {Global} from "../../../Global.js";
 import {ChangeAction} from "../../../history/action/ChangeAction.js";
 import {Locale} from "../../../locale/LocaleManager.js";
+import {DragBuffer} from "../../DragBuffer.js";
+import {recordGraphHistory} from "./GraphHistory.js";
+import {dropSceneObject} from "./GraphObjectDrop.js";
 
 class LiteGraphEditor extends TabComponent
 {
@@ -16,6 +19,10 @@ class LiteGraphEditor extends TabComponent
 
 		this.element.classList.add("litegraph", "litegraph-script-editor");
 		this.script = null;
+		this.graph = null;
+		this.stopRecording = null;
+		this.stopStatus = null;
+		this.message = "";
 		this.canvas = new Canvas(this);
 		this.graphCanvas = new LGraphCanvas(this.canvas.element, null, {skip_render: true});
 		const toolbar = document.createElement("div");
@@ -58,13 +65,54 @@ class LiteGraphEditor extends TabComponent
 				})
 			}];
 		});
+
+		// Scene tree drags carry the object UUID. Handle them before LiteGraph's own file drop.
+		this.canvas.element.addEventListener("dragover", (event) =>
+		{
+			if (this.script !== null && this.draggedObject(event) !== null)
+			{
+				event.preventDefault();
+				event.dataTransfer.dropEffect = "link";
+			}
+		}, true);
+		this.canvas.element.addEventListener("drop", (event) =>
+		{
+			const object = this.script !== null ? this.draggedObject(event) : null;
+			if (object !== null)
+			{
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				this.dropObject(object, event);
+			}
+		}, true);
 	}
 
 	attach(script)
 	{
 		this.script = script;
-		this.graphCanvas.setGraph(script.graph);
+		this.message = "";
+		this.bindGraph(script.graph);
 		this.updateMetadata();
+	}
+
+	/** Show a graph and record its edits in the project history. */
+	bindGraph(graph)
+	{
+		if (this.stopRecording) this.stopRecording();
+		if (this.stopStatus) this.stopStatus();
+		this.graph = graph;
+		this.graphCanvas.setGraph(graph);
+		this.stopRecording = recordGraphHistory(graph).stop;
+		this.stopStatus = graph.events.on("graph-changed", () => this.updateStatus());
+		this.updateStatus();
+	}
+
+	unbindGraph()
+	{
+		if (this.stopRecording) this.stopRecording();
+		if (this.stopStatus) this.stopStatus();
+		this.stopRecording = this.stopStatus = null;
+		this.graph = null;
 	}
 
 	isAttached(script)
@@ -77,13 +125,61 @@ class LiteGraphEditor extends TabComponent
 		if (this.script !== null)
 		{
 			this.setName(this.script.name);
-			if (this.graphCanvas.getTopGraph() !== this.script.graph)
+			// Import and its undo replace the script's graph object.
+			if (this.graph !== this.script.graph)
 			{
-				this.graphCanvas.setGraph(this.script.graph);
+				this.message = "";
+				this.bindGraph(this.script.graph);
 				this.graphCanvas.recenter();
-				this.status.textContent = "";
 			}
+			this.updateStatus();
 		}
+	}
+
+	updateSelection()
+	{
+		this.updateStatus();
+	}
+
+	/** Show the last action's message, then whatever keeps the graph from running as authored. */
+	updateStatus()
+	{
+		if (this.script === null) return;
+		const issues = this.script.getDiagnostics();
+		const lines = issues.map(({severity, message}) => (severity === "error" ? "Error: " : severity === "warning" ? "Warning: " : "") + message);
+		if (this.message) lines.unshift(this.message);
+		this.status.textContent = lines.join("\n");
+	}
+
+	setMessage(message)
+	{
+		this.message = message;
+		this.updateStatus();
+	}
+
+	/** The scene object carried by a scene tree drag, or null for any other drag. */
+	draggedObject(event)
+	{
+		if (event.type === "drop")
+		{
+			const uuid = event.dataTransfer.getData("uuid");
+			const object = uuid ? DragBuffer.get(uuid) : null;
+			return object && object.isObject3D ? object : null;
+		}
+		return DragBuffer.buffer.find((item) => item && item.isObject3D) || null;
+	}
+
+	dropObject(object, event)
+	{
+		const canvas = this.graphCanvas;
+		const position = canvas.convertEventToCanvasOffset(event);
+		const target = canvas.graph.getNodeOnPos(position[0], position[1], canvas.visible_nodes);
+		const slot = target ? canvas.isOverNodeInput(target, position[0], position[1]) : -1;
+		const outcome = dropSceneObject(canvas.graph, this.script, object, position, target, slot);
+		if (outcome.node) canvas.selectNode(outcome.node);
+		canvas.setDirty(true, true);
+		this.canvas.element.focus();
+		this.setMessage(outcome.message);
 	}
 
 	importGraph()
@@ -101,14 +197,12 @@ class LiteGraphEditor extends TabComponent
 				if (!data || !Array.isArray(data.nodes)) throw new Error("Choose a LiteGraph graph file with a nodes array.");
 				if (data.type === 2) throw new Error("Import material shader graphs from Assets → Import → Shader Graph.");
 				const graph = script.createGraph(data);
-				const missing = graph.getMissingNodes().map(({type}) => type);
 				Editor.addAction(new ChangeAction(script, "graph", graph));
-				this.status.textContent = missing.length ?
-					"Imported " + file.name + ". Unavailable nodes: " + missing.join(", ") : "Imported " + file.name;
+				this.setMessage("Imported " + file.name);
 			}
 			catch (error)
 			{
-				if (current()) this.status.textContent = "Could not import the graph. " + error.message;
+				if (current()) this.setMessage("Could not import the graph. " + error.message);
 			}
 		}, ".json");
 	}
@@ -150,6 +244,7 @@ class LiteGraphEditor extends TabComponent
 
 	destroy()
 	{
+		this.unbindGraph();
 		this.script = null;
 		this.removeBindingMenu();
 		this.graphCanvas.dispose();

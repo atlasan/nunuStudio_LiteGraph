@@ -1,18 +1,22 @@
 # LiteGraph integration
 
-The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is based on Atlasan LiteGraph `f80ca96` with the host-driven start option. Its MIT license is included here.
+The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.1 milestone bundle (`5e9e9a54` on `LG/dev`). Its MIT license is included here.
 
 The build embeds the full [LiteGraph MIT notice](LICENSE) in the editor and standalone runtime JavaScript. Project exports carry the notice in the runtime script they copy.
 
-To refresh the bundle and stylesheet, run `npm run build` in the LiteGraph checkout and copy the generated files into this directory. Check the editor, Play and Stop, and exported playback after refreshing.
+To refresh the bundle and stylesheet, copy a milestone bundle from the LiteGraph checkout's `build/` directory and its stylesheet into this directory. To try unreleased LiteGraph changes, run `npm run build` there and copy `.lg/local-build/build/litegraph.mini.js` instead. Update the revision above, then check the editor, Play and Stop, and exported playback.
 
 ```sh
-cp ../litegraph.js/.lg/local-build/build/litegraph.mini.js source/lib/litegraph/
+cp ../litegraph.js/build/litegraph.mini.js source/lib/litegraph/
 cp ../litegraph.js/css/litegraph.css source/lib/litegraph/
-npm run test:e2e -- litegraph.spec.mjs
+npm run test:e2e -- test/e2e/litegraph
 ```
 
-In nunuStudio, add a **LiteGraph Script** from the scene editor’s script drawer. Double-click it in the project tree to open the graph. To bind a **Scene Object** node, select the target in the project tree, right-click the node, and choose **Bind selected scene object**. A **Set Position** node accepts that object and a three-component vector. The binding stores the object UUID and resolves it inside the script’s scene, including when Play runs a clone of the project.
+In nunuStudio, add a **LiteGraph Script** from the scene editor’s script drawer. Double-click it in the project tree to open the graph. Drag an object from the project tree onto the graph to add a **Scene Object** node bound to it. Drop it on an existing Scene Object node to rebind that node, or on an object input to add a bound node already connected to it. You can also select the target in the project tree, right-click a Scene Object node, and choose **Bind selected scene object**. A **Set Position** node accepts that object and a three-component vector. The binding stores the object UUID and resolves it inside the script’s scene, including when Play runs a clone of the project.
+
+Graph edits are steps in the project history, so **Edit → Undo**, Ctrl+Z and Ctrl+Y undo and redo graph and scene changes in the order they were made. The bar at the bottom of the graph lists Scene Object nodes that are unbound or point at an object outside the scene, unavailable node types, and fixes the loader made when the project was opened. Copy and paste a script together with the objects it references, and the copy refers to the pasted objects. References to objects outside the pasted selection are kept.
+
+When a running graph fails, it stops and nunuStudio reports the script and node in the console. A graph saved with an execution model this build does not provide stays editable and does not run.
 
 Earlier projects with `LiteGraphScript` data and the `nunu/object` and `nunu/position_set` nodes open through the normal project loader. The integration uses nunuStudio’s frame loop and saves graph data with the owning project. The prototype-format fixture is in [the browser harness](../../../test/harness/legacy-litegraph.isp).
 

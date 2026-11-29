@@ -9,6 +9,7 @@ import {ChangeAction} from "../../../history/action/ChangeAction.js";
 import {graphMaterialAssignment} from "../../../history/action/GraphMaterialAssignment.js";
 import {Canvas} from "../../../components/Canvas.js";
 import {TabComponent} from "../../../components/tabs/TabComponent.js";
+import {recordGraphHistory} from "../litegraph/GraphHistory.js";
 
 const sourceType = (type) => textureUniforms[type] || type;
 const valueTypes = uniformTypes.filter((type) => !Object.hasOwn(textureUniforms, type));
@@ -159,29 +160,9 @@ class ShaderGraphEditor extends TabComponent
 		this.workingGraph = null;
 		const {graph} = material;
 		this.graphCanvas.setGraph(graph);
-		const graphState = {
-			get data() {return JSON.stringify(graph.serialize({syncSubgraphs: false}));},
-			set data(value) {graph.configure(JSON.parse(value));}
-		};
-		this.graphState = graphState;
-		let previous = graphState.data;
-		const record = () =>
-		{
-			if (this.graphState !== graphState || graph.isConfiguring) return;
-			const current = graphState.data;
-			if (current !== previous)
-			{
-				Editor.addAction(new ChangeAction(graphState, "data", current, previous), {alreadyApplied: true});
-				previous = current;
-			}
-		};
-		this.stopRecordingGraph = graph.events.on("graph-changed", ({detail}) =>
-		{
-			if (detail.kind === "configure") previous = graphState.data;
-			// A widget's callback can finish writing the shader property after the event.
-			else if (detail.action === "widgetChanged") queueMicrotask(record);
-			else record();
-		});
+		const {state, stop} = recordGraphHistory(graph, {syncSubgraphs: false});
+		this.graphState = state;
+		this.stopRecordingGraph = stop;
 	}
 
 	addNode(entry, position, connection)

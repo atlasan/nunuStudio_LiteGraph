@@ -38,6 +38,8 @@ class LiveGraphCanvas extends LGraphCanvas
 	{
 		super(canvas, null, {skip_events: true, skip_render: true});
 		this.read_only = true;
+		// LiteGraph 0.18.1 labels links by default. The zoomed-out live view cannot show them and redraws every frame.
+		this.link_styles = [];
 		this.activity = new Map();
 	}
 

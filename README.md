@@ -47,7 +47,7 @@
 
 ## LiteGraph visual scripting
 
-Add a **LiteGraph Script** from the scene editor’s script drawer and open it from Project Explorer. The same graph runs in the editor preview and the standalone runtime.
+Add a **LiteGraph Script** from the scene editor’s script drawer and open it from Project Explorer. Drag objects from Project Explorer onto the graph to reference them. Graph edits undo and redo with the rest of the project. The same graph runs in the editor preview and the standalone runtime.
 
 Open **File → Examples → LiteGraph Starters** to try the bundled projects. Tap or hold **W/S** to drive Rover and press **R** to reset. The Input monitor shows how two scripts receive keyboard and mouse input from the same preview.
 
