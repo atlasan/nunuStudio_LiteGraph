@@ -1,4 +1,5 @@
 import {Color, Fog, FogExp2, Texture} from "three";
+import {WebGLStudioFog} from "../../../../../core/materials/WebGLStudioFog.js";
 import {Locale} from "../../../../locale/LocaleManager.js";
 import {ChangeAction} from "../../../../history/action/ChangeAction.js";
 import {Editor} from "../../../../Editor.js";
@@ -110,9 +111,10 @@ class SceneInspector extends ObjectInspector
 		this.fog.addValue(Locale.none, Fog.NONE);
 		this.fog.addValue(Locale.linear, Fog.LINEAR);
 		this.fog.addValue(Locale.exponential, Fog.EXPONENTIAL);
+		this.fog.addValue("WebGLStudio exponential", WebGLStudioFog.mode);
 		this.fog.setOnChange(function()
 		{
-			self.object.setFogMode(self.fog.getSelectedIndex());
+			self.object.setFogMode(self.fog.getValue());
 			self.updateInspector();
 		});
 		this.form.add(this.fog);
@@ -194,6 +196,19 @@ class SceneInspector extends ObjectInspector
 		this.form.add(this.fogExponentialForm);
 		this.form.nextRow();
 
+		this.fogLegacyForm = new TableForm(this.form);
+		this.fogLegacyForm.spacing.set(5, 5);
+		this.fogLegacyForm.addText("Fog start");
+		this.fogLegacyStart = new NumberBox(this.fogLegacyForm);
+		this.fogLegacyStart.size.set(100, 18);
+		this.fogLegacyStart.setOnChange(function()
+		{
+			Editor.addAction(new ChangeAction(self.object.fog, "start", self.fogLegacyStart.getValue()));
+		});
+		this.fogLegacyForm.add(this.fogLegacyStart);
+		this.form.add(this.fogLegacyForm);
+		this.form.nextRow();
+
 		// Physics world
 		this.form.addText(Locale.physics);
 		this.form.nextRow();
@@ -262,7 +277,9 @@ class SceneInspector extends ObjectInspector
 		}
 		else if (this.object.fog instanceof FogExp2)
 		{
-			this.fog.setValue(Fog.EXPONENTIAL);
+			const legacy = this.object.fog instanceof WebGLStudioFog;
+			this.fog.setValue(legacy ? WebGLStudioFog.mode : Fog.EXPONENTIAL);
+			if (legacy) this.fogLegacyStart.setValue(this.object.fog.start);
 			this.fogExponentialColor.setValueHex(this.object.fog.color.getHex());
 			this.fogDensity.setValue(this.object.fog.density);
 			this.updateForms();
@@ -308,6 +325,8 @@ class SceneInspector extends ObjectInspector
 
 		this.fogExponentialForm.visible = this.object.fog instanceof FogExp2;
 		this.fogExponentialForm.updateInterface();
+		this.fogLegacyForm.visible = this.object.fog instanceof WebGLStudioFog;
+		this.fogLegacyForm.updateInterface();
 
 		this.form.updateInterface();
 	}

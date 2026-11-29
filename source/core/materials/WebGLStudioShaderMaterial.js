@@ -1,11 +1,12 @@
 import {parse} from "acorn";
-import {Color, DataTexture, DoubleSide, EquirectangularReflectionMapping, FrontSide, Matrix4, ShaderMaterial, UniformsLib, UniformsUtils, Vector2, Vector4} from "three";
+import {Color, DataTexture, DoubleSide, EquirectangularReflectionMapping, FrontSide, Matrix4, NoBlending, ShaderMaterial, UniformsLib, UniformsUtils, Vector2, Vector3, Vector4} from "three";
 import {enableShaderMaterialFrustumOverrides, shaderGraphRenderToken, updateShaderShadowMaterial} from "../renderer/ShaderGraphShadows.js";
 import {findShaderTexture} from "./ShaderGraphMaterial.js";
+import {WebGLStudioFog} from "./WebGLStudioFog.js";
 import {PlanarReflection, planarReflectionResolutions} from "./PlanarReflection.js";
 import {fragmentBlocks, legacyShadowVertexBlock, withLegacyLightUniforms, withLegacyShadowCoordinates} from "./WebGLStudioLighting.js";
 
-const atlasSections = new Set(["js", "uniforms", "color.vs", "color.fs", "default.vs", "default.fs", "shadow.vs", "shadow.fs", "fx.fs"]);
+const atlasSections = new Set(["js", "uniforms", "color.vs", "color.fs", "default.vs", "default.fs", "shadow.vs", "shadow.fs", "picking.vs", "picking.fs", "fx.fs"]);
 const defaultVertex = `
 #pragma shaderblock "morphing"
 #pragma shaderblock "skinning"
@@ -33,8 +34,11 @@ void main() {
 	gl_FragColor = u_material_color;
 }`;
 const vertexBlocks = {
+	pointparticles: "",
 	light: legacyShadowVertexBlock,
 	testShadow: legacyShadowVertexBlock,
+	testShadow2D_hard: legacyShadowVertexBlock,
+	testShadow2D_soft: legacyShadowVertexBlock,
 	morphing: `
 #include <morphtarget_pars_vertex>
 void applyMorphing(inout vec4 vertex, inout vec3 surfaceNormal) {
@@ -69,7 +73,37 @@ const builtins = {
 	u_camera_eye: "cameraPosition"
 };
 const attributes = {a_vertex: "position", a_normal: "normal", a_coord: "uv", a_coord1: "uv1"};
-const runtimeTypes = {u_time: "float", u_viewport: "vec4", u_camera_planes: "vec2"};
+const runtimeTypes = {u_time: "float", u_viewport: "vec4", u_camera_planes: "vec2", u_camera_perspective: "vec3"};
+const fragmentEvents = {
+	fs_functions: `uniform int lgLegacyFogMode;
+uniform vec3 lgLegacyFogColor;
+uniform vec2 lgLegacyFogRange;`,
+	fs_final_pass: `if (lgLegacyFogMode != 0) {
+		float distanceToCamera = length(cameraPosition - v_pos);
+		float depth = max(0.0, distanceToCamera - lgLegacyFogRange.x);
+		float exponent = depth * lgLegacyFogRange.y;
+		float amount = 1.0 - exp(lgLegacyFogMode == 2 ? -exponent : -exponent * exponent);
+		if (lgLegacyFogMode == 1)
+			amount = clamp(depth / max(lgLegacyFogRange.y - lgLegacyFogRange.x, 0.00001), 0.0, 1.0);
+		final_color.rgb = mix(final_color.rgb, lgLegacyFogColor, amount);
+	}`,
+	fs_final: ""
+};
+const vertexEvents = {
+	vs_attributes: "",
+	vs_functions: "",
+	vs_final_pass: "",
+	vs_final: `if (lgLegacyPointScale > 0.0 && gl_Position.w > 0.0) {
+		gl_PointSize *= lgLegacyPointScale * a_extra2.x / gl_Position.w;
+	}`
+};
+const vertexSnippets = {
+	computePointSize: `float computePointSize(float radius, float w) {
+		if (radius < 0.0) return -radius;
+		return u_viewport.w * u_camera_perspective.z * radius / w;
+	}`
+};
+const pointUniforms = "uniform float lgLegacyPointScale;\nattribute vec2 a_extra2;";
 const sizes = {float: 1, int: 1, bool: 1, vec2: 2, vec3: 3, vec4: 4, mat3: 9, mat4: 16};
 const declaration = /\b(uniform|attribute)\s+((?:(?:lowp|mediump|highp)\s+)?(\w+))\s+([\w\s,\[\]]+)\s*;/g;
 const fallbackPixels = {black: [0, 0, 0, 255], white: [255, 255, 255, 255], gray: [128, 128, 128, 255], normal: [128, 128, 255, 255]};
@@ -90,23 +124,90 @@ function shaderSamplerFallback(name)
 	return fallbackTextures.get(name);
 }
 
-function readAtlas(source)
+function splitAtlas(source)
 {
 	const [preamble, ...parts] = source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n")
 		.split(/^[ \t]*\\([^\s\\]+)[ \t]*(?:\n|$)/gm);
 	const sections = new Map();
 	for (let i = 0; i < parts.length; i += 2)
 	{
-		const name = parts[i];
-		if (!atlasSections.has(name)) throw new Error(`Unsupported shader section ${name}.`);
+		const [name, contents] = parts.slice(i, i + 2);
 		if (sections.has(name)) throw new Error(`Duplicate shader section ${name}.`);
-		sections.set(name, parts[i + 1].trim());
+		sections.set(name, contents.trim());
 	}
-	if (!sections.size || (preamble.trim() && withoutComments(preamble).trim()))
+	return {preamble, sections};
+}
+
+function readAtlas(source)
+{
+	const {preamble, sections} = splitAtlas(source);
+	for (const name of sections.keys())
+	{
+		if (!atlasSections.has(name)) throw new Error(`Unsupported shader section ${name}.`);
+	}
+	if (!sections.size || withoutComments(preamble).trim())
 	{
 		throw new Error("Choose a WebGLStudio ShaderCode file with named shader stages.");
 	}
 	return sections;
+}
+
+const includeDirective = /^[ \t]*#\s*pragma\s+include[ \t]+"([^"\r\n]+)"[ \t]*$/gm;
+
+function includeFileKey(filename, sources)
+{
+	// The browser's file picker exposes the name without its parent folders.
+	return sources.has(filename) ? filename : filename.split(/[\\/]/).pop();
+}
+
+async function readShaderFiles(files)
+{
+	const sources = new Map(await Promise.all(Array.from(files, async (file) => [file.name, await file.text()])));
+	if (sources.size !== files.length) throw new Error("Shader files must have unique names.");
+	const dependencies = new Set();
+	for (const source of sources.values())
+	{
+		for (const [, reference] of withoutComments(source).matchAll(includeDirective))
+		{
+			const [filename] = reference.split(":");
+			dependencies.add(includeFileKey(filename, sources));
+		}
+	}
+	const primary = [...sources.keys()].filter((name) => !dependencies.has(name));
+	if (primary.length !== 1) throw new Error("Select one main shader with its include files.");
+	const [name] = primary;
+	const source = sources.get(name);
+	sources.delete(name);
+	return {name, source, sources};
+}
+
+function expandIncludes(source, sources, chain = [])
+{
+	for (const match of Array.from(withoutComments(source).matchAll(includeDirective)).reverse())
+	{
+		const [directive, reference] = match;
+		const [filename, section, invalid] = reference.split(":");
+		if (!filename || invalid !== undefined) throw new Error(`Invalid shader include ${reference}.`);
+		let replacement;
+		if (!section && !filename.includes("."))
+		{
+			replacement = `#pragma snippet "${filename}"`;
+		}
+		else
+		{
+			const key = includeFileKey(filename, sources);
+			const target = section ? `${key}:${section}` : key;
+			if (chain.includes(target)) throw new Error(`Cyclic shader include ${[...chain, target].join(" → ")}.`);
+			const file = sources.get(key);
+			if (file === undefined) throw new Error(`Select the shader include file ${filename} with the main shader.`);
+			const {preamble, sections} = splitAtlas(file);
+			const contents = section ? sections.get(section) : preamble;
+			if (contents === undefined) throw new Error(`Missing shader include section ${reference}.`);
+			replacement = expandIncludes(contents, sources, [...chain, target]);
+		}
+		source = source.slice(0, match.index) + "\n" + replacement + "\n" + source.slice(match.index + directive.length);
+	}
+	return source;
 }
 
 function withoutComments(source)
@@ -114,15 +215,44 @@ function withoutComments(source)
 	return source.replace(/\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g, (comment) => comment.replace(/[^\r\n]/g, " "));
 }
 
-function literal(node)
+const initializerOperators = {
+	"+": (a, b) => a + b,
+	"-": (a, b) => a - b,
+	"*": (a, b) => a * b,
+	"/": (a, b) => a / b,
+	"%": (a, b) => a % b,
+	"**": (a, b) => a ** b
+};
+
+function initializerValue(node, locals)
 {
 	if (node.type === "Literal" && !node.regex) return node.value;
-	if (node.type === "ArrayExpression" && node.elements.every(Boolean)) return node.elements.map(literal);
-	if (node.type === "UnaryExpression" && ["-", "+"].includes(node.operator) && typeof node.argument.value === "number")
+	if (node.type === "Identifier" && locals.has(node.name)) return locals.get(node.name);
+	if (node.type === "ArrayExpression" && node.elements.every(Boolean))
 	{
-		return node.operator === "-" ? -node.argument.value : node.argument.value;
+		return node.elements.map((element) => initializerValue(element, locals));
 	}
-	throw new Error("Shader controls must use literal values.");
+	if (node.type === "UnaryExpression")
+	{
+		const value = initializerValue(node.argument, locals);
+		if (node.operator === "!") return !value;
+		if (typeof value === "number")
+		{
+			if (node.operator === "-") return -value;
+			if (node.operator === "+") return +value;
+		}
+	}
+	if (node.type === "BinaryExpression" && Object.hasOwn(initializerOperators, node.operator))
+	{
+		const left = initializerValue(node.left, locals);
+		const right = initializerValue(node.right, locals);
+		if (typeof left === "number" && typeof right === "number") return initializerOperators[node.operator](left, right);
+	}
+	if (node.type === "ConditionalExpression")
+	{
+		return initializerValue(initializerValue(node.test, locals) ? node.consequent : node.alternate, locals);
+	}
+	throw new Error("Shader initializer values must be literals or use local constants and supported expressions.");
 }
 
 const renderStateProperties = {
@@ -133,14 +263,14 @@ const renderStateProperties = {
 	"flags.ignore_lights": "ignoreLights"
 };
 
-function readRenderState(assignment, state)
+function readRenderState(assignment, state, valueOf)
 {
 	const member = assignment.left;
 	const group = member && member.object;
 	if (assignment.operator === "=" && member.type === "MemberExpression" && !member.computed &&
 		group.type === "ThisExpression" && member.property.name === "_light_mode")
 	{
-		const mode = literal(assignment.right);
+		const mode = valueOf(assignment.right);
 		if (mode !== 0 && mode !== 1) throw new Error("Shader lighting mode must be 0 or 1.");
 		state.lights = mode === 1;
 		return true;
@@ -149,7 +279,7 @@ function readRenderState(assignment, state)
 		group.type !== "MemberExpression" || group.computed || group.object.type !== "ThisExpression") return false;
 	const path = group.property.name + "." + member.property.name;
 	if (!Object.hasOwn(renderStateProperties, path)) return false;
-	const value = literal(assignment.right);
+	const value = valueOf(assignment.right);
 	if (typeof value !== "boolean") throw new Error(`Render setting ${path} needs a boolean value.`);
 	const property = renderStateProperties[path];
 	// Imported GLSL starts unlit in both hosts. The flag cannot opt into scene lighting by itself.
@@ -157,7 +287,7 @@ function readRenderState(assignment, state)
 	return true;
 }
 
-function readSamplerFallback(options, label)
+function readSamplerFallback(options, label, valueOf)
 {
 	if (!options || (options.type === "Literal" && options.value === null)) return "gray";
 	if (options.type === "ObjectExpression" && options.properties.length === 1)
@@ -166,7 +296,7 @@ function readSamplerFallback(options, label)
 		if (entry.type === "Property" && entry.kind === "init" && !entry.computed &&
 			(entry.key.name === "missing" || entry.key.value === "missing"))
 		{
-			const value = literal(entry.value);
+			const value = valueOf(entry.value);
 			if (Object.hasOwn(fallbackPixels, value)) return value;
 		}
 	}
@@ -186,11 +316,22 @@ function readShaderMetadata(sections)
 		controls.set(symbol, {label, value: value === undefined ? undefined : JSON.parse(value)});
 	}
 	const {body} = parse(sections.get("js") || "", {ecmaVersion: 2020});
+	const locals = new Map();
+	const valueOf = (node) => initializerValue(node, locals);
 	for (const statement of body)
 	{
 		if (statement.type === "EmptyStatement") continue;
+		if (statement.type === "VariableDeclaration" && ["const", "let", "var"].includes(statement.kind))
+		{
+			for (const {id, init} of statement.declarations)
+			{
+				if (id.type !== "Identifier" || !init || locals.has(id.name)) throw new Error("Use initialized shader-local variables with unique names.");
+				locals.set(id.name, valueOf(init));
+			}
+			continue;
+		}
 		const call = statement.expression;
-		if (call && call.type === "AssignmentExpression" && readRenderState(call, renderState)) continue;
+		if (call && call.type === "AssignmentExpression" && readRenderState(call, renderState, valueOf)) continue;
 		const method = call && call.callee;
 		if (!call || call.type !== "CallExpression" || method.type !== "MemberExpression" ||
 			method.object.type !== "ThisExpression" || method.computed ||
@@ -199,20 +340,20 @@ function readShaderMetadata(sections)
 			throw new Error("The js section supports only declarative this.createUniform and this.createSampler calls and known render settings.");
 		}
 		const name = method.property.name;
-		const [label, symbol] = call.arguments.slice(0, 2).map(literal);
+		const [label, symbol] = call.arguments.slice(0, 2).map(valueOf);
 		const [, , typeOrOptions, initializer, options] = call.arguments;
 		if (typeof label !== "string" || !label || typeof symbol !== "string" ||
 			!/^[A-Za-z_]\w*$/.test(symbol) || call.arguments.length > (name === "createUniform" ? 5 : 4))
 		{
 			throw new Error("A shader control needs a label and a GLSL uniform name.");
 		}
-		const value = initializer ? literal(initializer) : undefined;
-		if (options && literal(options) != null)
+		const value = initializer ? valueOf(initializer) : undefined;
+		if (options && valueOf(options) != null)
 		{
 			throw new Error(`Unsupported options for ${label}. Configure sampler settings on the texture asset.`);
 		}
-		if (name === "createUniform" && typeOrOptions) literal(typeOrOptions);
-		const fallback = name === "createSampler" ? readSamplerFallback(typeOrOptions, label) : null;
+		if (name === "createUniform" && typeOrOptions) valueOf(typeOrOptions);
+		const fallback = name === "createSampler" ? readSamplerFallback(typeOrOptions, label, valueOf) : null;
 		controls.set(symbol, {label, value, fallback});
 	}
 	return {controls, renderState};
@@ -269,16 +410,25 @@ function adaptStage(source, fragment)
 		source = source.slice(0, match.index) + replacement + source.slice(match.index + original.length);
 	}
 	const usedBlocks = new Set();
-	const pragmas = withoutComments(source).matchAll(/^[ \t]*#\s*pragma\s+(shaderblock|snippet)\b([^\r\n]*)/gm);
+	const events = new Set();
+	const pragmas = withoutComments(source).matchAll(/^[ \t]*#\s*pragma\s+(shaderblock|snippet|event)\b([^\r\n]*)/gm);
 	for (const match of Array.from(pragmas).reverse())
 	{
 		const name = /^\s*"([^"]+)"\s*$/.exec(match[2]);
-		const validBlocks = fragment ? fragmentBlocks[match[1]] : match[1] === "shaderblock" ? vertexBlocks : {};
+		const validBlocks = match[1] === "event" ? (fragment ? fragmentEvents : vertexEvents) :
+			fragment ? fragmentBlocks[match[1]] : match[1] === "shaderblock" ? vertexBlocks : vertexSnippets;
 		if (!name || !Object.hasOwn(validBlocks, name[1])) throw new Error(`Unsupported WebGLStudio ${match[1]} ${match[2].trim()}.`);
-		usedBlocks.add(name[1]);
+		if (match[1] === "event") events.add(name[1]);
+		else usedBlocks.add(name[1]);
 		source = source.slice(0, match.index) + validBlocks[name[1]] + source.slice(match.index + match[0].length);
 	}
-	return {code: [...aliases, source].join("\n"), usesVertexColor, usedBlocks};
+	if (events.has("vs_final"))
+	{
+		aliases.add(/\battribute\s+vec[234]\s+a_extra2\b/.test(withoutComments(source))
+			? "uniform float lgLegacyPointScale;" : pointUniforms);
+	}
+	if (events.has("fs_final_pass") && !events.has("fs_functions")) aliases.add(fragmentEvents.fs_functions);
+	return {code: [...aliases, source].join("\n"), usesVertexColor, usedBlocks, events};
 }
 
 function uniformValue(symbol, type, value)
@@ -346,14 +496,19 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		this.toneMapped = false;
 		this.uniformControls = [];
 		this.defaultAttributeValues.uv1 = [0, 0];
+		this.defaultAttributeValues.a_extra2 = [1, 0];
 		this.shadowMaterials = new Map();
 		this._reflectionMode = "scene";
 		this.planarReflectionResolution = 256;
 	}
 
-	static fromSource(source, textures = {})
+	static fromSource(source, textures = {}, sources = new Map())
 	{
 		const sections = readAtlas(source);
+		for (const [name, code] of sections)
+		{
+			if (/\.[vf]s$/.test(name)) sections.set(name, expandIncludes(code, sources));
+		}
 		const authoredVertex = sections.get("color.vs") || sections.get("default.vs");
 		const authoredFragment = sections.get("color.fs") || sections.get("default.fs");
 		if (!authoredVertex && !authoredFragment) throw new Error("This file needs a color or default stage for a mesh material. Open FX passes in GLSL Texture Shader.");
@@ -363,11 +518,14 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		const shadowVertex = authoredShadow ? sections.get("shadow.vs") || sections.get("default.vs") || defaultVertex : "";
 		const shadowFragment = authoredShadow ? sections.get("shadow.fs") || sections.get("default.fs") || "" : "";
 
+		const authoredPicking = sections.has("picking.vs") || sections.has("picking.fs");
+		const pickingVertex = authoredPicking ? sections.get("picking.vs") || sections.get("default.vs") || defaultVertex : "";
+		const pickingFragment = authoredPicking ? sections.get("picking.fs") || defaultFragment : "";
 		const {controls, renderState} = readShaderMetadata(sections);
 		const material = new WebGLStudioShaderMaterial();
 		Object.assign(material, renderState);
 		const declarations = new Map();
-		for (const [, kind, , type, names] of withoutComments([vertex, fragment, shadowVertex, shadowFragment].join("\n")).matchAll(declaration))
+		for (const [, kind, , type, names] of withoutComments([vertex, fragment, shadowVertex, shadowFragment, pickingVertex, pickingFragment].join("\n")).matchAll(declaration))
 		{
 			if (kind !== "uniform") continue;
 			for (const name of names.split(","))
@@ -387,7 +545,7 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 			if (Object.hasOwn(runtimeTypes, symbol))
 			{
 				if (runtimeTypes[symbol] !== type) throw new Error(`${symbol} must be a ${runtimeTypes[symbol]}.`);
-				const value = type === "vec4" ? new Vector4() : type === "vec2" ? new Vector2() : 0;
+				const value = type === "vec4" ? new Vector4() : type === "vec2" ? new Vector2() : type === "vec3" ? new Vector3() : 0;
 				material.uniforms[symbol] = {value};
 				continue;
 			}
@@ -410,10 +568,17 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		const adapted = adaptStage(vertex, false);
 		material.vertexColors = adapted.usesVertexColor;
 		const pixelStage = adaptStage(fragment, true);
-		const directShadow = pixelStage.usedBlocks.has("testShadow");
-		material.lights = material.lights && (pixelStage.usedBlocks.has("light") || directShadow);
+		const directShadow = ["testShadow", "testShadow2D_hard", "testShadow2D_soft"].some((block) => pixelStage.usedBlocks.has(block));
+		material.lights = material.lights && (pixelStage.usedBlocks.has("light") || pixelStage.usedBlocks.has("applyIrradiance") || directShadow);
 		material.vertexShader = material.lights ? withLegacyShadowCoordinates(adapted.code) : adapted.code;
 		material.fragmentShader = material.lights ? withLegacyLightUniforms(pixelStage.code, directShadow) : pixelStage.code;
+		if (adapted.events.has("vs_final")) material.uniforms.lgLegacyPointScale = {value: 0};
+		if (pixelStage.events.has("fs_final_pass") || pixelStage.events.has("fs_functions"))
+		{
+			material.uniforms.lgLegacyFogMode = {value: 0};
+			material.uniforms.lgLegacyFogColor = {value: new Color()};
+			material.uniforms.lgLegacyFogRange = {value: new Vector2()};
+		}
 		material.legacyReflection = pixelStage.usedBlocks.has("applyReflection");
 		if (authoredShadow)
 		{
@@ -423,6 +588,12 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 				fragment: adaptStage(shadowFragment, true).code,
 				vertexColors: depthVertex.usesVertexColor
 			};
+		}
+		if (authoredPicking)
+		{
+			const picking = adaptStage(pickingVertex, false);
+			const pixel = adaptStage(pickingFragment, true);
+			material.pickingPass = {vertex: picking.code, fragment: pixel.code, vertexColors: picking.usesVertexColor};
 		}
 		if (renderState.lights && (material.lights || material.legacyReflection)) material.defines.LG_USE_LEGACY_LIGHTS = 1;
 		material.bindReflectionUniforms();
@@ -482,9 +653,11 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		this.bindSamplerFallbacks(shader.uniforms);
 	}
 
-	updateRuntimeUniforms(renderer, shadowPass = false, camera)
+	updateRuntimeUniforms(renderer, shadowPass = false, camera, scene, object)
 	{
-		const {u_time: time, u_viewport: viewport, u_camera_planes: planes} = this.uniforms;
+		const {u_time: time, u_viewport: viewport, u_camera_planes: planes, u_camera_perspective: perspective,
+			lgLegacyPointScale: pointScale, lgLegacyFogMode: fogMode, lgLegacyFogColor: fogColor,
+			lgLegacyFogRange: fogRange} = this.uniforms;
 		const token = shaderGraphRenderToken(renderer);
 		if (time && (!token || token !== this.runtimeToken)) time.value = (token && token.sceneTime) ?? performance.now() * 0.001;
 		this.runtimeToken = token;
@@ -498,6 +671,26 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 			else renderer.getCurrentViewport(viewport.value);
 		}
 		if (planes && camera) planes.value.set(camera.near, camera.far);
+		if (camera && perspective)
+		{
+			const vertical = camera.isPerspectiveCamera ? camera.fov * Math.PI / 180 : (camera.top - camera.bottom) / camera.zoom;
+			perspective.value.set(vertical, 512 / (camera.isPerspectiveCamera ? Math.tan(vertical) : vertical), camera.projectionMatrix.elements[5]);
+		}
+		if (pointScale)
+		{
+			const gl = renderer.getContext();
+			pointScale.value = object && object.isPoints && camera ? gl.getParameter(gl.VIEWPORT)[3] * camera.projectionMatrix.elements[5] : 0;
+		}
+		if (fogMode)
+		{
+			const fog = scene && scene.fog;
+			fogMode.value = fog instanceof WebGLStudioFog ? 2 : fog ? (fog.isFogExp2 ? 3 : 1) : 0;
+			if (fog)
+			{
+				fogColor.value.copy(fog.color);
+				fogRange.value.set(fog.start ?? fog.near ?? 0, fog.isFogExp2 ? fog.density : fog.far);
+			}
+		}
 	}
 
 	onBeforeRender(renderer, scene, camera, geometry, object)
@@ -509,7 +702,7 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 			this.planarReflection ??= new PlanarReflection(resolution);
 			planar = this.planarReflection.capture(renderer, scene, camera, object, this.reflectionMode, resolution);
 		}
-		this.updateRuntimeUniforms(renderer, false, camera);
+		this.updateRuntimeUniforms(renderer, false, camera, scene, object);
 		if (this.legacyReflection)
 		{
 			const environment = scene.environment;
@@ -525,6 +718,26 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 			this.uniforms.lg_backgroundColor.value.set(background.r, background.g, background.b, 1);
 		}
 		this.uniformsNeedUpdate = true;
+	}
+
+	createLegacyPickingMaterial(color)
+	{
+		const picking = this.pickingPass;
+		if (!picking) return null;
+		const uniforms = {...this.uniforms, u_material_color: {value: new Vector4(color.r, color.g, color.b, 1)}};
+		const material = new ShaderMaterial({
+			uniforms, vertexShader: picking.vertex, fragmentShader: picking.fragment,
+			side: this.side, vertexColors: picking.vertexColors, toneMapped: false,
+			depthTest: this.depthTest, blending: NoBlending
+		});
+		material.defaultAttributeValues = this.defaultAttributeValues;
+		this.bindSamplerFallbacks(material.uniforms);
+		material.onBeforeRender = (renderer, scene, camera, geometry, object) =>
+		{
+			this.updateRuntimeUniforms(renderer, false, camera, scene, object);
+			material.uniformsNeedUpdate = true;
+		};
+		return material;
 	}
 
 	getShaderShadowMaterial(base, renderer)
@@ -585,6 +798,7 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		this.reflectionMode = source.reflectionMode;
 		this.planarReflectionResolution = source.planarReflectionResolution;
 		this.shadowPass = source.shadowPass && {...source.shadowPass};
+		this.pickingPass = source.pickingPass && {...source.pickingPass};
 		this.bindReflectionUniforms();
 		return this;
 	}
@@ -608,6 +822,7 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		if (this.reflectionMode !== "scene") json.reflectionMode = this.reflectionMode;
 		if (this.planarReflectionResolution !== 256) json.planarReflectionResolution = this.planarReflectionResolution;
 		if (this.shadowPass) json.shadowPass = this.shadowPass;
+		if (this.pickingPass) json.pickingPass = this.pickingPass;
 		if (this.ignoreFrustumCulling) json.ignoreFrustumCulling = true;
 		if (json.uniforms.u_time) json.uniforms.u_time.value = 0;
 		if (json.uniforms.u_viewport) json.uniforms.u_viewport.value = [0, 0, 0, 0];
@@ -624,6 +839,7 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		this.reflectionMode = json.reflectionMode;
 		if (planarReflectionResolutions.includes(json.planarReflectionResolution)) this.planarReflectionResolution = json.planarReflectionResolution;
 		this.shadowPass = json.shadowPass;
+		this.pickingPass = json.pickingPass;
 		if (this.uniforms.u_camera_planes && !this.uniforms.u_camera_planes.value.isVector2)
 		{
 			this.uniforms.u_camera_planes.value = new Vector2().fromArray(this.uniforms.u_camera_planes.value);
@@ -633,4 +849,4 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 	}
 }
 
-export {WebGLStudioShaderMaterial, readAtlas, readShaderMetadata, shaderSamplerFallback, uniformValue};
+export {WebGLStudioShaderMaterial, readAtlas, readShaderFiles, readShaderMetadata, expandIncludes, adaptStage, shaderSamplerFallback, uniformValue};

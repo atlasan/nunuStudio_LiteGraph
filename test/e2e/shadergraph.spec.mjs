@@ -1,6 +1,6 @@
 import {copyFile, readFile, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
-import {AmbientLight, BasicShadowMap, Bone, BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, EquirectangularReflectionMapping, Float32BufferAttribute, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, PointLight, Skeleton, SkinnedMesh, SpotLight, Uint16BufferAttribute} from "three";
+import {AmbientLight, BasicShadowMap, Bone, BoxGeometry, BufferGeometry, Color, DirectionalLight, DoubleSide, EquirectangularReflectionMapping, Float32BufferAttribute, InstancedMesh, LightProbe, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, PointLight, Points, PointsMaterial, Skeleton, SkinnedMesh, SpotLight, Uint16BufferAttribute} from "three";
 import JSZip from "jszip";
 import {test, expect} from "./fixtures.mjs";
 
@@ -29,6 +29,63 @@ async function previewColor(page, useProjectMesh = false, gradient = false)
 		return gradient ? pixels : pixels[0];
 	}, {meshName, gradient});
 }
+
+test("imports and reopens a ShaderCode material with a lib/demo.glsl include", async ({page}) =>
+{
+	await page.addInitScript(() =>
+	{
+		window.editorAlerts = [];
+		window.alert = (message) => window.editorAlerts.push(message);
+	});
+	await page.goto("/");
+	await page.waitForFunction(() => window.Editor?.program);
+	const file = (name, source) => ({name, mimeType: "text/plain", buffer: Buffer.from(source)});
+	const main = file("folder-include.glsl", String.raw`
+\color.fs
+#pragma include "lib/demo.glsl"
+void main() {
+	gl_FragColor = vec4(demoColor(), 1.0);
+}`);
+	const demo = file("demo.glsl", String.raw`
+#pragma include "lib/palette.glsl:color"
+vec3 demoColor() {
+	return paletteColor();
+}`);
+	const palette = file("palette.glsl", String.raw`
+\color
+vec3 paletteColor() {
+	return vec3(0.25, 0.5, 0.75);
+}`);
+	const importFiles = async (files) =>
+	{
+		await page.mouse.move(500, 100);
+		await page.getByText("Import", {exact: true}).filter({visible: true}).first().hover();
+		await page.getByText("WebGLStudio Shader (.glsl)", {exact: true}).locator("xpath=../..").dispatchEvent("click");
+		await page.locator('input[type="file"][accept=".glsl"]').setInputFiles(files);
+	};
+	await importFiles([demo, main]);
+	await expect.poll(() => page.evaluate(() => window.editorAlerts[0])).toContain("Select the shader include file lib/palette.glsl");
+	await importFiles([palette, demo, main]);
+	const asset = page.getByText("folder-include", {exact: true}).first().locator("..");
+	await expect(asset).toBeVisible();
+	await asset.dispatchEvent("dblclick");
+	expect(await previewColor(page)).toEqual([64, 128, 191, 255]);
+
+	const download = page.waitForEvent("download");
+	await page.evaluate(() => window.Editor.saveProgram("folder-include.isp", false, true, true));
+	const saved = await readFile(await (await download).path(), "utf8");
+	const material = JSON.parse(saved).materials.find(({name}) => name === "folder-include");
+	expect(material.fragmentShader).toContain("vec3 paletteColor()");
+	expect(material.fragmentShader).toContain("vec3 demoColor()");
+
+	await page.evaluate(() => {window.onbeforeunload = null;});
+	await page.reload();
+	await page.waitForFunction(() => window.Editor?.program);
+	await page.evaluate((data) => window.Editor.loadProgram(new File([data], "folder-include.isp"), false), saved);
+	await expect(asset).toBeVisible();
+	await asset.dispatchEvent("dblclick");
+	expect(await previewColor(page)).toEqual([64, 128, 191, 255]);
+});
 
 test("imports a WebGLStudio ShaderCode material and reopens its edited scene", {tag: "@shader-parity"}, async ({page}, testInfo) =>
 {
@@ -653,6 +710,225 @@ void main() {
 		initial, edited, reopened, shadow: {blocked, moved, reopened: reopenedShadow}, stencil, directShadow
 	}));
 });
+
+for (const [name, kind] of [
+	["legacy-distance-fog", "fog"], ["legacy-point-particles", "points"], ["legacy-probe-light", "probe"],
+	["legacy-shadow-variants", "shadows"], ["legacy-picking-marker", "picking"],
+	["stock-flat", "stock-flat"], ["stock-textured", "stock-textured"], ["stock-fake-light", "stock-fake-light"]
+])
+{
+	test(`renders and reopens ${name}`, {tag: "@shader-parity"}, async ({page}, testInfo) =>
+	{
+		await page.addInitScript(() => {window.alert = () => {};});
+		await page.goto("/");
+		await page.waitForFunction(() => window.Editor?.program);
+		await page.getByText("Import", {exact: true}).filter({visible: true}).first().hover();
+		await page.getByText("WebGLStudio Shader (.glsl)", {exact: true}).locator("xpath=../..").dispatchEvent("click");
+		const files = [...(kind === "picking" ? ["legacy-marker-utils.glsl"] : []), name + ".glsl"];
+		await page.locator('input[type="file"][accept=".glsl"]').setInputFiles(
+			files.map((filename) => fileURLToPath(new URL(`../harness/${filename}`, import.meta.url))));
+		const asset = page.getByText(name, {exact: true}).first().locator("..");
+		await expect(asset).toBeVisible();
+		const stock = kind.startsWith("stock-");
+		if (kind === "stock-textured")
+		{
+			await page.mouse.move(500, 100);
+			const textureMenu = page.getByText("Texture", {exact: true}).filter({visible: true});
+			await textureMenu.first().hover();
+			await textureMenu.last().locator("xpath=../..").dispatchEvent("click");
+			await page.locator('input[type="file"][accept="image/*"]').setInputFiles(fileURLToPath(new URL("../harness/stock-template-swatch.png", import.meta.url)));
+			await page.waitForFunction(() => Object.values(window.Editor.program.textures)
+				.some((texture) => texture.name === "stock-template-swatch" && texture.image.complete));
+		}
+		const save = async () =>
+		{
+			const download = page.waitForEvent("download");
+			await page.evaluate((name) => window.Editor.saveProgram(name + ".isp", false, true, true), name);
+			return JSON.parse(await readFile(await (await download).path(), "utf8"));
+		};
+		const load = async (data) =>
+		{
+			await page.evaluate((data) => window.Editor.loadProgram(new File([JSON.stringify(data)], "legacy-events.isp"), false), data);
+			await page.waitForFunction(() => window.Editor.program?.getObjectByName("Legacy event sample"));
+		};
+		const project = await save();
+		const points = kind === "points";
+		const geometry = points ? new BufferGeometry().setAttribute("position", new Float32BufferAttribute([0, 0, 0], 3)) :
+			new PlaneGeometry(2, 2);
+		const object = points ? new Points(geometry, new PointsMaterial()) : new Mesh(geometry, new MeshBasicMaterial());
+		object.name = "Legacy event sample";
+		object.receiveShadow = kind === "shadows";
+		const authored = object.toJSON();
+		const scene = project.object.children.find(({type}) => type === "Scene");
+		scene.background = 0;
+		scene.children = [authored.object];
+		if (kind === "fog") scene.fog = {type: "WebGLStudioFog", color: 0x00ff00, start: 2, density: 0.2};
+		if (kind === "probe")
+		{
+			const probe = new LightProbe();
+			probe.sh.coefficients[0].set(1, 2, 1.5);
+			probe.sh.coefficients[2].set(0.5, 0.25, 0.125);
+			scene.children.push(probe.toJSON().object);
+		}
+		if (kind === "shadows")
+		{
+			const light = new DirectionalLight();
+			light.position.set(0, 0, 4);
+			light.updateMatrix();
+			light.castShadow = true;
+			light.shadow.mapSize.set(32, 32);
+			scene.children.push(light.toJSON().object);
+			const blocker = new Mesh(new PlaneGeometry(0.75, 0.75), new MeshBasicMaterial({side: DoubleSide}));
+			blocker.castShadow = true;
+			blocker.position.z = 1;
+			blocker.layers.set(1);
+			blocker.updateMatrix();
+			const shape = blocker.toJSON();
+			scene.children.push(shape.object);
+			project.geometries.push(...shape.geometries);
+			project.materials.push(...shape.materials);
+		}
+		const material = project.materials.find((material) => material.name === name);
+		authored.object.material = material.uuid;
+		if (stock) material.uniforms.u_material_color.value = [0.75, 0.5, 0.25, 1];
+		if (kind === "stock-textured")
+		{
+			const texture = project.textures.find(({name}) => name === "stock-template-swatch");
+			material.uniforms.u_texture = {type: "t", value: texture.uuid};
+		}
+		project.geometries.push(...authored.geometries);
+		await load(project);
+		await page.mouse.move(500, 100);
+		await asset.dispatchEvent("dblclick");
+		const signal = page.getByRole("spinbutton", {name: "Signal", exact: true});
+		const draw = () => page.evaluate(({kind, shadowMapType}) =>
+		{
+			const {program, gui} = window.Editor;
+			const object = program.getObjectByName("Legacy event sample");
+			const tab = [].concat(gui.tab.getActiveTab()).find((item) => item?.material === object.material && item.canvas);
+			const camera = tab.camera.clone();
+			camera.fov = 45;
+			camera.position.set(0, 0, 4);
+			camera.lookAt(0, 0, 0);
+			camera.updateProjectionMatrix();
+			const {renderer} = tab.canvas;
+			const previous = {enabled: renderer.shadowMap.enabled, type: renderer.shadowMap.type};
+			if (kind === "shadows")
+			{
+				renderer.shadowMap.enabled = true;
+				renderer.shadowMap.type = shadowMapType;
+				object.parent.children.find((item) => item.isDirectionalLight).shadow.camera.layers.enable(1);
+			}
+			try
+			{
+				renderer.clear();
+				renderer.render(object.parent, camera);
+			}
+			finally {Object.assign(renderer.shadowMap, previous);}
+			const gl = renderer.getContext();
+			const x = gl.drawingBufferWidth >> 1;
+			const y = gl.drawingBufferHeight >> 1;
+			const pixels = (kind === "points" ? [0, 0.02, 0.08] : [0]).map((offset) =>
+			{
+				const rgba = new Uint8Array(4);
+				gl.readPixels(x + Math.floor(offset * gl.drawingBufferHeight), y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+				return Array.from(rgba);
+			});
+			if (kind === "fog")
+			{
+				const scene = object.parent;
+				const saved = scene.fog;
+				try
+				{
+					const curves = [1, 2].map((mode) =>
+					{
+						scene.setFogMode(mode);
+						scene.fog.color.copy(saved.color);
+						if (mode === 1)
+						{
+							scene.fog.near = 2;
+							scene.fog.far = 6;
+						}
+						else scene.fog.density = 0.1;
+						renderer.clear();
+						renderer.render(scene, camera);
+						const rgba = new Uint8Array(4);
+						gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+						return Array.from(rgba);
+					});
+					return {pixels, curves};
+				}
+				finally {scene.fog = saved;}
+			}
+			if (kind === "picking")
+			{
+				const picked = [-0.15, 0, 0.15, 0.32].map((offset) =>
+					tab.canvas.pickShaderObject(object.parent, camera, {x: 2 * offset * gl.drawingBufferHeight / gl.drawingBufferWidth, y: 0}) === object);
+				return {pixels, picked};
+			}
+			if (kind === "shadows")
+			{
+				const radius = Math.floor(gl.drawingBufferHeight * 0.22);
+				const row = new Uint8Array(radius * 8);
+				gl.readPixels(x - radius, y, radius * 2, 1, gl.RGBA, gl.UNSIGNED_BYTE, row);
+				const floor = pixels[0][0];
+				const softEdge = row.some((value, index) => index % 4 === 1 && value > floor + 2 && value < 220 &&
+					(row[index - 1] === floor || row[index - 1] >= 222));
+				return {pixels, softEdge};
+			}
+			return {pixels};
+		}, {kind, shadowMapType: BasicShadowMap});
+		const initial = await draw();
+		const editedLevel = kind === "shadows" ? "0.25" : "0.3";
+		if (stock)
+		{
+			await page.evaluate(() =>
+			{
+				window.Editor.program.getObjectByName("Legacy event sample").material.uniforms.u_material_color.value = [0.25, 0.5, 0.25, 1];
+			});
+		}
+		else
+		{
+			await signal.fill(editedLevel);
+			await signal.press("Tab");
+		}
+		const edited = await draw();
+		expect(edited.pixels[0][0]).toBeLessThan(initial.pixels[0][0] - (stock ? 8 : 20));
+		if (kind === "points")
+		{
+			expect(initial.pixels[1]).toEqual(initial.pixels[0]);
+			expect(initial.pixels[2]).toEqual([0, 0, 0, 255]);
+		}
+		if (kind === "fog")
+		{
+			expect(initial.pixels[0][1]).toBeGreaterThan(110);
+			expect(initial.curves[0][1]).toBeGreaterThan(initial.pixels[0][1]);
+			expect(initial.curves[1][1]).toBeLessThan(initial.pixels[0][1]);
+		}
+		if (kind === "probe") expect(initial.pixels[0][1]).toBeGreaterThan(initial.pixels[0][0]);
+		if (kind === "shadows")
+		{
+			expect(initial.pixels[0][0]).toBe(128);
+			expect(initial.softEdge && edited.softEdge).toBe(true);
+		}
+		if (kind === "picking")
+		{
+			expect(initial.picked).toEqual([false, false, true, true]);
+			expect(edited.picked).toEqual([false, true, true, true]);
+		}
+		const saved = await save();
+		await page.evaluate(() => {window.onbeforeunload = null;});
+		await page.reload();
+		await page.waitForFunction(() => window.Editor?.program);
+		await load(saved);
+		await page.mouse.move(500, 100);
+		await asset.dispatchEvent("dblclick");
+		if (!stock) await expect(signal).toHaveValue(editedLevel);
+		const reopened = await draw();
+		expect(reopened).toEqual(edited);
+		await writeFile(testInfo.outputPath(name + ".shader-code-pixels.json"), JSON.stringify({initial, edited, reopened}));
+	});
+}
 
 test("captures live planar foil reflections and reopens the edited material", {tag: "@shader-parity"}, async ({page}, testInfo) =>
 {

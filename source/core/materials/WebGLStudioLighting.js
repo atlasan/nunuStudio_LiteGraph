@@ -166,6 +166,121 @@ float testShadow(Light light) {
 #endif
 `;
 
+const shadow2D = `
+#ifndef LG_LEGACY_SHADOW_2D
+#define LG_LEGACY_SHADOW_2D
+${lightStructs}
+#if defined(LG_NATIVE_LIGHT_UNIFORMS) && defined(USE_SHADOWMAP)
+	#if defined(SHADOWMAP_TYPE_PCF)
+	float compareLegacyDepth(sampler2DShadow shadowMap, vec2 uv, float depth) {
+		return texture(shadowMap, vec3(uv, depth));
+	}
+	#else
+	float compareLegacyDepth(sampler2D shadowMap, vec2 uv, float depth) {
+		float sampleDepth = texture2D(shadowMap, uv).r;
+		#ifdef USE_REVERSED_DEPTH_BUFFER
+			return step(sampleDepth, depth);
+		#else
+			return step(depth, sampleDepth);
+		#endif
+	}
+	#endif
+
+	float sampleLegacyShadow2D(
+		#if defined(SHADOWMAP_TYPE_PCF)
+			sampler2DShadow shadowMap,
+		#else
+			sampler2D shadowMap,
+		#endif
+		vec4 lightPosition, vec2 size, float bias, bool soft
+	) {
+		if (lightPosition.w <= 0.0) return 1.0;
+		vec3 coord = lightPosition.xyz / lightPosition.w;
+		if (any(lessThan(coord, vec3(0.0))) || any(greaterThan(coord, vec3(1.0)))) return 1.0;
+		#ifdef USE_REVERSED_DEPTH_BUFFER
+			coord.z -= bias;
+		#else
+			coord.z += bias;
+		#endif
+		vec2 pixel = coord.xy * size;
+		vec2 origin = floor(pixel);
+		vec2 uv = (origin + 0.5) / size;
+		float nearest = compareLegacyDepth(shadowMap, uv, coord.z);
+		if (!soft) return nearest;
+		vec2 f = fract(pixel);
+		f = f*f*f*(f*(f*6.0-15.0)+10.0);
+		float right = compareLegacyDepth(shadowMap, uv + vec2(1.0 / size.x, 0.0), coord.z);
+		float top = compareLegacyDepth(shadowMap, uv + vec2(0.0, 1.0 / size.y), coord.z);
+		float diagonal = compareLegacyDepth(shadowMap, uv + 1.0 / size, coord.z);
+		return mix(mix(nearest, right, f.x), mix(top, diagonal, f.x), f.y);
+	}
+#endif
+float testLegacyShadow2D(bool soft) {
+	float factor = 1.0;
+	#if defined(LG_NATIVE_LIGHT_UNIFORMS) && defined(USE_SHADOWMAP)
+		if (!receiveShadow) return 1.0;
+		#if NUM_DIR_LIGHT_SHADOWS > 0
+		#pragma unroll_loop_start
+		for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
+			factor *= mix(1.0, sampleLegacyShadow2D(directionalShadowMap[i], vDirectionalShadowCoord[i],
+				directionalLightShadows[i].shadowMapSize, directionalLightShadows[i].shadowBias, soft),
+				directionalLightShadows[i].shadowIntensity);
+		}
+		#pragma unroll_loop_end
+		#endif
+		#if NUM_SPOT_LIGHT_SHADOWS > 0
+		#pragma unroll_loop_start
+		for ( int i = 0; i < NUM_SPOT_LIGHT_SHADOWS; i ++ ) {
+			factor *= mix(1.0, sampleLegacyShadow2D(spotShadowMap[i], vSpotLightCoord[i],
+				spotLightShadows[i].shadowMapSize, spotLightShadows[i].shadowBias, soft),
+				spotLightShadows[i].shadowIntensity);
+		}
+		#pragma unroll_loop_end
+		#endif
+	#endif
+	return factor;
+}
+float testShadow2D_hard(Light light) { return testLegacyShadow2D(false); }
+float testShadow2D_soft(Light light) { return testLegacyShadow2D(true); }
+#endif
+`;
+
+const irradiance = `
+${input}
+${surface}
+${lightStructs}
+#ifndef LG_LEGACY_IRRADIANCE
+#define LG_LEGACY_IRRADIANCE
+void applyIrradiance(Input data, SurfaceOutput surface, inout FinalLight lighting) {
+	#ifdef LG_NATIVE_LIGHT_UNIFORMS
+		vec3 normal = normalize(surface.Normal);
+		#if NUM_LIGHT_PROBE_GRIDS > 0
+			int probeGrid = -1;
+			#pragma unroll_loop_start
+			for ( int i = 0; i < NUM_LIGHT_PROBE_GRIDS; i ++ ) {
+				if (isInsideLightProbeGrid(data.worldPos, normal, probesMin[i], probesMax[i], probesResolution[i]))
+					probeGrid = UNROLLED_LOOP_INDEX;
+			}
+			#pragma unroll_loop_end
+			#pragma unroll_loop_start
+			for ( int i = 0; i < NUM_LIGHT_PROBE_GRIDS; i ++ ) {
+				if (probeGrid == UNROLLED_LOOP_INDEX) {
+					vec3 grid = getLightProbeGridIrradiance(probesSH[i], probesMin[i], probesMax[i], probesResolution[i], data.worldPos, normal);
+					lighting.Ambient = surface.Ambient * max(vec3(0.001), grid / PI);
+				}
+			}
+			#pragma unroll_loop_end
+			if (probeGrid >= 0) return;
+		#endif
+		#ifdef USE_LIGHT_PROBES
+			vec3 diffuseProbe = shGetIrradianceAt(normal, lightProbe) / PI;
+			lighting.Ambient = surface.Ambient * max(vec3(0.001), diffuseProbe);
+		#endif
+	#endif
+}
+#endif
+`;
+
 export const legacyShadowVertexBlock = `
 #ifndef LG_LEGACY_APPLY_LIGHT
 #define LG_LEGACY_APPLY_LIGHT
@@ -220,7 +335,7 @@ vec4 applyReflection(Input data, SurfaceOutput surface, vec4 color) {
 
 export const fragmentBlocks = {
 	shaderblock: {
-		light, testShadow, applyReflection: reflection,
+		light, fog: "", testShadow, testShadow2D_hard: shadow2D, testShadow2D_soft: shadow2D, applyIrradiance: irradiance, applyReflection: reflection,
 		firstPass: "#define BLOCK_FIRSTPASS",
 		lastPass: "#define BLOCK_LASTPASS"
 	},
@@ -242,6 +357,7 @@ export function withLegacyLightUniforms(fragmentSource, directShadow)
 #include <common>
 #include <packing>
 #include <lights_pars_begin>
+#include <lightprobes_pars_fragment>
 #include <shadowmap_pars_fragment>
 ${directShadow ? `${shadowFlag}\n#include <shadowmask_pars_fragment>` : ""}
 ${fragmentSource}`;

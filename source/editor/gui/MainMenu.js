@@ -24,6 +24,7 @@ import {Exporters} from "../Exporters.js";
 import {AboutTab} from "./tab/about/AboutTab.js";
 import {SettingsTab} from "./tab/settings/SettingsTab.js";
 import starterCatalog from "../../files/examples/visual-script-examples.json";
+import shaderCatalog from "../../files/examples/shader-examples.json";
 
 /**
  * Main menu of the application is displayed on top of the window, contains all global operations that can be applied to the project.
@@ -133,20 +134,30 @@ class MainMenu extends Component
 					Editor.loadExample(name);
 				}
 			});
-			const starterFiles = new Set(starterCatalog.examples.flatMap(({binary, json}) => [binary, json]));
-			const availableStarters = starterCatalog.examples.filter(({binary, json}) =>
-				Global.EXAMPLE_PROJECTS.includes(binary) || Global.EXAMPLE_PROJECTS.includes(json));
-			if (availableStarters.length > 0)
+			const collections = [
+				[Locale.liteGraphStarters, starterCatalog.examples],
+				["Shader Examples", shaderCatalog.examples]
+			];
+			const collectionFiles = new Set();
+			for (const [label, entries] of collections)
 			{
-				const starters = examples.addMenu(Locale.liteGraphStarters);
-				for (const {title, binary, json} of availableStarters)
+				const available = [];
+				for (const {title, binary, json} of entries)
 				{
-					addExample(starters, title, Global.EXAMPLE_PROJECTS.includes(binary) ? binary : json);
+					if (binary) collectionFiles.add(binary);
+					collectionFiles.add(json);
+					const file = [binary, json].find((name) => Global.EXAMPLE_PROJECTS.includes(name));
+					if (file) available.push({title, file});
+				}
+				if (available.length)
+				{
+					const collection = examples.addMenu(label);
+					for (const {title, file} of available) addExample(collection, title, file);
 				}
 			}
 			for (const name of Global.EXAMPLE_PROJECTS)
 			{
-				if (!starterFiles.has(name))
+				if (!collectionFiles.has(name))
 				{
 					addExample(examples, name, name);
 				}

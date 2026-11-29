@@ -260,6 +260,40 @@ test("imports a WebGLStudio FX pass and reopens the textured result", {tag: "@sh
 	}));
 });
 
+test("renders and reopens stock-fx", {tag: "@shader-parity"}, async ({page}, testInfo) =>
+{
+	const source = await readFile(fixture("stock-fx.glsl"), "utf8");
+	const graph = JSON.parse(await readFile(fixture("shader-texture-legacy.json"), "utf8"));
+	const [input, effect] = graph.nodes;
+	input.type = "texture/shader";
+	input.properties = {code: "void main() { gl_FragColor = vec4(0.25, 0.5, 0.75, 1.0); }", width: 64, height: 32, precision: 3};
+	effect.type = "texture/shader";
+	delete effect.subgraph;
+	effect.inputs[0].name = "u_texture";
+	effect.properties.code = source;
+	await openTextureScript(page, graph);
+	await play(page);
+	const initial = (await renderedTexture(page)).pixels;
+	expect(initial).toEqual(Array(2).fill([64, 128, 191, 255]));
+	await page.evaluate((code) =>
+	{
+		const {program} = window.Editor;
+		for (const current of [program, window.texturePreview])
+		{
+			const script = current.getObjectByName("Texture Baker");
+			script.graph.getNodeById(2).setProperty("code", code);
+			if (current !== program) script.graph.runStep();
+		}
+	}, source.replace("texture2D( u_texture, v_coord );", "texture2D( u_texture, v_coord ).bgra;"));
+	const edited = (await renderedTexture(page)).pixels;
+	expect(edited).toEqual(Array(2).fill([191, 128, 64, 255]));
+	await reopenSavedProject(page);
+	await play(page);
+	const reopened = (await renderedTexture(page)).pixels;
+	expect(reopened).toEqual(edited);
+	await writeFile(testInfo.outputPath("stock-fx.shader-code-pixels.json"), JSON.stringify({initial, edited, reopened}));
+});
+
 test("renders legacy texture GLSL, edits its uniform inputs, and reopens the result", async ({page}) =>
 {
 	const code = await readFile(fixture("raw-shader-texture.frag"), "utf8");

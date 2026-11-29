@@ -98,13 +98,30 @@ Use **Export Graph** to share the authored defaults with WebGLStudio. Use **Expo
 
 The **PBR Metallic/Roughness** node uses a GGX BRDF with a single graph-controlled directional light in view space. It takes linear base color and can use the mesh normal or the output of **Normal Map**. Metallic is clamped to `0–1` and roughness to `0.12–1` to keep the direct highlight finite.
 
+### Runnable shader examples
+
+Open **File → Examples → Shader Examples** in nunuStudio to load an editable copy of one of these projects.
+
+| Project | What to try |
+| --- | --- |
+| [Shader Material Lab](../../files/examples/shader-material-lab.isp) | Compare copper PBR, ridged ceramic, and view-angle glaze. Open each material graph to edit its controls. |
+| [ShaderCode Gallery](../../files/examples/shadercode-gallery.isp) | Compare two fog depths, a probe-lit sphere, and a ribbon of perspective point sprites. In the scene editor, select the right side of the Picking Marker and lower its **Signal** to widen the selectable area. |
+| [Shadow Filter Studio](../../files/examples/shader-shadow-studio.isp) | Move the caster to compare the hard shadow in red with soft filtering in green. |
+| [Depth Effects Workbench](../../files/examples/shader-depth-workbench.isp) | Run the scene to see both live texture passes. In the **Depth of field** graph, change focus distance from `4` to `12`. In **Depth-aware upscale**, set depth sharpness to `0` to see bilinear blending at the edge. |
+
 ### Standalone WebGLStudio shaders
 
 Import [Painted Tiles](../../../test/harness/painted-tiles.png) as a texture, then choose **Import → WebGLStudio Shader (.glsl)** and select [Canvas Weave](../../../test/harness/canvas-weave.glsl). Open the material, choose **Cube** in its preview, and change **Glaze red** from `0.22` to `0.74`. The **Weave** picker can bind another texture. Drag the material onto a scene mesh and save the project to keep the binding and edits.
 
-The importer reads `color.vs` and `color.fs`, with `default.vs` and `default.fs` as fallbacks. If the file supplies one color stage, the importer fills in its missing partner. It translates common mesh, camera and viewport inputs and maps the WebGLStudio `morphing` and `skinning` vertex blocks to Three.js. Literal `createUniform` and `createSampler` declarations supply the control names and defaults. The **Vertex** and **Fragment** tabs show the translated GLSL for editing. The parity suite compares the editor’s rendered samples with both WebGLStudio runtimes and their offline ZIP playback.
+The importer reads `color.vs` and `color.fs`, with `default.vs` and `default.fs` as fallbacks. If the file supplies one color stage, the importer fills in its missing partner. It translates common mesh, camera and viewport inputs and maps the WebGLStudio `morphing` and `skinning` vertex blocks to Three.js. The `js` section supplies control names and defaults through `createUniform`, `createSampler`, and supported render settings. Initializers can use local variables, arithmetic, arrays, and conditional expressions. The importer evaluates this subset when it creates the material. The **Vertex** and **Fragment** tabs show the translated GLSL for editing. The parity suite compares the editor’s rendered samples with both WebGLStudio runtimes and their offline ZIP playback.
 
-[Duotone FX](../../../test/harness/duotone-fx.glsl) supplies a surface pass and a full-screen pass in the same file. Import it as a material to use **Ink** on a mesh, or open it in **GLSL Texture Shader** to process a texture. Each editor presents the uniforms used by its pass.
+For a shader that uses `#pragma include "lib/demo.glsl"` or `#pragma include "lib/demo.glsl:section"`, select the main file and its local include files together. The browser file picker matches the include by its filename, so each selected file needs a distinct name. This works in the material importer and in the GLSL Texture Shader file chooser. The project saves the expanded stages. [Picking Marker](../../../test/harness/legacy-picking-marker.glsl) uses the [marker include](../../../test/harness/legacy-marker-utils.glsl) for its visible color and supplies its own `picking.vs` and `picking.fs`. In the scene editor, the picking pass writes the supplied `u_material_color.rgb` as the selection ID. Moving **Signal** from `0.75` to `0.3` makes the marker’s center selectable and changes its visible tint.
+
+The [Distance Fog shader](../../../test/harness/legacy-distance-fog.glsl) uses the legacy fragment events to blend with scene fog at camera distance. Set linear fog to start at `2` and end at `6` to see the blend on a plane four units from the camera. For the original exponential curve, choose **WebGLStudio exponential** in the scene inspector and set **Fog start** and **Density**. Imported ShaderCode uses that curve. Native Three.js materials use their built-in exponential-squared curve. The [Point Particles shader](../../../test/harness/legacy-point-particles.glsl) uses the legacy vertex event to size point sprites by camera depth and viewport height. Assign it to a Points object and adjust **Point size**. An optional `a_extra2` vertex attribute scales individual points.
+
+The [Probe Light shader](../../../test/harness/legacy-probe-light.glsl) uses `applyIrradiance` with scene light probes. The [Shadow Variants shader](../../../test/harness/legacy-shadow-variants.glsl) shows `testShadow2D_hard` in red and `testShadow2D_soft` in green. Enable the receiver and a shadow-casting directional or spot light to see both filters on the same render.
+
+The stock [Flat](../../../test/harness/stock-flat.glsl), [Textured](../../../test/harness/stock-textured.glsl), [Fake Light](../../../test/harness/stock-fake-light.glsl), and [FX](../../../test/harness/stock-fx.glsl) files are shared with WebGLStudio. [Duotone FX](../../../test/harness/duotone-fx.glsl) supplies a surface pass and a full-screen pass in the same file. Import it as a material to use **Ink** on a mesh, or open it in **GLSL Texture Shader** to process a texture. Each editor presents the uniforms used by its pass.
 
 The [WebGLStudio Skybox template](../../../test/harness/legacy-skybox.glsl) imports with double-sided rendering, depth testing disabled, and frustum culling disabled. Tune `ground_color` and the rendering settings in the material editor. **Ignore frustum culling** applies whenever a mesh uses that material and is saved with the material.
 

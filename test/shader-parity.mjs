@@ -80,7 +80,24 @@ for (let start = 0; start < cases.length; start += 2)
 if (failures.length) throw new AggregateError(failures, "Shader parity verification failed");
 
 const shaderCases = {"canvas-weave": "shader-code", "duotone-fx": "shader-fx", "legacy-skybox": "shader-skybox",
-	"legacy-light-and-deformers": "shader-lighting", "planar-foil": "shader-planar", "planar-reflection": "shader-planar-graph"};
+	"legacy-light-and-deformers": "shader-lighting", "legacy-distance-fog": "shader-distance-fog",
+	"legacy-point-particles": "shader-point-particles", "legacy-probe-light": "shader-irradiance",
+	"legacy-shadow-variants": "shader-shadow-variants", "legacy-picking-marker": "shader-picking-marker",
+	"stock-flat": "shader-stock-flat", "stock-textured": "shader-stock-textured",
+	"stock-fake-light": "shader-stock-fake-light", "stock-fx": "shader-stock-fx", "planar-foil": "shader-planar", "planar-reflection": "shader-planar-graph"};
+const sharedShaderFixtures = [
+	"legacy-distance-fog.glsl", "legacy-point-particles.glsl", "legacy-probe-light.glsl", "legacy-shadow-variants.glsl",
+	"legacy-picking-marker.glsl", "legacy-marker-utils.glsl", "stock-flat.glsl", "stock-textured.glsl",
+	"stock-fake-light.glsl", "stock-fx.glsl", "stock-template-swatch.png"
+];
+for (const name of sharedShaderFixtures)
+{
+	const [nunuFixture, webglFixture] = await Promise.all([
+		readFile(join(root, "test/harness", name)),
+		readFile(join(webglStudio, "test/legacy-compat/fixtures", name))
+	]);
+	assert.deepEqual(nunuFixture, webglFixture, `${name} fixtures differ`);
+}
 const depthEffectNames = ["tilt-shift-signals", "depth-edge-upscale"];
 const planarGraph = exportedFiles.find((file) => basename(file) === "portable-planar-reflection.GRAPH.json");
 assert.ok(planarGraph, "Missing the exported Planar Reflection graph");

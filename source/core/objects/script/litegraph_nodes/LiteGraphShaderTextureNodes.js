@@ -1,7 +1,7 @@
 import {NearestFilter, NoBlending, ShaderMaterial} from "three";
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {ShaderGraphMaterial, findShaderTexture, uniformNodeType, uniformType, uniformTypes} from "../../../materials/ShaderGraphMaterial.js";
-import {readAtlas, readShaderMetadata, shaderSamplerFallback, uniformValue} from "../../../materials/WebGLStudioShaderMaterial.js";
+import {adaptStage, expandIncludes, readAtlas, readShaderFiles, readShaderMetadata, shaderSamplerFallback, uniformValue} from "../../../materials/WebGLStudioShaderMaterial.js";
 import {scriptContext} from "../LiteGraphContext.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
 import {TexturePassNode, TextureShaderNode, black, pairWidgets, precisionOptions, rawMarker, screenVertex, texture2D, vectorPair, white} from "./TextureShaderTarget.js";
@@ -198,14 +198,24 @@ export function editShaderCode(node, canvas, fields, applyLabel)
 		const file = document.createElement("input");
 		file.type = "file";
 		file.accept = ".glsl,.frag";
+		file.multiple = true;
 		file.onchange = async () =>
 		{
-			const [selected] = file.files;
-			if (!selected) return;
+			const selection = file.files;
+			if (!selection.length) return;
 			try
 			{
-				const source = await selected.text();
-				if (file.files[0] === selected && dialog.isConnected) editors[0][1].value = source;
+				const {source, sources} = await readShaderFiles(selection);
+				if (file.files !== selection || !dialog.isConnected) return;
+				if (sources.size)
+				{
+					const sections = readAtlas(source);
+					const stage = sections.get("fx.fs");
+					if (!stage) throw new Error("Add an fx.fs section with the fragment shader.");
+					sections.set("fx.fs", expandIncludes(stage, sources));
+					editors[0][1].value = Array.from(sections, ([name, code]) => "\\" + name + "\n" + code).join("\n\n");
+				}
+				else editors[0][1].value = source;
 			}
 			catch (error) {diagnostic.textContent = error.message;}
 		};
@@ -274,10 +284,7 @@ class RawTextureShader extends TextureShaderNode
 				const sections = readAtlas(text);
 				source = sections.get("fx.fs");
 				if (!source) throw new Error("Add an fx.fs section with the fragment shader.");
-				if (/^\s*#\s*(?:include|pragma\s+(?:include|shaderblock|snippet))\b/m.test(source))
-				{
-					throw new Error("The FX pass needs WebGLStudio shader blocks or includes.");
-				}
+				source = adaptStage(expandIncludes(source, new Map()), true).code;
 				controls = readShaderMetadata(sections).controls;
 			}
 		}

@@ -1,6 +1,7 @@
 import {World, NaiveBroadphase, SplitSolver, GSSolver} from "cannon-es";
 import {Color, Texture, Camera, Raycaster, Vector2, Scene as TScene, Object3D, Fog, FogExp2, Vector3, Quaternion} from "three";
 import {PointOctree} from "sparse-octree";
+import {WebGLStudioFog} from "../materials/WebGLStudioFog.js";
 import {Program} from "./Program.js";
 
 /**
@@ -424,6 +425,10 @@ class Scene extends TScene
 		else if (mode === Fog.EXPONENTIAL)
 		{
 			this.fog = new FogExp2(color, 0.01);
+		}
+		else if (mode === WebGLStudioFog.mode)
+		{
+			this.fog = new WebGLStudioFog(color);
 		}
 		else if (mode === Fog.NONE)
 		{

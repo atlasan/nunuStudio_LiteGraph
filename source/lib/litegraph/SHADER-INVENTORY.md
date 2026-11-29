@@ -26,8 +26,14 @@ Materials support preview, scene assignment, uniform overrides, project save and
 | [Shadow Stencil](../../../test/harness/shadow-stencil.glsl) | Authored shadow vertex displacement and fragment cutouts |
 | [Direct Shadow Tint](../../../test/harness/direct-shadow-tint.glsl) | Direct `testShadow()` sampling, a world-space sample offset, and shadow brightness controls |
 | [Planar Foil](../../../test/harness/planar-foil.glsl) | Live planar reflections through `applyReflection`, with adjustable reflectivity and capture settings |
+| [Distance Fog](../../../test/harness/legacy-distance-fog.glsl) | Legacy fog events bound to scene fog, with distance measured from the fragment to the camera |
+| [Point Particles](../../../test/harness/legacy-point-particles.glsl) | Perspective sizing and round sprite cutouts through `pointparticles` on a Points object |
+| [Probe Light](../../../test/harness/legacy-probe-light.glsl) | `applyIrradiance` with directional spherical-harmonic coefficients from a scene light probe |
+| [Shadow Variants](../../../test/harness/legacy-shadow-variants.glsl) | Explicit hard and soft `testShadow2D` sampling of a real directional shadow map |
+| [Picking Marker](../../../test/harness/legacy-picking-marker.glsl) | Local named includes, computed initializer values, and authored picking displacement and discard |
+| [Flat](../../../test/harness/stock-flat.glsl), [Textured](../../../test/harness/stock-textured.glsl), [Fake Light](../../../test/harness/stock-fake-light.glsl), [FX](../../../test/harness/stock-fx.glsl) | Stock WebGLStudio templates with material-color or GLSL edits and a save and reopen check |
 
-The importer accepts named color, default, shadow, and FX stages and declarative material controls. ShaderCode coverage applies to the supported blocks and stages described in the [editor guide](README.md#standalone-webglstudio-shaders). Custom ShaderCode using additional legacy blocks needs a separate port.
+The importer accepts named color, default, shadow, picking, and FX stages. It expands local includes and uses the supported initializer expressions to build material controls. The [editor guide](README.md#standalone-webglstudio-shaders) describes the supported stages and how to load the examples.
 
 ## LiteGraph texture and FX
 
@@ -44,21 +50,19 @@ The importer accepts named color, default, shadow, and FX stages and declarative
 
 **FX Stack** implements brightness and contrast, hue and saturation, inversion, threshold, colorize, color add, fog, vignette, chromatic aberration, color and monochrome halftone, lens distortion, image overlay, warp, LUT, pixelate, quantize, edges, depth, logarithmic grading, color and monochrome dithering, gamma, and monochrome noise. It also has a final FXAA option. See the [effect registry](../../core/objects/script/litegraph_nodes/FXStackEffects.js) and the [Film Grade Stack example](../../../test/harness/film-grade-stack.GRAPH.json).
 
-## Remaining ports and verification gaps
+## Compatibility scope
 
-| Status | Capability | Scope |
-| --- | --- | --- |
-| ShaderCode porting gaps | Fog, point particles, irradiance, and explicit 2D shadow variants | Dedicated pragmas such as `fog`, `pointparticles`, `applyIrradiance`, `testShadow2D_hard`, and `testShadow2D_soft` need adapters and dedicated fixtures. Native scene lights and direct `testShadow()` have their own verified paths. |
-| ShaderCode format gaps | Includes, authored picking passes, and programmable initializer sections | The importer supports a fixed stage and block set plus declarative controls. Additional sections and legacy script-driven material setup need explicit translation. |
-| Verification gap | WebGLStudio stock Flat, Textured, Fake Light, and FX templates | Textured has a nunuStudio rendering regression check. A stock-template matrix with native editing, save, and reopen across both runtimes is still open. Duotone FX covers the shared surface and full-screen pass workflow. |
+The shared examples use the corresponding scene objects in each studio. Their ShaderCode files are portable. WebGLStudio irradiance cache resources use a host-specific scene format. ShaderCode initializers support local values, arithmetic, conditional expressions, and the material setup calls in the editor guide. Custom drawing callbacks and other WebGLStudio JavaScript APIs require a host-specific implementation.
 
 ## Compatibility checkpoint
 
+The [ShaderCode port comparison](../../../../webglstudio.js/test/legacy-compat/shadercode-ports-comparison.json) records matching rendered samples before editing, after editing, and after reopening in nunuStudio and both WebGLStudio runtimes. It includes the decoded picking hits and the hard and soft shadow edge checks.
+
 The [shared depth effects comparison](../../../../webglstudio.js/test/legacy-compat/depth-effects-comparison.json) records matching rendered RGBA samples at the initial, edited, and reopened settings in nunuStudio and both WebGLStudio runtimes. Both nodes were disabled drafts in WebGLStudio before this implementation.
 
-Verified on 29 November 2026 with Chromium and SwiftShader. nunuStudio passed 66 shader graph and texture browser tests with zero failures, flakes, or skips. Static checks passed across 457 files. WebGLStudio passed code, shader, texture, and integration with both bundled LiteGraph and the modern classic build.
+Verified on 29 November 2026 with Chromium and SwiftShader. nunuStudio passed 75 shader graph and texture browser tests with zero failures, flakes, or skips. Static checks passed across 459 files. WebGLStudio passed code, shader, texture, and integration with both bundled LiteGraph and the modern classic build.
 
-The 23 cross-studio cases are Operation, Animated Screen, Shifted Panel, Viewport Mask, Clockwork Panel, Band Finish, Copper Finish, Copper Finish Tuned, Painted Tiles, Ridged Ceramic, View Angle Glaze, Screen-Printed Enamel, Viewport Grid, Environment Swatch, Transform Finish, Canvas Weave, Duotone FX, Legacy Skybox, Light and Deformers, Planar Foil, Planar Reflection, Tilt-Shift Signals, and Depth Edge Upscale. The [planar reflection record in the sibling WebGLStudio checkout](../../../../webglstudio.js/test/legacy-compat/planar-reflection-comparison.json) includes pixels and the SHA-256 of the fresh nunuStudio graph export. The full-suite passes cover additional examples. The parity count applies to the named cases.
+The 32 cross-studio cases are Operation, Animated Screen, Shifted Panel, Viewport Mask, Clockwork Panel, Band Finish, Copper Finish, Copper Finish Tuned, Painted Tiles, Ridged Ceramic, View Angle Glaze, Screen-Printed Enamel, Viewport Grid, Environment Swatch, Transform Finish, Canvas Weave, Duotone FX, Legacy Skybox, Light and Deformers, Planar Foil, Planar Reflection, Tilt-Shift Signals, Depth Edge Upscale, Distance Fog, Point Particles, Probe Light, Shadow Variants, Picking Marker, Stock Flat, Stock Textured, Stock Fake Light, and Stock FX. The [planar reflection record in the sibling WebGLStudio checkout](../../../../webglstudio.js/test/legacy-compat/planar-reflection-comparison.json) includes pixels and the SHA-256 of the fresh nunuStudio graph export. The full-suite passes cover additional examples. The parity count applies to the named cases.
 
 ```sh
 npm run test:static
