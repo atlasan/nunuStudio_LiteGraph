@@ -154,6 +154,12 @@ function readAtlas(source)
 
 const includeDirective = /^[ \t]*#\s*pragma\s+include[ \t]+"([^"\r\n]+)"[ \t]*$/gm;
 
+function includeFileKey(filename, sources)
+{
+	// The browser's file picker exposes the name without its parent folders.
+	return sources.has(filename) ? filename : filename.split(/[\\/]/).pop();
+}
+
 async function readShaderFiles(files)
 {
 	const sources = new Map(await Promise.all(Array.from(files, async (file) => [file.name, await file.text()])));
@@ -163,7 +169,8 @@ async function readShaderFiles(files)
 	{
 		for (const [, reference] of withoutComments(source).matchAll(includeDirective))
 		{
-			dependencies.add(reference.split(":")[0]);
+			const [filename] = reference.split(":");
+			dependencies.add(includeFileKey(filename, sources));
 		}
 	}
 	const primary = [...sources.keys()].filter((name) => !dependencies.has(name));
@@ -188,13 +195,15 @@ function expandIncludes(source, sources, chain = [])
 		}
 		else
 		{
-			if (chain.includes(reference)) throw new Error(`Cyclic shader include ${[...chain, reference].join(" → ")}.`);
-			const file = sources.get(filename);
+			const key = includeFileKey(filename, sources);
+			const target = section ? `${key}:${section}` : key;
+			if (chain.includes(target)) throw new Error(`Cyclic shader include ${[...chain, target].join(" → ")}.`);
+			const file = sources.get(key);
 			if (file === undefined) throw new Error(`Select the shader include file ${filename} with the main shader.`);
 			const {preamble, sections} = splitAtlas(file);
 			const contents = section ? sections.get(section) : preamble;
 			if (contents === undefined) throw new Error(`Missing shader include section ${reference}.`);
-			replacement = expandIncludes(contents, sources, [...chain, reference]);
+			replacement = expandIncludes(contents, sources, [...chain, target]);
 		}
 		source = source.slice(0, match.index) + "\n" + replacement + "\n" + source.slice(match.index + directive.length);
 	}

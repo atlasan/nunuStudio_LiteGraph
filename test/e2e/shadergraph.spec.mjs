@@ -30,6 +30,63 @@ async function previewColor(page, useProjectMesh = false, gradient = false)
 	}, {meshName, gradient});
 }
 
+test("imports and reopens a ShaderCode material with a lib/demo.glsl include", async ({page}) =>
+{
+	await page.addInitScript(() =>
+	{
+		window.editorAlerts = [];
+		window.alert = (message) => window.editorAlerts.push(message);
+	});
+	await page.goto("/");
+	await page.waitForFunction(() => window.Editor?.program);
+	const file = (name, source) => ({name, mimeType: "text/plain", buffer: Buffer.from(source)});
+	const main = file("folder-include.glsl", String.raw`
+\color.fs
+#pragma include "lib/demo.glsl"
+void main() {
+	gl_FragColor = vec4(demoColor(), 1.0);
+}`);
+	const demo = file("demo.glsl", String.raw`
+#pragma include "lib/palette.glsl:color"
+vec3 demoColor() {
+	return paletteColor();
+}`);
+	const palette = file("palette.glsl", String.raw`
+\color
+vec3 paletteColor() {
+	return vec3(0.25, 0.5, 0.75);
+}`);
+	const importFiles = async (files) =>
+	{
+		await page.mouse.move(500, 100);
+		await page.getByText("Import", {exact: true}).filter({visible: true}).first().hover();
+		await page.getByText("WebGLStudio Shader (.glsl)", {exact: true}).locator("xpath=../..").dispatchEvent("click");
+		await page.locator('input[type="file"][accept=".glsl"]').setInputFiles(files);
+	};
+	await importFiles([demo, main]);
+	await expect.poll(() => page.evaluate(() => window.editorAlerts[0])).toContain("Select the shader include file lib/palette.glsl");
+	await importFiles([palette, demo, main]);
+	const asset = page.getByText("folder-include", {exact: true}).first().locator("..");
+	await expect(asset).toBeVisible();
+	await asset.dispatchEvent("dblclick");
+	expect(await previewColor(page)).toEqual([64, 128, 191, 255]);
+
+	const download = page.waitForEvent("download");
+	await page.evaluate(() => window.Editor.saveProgram("folder-include.isp", false, true, true));
+	const saved = await readFile(await (await download).path(), "utf8");
+	const material = JSON.parse(saved).materials.find(({name}) => name === "folder-include");
+	expect(material.fragmentShader).toContain("vec3 paletteColor()");
+	expect(material.fragmentShader).toContain("vec3 demoColor()");
+
+	await page.evaluate(() => {window.onbeforeunload = null;});
+	await page.reload();
+	await page.waitForFunction(() => window.Editor?.program);
+	await page.evaluate((data) => window.Editor.loadProgram(new File([data], "folder-include.isp"), false), saved);
+	await expect(asset).toBeVisible();
+	await asset.dispatchEvent("dblclick");
+	expect(await previewColor(page)).toEqual([64, 128, 191, 255]);
+});
+
 test("imports a WebGLStudio ShaderCode material and reopens its edited scene", {tag: "@shader-parity"}, async ({page}, testInfo) =>
 {
 	await page.addInitScript(() =>
