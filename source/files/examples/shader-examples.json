@@ -16,6 +16,10 @@
     {
       "title": "Depth Effects Workbench",
       "json": "shader-depth-workbench.isp"
+    },
+    {
+      "title": "Scene Lighting Lab",
+      "json": "shader-scene-lighting.isp"
     }
   ]
 }

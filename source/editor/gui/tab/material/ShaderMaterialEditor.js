@@ -368,6 +368,7 @@ class ShaderMaterialEditor extends MaterialEditor
 			{
 				this.uniformReferencesChanged = true;
 			});
+			this.previewLit = false;
 			this.graphEditor.attach(material);
 			this.tab.selectTab(this.graphEditor);
 		}
@@ -377,15 +378,20 @@ class ShaderMaterialEditor extends MaterialEditor
 			this.vertexShader.setText(material.vertexShader);
 			if (material instanceof WebGLStudioShaderMaterial)
 			{
-				if (material.lights)
-				{
-					this.pointLight.visible = this.ambientLight.visible = true;
-					this.lightEnabled.setValue(true);
-					this.ambientLightEnabled.setValue(true);
-				}
+				if (material.lights) this.showPreviewLights();
 				this.showStandaloneUniforms();
 			}
 		}
+	}
+
+	/**
+	 * Turn on the preview's point and ambient lights for a material that uses scene lights.
+	 */
+	showPreviewLights()
+	{
+		this.pointLight.visible = this.ambientLight.visible = true;
+		this.lightEnabled.setValue(true);
+		this.ambientLightEnabled.setValue(true);
 	}
 
 	showStandaloneUniforms()
@@ -817,6 +823,9 @@ class ShaderMaterialEditor extends MaterialEditor
 				}
 			}
 			this.graphEditor.update();
+			// A Scene Lighting node turns on material lights. Light the preview once when that happens; the toggles stay the user's.
+			if (this.material.lights && !this.previewLit) this.showPreviewLights();
+			this.previewLit = this.material.lights;
 		}
 		if (this.general.active && this.uniformControlUpdates) this.uniformControlUpdates.forEach((update) => update());
 	}

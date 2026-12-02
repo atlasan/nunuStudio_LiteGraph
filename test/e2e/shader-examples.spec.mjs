@@ -22,7 +22,8 @@ async function sample(page, objects)
 				Math.floor((1 + point.y) / 2 * gl.drawingBufferHeight), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
 			return Array.from(rgba);
 		});
-		const passes = scene.children.filter(({type}) => type === "LiteGraphScript").map(({graph}) =>
+		const passes = scene.children.filter(({type, graph}) => type === "LiteGraphScript" &&
+			graph.findNodesByType("nunu/material/texture_set").length).map(({graph}) =>
 		{
 			const {target} = graph.getNodeById(2);
 			const object = graph.getNodeById(3).getOutputData(0);
@@ -49,12 +50,15 @@ const scenarios = {
 		edit: ["Shadow panel", "u_signal", 0.25]},
 	"shader-depth-workbench.isp": {objects: ["Upscale monitor", "Focus monitor"],
 		edit: ["Depth-aware upscale", "depth_sharpness", 0],
-		passes: [{size: [64, 16], bound: true, missing: []}, {size: [32, 8], bound: true, missing: []}]}
+		passes: [{size: [64, 16], bound: true, missing: []}, {size: [32, 8], bound: true, missing: []}]},
+	// The beacon pulses with time, so it is checked separately instead of sampled.
+	"shader-scene-lighting.isp": {objects: ["Triplanar pillar", "Fractal marble", "Fresnel glass"],
+		edit: ["Triplanar pillar", "occlusion", 0.3], driven: ["Pulse beacon", "u_glow"]}
 };
 
 for (const {title, json} of examples)
 {
-	const {objects, edit, passes = []} = scenarios[json];
+	const {objects, edit, passes = [], driven} = scenarios[json];
 	test(`shader example ${title} runs, edits and reopens`, async ({page}, testInfo) =>
 	{
 		await page.addInitScript(() =>
@@ -77,12 +81,24 @@ for (const {title, json} of examples)
 			{
 				const editor = window.Editor;
 				const run = editor.gui.tab.getActiveTab().find((tab) => tab.program && tab.program !== editor.program);
-				return run?.program.renderer && run.program.scene.children.filter(({type}) => type === "LiteGraphScript")
-					.every(({graph}) => graph.getNodeById(2).target);
+				return run?.program.renderer && run.program.scene.children.filter(({type, graph}) => type === "LiteGraphScript" &&
+					graph.findNodesByType("nunu/material/texture_set").length).every(({graph}) => graph.getNodeById(2).target);
 			});
 		};
 		await run();
 		const initial = await sample(page, objects);
+		if (driven)
+		{
+			// A logic graph drives this uniform while the project runs.
+			const read = () => page.evaluate(([name, uniform]) =>
+			{
+				const editor = window.Editor;
+				const {program} = editor.gui.tab.getActiveTab().find((tab) => tab.program && tab.program !== editor.program);
+				return program.getObjectByName(name).material.uniforms[uniform].value;
+			}, driven);
+			const first = await read();
+			await expect.poll(read).not.toBe(first);
+		}
 		await page.screenshot({path: testInfo.outputPath(json.replace(".isp", ".png"))});
 		expect(new Set(initial.pixels.map(String)).size).toBe(objects.length);
 		expect(initial.passes).toEqual(passes);

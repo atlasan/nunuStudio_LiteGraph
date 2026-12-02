@@ -1,0 +1,3458 @@
+{
+  "metadata": {
+    "version": "0.98.48",
+    "type": "Object3D"
+  },
+  "object": {
+    "uuid": "79194d59-09f7-492d-bdad-d8a0511a55f0",
+    "type": "Program",
+    "name": "Scene Lighting Lab",
+    "folded": false,
+    "locked": false,
+    "castShadow": false,
+    "receiveShadow": false,
+    "visible": true,
+    "matrixAutoUpdate": false,
+    "frustumCulled": true,
+    "renderOrder": 0,
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "quaternion": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "layers": 1,
+    "userData": {},
+    "children": [
+      {
+        "uuid": "d8257892-5339-4c93-b2e9-e633b3a9ea5d",
+        "type": "Scene",
+        "name": "Scene Lighting Lab",
+        "folded": false,
+        "locked": false,
+        "castShadow": false,
+        "receiveShadow": false,
+        "visible": true,
+        "matrixAutoUpdate": false,
+        "frustumCulled": true,
+        "renderOrder": 0,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "layers": 1,
+        "userData": {},
+        "background": 923170,
+        "children": [
+          {
+            "uuid": "282272c0-8dc5-4b0c-bb97-66619f5f8b8b",
+            "type": "PerspectiveCamera",
+            "name": "Camera",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              3.4,
+              8.6
+            ],
+            "quaternion": [
+              -0.15151841883514675,
+              0,
+              0,
+              0.9884544343335697
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "fov": 40,
+            "zoom": 1,
+            "near": 0.1,
+            "far": 60,
+            "focus": 10,
+            "aspect": 1.7777777777777777,
+            "filmGauge": 35,
+            "filmOffset": 0,
+            "clearColor": true,
+            "clearDepth": true,
+            "clearStencil": true,
+            "viewport": {
+              "offset": [
+                0,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "mode": 200,
+              "anchor": 301
+            },
+            "order": 0,
+            "composer": {
+              "uuid": "32565c2c-2ccf-40f0-be56-08cb4f8a8a71",
+              "passes": [
+                {
+                  "uuid": "0618c058-0cdd-4e30-b3ec-95d2486b8118",
+                  "type": "Render",
+                  "clear": true,
+                  "enabled": true,
+                  "needsSwap": true,
+                  "renderToScreen": true,
+                  "copyToScreen": false
+                }
+              ]
+            }
+          },
+          {
+            "uuid": "274ea580-652d-4fbc-9a3d-16280aa0b858",
+            "type": "DirectionalLight",
+            "name": "Sun",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              -6,
+              5,
+              0.5
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "color": 16773596,
+            "intensity": 3.4,
+            "shadow": {
+              "bias": -0.0005,
+              "radius": 1,
+              "mapSize": {
+                "x": 1024,
+                "y": 1024
+              },
+              "camera": {
+                "top": 7,
+                "bottom": -7,
+                "far": 25,
+                "near": 0.5,
+                "left": -7,
+                "right": 7
+              }
+            },
+            "target": "d45467f3-a3d1-47a0-b99b-3f03fe01de94"
+          },
+          {
+            "uuid": "2e62c214-5f36-4922-a225-483567d24041",
+            "type": "AmbientLight",
+            "name": "Ambient",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": false,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "color": 7308968,
+            "intensity": 0.35
+          },
+          {
+            "uuid": "5a2b6fdc-0db2-45ef-a61d-99c40b069dcc",
+            "type": "PointLight",
+            "name": "Beacon light",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              1.1,
+              0.55,
+              2.3
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "color": 16747068,
+            "intensity": 6,
+            "distance": 6,
+            "decay": 2,
+            "shadow": {
+              "bias": 0,
+              "radius": 1,
+              "mapSize": {
+                "x": 512,
+                "y": 512
+              },
+              "camera": {
+                "far": 500,
+                "near": 0.5
+              }
+            }
+          },
+          {
+            "uuid": "f7a902dd-91ec-4e43-8c13-3962c87e6ed6",
+            "type": "Mesh",
+            "name": "Cobblestone floor",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              -0.5,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              14,
+              1,
+              14
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "791402d8-d88a-4388-8786-44638aa05447",
+            "material": "a56bc2ff-85d6-4fb2-afae-45d8fe95b172"
+          },
+          {
+            "uuid": "fa2bd624-7131-44e3-b327-b0c0d6b7e8a2",
+            "type": "Mesh",
+            "name": "Fresnel glass",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              -2.6,
+              0.9,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "605e580d-bd2e-40ef-8fb5-da2524290a58",
+            "material": "2d22b789-eb1a-4220-9830-f47f57aa92e9"
+          },
+          {
+            "uuid": "1d02d961-500a-4737-9385-e1dcaf7588fd",
+            "type": "Mesh",
+            "name": "Fractal marble",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.9,
+              -0.4
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "605e580d-bd2e-40ef-8fb5-da2524290a58",
+            "material": "be364024-dcf7-458d-9929-210a38f9dfaa"
+          },
+          {
+            "uuid": "96475a18-58f7-443a-a170-9be6c6a30a59",
+            "type": "Mesh",
+            "name": "Triplanar pillar",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              2.6,
+              1.1,
+              0
+            ],
+            "quaternion": [
+              0,
+              0.24740395925452294,
+              0,
+              0.9689124217106447
+            ],
+            "scale": [
+              1.1,
+              2.2,
+              1.1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "791402d8-d88a-4388-8786-44638aa05447",
+            "material": "a691874a-d9b9-4754-a34b-72f50ad1c2ad"
+          },
+          {
+            "uuid": "cb27e122-6d24-4592-b91c-187542d1699b",
+            "type": "Mesh",
+            "name": "Pulse beacon",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.35,
+              2.1
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.35,
+              0.35,
+              0.35
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "605e580d-bd2e-40ef-8fb5-da2524290a58",
+            "material": "ac0d5c43-8317-428c-a04c-161c97f3d74d"
+          },
+          {
+            "uuid": "71ed83ca-2a05-4d31-8ea4-038e3016b4e7",
+            "type": "TextSprite",
+            "name": "Scene Lighting Lab",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              3.15,
+              -0.5
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              4.464,
+              0.4,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+            "material": "a8661d52-eb5d-4889-bae0-f0133d4c62b4",
+            "text": "Scene Lighting Lab",
+            "color": "#edf5ff",
+            "outline": true,
+            "outlineColor": "#000000",
+            "outlineWidth": 1,
+            "resolution": 32,
+            "align": "center",
+            "font": "arial"
+          },
+          {
+            "uuid": "fdedb392-688c-4ba2-b391-2c103695391a",
+            "type": "TextSprite",
+            "name": "Scene lights, shadows and fog on shader graphs",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              2.75,
+              -0.5
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              4.848400000000001,
+              0.17,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+            "material": "0a88e0d2-5af2-4e3f-874b-676686cdae34",
+            "text": "Scene lights, shadows and fog on shader graphs",
+            "color": "#7ce3d5",
+            "outline": true,
+            "outlineColor": "#000000",
+            "outlineWidth": 1,
+            "resolution": 32,
+            "align": "center",
+            "font": "arial"
+          },
+          {
+            "uuid": "4dcff4e1-0cc2-41ca-bde8-f7af7eba767e",
+            "type": "TextSprite",
+            "name": "Fresnel glass",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              -2.6,
+              2.15,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.7732,
+              0.22,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+            "material": "c9731c09-f3af-424c-87c4-6026041507d4",
+            "text": "Fresnel glass",
+            "color": "#c2d3e9",
+            "outline": true,
+            "outlineColor": "#000000",
+            "outlineWidth": 1,
+            "resolution": 32,
+            "align": "center",
+            "font": "arial"
+          },
+          {
+            "uuid": "74687b72-f75b-4855-83bb-731fa746c2cd",
+            "type": "TextSprite",
+            "name": "Fractal marble",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              2.15,
+              -0.4
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.9096,
+              0.22,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+            "material": "9b9e140d-8942-4a7f-a8de-90264efc89d4",
+            "text": "Fractal marble",
+            "color": "#c2d3e9",
+            "outline": true,
+            "outlineColor": "#000000",
+            "outlineWidth": 1,
+            "resolution": 32,
+            "align": "center",
+            "font": "arial"
+          },
+          {
+            "uuid": "84f014fc-ef39-4fbe-9edb-280517b94a3e",
+            "type": "TextSprite",
+            "name": "Triplanar brick",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              2.6,
+              2.55,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              2.0460000000000003,
+              0.22,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+            "material": "19268dda-f920-43ff-b182-a41743037a9b",
+            "text": "Triplanar brick",
+            "color": "#c2d3e9",
+            "outline": true,
+            "outlineColor": "#000000",
+            "outlineWidth": 1,
+            "resolution": 32,
+            "align": "center",
+            "font": "arial"
+          },
+          {
+            "uuid": "5b258953-972e-4b77-8c15-6bd1775747a6",
+            "type": "TextSprite",
+            "name": "Pulse beacon (logic graph)",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.1,
+              2.85
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              2.5792,
+              0.16,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+            "material": "bcb495a4-b223-425a-94bb-789449366951",
+            "text": "Pulse beacon (logic graph)",
+            "color": "#c2d3e9",
+            "outline": true,
+            "outlineColor": "#000000",
+            "outlineWidth": 1,
+            "resolution": 32,
+            "align": "center",
+            "font": "arial"
+          },
+          {
+            "uuid": "ea24716f-5f6e-4c0c-b9b1-3f2600401d29",
+            "type": "LiteGraphScript",
+            "name": "Pulse the beacon",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "layers": 1,
+            "userData": {},
+            "graph": {
+              "id": "4546c7f6-5484-4deb-8777-6cd50d32146f",
+              "revision": 4,
+              "last_node_id": 5,
+              "last_link_id": 8,
+              "nodes": [
+                {
+                  "id": 1,
+                  "type": "nunu/object",
+                  "pos": [
+                    40,
+                    60
+                  ],
+                  "size": [
+                    111.06400299072266,
+                    50
+                  ],
+                  "flags": {},
+                  "order": 0,
+                  "mode": 0,
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object",
+                      "links": [
+                        5
+                      ]
+                    },
+                    {
+                      "name": "found",
+                      "type": "boolean",
+                      "links": null
+                    }
+                  ],
+                  "properties": {
+                    "nunu_uuid": "cb27e122-6d24-4592-b91c-187542d1699b"
+                  }
+                },
+                {
+                  "id": 2,
+                  "type": "basic/time",
+                  "pos": [
+                    40,
+                    200
+                  ],
+                  "size": [
+                    85.53199768066406,
+                    50
+                  ],
+                  "flags": {},
+                  "order": 1,
+                  "mode": 0,
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "in ms",
+                      "type": "number",
+                      "links": null
+                    },
+                    {
+                      "name": "in sec",
+                      "type": "number",
+                      "links": [
+                        6
+                      ]
+                    }
+                  ],
+                  "properties": {}
+                },
+                {
+                  "id": 3,
+                  "type": "math/scale",
+                  "pos": [
+                    260,
+                    200
+                  ],
+                  "size": [
+                    80,
+                    30
+                  ],
+                  "flags": {},
+                  "order": 2,
+                  "mode": 0,
+                  "inputs": [
+                    {
+                      "name": "in",
+                      "type": "number",
+                      "link": 6,
+                      "label": ""
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "out",
+                      "type": "number",
+                      "links": [
+                        7
+                      ],
+                      "label": ""
+                    }
+                  ],
+                  "properties": {
+                    "factor": 2.5
+                  }
+                },
+                {
+                  "id": 4,
+                  "type": "math/trigonometry",
+                  "pos": [
+                    460,
+                    200
+                  ],
+                  "size": [
+                    111.06400299072266,
+                    30
+                  ],
+                  "flags": {},
+                  "order": 3,
+                  "mode": 0,
+                  "inputs": [
+                    {
+                      "name": "v",
+                      "type": "number",
+                      "link": 7
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "sin",
+                      "type": "number",
+                      "links": [
+                        8
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "amplitude": 0.5,
+                    "offset": 0.5
+                  }
+                },
+                {
+                  "id": 5,
+                  "type": "nunu/material/uniform_set",
+                  "pos": [
+                    700,
+                    90
+                  ],
+                  "size": [
+                    158.44000244140625,
+                    82
+                  ],
+                  "flags": {},
+                  "order": 4,
+                  "mode": 0,
+                  "inputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object,object",
+                      "link": 5
+                    },
+                    {
+                      "name": "value",
+                      "type": "number,vec2,vec3,vec4,color,array",
+                      "link": 8
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "name": "applied",
+                      "type": "boolean",
+                      "links": null
+                    }
+                  ],
+                  "properties": {
+                    "uniform": "glow"
+                  }
+                }
+              ],
+              "links": [
+                [
+                  5,
+                  1,
+                  0,
+                  5,
+                  0,
+                  "nunu_object,object"
+                ],
+                [
+                  6,
+                  2,
+                  1,
+                  3,
+                  0,
+                  "number"
+                ],
+                [
+                  7,
+                  3,
+                  0,
+                  4,
+                  0,
+                  "number"
+                ],
+                [
+                  8,
+                  4,
+                  0,
+                  5,
+                  1,
+                  "number,vec2,vec3,vec4,color,array"
+                ]
+              ],
+              "groups": [],
+              "config": {},
+              "extra": {},
+              "version": 0.4,
+              "litegraph_version": "0.18.1",
+              "litegraph_modes": 2,
+              "state": {
+                "lastNodeId": 5,
+                "lastLinkId": 8,
+                "lastGroupId": 0,
+                "lastRerouteId": 0
+              }
+            },
+            "graphVersion": 1
+          }
+        ],
+        "defaultCamera": {
+          "object": {
+            "uuid": "55edc573-a661-461a-a215-d4fc654d240d",
+            "type": "PerspectiveCamera",
+            "name": "camera",
+            "folded": false,
+            "locked": false,
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              8.483533546735828,
+              3.8941834230865053,
+              -3.5867804544976143
+            ],
+            "quaternion": [
+              -0.10977102206209276,
+              0.8168778032486401,
+              0.1655893285027782,
+              0.5415174526837694
+            ],
+            "scale": [
+              1,
+              1,
+              0.9999999999999998
+            ],
+            "layers": 1,
+            "userData": {},
+            "fov": 60,
+            "zoom": 1,
+            "near": 0.1,
+            "far": 2000,
+            "focus": 10,
+            "aspect": 1.8428417653390745,
+            "filmGauge": 35,
+            "filmOffset": 0,
+            "clearColor": true,
+            "clearDepth": true,
+            "clearStencil": true,
+            "viewport": {
+              "offset": [
+                0,
+                0
+              ],
+              "size": [
+                1,
+                1
+              ],
+              "mode": 200,
+              "anchor": 301
+            },
+            "order": 0,
+            "composer": {
+              "uuid": "d9b5b159-0a36-4d1d-8ec6-0c184de077f5",
+              "passes": [
+                {
+                  "uuid": "08d269f4-0d80-484e-8863-3271e8a7ae39",
+                  "type": "Render",
+                  "clear": true,
+                  "enabled": true,
+                  "needsSwap": true,
+                  "renderToScreen": true,
+                  "copyToScreen": false
+                }
+              ]
+            }
+          }
+        },
+        "fog": {
+          "type": "Fog",
+          "name": "",
+          "color": 923170,
+          "near": 9,
+          "far": 22
+        },
+        "usePhysics": false,
+        "cameras": [
+          "282272c0-8dc5-4b0c-bb97-66619f5f8b8b"
+        ],
+        "world": {
+          "gravity": {
+            "x": 0,
+            "y": -9.8,
+            "z": 0
+          },
+          "quatNormalizeSkip": 0,
+          "quatNormalizeFast": false,
+          "solver": {
+            "tolerance": 0.05,
+            "iterations": 7
+          }
+        }
+      }
+    ],
+    "author": "nunuStudio",
+    "description": "Shader graph materials lit by the scene's sun, ambient and point lights, with shadows and fog. A logic graph pulses the beacon's glow uniform.",
+    "version": "0.0.0",
+    "lockPointer": false,
+    "handlePixelRatio": true,
+    "ar": true,
+    "vr": true,
+    "vrScale": 1,
+    "rendererConfig": {
+      "backgroundColor": null,
+      "backend": 2,
+      "autoClear": false,
+      "autoClearColor": false,
+      "autoClearDepth": false,
+      "autoClearStencil": false,
+      "antialiasing": true,
+      "shadows": true,
+      "stencil": true,
+      "shadowsType": 2,
+      "shadowsAutoUpdate": true,
+      "toneMapping": 0,
+      "toneMappingExposure": 1,
+      "sortObjects": true,
+      "checkShaderErrors": true,
+      "gammaFactor": 2,
+      "precision": "highp",
+      "alpha": true,
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance",
+      "logarithmicDepthBuffer": false,
+      "physicallyCorrectLights": true,
+      "maxMorphTargets": 8,
+      "maxMorphNormals": 4
+    }
+  },
+  "geometries": [
+    {
+      "uuid": "791402d8-d88a-4388-8786-44638aa05447",
+      "type": "BoxGeometry",
+      "name": "box",
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "widthSegments": 1,
+      "heightSegments": 1,
+      "depthSegments": 1
+    },
+    {
+      "uuid": "605e580d-bd2e-40ef-8fb5-da2524290a58",
+      "type": "SphereGeometry",
+      "name": "",
+      "radius": 0.98,
+      "widthSegments": 48,
+      "heightSegments": 24,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    },
+    {
+      "uuid": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
+      "type": "BufferGeometry",
+      "name": "",
+      "data": {
+        "attributes": {
+          "position": {
+            "type": "InterleavedBufferAttribute",
+            "data": {
+              "typedArray": {
+                "type": "Float32Array",
+                "array": [
+                  -0.5,
+                  -0.5,
+                  0,
+                  0,
+                  0,
+                  0.5,
+                  -0.5,
+                  0,
+                  1,
+                  0,
+                  0.5,
+                  0.5,
+                  0,
+                  1,
+                  1,
+                  -0.5,
+                  0.5,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "stride": 5,
+              "count": 4,
+              "usage": 35044
+            },
+            "itemSize": 3,
+            "offset": 0,
+            "normalized": false
+          },
+          "uv": {
+            "type": "InterleavedBufferAttribute",
+            "data": {
+              "typedArray": {
+                "type": "Float32Array",
+                "array": [
+                  -0.5,
+                  -0.5,
+                  0,
+                  0,
+                  0,
+                  0.5,
+                  -0.5,
+                  0,
+                  1,
+                  0,
+                  0.5,
+                  0.5,
+                  0,
+                  1,
+                  1,
+                  -0.5,
+                  0.5,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "stride": 5,
+              "count": 4,
+              "usage": 35044
+            },
+            "itemSize": 2,
+            "offset": 3,
+            "normalized": false
+          }
+        },
+        "index": {
+          "type": "Uint16Array",
+          "array": [
+            0,
+            1,
+            2,
+            0,
+            2,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "a56bc2ff-85d6-4fb2-afae-45d8fe95b172",
+      "type": "ShaderGraphMaterial",
+      "name": "Cobblestone floor",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {},
+      "lights": true,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [],
+        "id": "4e14adbd-e1a9-46d7-9383-d7c8abb87644",
+        "revision": 0,
+        "last_node_id": 9,
+        "last_link_id": 9,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::math/uv_transform",
+            "pos": [
+              40,
+              50
+            ],
+            "size": [
+              140,
+              218
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "uv",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "tiling",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "offset",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "degrees",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "uv",
+                "type": "vec2",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "properties": {
+              "tiling_x": 16,
+              "tiling_y": 16,
+              "offset_x": 0,
+              "offset_y": 0,
+              "rotation": 12
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::math/voronoi",
+            "pos": [
+              320,
+              50
+            ],
+            "size": [
+              140,
+              126
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "coords",
+                "type": "float,vec2,vec3,vec4",
+                "link": 1
+              },
+              {
+                "name": "scale",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "jitter",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "distance",
+                "type": "float",
+                "links": [
+                  6
+                ]
+              },
+              {
+                "name": "cell",
+                "type": "float",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "scale": 1,
+              "jitter": 0.9
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::utils/snippet",
+            "pos": [
+              600,
+              50
+            ],
+            "size": [
+              140,
+              106
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 2
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "float",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "title": "Hue per stone",
+            "properties": {
+              "code": "C = (A - 0.5) * 0.08",
+              "type": "float"
+            }
+          },
+          {
+            "id": 4,
+            "type": "shader::const/const",
+            "pos": [
+              40,
+              370
+            ],
+            "size": [
+              140,
+              158
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "vec4",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Stone color",
+            "properties": {
+              "type": "vec4",
+              "value": [
+                0.72,
+                0.64,
+                0.56,
+                1
+              ]
+            }
+          },
+          {
+            "id": 5,
+            "type": "shader::math/hsv_adjust",
+            "pos": [
+              880,
+              50
+            ],
+            "size": [
+              140,
+              170
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "vec3,vec4",
+                "link": 3
+              },
+              {
+                "name": "hue",
+                "type": "float",
+                "link": 4
+              },
+              {
+                "name": "saturation",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "value",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "hue": 0,
+              "saturation": 0.9,
+              "value": 1
+            }
+          },
+          {
+            "id": 6,
+            "type": "shader::utils/snippet",
+            "pos": [
+              1160,
+              50
+            ],
+            "size": [
+              140,
+              106
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 5
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "Darken the joints",
+            "properties": {
+              "code": "C = vec4(A.rgb * (1.0 - 0.6 * smoothstep(0.4, 0.62, B)), 1.0)",
+              "type": "vec4"
+            }
+          },
+          {
+            "id": 7,
+            "type": "shader::lighting/scene",
+            "pos": [
+              1440,
+              50
+            ],
+            "size": [
+              140,
+              210
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "base color",
+                "type": "vec4",
+                "link": 7
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "metallic",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "roughness",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "emissive",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "occlusion",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "metallic": 0,
+              "roughness": 0.9,
+              "color_space": "sRGB"
+            }
+          },
+          {
+            "id": 8,
+            "type": "shader::lighting/scene_fog",
+            "pos": [
+              1720,
+              50
+            ],
+            "size": [
+              115.14199829101562,
+              50
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  9
+                ]
+              },
+              {
+                "name": "factor",
+                "type": "float",
+                "links": []
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 9,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              2000,
+              50
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 9
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "vec2"
+          ],
+          [
+            2,
+            2,
+            1,
+            3,
+            0,
+            "float"
+          ],
+          [
+            3,
+            4,
+            0,
+            5,
+            0,
+            "vec4"
+          ],
+          [
+            4,
+            3,
+            0,
+            5,
+            1,
+            "float"
+          ],
+          [
+            5,
+            5,
+            0,
+            6,
+            0,
+            ""
+          ],
+          [
+            6,
+            2,
+            0,
+            6,
+            1,
+            "float"
+          ],
+          [
+            7,
+            6,
+            0,
+            7,
+            0,
+            "vec4"
+          ],
+          [
+            8,
+            7,
+            0,
+            8,
+            0,
+            "vec4"
+          ],
+          [
+            9,
+            8,
+            0,
+            9,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Cobblestone floor"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.1",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 9,
+          "lastLinkId": 9,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "2d22b789-eb1a-4220-9830-f47f57aa92e9",
+      "type": "ShaderGraphMaterial",
+      "name": "Fresnel glass",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {},
+      "lights": true,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [],
+        "id": "3c340e54-ba69-40b9-9bb9-d5071077c56d",
+        "revision": 0,
+        "last_node_id": 6,
+        "last_link_id": 5,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::lighting/fresnel",
+            "pos": [
+              40,
+              50
+            ],
+            "size": [
+              140,
+              82
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "power",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "factor",
+                "type": "float",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "properties": {
+              "power": 2.5
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::utils/snippet",
+            "pos": [
+              320,
+              50
+            ],
+            "size": [
+              140,
+              106
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 1
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec3",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Rim glow",
+            "properties": {
+              "code": "C = vec3(0.35, 0.85, 1.0) * A * 1.6",
+              "type": "vec3"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::const/const",
+            "pos": [
+              40,
+              370
+            ],
+            "size": [
+              140,
+              158
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "vec4",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "Deep blue",
+            "properties": {
+              "type": "vec4",
+              "value": [
+                0.08,
+                0.2,
+                0.45,
+                1
+              ]
+            }
+          },
+          {
+            "id": 4,
+            "type": "shader::lighting/scene",
+            "pos": [
+              600,
+              50
+            ],
+            "size": [
+              140,
+              210
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "base color",
+                "type": "vec4",
+                "link": 2
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "metallic",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "roughness",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "emissive",
+                "type": "vec3",
+                "link": 3
+              },
+              {
+                "name": "occlusion",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "metallic": 0.1,
+              "roughness": 0.15,
+              "color_space": "sRGB"
+            }
+          },
+          {
+            "id": 5,
+            "type": "shader::lighting/scene_fog",
+            "pos": [
+              880,
+              50
+            ],
+            "size": [
+              115.14199829101562,
+              50
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  5
+                ]
+              },
+              {
+                "name": "factor",
+                "type": "float",
+                "links": []
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 6,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              1160,
+              50
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 5
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "float"
+          ],
+          [
+            2,
+            3,
+            0,
+            4,
+            0,
+            "vec4"
+          ],
+          [
+            3,
+            2,
+            0,
+            4,
+            4,
+            "vec3"
+          ],
+          [
+            4,
+            4,
+            0,
+            5,
+            0,
+            "vec4"
+          ],
+          [
+            5,
+            5,
+            0,
+            6,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Fresnel glass"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.1",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 6,
+          "lastLinkId": 5,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "be364024-dcf7-458d-9929-210a38f9dfaa",
+      "type": "ShaderGraphMaterial",
+      "name": "Fractal marble",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {
+        "u_veins": {
+          "value": 2.2
+        }
+      },
+      "lights": true,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [
+          {
+            "name": "veins",
+            "type": "float",
+            "value": 2.2
+          }
+        ],
+        "id": "8f2c15a9-b801-4d0d-ba2c-cd1a9b49e4b3",
+        "revision": 0,
+        "last_node_id": 8,
+        "last_link_id": 8,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::input/attribute",
+            "pos": [
+              40,
+              50
+            ],
+            "size": [
+              99.22000122070312,
+              30
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "vec3",
+                "links": [
+                  1,
+                  5
+                ]
+              }
+            ],
+            "title": "Local Position",
+            "properties": {
+              "name": "local_pos",
+              "type": "vec3"
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::math/fractal_noise",
+            "pos": [
+              320,
+              50
+            ],
+            "size": [
+              140,
+              154
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "coords",
+                "type": "float,vec2,vec3,vec4",
+                "link": 1
+              },
+              {
+                "name": "scale",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "float",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "scale": 0.8,
+              "octaves": 4,
+              "lacunarity": 2.1,
+              "gain": 0.5
+            }
+          },
+          {
+            "id": 7,
+            "type": "shader::input/uniform",
+            "pos": [
+              40,
+              370
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float veins",
+                "type": "float",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Veins",
+            "properties": {
+              "name": "veins",
+              "type": "float"
+            }
+          },
+          {
+            "id": 8,
+            "type": "shader::math/operation",
+            "pos": [
+              600,
+              50
+            ],
+            "size": [
+              140,
+              82
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 2
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "operation": "*"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::utils/snippet",
+            "pos": [
+              880,
+              50
+            ],
+            "size": [
+              140,
+              106
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 4
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "title": "Marble veins",
+            "properties": {
+              "code": "C = vec4(mix(vec3(0.93, 0.91, 0.87), vec3(0.18, 0.2, 0.26), pow(1.0 - abs(sin((B.y * 1.5 + A) * 3.14159)), 12.0)), 1.0)",
+              "type": "vec4"
+            }
+          },
+          {
+            "id": 4,
+            "type": "shader::lighting/scene",
+            "pos": [
+              1160,
+              50
+            ],
+            "size": [
+              140,
+              210
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "base color",
+                "type": "vec4",
+                "link": 6
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "metallic",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "roughness",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "emissive",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "occlusion",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "metallic": 0,
+              "roughness": 0.3,
+              "color_space": "sRGB"
+            }
+          },
+          {
+            "id": 5,
+            "type": "shader::lighting/scene_fog",
+            "pos": [
+              1440,
+              50
+            ],
+            "size": [
+              115.14199829101562,
+              50
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  8
+                ]
+              },
+              {
+                "name": "factor",
+                "type": "float",
+                "links": []
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 6,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              1720,
+              50
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 8
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "vec3"
+          ],
+          [
+            2,
+            2,
+            0,
+            8,
+            0,
+            "float"
+          ],
+          [
+            3,
+            7,
+            0,
+            8,
+            1,
+            "float"
+          ],
+          [
+            4,
+            8,
+            0,
+            3,
+            0,
+            ""
+          ],
+          [
+            5,
+            1,
+            0,
+            3,
+            1,
+            "vec3"
+          ],
+          [
+            6,
+            3,
+            0,
+            4,
+            0,
+            "vec4"
+          ],
+          [
+            7,
+            4,
+            0,
+            5,
+            0,
+            "vec4"
+          ],
+          [
+            8,
+            5,
+            0,
+            6,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Fractal marble"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.1",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 8,
+          "lastLinkId": 8,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "a691874a-d9b9-4754-a34b-72f50ad1c2ad",
+      "type": "ShaderGraphMaterial",
+      "name": "Triplanar brick",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {
+        "u_pattern": {
+          "type": "t",
+          "value": "eb9335eb-9d16-4e36-8eac-d7657204c39b"
+        },
+        "u_occlusion": {
+          "value": 1
+        }
+      },
+      "lights": true,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [
+          {
+            "name": "pattern",
+            "type": "texture",
+            "value": null
+          },
+          {
+            "name": "occlusion",
+            "type": "float",
+            "value": 1
+          }
+        ],
+        "id": "59bdd97e-1daa-4c20-86d1-9aae5c4cbc79",
+        "revision": 0,
+        "last_node_id": 6,
+        "last_link_id": 5,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::input/uniform",
+            "pos": [
+              40,
+              50
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "texture pattern",
+                "type": "sampler2D",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "Pattern",
+            "properties": {
+              "name": "pattern",
+              "type": "texture"
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::texture/triplanar",
+            "pos": [
+              320,
+              50
+            ],
+            "size": [
+              140,
+              166
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "texture",
+                "type": "sampler2D",
+                "link": 1
+              },
+              {
+                "name": "position",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "scale",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "sharpness",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "rgba",
+                "type": "vec4",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "scale": 0.6,
+              "sharpness": 6
+            }
+          },
+          {
+            "id": 6,
+            "type": "shader::input/uniform",
+            "pos": [
+              40,
+              370
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float occlusion",
+                "type": "float",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Occlusion",
+            "properties": {
+              "name": "occlusion",
+              "type": "float"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::lighting/scene",
+            "pos": [
+              600,
+              50
+            ],
+            "size": [
+              140,
+              210
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "base color",
+                "type": "vec4",
+                "link": 2
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "metallic",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "roughness",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "emissive",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "occlusion",
+                "type": "float",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "metallic": 0,
+              "roughness": 0.75,
+              "color_space": "sRGB"
+            }
+          },
+          {
+            "id": 4,
+            "type": "shader::lighting/scene_fog",
+            "pos": [
+              880,
+              50
+            ],
+            "size": [
+              115.14199829101562,
+              50
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  5
+                ]
+              },
+              {
+                "name": "factor",
+                "type": "float",
+                "links": []
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 5,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              1160,
+              50
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 5
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "sampler2D"
+          ],
+          [
+            2,
+            2,
+            0,
+            3,
+            0,
+            "vec4"
+          ],
+          [
+            3,
+            6,
+            0,
+            3,
+            5,
+            "float"
+          ],
+          [
+            4,
+            3,
+            0,
+            4,
+            0,
+            "vec4"
+          ],
+          [
+            5,
+            4,
+            0,
+            5,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Triplanar brick"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.1",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 6,
+          "lastLinkId": 5,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "ac0d5c43-8317-428c-a04c-161c97f3d74d",
+      "type": "ShaderGraphMaterial",
+      "name": "Pulse beacon",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {
+        "u_glow": {
+          "value": 0.5
+        }
+      },
+      "lights": true,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [
+          {
+            "name": "glow",
+            "type": "float",
+            "value": 0.5
+          }
+        ],
+        "id": "0b711c87-5d42-45a1-9b67-078f4942efce",
+        "revision": 0,
+        "last_node_id": 6,
+        "last_link_id": 5,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::input/uniform",
+            "pos": [
+              40,
+              50
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float glow",
+                "type": "float",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "Glow",
+            "properties": {
+              "name": "glow",
+              "type": "float"
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::utils/snippet",
+            "pos": [
+              320,
+              50
+            ],
+            "size": [
+              140,
+              106
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "float,vec2,vec3,vec4",
+                "link": 1
+              },
+              {
+                "name": "B",
+                "type": "float,vec2,vec3,vec4",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec3",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Ember",
+            "properties": {
+              "code": "C = vec3(1.0, 0.45, 0.12) * (0.2 + A * 3.0)",
+              "type": "vec3"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::const/const",
+            "pos": [
+              40,
+              370
+            ],
+            "size": [
+              140,
+              158
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "vec4",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "Shell",
+            "properties": {
+              "type": "vec4",
+              "value": [
+                0.9,
+                0.55,
+                0.3,
+                1
+              ]
+            }
+          },
+          {
+            "id": 4,
+            "type": "shader::lighting/scene",
+            "pos": [
+              600,
+              50
+            ],
+            "size": [
+              140,
+              210
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "base color",
+                "type": "vec4",
+                "link": 2
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "metallic",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "roughness",
+                "type": "float",
+                "link": null
+              },
+              {
+                "name": "emissive",
+                "type": "vec3",
+                "link": 3
+              },
+              {
+                "name": "occlusion",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "metallic": 0,
+              "roughness": 0.4,
+              "color_space": "sRGB"
+            }
+          },
+          {
+            "id": 5,
+            "type": "shader::lighting/scene_fog",
+            "pos": [
+              880,
+              50
+            ],
+            "size": [
+              115.14199829101562,
+              50
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  5
+                ]
+              },
+              {
+                "name": "factor",
+                "type": "float",
+                "links": []
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 6,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              1160,
+              50
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 5
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "float"
+          ],
+          [
+            2,
+            3,
+            0,
+            4,
+            0,
+            "vec4"
+          ],
+          [
+            3,
+            2,
+            0,
+            4,
+            4,
+            "vec3"
+          ],
+          [
+            4,
+            4,
+            0,
+            5,
+            0,
+            "vec4"
+          ],
+          [
+            5,
+            5,
+            0,
+            6,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Pulse beacon"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.1",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 6,
+          "lastLinkId": 5,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "a8661d52-eb5d-4889-bae0-f0133d4c62b4",
+      "type": "SpriteMaterial",
+      "name": "",
+      "toneMapped": true,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "color": 16777215,
+      "map": "b08227e4-90e4-4dde-a79d-ba2301f6478c",
+      "sizeAttenuation": true,
+      "rotation": 0,
+      "transparent": true,
+      "alphaTest": 0.4
+    },
+    {
+      "uuid": "0a88e0d2-5af2-4e3f-874b-676686cdae34",
+      "type": "SpriteMaterial",
+      "name": "",
+      "toneMapped": true,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "color": 16777215,
+      "map": "8c831f81-4b01-4c7a-8660-1931c3b5ec9b",
+      "sizeAttenuation": true,
+      "rotation": 0,
+      "transparent": true,
+      "alphaTest": 0.4
+    },
+    {
+      "uuid": "c9731c09-f3af-424c-87c4-6026041507d4",
+      "type": "SpriteMaterial",
+      "name": "",
+      "toneMapped": true,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "color": 16777215,
+      "map": "782ec4cb-31a2-45ce-9480-71c579cb27d0",
+      "sizeAttenuation": true,
+      "rotation": 0,
+      "transparent": true,
+      "alphaTest": 0.4
+    },
+    {
+      "uuid": "9b9e140d-8942-4a7f-a8de-90264efc89d4",
+      "type": "SpriteMaterial",
+      "name": "",
+      "toneMapped": true,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "color": 16777215,
+      "map": "b8c3a6b0-95a2-4470-a986-bee4708d301f",
+      "sizeAttenuation": true,
+      "rotation": 0,
+      "transparent": true,
+      "alphaTest": 0.4
+    },
+    {
+      "uuid": "19268dda-f920-43ff-b182-a41743037a9b",
+      "type": "SpriteMaterial",
+      "name": "",
+      "toneMapped": true,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "color": 16777215,
+      "map": "097a2970-aaec-496c-b58d-54fd1020863f",
+      "sizeAttenuation": true,
+      "rotation": 0,
+      "transparent": true,
+      "alphaTest": 0.4
+    },
+    {
+      "uuid": "bcb495a4-b223-425a-94bb-789449366951",
+      "type": "SpriteMaterial",
+      "name": "",
+      "toneMapped": true,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "color": 16777215,
+      "map": "8204758a-f60f-46d0-b198-1a04bef17e30",
+      "sizeAttenuation": true,
+      "rotation": 0,
+      "transparent": true,
+      "alphaTest": 0.4
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "eb9335eb-9d16-4e36-8eac-d7657204c39b",
+      "name": "Brick pattern",
+      "category": "Image",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1000,
+        1000
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "image": "2e64cd2e-5c96-4ad3-ae76-befdb93d1e00"
+    },
+    {
+      "uuid": "b08227e4-90e4-4dde-a79d-ba2301f6478c",
+      "name": "canvas",
+      "category": "Canvas",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "width": 256,
+      "height": 32
+    },
+    {
+      "uuid": "8c831f81-4b01-4c7a-8660-1931c3b5ec9b",
+      "name": "canvas",
+      "category": "Canvas",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "width": 1024,
+      "height": 32
+    },
+    {
+      "uuid": "782ec4cb-31a2-45ce-9480-71c579cb27d0",
+      "name": "canvas",
+      "category": "Canvas",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "width": 256,
+      "height": 32
+    },
+    {
+      "uuid": "b8c3a6b0-95a2-4470-a986-bee4708d301f",
+      "name": "canvas",
+      "category": "Canvas",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "width": 256,
+      "height": 32
+    },
+    {
+      "uuid": "097a2970-aaec-496c-b58d-54fd1020863f",
+      "name": "canvas",
+      "category": "Canvas",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "width": 256,
+      "height": 32
+    },
+    {
+      "uuid": "8204758a-f60f-46d0-b198-1a04bef17e30",
+      "name": "canvas",
+      "category": "Canvas",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "width": 512,
+      "height": 32
+    }
+  ],
+  "images": [
+    {
+      "name": "image",
+      "uuid": "2e64cd2e-5c96-4ad3-ae76-befdb93d1e00",
+      "type": "Image",
+      "width": -1,
+      "height": -1,
+      "encoding": "png",
+      "format": "base64",
+      "data": "data:image/png;base64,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"
+    }
+  ],
+  "videos": [],
+  "audio": [],
+  "fonts": [],
+  "skeletons": [],
+  "resources": [],
+  "shapes": []
+}

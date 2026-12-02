@@ -133,6 +133,7 @@ Open **File → Examples → Shader Examples** in nunuStudio to load an editable
 | [ShaderCode Gallery](../../files/examples/shadercode-gallery.isp) | Compare two fog depths, a probe-lit sphere, and a ribbon of perspective point sprites. In the scene editor, select the right side of the Picking Marker and lower its **Signal** to widen the selectable area. |
 | [Shadow Filter Studio](../../files/examples/shader-shadow-studio.isp) | Move the caster to compare the hard shadow in red with soft filtering in green. |
 | [Depth Effects Workbench](../../files/examples/shader-depth-workbench.isp) | Run the scene to see both live texture passes. In the **Depth of field** graph, change focus distance from `4` to `12`. In **Depth-aware upscale**, set depth sharpness to `0` to see bilinear blending at the edge. |
+| [Scene Lighting Lab](../../files/examples/shader-scene-lighting.isp) | Run the scene: every material uses **Scene Lighting** and **Scene Fog**, so the sun casts shadows on the Voronoi floor, the warm point light pools in front, and the back fades into fog. The **Pulse the beacon** logic graph drives the beacon's `glow` uniform with **Set Material Uniform**. Set the pillar's `occlusion` to `0.3` to darken its diffuse light, or the marble's `veins` to move its Fractal Noise veins. Move the **Sun** to swing the shadows. |
 
 ### Standalone WebGLStudio shaders
 
