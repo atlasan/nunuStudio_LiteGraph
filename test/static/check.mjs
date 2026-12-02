@@ -22,6 +22,8 @@ const require = createRequire(path.join(root, "package.json"));
 // webpack's acorn is the parser that actually builds the project
 const acorn = require(require.resolve("acorn", {paths: [path.dirname(require.resolve("webpack"))]}));
 const walk = require(require.resolve("acorn-walk", {paths: [path.dirname(require.resolve("webpack"))]}));
+// Webpack's parser supports optional chaining; the hoisted walker predates its wrapper node.
+walk.base.ChainExpression = (node, state, visit) => visit(node.expression, state);
 const {ESLint} = require("eslint");
 
 const baselineFile = path.join(root, "test/static/undefined-baseline.json");

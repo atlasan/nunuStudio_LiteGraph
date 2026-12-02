@@ -57,6 +57,8 @@ class FirstPersonControls extends Group
 		 * @type {number}
 		 */
 		this.moveSpeed = 0.05;
+		// Legacy projects use distance per frame. Opt in to units per second.
+		this.useDeltaTime = false;
 
 		/**
 		 * If set to true the object will only move on X and Z axis.
@@ -133,6 +135,7 @@ class FirstPersonControls extends Group
 			this.updateControls();
 		}
 
+		const movementStep = this.moveSpeed * (this.useDeltaTime ? (Number.isFinite(delta) && delta >= 0 ? delta : 0) : 1);
 		if (this.movementEnabled)
 		{
 			if (this.keyboard.keyPressed(this.moveKeys[0]))
@@ -143,7 +146,7 @@ class FirstPersonControls extends Group
 					direction.y = 0;
 				}
 				direction.normalize();
-				direction.multiplyScalar(this.moveSpeed);
+				direction.multiplyScalar(movementStep);
 				this.position.sub(direction);
 			}
 			if (this.keyboard.keyPressed(this.moveKeys[1]))
@@ -154,21 +157,21 @@ class FirstPersonControls extends Group
 					direction.y = 0;
 				}
 				direction.normalize();
-				direction.multiplyScalar(this.moveSpeed);
+				direction.multiplyScalar(movementStep);
 				this.position.add(direction);
 			}
 			if (this.keyboard.keyPressed(this.moveKeys[2]))
 			{
 				var direction = new Vector3(Math.sin(this.vector.x - 1.57), 0, Math.cos(this.vector.x - 1.57));
 				direction.normalize();
-				direction.multiplyScalar(this.moveSpeed);
+				direction.multiplyScalar(movementStep);
 				this.position.sub(direction);
 			}
 			if (this.keyboard.keyPressed(this.moveKeys[3]))
 			{
 				var direction = new Vector3(Math.sin(this.vector.x + 1.57), 0, Math.cos(this.vector.x + 1.57));
 				direction.normalize();
-				direction.multiplyScalar(this.moveSpeed);
+				direction.multiplyScalar(movementStep);
 				this.position.sub(direction);
 			}
 		}
@@ -214,6 +217,7 @@ class FirstPersonControls extends Group
 		var data = Object3D.prototype.toJSON.call(this, meta);
 
 		data.object.moveSpeed = this.moveSpeed;
+		data.object.useDeltaTime = this.useDeltaTime;
 		data.object.sensitivity = this.sensitivity;
 		data.object.needsButtonPressed = this.needsButtonPressed;
 		data.object.movementEnabled = this.movementEnabled;

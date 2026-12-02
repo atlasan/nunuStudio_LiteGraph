@@ -19,6 +19,10 @@ function scriptContext(node)
 	const self = graph && owners.get(graph);
 	return {
 		self: self,
+		script: self,
+		owner: self ? (self.ownerUuid ? self.getScene()?.getObjectByProperty("uuid", self.ownerUuid) || null : self.parent) : null,
+		scope: self ? self.lifetime : null,
+		clock: self ? self.engineTime : 0,
 		parent: self ? self.parent : null,
 		scene: self ? self.getScene() : null,
 		program: self ? self.getProgram() : null,

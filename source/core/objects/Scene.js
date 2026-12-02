@@ -3,6 +3,7 @@ import {Color, Texture, Camera, Raycaster, Vector2, Scene as TScene, Object3D, F
 import {PointOctree} from "sparse-octree";
 import {WebGLStudioFog} from "../materials/WebGLStudioFog.js";
 import {Program} from "./Program.js";
+import {BehaviorRuntime} from "./script/BehaviorRuntime.js";
 
 /**
  * Scenes allow you to set up what and where is to be rendered by the engine.
@@ -27,6 +28,9 @@ class Scene extends TScene
 		this.matrixAutoUpdate = false;
 
 		this.usePhysics = true;
+		// Additive opt-in: existing projects retain their original variable-step ordering.
+		this.behaviorScheduling = "legacy";
+		this.behaviorRuntime = null;
 
 		/**
 		 * Cannon.js world used for physics simulation.
@@ -173,6 +177,9 @@ class Scene extends TScene
 
 	initialize()
 	{
+		if (this.behaviorRuntime) this.behaviorRuntime.dispose();
+		this.behaviorRuntime = new BehaviorRuntime(this);
+		this.behaviorRuntime.ready = false;
 		this.elapsedTime = 0;
 		this.program = this.parent;
 		this.canvas = this.parent.canvas;
@@ -186,6 +193,29 @@ class Scene extends TScene
 				children.initialize();
 			});
 		}
+		const scripts = [];
+		this.traverse((object) => { if (object.type === "LiteGraphScript") scripts.push(object); });
+		const runtime = this.behaviorRuntime;
+		const starts = scripts.map((script) =>
+		{
+			try
+			{
+				const result = script.startBehavior();
+				return result instanceof Promise ? result.catch((error) => { script.dispose(); runtime.diagnose(script.name + ": " + error.message); }) : result;
+			}
+			catch (error) { script.dispose(); runtime.diagnose(script.name + ": " + error.message); return false; }
+		});
+		const ready = () =>
+		{
+			if (runtime.closed) return;
+			runtime.ready = true;
+			for (const script of scripts) script.dispatchPhase("ready", 0);
+		};
+		if (starts.some((value) => value instanceof Promise))
+		{
+			Promise.all(starts).then(ready).catch((error) => { runtime.diagnose(error.message); });
+		}
+		else ready();
 	}
 
 	/**
@@ -198,6 +228,8 @@ class Scene extends TScene
 	 */
 	update(delta)
 	{
+		if (this.behaviorRuntime && (this.behaviorRuntime.closed || this.behaviorRuntime.paused || !this.behaviorRuntime.ready)) return;
+		delta = Number.isFinite(delta) && delta >= 0 ? delta : 0;
 		this.elapsedTime += delta;
 		const width = this.canvas.clientWidth || this.canvas.width;
 		const height = this.canvas.clientHeight || this.canvas.height;
@@ -212,6 +244,17 @@ class Scene extends TScene
 			this.raycaster.setFromCamera(this.mouse, this.defaultCamera);
 		}
 
+		if (this.behaviorScheduling === "phased")
+		{
+			this.updatePhased(delta);
+			return;
+		}
+		if (this.behaviorRuntime)
+		{
+			this.behaviorRuntime.boundary();
+			this.behaviorRuntime.advance(delta);
+			this.behaviorRuntime.controls.step(delta, "physics");
+		}
 		if (this.usePhysics)
 		{
 			this.world.step(delta < 0.05 ? delta : 0.05);
@@ -223,6 +266,67 @@ class Scene extends TScene
 			{
 				children.update(delta);
 			});
+		}
+		if (this.behaviorRuntime) this.behaviorRuntime.controls.step(delta, "frame");
+		this.finishBehaviorFrame();
+	}
+
+	updatePhased(delta)
+	{
+		const runtime = this.behaviorRuntime;
+		const objects = [];
+		this.traverse((object) => { if (object !== this) objects.push(object); });
+		const scripts = objects.filter((object) => object.type === "LiteGraphScript");
+		const phase = (name, step) =>
+		{
+			runtime.boundary();
+			for (const script of scripts) if (script.getScene() === this) script.dispatchPhase(name, step);
+		};
+		runtime.accumulator += delta;
+		const fixed = 1 / 60;
+		let steps = 0;
+		while (runtime.accumulator + 1e-10 >= fixed && steps < 5)
+		{
+			runtime.fixedTime += fixed;
+			phase("beforePhysics", fixed);
+			runtime.controls.step(fixed, "physics");
+			if (this.usePhysics) this.world.step(fixed);
+			for (const object of objects)
+			{
+				if (object.type === "Physics" && object.getScene() === this)
+				{
+					object.update(0);
+					object.updateMatrix();
+				}
+			}
+			this.updateMatrixWorld(true);
+			phase("afterPhysics", fixed);
+			runtime.accumulator -= fixed;
+			steps++;
+		}
+		if (runtime.accumulator >= fixed)
+		{
+			runtime.accumulator %= fixed;
+			runtime.diagnose("Fixed simulation catch-up limited to five steps; excess time dropped.");
+		}
+		runtime.advance(delta);
+		for (const object of objects)
+		{
+			if (object.getScene() !== this) continue;
+			object.update(delta);
+		}
+		runtime.controls.step(delta, "frame");
+		phase("late", delta);
+		this.finishBehaviorFrame();
+	}
+
+	finishBehaviorFrame()
+	{
+		const target = this.behaviorRuntime && this.behaviorRuntime.pendingScene;
+		if (target)
+		{
+			this.behaviorRuntime.pendingScene = null;
+			this.program.setScene(target);
 		}
 	}
 
@@ -256,6 +360,7 @@ class Scene extends TScene
 				children.dispose();
 			});
 		}
+		if (this.behaviorRuntime) this.behaviorRuntime.dispose();
 	}
 
 	/**
@@ -488,6 +593,7 @@ class Scene extends TScene
 		}
 
 		data.object.usePhysics = this.usePhysics;
+		data.object.behaviorScheduling = this.behaviorScheduling;
 
 		data.object.cameras = [];
 		for (var i = 0; i < this.cameras.length; i++)

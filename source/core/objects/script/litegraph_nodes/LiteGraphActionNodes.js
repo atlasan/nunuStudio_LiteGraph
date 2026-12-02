@@ -1,0 +1,71 @@
+import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
+import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
+import {scriptContext, firstInputFrame} from "../LiteGraphContext.js";
+
+class InputAction
+{
+	constructor()
+	{
+		this.properties = {action: "Interact", context: ""};
+		this.addOutput("value", "boolean,number,vec2");
+		this.addOutput("down", "boolean");
+		this.addOutput("pressed", LiteGraph.EVENT);
+		this.addOutput("released", LiteGraph.EVENT);
+		this.addWidget("text", "action", "Interact", null, {property: "action"});
+		this.addWidget("text", "context (optional)", "", null, {property: "context"});
+	}
+
+	samplePreviewInput(program)
+	{
+		const state = program.inputActions?.read(this.properties.action, this.properties.context);
+		this.setOutputData(0, state?.value ?? false);
+		this.setOutputData(1, state?.down ?? false);
+	}
+
+	onExecute()
+	{
+		const {program} = scriptContext(this);
+		if (!program) return;
+		this.samplePreviewInput(program);
+		if (!firstInputFrame(this, program)) return;
+		const state = program.inputActions?.read(this.properties.action, this.properties.context);
+		if (state?.pressed) this.triggerSlot(2, state.value);
+		if (state?.released) this.triggerSlot(3, state.value);
+	}
+}
+InputAction.title = "Input Action";
+InputAction.desc = "Read a named boolean, scalar or vector action from the program's shared input frame.";
+
+class InputContext
+{
+	constructor()
+	{
+		this.mode = LiteGraph.ON_EVENT;
+		this.properties = {context: "Gameplay", enabled: true};
+		this.addInput("apply", LiteGraph.ACTION);
+		this.addInput("enabled", "boolean");
+		this.addOutput("done", LiteGraph.EVENT);
+		this.addOutput("failed", LiteGraph.EVENT);
+		this.addOutput("success", "boolean");
+		this.addOutput("message", "string");
+		this.addWidget("text", "context", "Gameplay", null, {property: "context"});
+		this.addWidget("toggle", "enabled", true, null, {property: "enabled"});
+	}
+
+	onAction(action, param, options)
+	{
+		const {program} = scriptContext(this);
+		const enabled = this.isInputConnected(1) ? this.getInputData(1) : this.properties.enabled;
+		const success = Boolean(program?.inputActions?.setContext(this.properties.context, enabled));
+		const message = success ? "" : "Choose an existing input context and a boolean enabled value.";
+		this.operationError = success ? null : message;
+		this.setOutputData(2, success);
+		this.setOutputData(3, message);
+		this.triggerSlot(success ? 0 : 1, success ? this.properties.context : message, null, options);
+	}
+}
+InputContext.title = "Set Input Context";
+InputContext.desc = "Enable or disable an authored mapping context on the next input sample. Higher-priority consuming contexts suppress lower mappings.";
+
+registerNunuNode("nunu/input/action", InputAction, {category: "Input", accepts: "Program", effect: "read"});
+registerNunuNode("nunu/input/context", InputContext, {category: "Input", accepts: "Program", effect: "write"});

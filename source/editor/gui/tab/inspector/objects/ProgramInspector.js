@@ -1,4 +1,8 @@
 import {Locale} from "../../../../locale/LocaleManager.js";
+import {InputActions} from "../../../../../core/input/InputActions.js";
+import {Action} from "../../../../history/action/Action.js";
+import {TextArea} from "../../../../components/input/TextArea.js";
+import {ButtonText} from "../../../../components/buttons/ButtonText.js";
 import {ChangeAction} from "../../../../history/action/ChangeAction.js";
 import {RendererConfigurationFormSnippet} from "../../../form-snippet/RendererConfigurationFormSnippet.js";
 import {Editor} from "../../../../Editor.js";
@@ -6,6 +10,27 @@ import {TextBox} from "../../../../components/input/TextBox.js";
 import {NumberBox} from "../../../../components/input/NumberBox.js";
 import {CheckBox} from "../../../../components/input/CheckBox.js";
 import {ObjectInspector} from "./ObjectInspector.js";
+
+class InputActionsChange extends Action
+{
+	constructor(program, contexts)
+	{
+		super();
+		this.program = program;
+		this.before = program.inputActions.toJSON();
+		this.after = contexts;
+	}
+
+	set(contexts)
+	{
+		this.program.inputActions.configure(contexts);
+		Editor.updateObjectsViewsGUI();
+		if (Editor.isSelected(this.program)) Editor.gui.inspector.updateValues();
+	}
+
+	apply() {this.set(this.after);}
+	revert() {this.set(this.before);}
+}
 
 class ProgramInspector extends ObjectInspector 
 {
@@ -107,6 +132,40 @@ class ProgramInspector extends ObjectInspector
 		this.form.add(this.vrScale);
 		this.form.nextRow();
 
+		this.form.addText("Input Actions");
+		this.form.nextRow();
+		this.inputMappings = new TextArea(this.form);
+		this.inputMappings.size.set(220, 180);
+		this.inputMappings.element.setAttribute("aria-label", "Input action mappings");
+		this.inputMappings.element.placeholder = '[{"name":"Gameplay","actions":[{"name":"Interact","type":"boolean","bindings":[{"device":"keyboard","key":69}]}]}]';
+		this.form.add(this.inputMappings);
+		this.form.nextRow();
+		this.applyMappings = new ButtonText(this.form);
+		this.applyMappings.setText("Apply input mappings");
+		this.applyMappings.element.setAttribute("aria-label", "Apply input mappings");
+		this.applyMappings.size.set(180, 22);
+		this.applyMappings.setOnClick(() =>
+		{
+			try
+			{
+				const mappings = new InputActions(JSON.parse(this.inputMappings.getText())).toJSON();
+				if (JSON.stringify(mappings) !== JSON.stringify(this.object.inputActions.toJSON())) Editor.addAction(new InputActionsChange(this.object, mappings));
+				this.mappingStatus.setText("Input mappings applied.");
+			}
+			catch (error)
+			{
+				this.mappingStatus.setText(error.message);
+			}
+		});
+		this.form.add(this.applyMappings);
+		this.form.nextRow();
+		this.mappingStatus = this.form.addText("", true);
+		this.mappingStatus.element.setAttribute("role", "status");
+		this.mappingStatus.element.setAttribute("aria-label", "Input mapping status");
+		this.mappingStatus.size.set(220, 44);
+		this.mappingStatus.element.style.whiteSpace = "normal";
+		this.form.nextRow();
+
 		// Rendering
 		this.form.addText(Locale.rendering);
 		this.form.nextRow();
@@ -117,6 +176,7 @@ class ProgramInspector extends ObjectInspector
 	{
 		super.updateInspector();
 	
+		this.inputMappings.setText(JSON.stringify(this.object.inputActions.toJSON(), null, 2));
 		this.author.setText(this.object.author);
 		this.version.setText(this.object.version);
 		this.lockPointer.setValue(this.object.lockPointer);

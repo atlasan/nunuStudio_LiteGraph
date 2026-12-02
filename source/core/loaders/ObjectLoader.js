@@ -510,6 +510,8 @@ class ObjectLoader extends ResourceContainer
 
 			case "Program":
 				object = new Program(data.name);
+				object.behaviors = JSON.parse(JSON.stringify(data.behaviors || []));
+				object.inputActions.configure(data.inputActions || []);
 
 				object.description = data.description;
 				object.author = data.author;
@@ -602,6 +604,7 @@ class ObjectLoader extends ResourceContainer
 
 			case "FirstPersonControls":
 				object = new FirstPersonControls();
+				object.useDeltaTime = data.useDeltaTime === true;
 				object.sensitivity = data.sensitivity;
 				object.needsButtonPressed = data.needsButtonPressed;
 				object.movementEnabled = data.movementEnabled;
@@ -687,6 +690,7 @@ class ObjectLoader extends ResourceContainer
 				{
 					object.usePhysics = data.usePhysics;
 				}
+				object.behaviorScheduling = data.behaviorScheduling === "phased" ? "phased" : "legacy";
 
 				if (data.world !== undefined)
 				{
@@ -821,6 +825,13 @@ class ObjectLoader extends ResourceContainer
 
 			case "LiteGraphScript":
 				object = new LiteGraphScript(data.graph, data.graphVersion);
+				object.behaviorId = data.behaviorId || "";
+				object.behaviorOverrides = JSON.parse(JSON.stringify(data.behaviorOverrides || {}));
+				object.localBehavior = data.localBehavior ? JSON.parse(JSON.stringify(data.localBehavior)) : null;
+				object.ownerUuid = data.ownerUuid || "";
+				object.behaviorReferenceRemap = {...(data.behaviorReferenceRemap || {})};
+				object.tickEnabled = data.tickEnabled !== false;
+				object.tickInterval = Number.isFinite(data.tickInterval) && data.tickInterval >= 0 ? data.tickInterval : 0;
 				break;
 
 			case "RectAreaLight":

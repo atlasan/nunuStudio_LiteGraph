@@ -18,7 +18,11 @@ module.exports = dev.map((config, index) =>
 {
 	if (index !== 0)
 	{
-		return config;
+		// Optional iteration mode; release/default tests still exercise the minified player.
+		return process.env.NUNU_TEST_FAST === "1" ? Object.assign({}, config, {
+			mode: "development", devtool: false,
+			optimization: Object.assign({}, config.optimization, {minimize: false})
+		}) : config;
 	}
 
 	return Object.assign({}, config, {

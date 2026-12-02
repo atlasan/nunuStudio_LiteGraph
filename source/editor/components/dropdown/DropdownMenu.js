@@ -337,7 +337,7 @@ class DropdownMenu extends Text
 			this.options[i].updateInterface();
 		}
 
-		this.panel.element.style.width = this.size.x + "px";
+		this.panel.element.style.width = this.optionsSize.x + "px";
 		this.panel.element.style.height = this.optionsSize.y * this.options.length + "px";
 	}
 

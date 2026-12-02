@@ -10,6 +10,22 @@ import {Locale} from "../../../locale/LocaleManager.js";
 import {DragBuffer} from "../../DragBuffer.js";
 import {recordGraphHistory} from "./GraphHistory.js";
 import {dropSceneObject} from "./GraphObjectDrop.js";
+import {resolveBehavior} from "../../../../core/objects/script/BehaviorGraph.js";
+
+function graphChanges(before, after)
+{
+	const beforeNodes = new Map((before.nodes || []).map((node) => [node.id, JSON.stringify(node)]));
+	const afterNodes = new Map((after.nodes || []).map((node) => [node.id, JSON.stringify(node)]));
+	const added = [...afterNodes.keys()].filter((id) => !beforeNodes.has(id)).length;
+	const removed = [...beforeNodes.keys()].filter((id) => !afterNodes.has(id)).length;
+	const changed = [...afterNodes].filter(([id, value]) => beforeNodes.has(id) && beforeNodes.get(id) !== value).length;
+	const links = (data) => new Set(Object.values(data.links || []).map((link) => JSON.stringify(link)));
+	const previousLinks = links(before);
+	const nextLinks = links(after);
+	const rewired = [...previousLinks].filter((link) => !nextLinks.has(link)).length +
+		[...nextLinks].filter((link) => !previousLinks.has(link)).length;
+	return `${added} node(s) added, ${removed} removed, ${changed} changed, ${rewired} link change(s).`;
+}
 
 class LiteGraphEditor extends TabComponent
 {
@@ -30,7 +46,10 @@ class LiteGraphEditor extends TabComponent
 		this.element.appendChild(toolbar);
 		for (const [label, title, action] of [
 			["Import Graph", "Replace this script’s graph from a .GRAPH.json file. You can undo the import.", () => this.importGraph()],
-			["Export Graph", "Download this script’s graph as .GRAPH.json", () => this.exportGraph()]
+			["Export Graph", "Download this script’s graph as .GRAPH.json", () => this.exportGraph()],
+			["Extract Subgraph", "Encapsulate selected nodes, preserving their connections, as one undoable edit.", () => this.extractSubgraph()],
+			["Add Function Call", "Create a synchronous call to the selected subgraph definition.", () => this.addFunctionCall()],
+			["Compare Definition", "Summarize differences from the shared behavior definition.", () => this.compareDefinition()]
 		])
 		{
 			const button = document.createElement("button");
@@ -40,6 +59,12 @@ class LiteGraphEditor extends TabComponent
 			button.addEventListener("click", action);
 			toolbar.appendChild(button);
 		}
+		this.diagnosticFilter = document.createElement("input");
+		this.diagnosticFilter.type = "search";
+		this.diagnosticFilter.placeholder = "Find references / diagnostics";
+		this.diagnosticFilter.setAttribute("aria-label", "Find references and diagnostics");
+		this.diagnosticFilter.addEventListener("input", () => this.updateStatus());
+		toolbar.appendChild(this.diagnosticFilter);
 		this.status = document.createElement("div");
 		this.status.className = "litegraph-script-status";
 		this.status.setAttribute("role", "status");
@@ -146,9 +171,89 @@ class LiteGraphEditor extends TabComponent
 	{
 		if (this.script === null) return;
 		const issues = this.script.getDiagnostics();
-		const lines = issues.map(({severity, message}) => (severity === "error" ? "Error: " : severity === "warning" ? "Warning: " : "") + message);
-		if (this.message) lines.unshift(this.message);
-		this.status.textContent = lines.join("\n");
+		const filter = this.diagnosticFilter.value.toLowerCase();
+		if (filter)
+		{
+			const visit = (graph) =>
+			{
+				for (const node of graph._nodes)
+				{
+					if (JSON.stringify([node.title, node.type, node.properties]).toLowerCase().includes(filter)) issues.push({severity: "info", node, message: "Reference: " + node.title});
+					if (node.subgraph) visit(node.subgraph);
+				}
+			};
+			visit(this.graph);
+		}
+		this.status.replaceChildren();
+		if (this.message) this.status.appendChild(document.createTextNode(this.message + "\n"));
+		for (const {severity, message, node} of issues)
+		{
+			if (filter && !message.toLowerCase().includes(filter) && !JSON.stringify(node?.properties || {}).toLowerCase().includes(filter)) continue;
+			const entry = document.createElement(node ? "button" : "div");
+			entry.textContent = (severity === "error" ? "Error: " : severity === "warning" ? "Warning: " : "") + message;
+			if (node) entry.onclick = () =>
+			{
+				if (this.graphCanvas.graph !== node.graph) this.graphCanvas.setGraph(node.graph);
+				this.graphCanvas.selectNode(node);
+				this.graphCanvas.centerOnNode(node);
+			};
+			this.status.appendChild(entry);
+		}
+		const model = this.graph.execution?.model;
+		if (!filter && model && !this.graph.config.execution)
+		{
+			const migrate = document.createElement("button");
+			migrate.textContent = "Apply execution model: " + model;
+			migrate.onclick = () =>
+			{
+				try { this.graph.setExecutionModel(model); this.setMessage("Applied execution model " + model + "."); }
+				catch (error) { this.setMessage(error.message); }
+			};
+			this.status.appendChild(migrate);
+		}
+	}
+
+	compareDefinition()
+	{
+		try
+		{
+			const definition = this.script.behaviorId && resolveBehavior(this.script);
+			this.setMessage(definition ? graphChanges(definition.graph, this.graph.serialize()) : "Attach a shared behavior to compare its definition.");
+		}
+		catch (error) { this.setMessage(error.message); }
+	}
+
+	extractSubgraph()
+	{
+		try
+		{
+			const node = this.graphCanvas.graph.convertToSubgraph(Object.values(this.graphCanvas.selected_nodes || {}));
+			if (!node) { this.setMessage("Select nodes to extract first."); return; }
+			this.graphCanvas.selectNode(node);
+			this.setMessage("Extracted subgraph. Select it and Add Function Call to reuse its definition.");
+		}
+		catch (error) { this.setMessage(error.message); }
+	}
+
+	addFunctionCall()
+	{
+		const source = Object.values(this.graphCanvas.selected_nodes || {}).find((node) => node.subgraph);
+		if (!source) { this.setMessage("Select a subgraph definition first."); return; }
+		const graph = this.graphCanvas.graph;
+		try
+		{
+			graph.transact("addFunctionCall", () =>
+			{
+				graph.rootGraph.registerSubgraphDefinitions({sync: true});
+				const node = LiteGraph.createNode("graph/function");
+				graph.add(node);
+				node.pos = [source.pos[0] + source.size[0] + 60, source.pos[1]];
+				if (!node.setDefinition(source.properties.subgraph_id)) throw new Error("This subgraph cannot be called here.");
+				this.graphCanvas.selectNode(node);
+			}, {rollback: true});
+			this.setMessage("Function call added. Connect its call input to the flow that should invoke it.");
+		}
+		catch (error) { this.setMessage(error.message); }
 	}
 
 	setMessage(message)

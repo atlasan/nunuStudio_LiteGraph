@@ -176,6 +176,7 @@ class RunProject extends TabComponent
 		{
 			this.program.keyboard.reset();
 			this.program.mouse.reset();
+			this.program.inputActions.reset();
 		}
 	}
 

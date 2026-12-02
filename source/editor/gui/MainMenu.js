@@ -25,6 +25,7 @@ import {AboutTab} from "./tab/about/AboutTab.js";
 import {SettingsTab} from "./tab/settings/SettingsTab.js";
 import starterCatalog from "../../files/examples/visual-script-examples.json";
 import shaderCatalog from "../../files/examples/shader-examples.json";
+import behaviorCatalog from "../../files/examples/behavior-examples.json";
 
 /**
  * Main menu of the application is displayed on top of the window, contains all global operations that can be applied to the project.
@@ -136,7 +137,8 @@ class MainMenu extends Component
 			});
 			const collections = [
 				[Locale.liteGraphStarters, starterCatalog.examples],
-				["Shader Examples", shaderCatalog.examples]
+				["Shader Examples", shaderCatalog.examples],
+				["Behavior Examples", behaviorCatalog.examples]
 			];
 			const collectionFiles = new Set();
 			for (const [label, entries] of collections)
@@ -152,6 +154,8 @@ class MainMenu extends Component
 				if (available.length)
 				{
 					const collection = examples.addMenu(label);
+					// Labels must fit inside the clickable row, including long behavior names.
+					collection.optionsSize.x = Math.max(150, ...available.map((entry) => entry.title.length * 7 + 40));
 					for (const {title, file} of available) addExample(collection, title, file);
 				}
 			}

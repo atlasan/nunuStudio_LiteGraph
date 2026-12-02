@@ -8,6 +8,8 @@ import {TextMesh} from "../../../../core/objects/text/TextMesh.js";
 import {TextBitmap} from "../../../../core/objects/text/TextBitmap.js";
 import {SpineAnimation} from "../../../../core/objects/spine/SpineAnimation.js";
 import {Script} from "../../../../core/objects/script/Script.js";
+import {LiteGraphScript} from "../../../../core/objects/script/LiteGraphScript.js";
+import {LiteGraphScriptInspector} from "./objects/LiteGraphScriptInspector.js";
 import {Scene} from "../../../../core/objects/Scene.js";
 import {Program} from "../../../../core/objects/Program.js";
 import {PhysicsObject} from "../../../../core/objects/physics/PhysicsObject.js";
@@ -239,6 +241,10 @@ class InspectorContainer extends TabComponent
 			else if (object instanceof Scene)
 			{
 				this.panel = new SceneInspector(this, object);
+			}
+			else if (object instanceof LiteGraphScript)
+			{
+				this.panel = new LiteGraphScriptInspector(this, object);
 			}
 			else if (object instanceof Script)
 			{

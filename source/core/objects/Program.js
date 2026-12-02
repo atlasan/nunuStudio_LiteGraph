@@ -14,6 +14,8 @@ import {Mouse} from "../input/Mouse.js";
 import {Keyboard} from "../input/Keyboard.js";
 import {Script} from "./script/Script.js";
 import {LiteGraphScript} from "./script/LiteGraphScript.js";
+import {InputActions} from "../input/InputActions.js";
+import {resetBehaviorVariables} from "./script/BehaviorGraph.js";
 
 /**
  * Program class contains all the data of a app.
@@ -178,6 +180,8 @@ class Program extends ResourceManager
 		 */
 		this.keyboard = null;
 		this.inputFrame = 0;
+		this.inputActions = new InputActions();
+		this.behaviors = [];
 
 		/**
 		 * Mouse input object, runtime variable.
@@ -263,6 +267,8 @@ class Program extends ResourceManager
 	 */
 	initialize()
 	{
+		resetBehaviorVariables(this);
+		this.inputActions.reset();
 		if (this.mouse === null)
 		{
 			this.mouse = new Mouse(undefined, true);
@@ -372,6 +378,7 @@ class Program extends ResourceManager
 		this.mouse.update();
 		this.keyboard.update();
 		this.inputFrame++;
+		this.inputActions.sample(this);
 
 		this.scene.update(delta);
 	}
@@ -652,6 +659,9 @@ class Program extends ResourceManager
 	 */
 	dispose()
 	{
+		this.inputActions.devices.dispose();
+		this.inputActions.reset();
+		resetBehaviorVariables(this);
 		if (this.mouse !== null)
 		{
 			if (this.lockPointer)
@@ -789,6 +799,8 @@ class Program extends ResourceManager
 
 		// Rendering
 		data.object.rendererConfig = this.rendererConfig.toJSON();
+		data.object.behaviors = JSON.parse(JSON.stringify(this.behaviors));
+		data.object.inputActions = this.inputActions.toJSON();
 
 		return data;
 	}

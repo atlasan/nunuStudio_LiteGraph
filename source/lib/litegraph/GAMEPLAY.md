@@ -1,0 +1,179 @@
+# Gameplay integration
+
+## Try it
+
+Open **File → Examples → Behavior Examples → Interaction Playground — Reusable Doors**.
+Run the project. Its on-screen instructions describe the door interaction and rover
+controls. The two doors share one definition while retaining separate object bindings
+and runtime state. Queued scene events update the HUD; possession transfers rover
+movement and camera ownership. Press **I** to give the rover to the scripted
+controller and **O** to release it. **K** saves its position to a browser-local
+checkpoint and **L** restores it. Gamepad mappings are included.
+
+Select a LiteGraph Script in the scene tree to open its **Behavior** inspector:
+
+- **Create Behavior** makes a project-owned definition from the current graph.
+- **Attach Behavior** uses an existing definition with a fresh graph instance.
+- **Update Definition** publishes the edited graph to its attached editor instances.
+  Pending graph edits are not shared until this command is used.
+- **Make Local Copy** retains the current graph, parameter declarations and overrides
+  while detaching it from the shared definition.
+- Parameter fields show defaults versus overrides. **Reset** removes an override.
+  Object and asset parameters use UUID bindings with friendly names and diagnostics.
+
+These commands, bindings, defaults, overrides and tick settings participate in project
+undo/redo. Program saves retain definitions, instance settings and input mappings.
+Copies carry a portable definition snapshot. When pasting into another project, a
+matching destination definition wins; otherwise the pasted behavior becomes local.
+Raw Scene Object bindings and declared object parameters remap with copied targets.
+
+## Timing and lifetime
+
+Existing projects default to **legacy** scheduling. Their variable-step physics and
+scene update order are retained. The Scene inspector offers **phased** scheduling:
+
+1. Program samples input once for all listeners.
+2. Before Physics runs at 60 Hz, then physics and physics-transform synchronization.
+3. After Physics runs once for that fixed step.
+4. Frame update runs, followed by simple movement motors and Late Tick.
+5. The engine renders the scene.
+
+Catch-up is limited to five fixed steps; dropped time appears in runtime diagnostics.
+The Ready event runs after scene object initialization and behavior startup. It does
+not promise that asynchronous media has loaded; use the corresponding ready/loaded
+outputs. Native JavaScript scripts keep their established lifecycle.
+
+Behavior tick enablement gates frame and fixed phase callbacks. Tick intervals throttle
+the regular graph update; phase nodes have their own interval controls. Function
+subgraphs are invoked explicitly rather than receiving background phase callbacks.
+
+Each running script has a lifetime scope. Stop, scene disposal, script removal and
+removal of an ancestor or configured owner cancel its subscriptions and pending tasks.
+Runtime spawns and owned material variants are released, while shared authored assets
+are retained. Delay uses game time and pauses with the scene.
+
+Graph Debug provides **Pause simulation**, **Step frame**, and **Toggle breakpoint**
+for the selected node. A breakpoint pauses after the current scene update completes.
+Stepping advances the whole scene by 1/60 second, including its fixed phases.
+The bounded trace includes tick duration, scene events, node paths and failures.
+
+## Behaviors, input, and communication
+
+Definitions live in `Program.behaviors` as version-1 records with `id`, `name`, `graph`,
+`parameters` and `events`. A parameter has a name, type and default; optional
+`targetType` constrains object bindings. Supported types are boolean, number, string,
+vec2/vec3/vec4, object and asset. Object/asset defaults and overrides are UUIDs or null.
+
+`LiteGraphScript.behaviorId`, `behaviorOverrides` and `ownerUuid` identify an instance.
+**Behavior Owner** is distinct from the existing Script Context self output. Runtime
+variables have explicit graph, object, scene or session scopes. They do not enter
+project saves; use Save Slot for intentional persistence.
+
+The Program inspector has a validated input-mapping editor. Contexts contain named
+boolean, number or vec2 actions with keyboard, mouse, gamepad, touch and XR bindings. Context
+priority and consumption are resolved before graphs run. All listeners read the same
+frozen sample; remapping or disabling a context releases suppressed held actions.
+Raw keyboard and mouse nodes remain available.
+
+Touch bindings use contact or normalized canvas coordinates (`axis: "x"` or `"y"`).
+XR bindings specify `hand` and either `action: "select"` / `"squeeze"` or an axis index.
+Use **XR Input Pose** for ray or grip tracking and **XR Haptic Pulse** for devices
+that expose a pulse actuator. Session changes detach listeners and release held actions.
+
+```js
+program.inputActions.configure([{
+  name: "Gameplay", priority: 0, enabled: true,
+  actions: [{name: "Interact", type: "boolean",
+    bindings: [{device: "keyboard", key: 69},
+               {device: "gamepad", button: 0, pad: 0}]}]
+}]);
+```
+
+Use **Emit Behavior Event** and **On Behavior Event** for scene-scoped notifications.
+They are delivered FIFO at the next scheduler boundary. Events emitted by listeners
+wait for the following boundary. Definitions may declare `{name, type}` events;
+conflicting declarations and mismatched payloads are rejected. Queues and pending
+host tasks each have a 1024-entry limit. These safeguards are not a hostile-code sandbox.
+
+Use **Expose Function Interface** to expose an existing synchronous Function node on
+the owner, then **Call Behavior Interface** to invoke it on another object. This first
+interface adapter maps the function's first data input/output and validates their
+declared types. It rejects missing targets, asynchronous results and excessive call
+depth. The runtime also exposes `registerInterface(scope, target, name, signature,
+callback)` and `callInterface(target, name, value)` for explicit native adapters.
+
+The graph toolbar supports **Extract Subgraph** and **Add Function Call**. Extraction
+preserves the original connections; adding an explicit call is a separate operation
+so encapsulation does not silently change when a graph executes.
+**Compare Definition** summarizes changes to nodes and links. The diagnostics panel
+offers an explicit execution-model correction for legacy metadata stored in the wrong field.
+
+In the Behavior inspector, declare events and state machines in their JSON fields.
+A state machine record has `name`, `initial`, `states` and `transitions`. Each
+transition specifies `from` and `to`. **Behavior State Machine** exposes the active
+state and enter, exit, tick and rejected-transition flows. Its optional guard must
+be true before a transition runs.
+
+To tune a scalar or vector during preview, enable **Allow runtime edits** on
+the parameter and use **Set Runtime Parameter**. **Apply runtime values** in Graph
+Debug copies eligible values to the matching authored script in one undoable edit.
+
+Possession supports one controller per controllable, lifetime-owned camera handoff,
+and shared player/AI velocity commands. Simple motors integrate world-space movement;
+rigidbody motors write velocity before simulation. Releasing possession clears commands.
+First-person controls have an opt-in **Speed per second** setting; old projects retain
+their existing per-update movement setting.
+
+## Engine adapters and limits
+
+- Scene Raycast queries visible render geometry; Overlap Sphere queries conservative
+  render bounds. These are not exact Cannon collision-shape overlap queries.
+- Audio settings/state expose readiness, volume, seek and observed completion;
+  animation state exposes clips and completion/loop events.
+- Set Material Uniform writes declared numeric Shader Graph uniforms through owned
+  per-object material copies. Existing texture nodes handle texture bindings.
+- Activate Camera controls the scene's active cameras. Change Scene Safely defers
+  the transition until the current update finishes.
+- Save Slot stores project-scoped, versioned, bounded scalar/vector records in local
+  storage. It rejects live engine objects and reports version mismatches.
+- Behavior Delay, Tween and State provide explicit task and flow nodes. State nodes
+  expose independent guarded enter/exit flows; mutually exclusive state orchestration
+  is available through Behavior State Machine.
+- Instantiate Template borrows project assets and creates independent object IDs,
+  parameter bindings and graph state. It initializes supported subtrees before Ready and
+  releases instance state on destroy or Stop. It supports groups, ordinary meshes,
+  unit-scale physics objects, LiteGraph scripts, basic cameras, and audio with assigned
+  resources. Skinned meshes, custom camera effects and native scripts require adapters.
+
+Code, network, webcam and GPU capabilities appear in the node catalog and diagnostics.
+The application still executes trusted project code in its host environment.
+
+## Delivery status and remaining roadmap
+
+The first playable behavior release is implemented, along with initial controller,
+communication and engine-adapter work. The roadmap remains incremental:
+
+- Remaining work includes visual state-machine authoring, character movement with
+  grounding and slopes, richer animation blending, and additional UI bindings.
+- Full call-stack stepping, per-node profiling and migrations beyond execution-model
+  metadata remain open.
+- The XR input tests use simulated browser events. Headset tracking and haptics, and
+  template audio and camera cleanup, need further acceptance testing.
+- Later packs: navigation/AI, dialogue, quests, procedural worlds and editor tools.
+
+No historical project is silently migrated to phased timing or shared behavior assets.
+
+## Verification
+
+```sh
+npm run test:static
+npm run test:e2e -- test/e2e/litegraph --workers=2
+```
+
+Set `NUNU_TEST_FAST=1` for iterative browser runs with the unminified player.
+The default test build continues to use the minified player.
+
+The focused suites cover runtime lifetime/phase semantics, input actions and contexts,
+controllers/motors, behavior instances/inspector/paste/playground, adapter validation,
+legacy graph authoring, starter projects and standalone playback. Graphics parity
+remains covered by the separate shader suites described in the integration guide.

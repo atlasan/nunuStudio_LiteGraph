@@ -5,6 +5,8 @@ import {Editor} from "../../../Editor.js";
 import {Global} from "../../../Global.js";
 import {Locale} from "../../../locale/LocaleManager.js";
 import {RunProject} from "../run/RunProject.js";
+import {ChangeAction} from "../../../history/action/ChangeAction.js";
+import {getApplicableRuntimeParameters} from "../../../../core/objects/script/BehaviorGraph.js";
 
 const pulseLifetime = 450;
 const pulseColor = "#75f8c6";
@@ -102,6 +104,53 @@ class LiveGraphTab extends TabComponent
 		});
 		this.status = document.createElement("span");
 		header.append(this.picker, this.fit, this.focusPreview, this.status);
+		this.pause = document.createElement("button");
+		this.pause.textContent = "Pause simulation";
+		this.pause.onclick = () =>
+		{
+			const run = Editor.gui.tab.getTab(RunProject, Editor.program);
+			const runtime = run?.program?.scene?.behaviorRuntime;
+			if (!runtime) return;
+			runtime.paused = !runtime.paused;
+			runtime.breakpointHit = null;
+			for (const entry of runtime.controllers.values()) entry.command = [0, 0, 0];
+			run.program.inputActions.reset();
+		};
+		this.step = document.createElement("button");
+		this.step.textContent = "Step frame";
+		this.step.onclick = () =>
+		{
+			const run = Editor.gui.tab.getTab(RunProject, Editor.program);
+			const program = run?.program;
+			const runtime = program?.scene?.behaviorRuntime;
+			if (!runtime?.paused) return;
+			program.inputFrame++;
+			program.inputActions.sample(program);
+			runtime.paused = false;
+			try { program.scene.update(1 / 60); }
+			finally { runtime.paused = true; }
+		};
+		header.insertBefore(this.pause, this.status);
+		header.insertBefore(this.step, this.status);
+		this.breakpoint = document.createElement("button");
+		this.breakpoint.textContent = "Toggle breakpoint";
+		this.breakpoint.onclick = () =>
+		{
+			const runtime = this.selection?.getScene()?.behaviorRuntime;
+			if (!runtime || !this.node) return;
+			runtime.toggleBreakpoint(this.selection, this.node);
+		};
+		header.insertBefore(this.breakpoint, this.status);
+		this.applyRuntime = document.createElement("button");
+		this.applyRuntime.textContent = "Apply runtime values";
+		this.applyRuntime.onclick = () =>
+		{
+			const target = Editor.program.getObjectByProperty("uuid", this.selection?.uuid);
+			if (target?.type !== "LiteGraphScript") return;
+			const values = getApplicableRuntimeParameters(this.selection, target);
+			if (Object.keys(values).length) Editor.addAction(new ChangeAction(target, "behaviorOverrides", {...target.behaviorOverrides, ...values}));
+		};
+		header.insertBefore(this.applyRuntime, this.status);
 		this.element.appendChild(header);
 
 		this.canvas = new Canvas(this);
@@ -184,14 +233,25 @@ class LiveGraphTab extends TabComponent
 		this.picker.disabled = entries.length === 0;
 		this.fit.disabled = this.picker.disabled;
 		this.focusPreview.disabled = !run || !run.program;
+		const runtime = scene?.behaviorRuntime;
+		if (runtime) runtime.traceNodes = true;
+		this.pause.disabled = !runtime;
+		this.breakpoint.disabled = !runtime || !this.node;
+		this.applyRuntime.disabled = !this.selection;
+		this.step.disabled = !runtime?.paused;
+		this.pause.textContent = runtime?.paused ? "Resume simulation" : "Pause simulation";
 		const status = entries.length ? Locale.liveGraphInspect : run ? Locale.noRunningGraphs : Locale.runToInspectGraphs;
 		if (this.status.textContent !== status) {this.status.textContent = status;}
 		if (this.graphCanvas.graph)
 		{
 			this.graphCanvas.sample(performance.now());
 		}
-		const values = this.node ? this.node.title + "  ·  " +
+		const selected = this.node ? this.node.title + "  ·  " +
 			(this.node.outputs || []).map((slot, i) => slot.name + " = " + displayValue(this.node.getOutputData(i))).join("  ·  ") : "";
+		const trace = runtime?.trace.slice(-3).map((entry) => entry.kind + " " + (entry.name || entry.node || "") + (entry.duration !== undefined ? " " + entry.duration.toFixed(2) + " ms" : "")).join(" · ");
+		const hit = runtime?.paused && runtime.breakpointHit;
+		const breakpoint = this.node && runtime?.breakpoints.has(this.selection.uuid + ":" + this.node.getPath());
+		const values = selected + (breakpoint ? " · Breakpoint set" : "") + (hit ? " · Breakpoint hit: " + hit.name : "") + (trace ? " | " + trace : "");
 		if (values !== this.values.textContent) {this.values.textContent = values;}
 	}
 
@@ -235,6 +295,8 @@ class LiveGraphTab extends TabComponent
 
 	deactivate()
 	{
+		const runtime = this.selection?.getScene()?.behaviorRuntime;
+		if (runtime) runtime.traceNodes = false;
 		this.graphCanvas.stopRendering();
 		this.attach(null);
 		this.entries = [];

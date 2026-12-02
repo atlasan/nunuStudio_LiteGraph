@@ -13,8 +13,24 @@ function registerNunuNode(type, constructor, definition)
 		type: type,
 		title: constructor.title,
 		description: constructor.desc,
-		since: 1
+		since: 1,
+		targetTypes: [definition.accepts],
+		units: {},
+		phase: "frame",
+		capabilities: type.startsWith("texture/") || type.startsWith("fx/") ? ["gpu"] : ["scene"],
+		deprecated: false
 	}, definition)));
+}
+
+/** Host capability audit includes vendored nodes, not just nunu adapters. */
+function nodeCapabilities(type)
+{
+	const result = new Set(catalog.get(type)?.capabilities || []);
+	if (/canvas2D|basic\/script|objects\/evaluate|math\/formula/.test(type)) result.add("code");
+	if (/webcam/.test(type)) result.add("webcam");
+	if (/network|websocket|file|download|texture\/texture/.test(type)) result.add("network");
+	if (/^(texture|fx)\//.test(type) || /^shader::/.test(type)) result.add("gpu");
+	return Array.from(result);
 }
 
 /** Portable, detached copies: safe for UI, docs and exported catalog JSON. */
@@ -35,4 +51,4 @@ function getNunuNodeCatalog()
 	}).sort(function(a, b) { return a.category.localeCompare(b.category) || a.title.localeCompare(b.title); });
 }
 
-export {registerNunuNode, getNunuNodeCatalog};
+export {registerNunuNode, getNunuNodeCatalog, nodeCapabilities};

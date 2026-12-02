@@ -2,7 +2,18 @@ import {Group} from "three";
 import {LGraph, LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
 import {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix} from "./LiteGraphContext.js";
 import {authoredChildren, releaseSpawns} from "./LiteGraphSpawnContext.js";
-import {registerNunuNode} from "./LiteGraphNodeCatalog.js";
+import {registerNunuNode, nodeCapabilities} from "./LiteGraphNodeCatalog.js";
+import {LifetimeScope} from "./BehaviorRuntime.js";
+import {instantiateBehavior, remapBehaviorReferences, resetBehaviorVariables, resolveBehavior, behaviorDiagnostics} from "./BehaviorGraph.js";
+import {releaseScriptMaterials} from "./litegraph_nodes/LiteGraphObjectNodes.js";
+import "./litegraph_nodes/LiteGraphBehaviorNodes.js";
+import "./litegraph_nodes/LiteGraphActionNodes.js";
+import "./litegraph_nodes/LiteGraphRuntimeNodes.js";
+import "./litegraph_nodes/LiteGraphControlNodes.js";
+import "./litegraph_nodes/LiteGraphEngineAdapterNodes.js";
+import "./litegraph_nodes/LiteGraphVectorNodes.js";
+import "./litegraph_nodes/LiteGraphTemplateNodes.js";
+import "./litegraph_nodes/LiteGraphXRNodes.js";
 import "./litegraph_nodes/LiteGraphEngineNodes.js";
 import "./litegraph_nodes/LiteGraphInputNodes.js";
 import "./litegraph_nodes/LiteGraphObjectNodes.js";
@@ -78,13 +89,19 @@ class NunuPosition
 	{
 		this.addInput("object", "nunu_object,object");
 		this.addInput("vec3", "vec3");
+		this.addOutput("success", "boolean");
+		this.addOutput("message", "string");
 	}
 
 	onExecute()
 	{
 		const object = this.getInputData(0);
 		const position = vectorComponents(this.getInputData(1));
-		if (object && object.isObject3D && position)
+		const {self} = scriptContext(this);
+		const valid = self && canBindObject(self, object) && position;
+		this.setOutputData(0, Boolean(valid));
+		this.setOutputData(1, valid ? "" : "Use an object in this scene and a finite vec3.");
+		if (valid)
 		{
 			object.position.set(position[0], position[1], position[2]);
 			updateObjectMatrix(object);
@@ -148,16 +165,36 @@ class LiteGraphScript extends Group
 		this.graphVersion = graphVersion;
 		this.engineTime = 0;
 		this.viewportSize = null;
+		this.behaviorId = "";
+		this.behaviorOverrides = {};
+		this.localBehavior = null;
+		this.ownerUuid = "";
+		this.behaviorReferenceRemap = {};
+		this.tickEnabled = true;
+		this.tickInterval = 0;
+		this.tickElapsed = 0;
+		this.lifetime = new LifetimeScope();
+		this.started = false;
 		this.graph = this.createGraph(data);
+		this.addEventListener("removed", () => { if (this.started) this.dispose(); });
 	}
 
 	createGraph(data)
 	{
 		const graph = new LGraph();
 		owners.set(graph, this);
+		graph.events.on("execution-state", ({detail}) =>
+		{
+			this.getScene()?.behaviorRuntime?.observeNode(this, detail.node, detail.message);
+		});
 		// Execution errors stop the graph. Report them where the project's other script errors appear.
 		graph.events.on("node-error", ({detail}) =>
 		{
+			if (this.graph !== graph) return;
+			this.lifetime.dispose();
+			releaseScriptMaterials(this);
+			releaseSpawns(this);
+			this.getScene()?.behaviorRuntime?.record("error", this, {node: detail.node?.id, message: String(detail.error)});
 			const node = detail.node ? " node " + (detail.node.title || detail.node.type) + " (" + detail.node.id + ")" : "";
 			console.error("nunuStudio: LiteGraph script \"" + this.name + "\"" + node + " stopped: " + (detail.error instanceof Error ? detail.error.message : detail.error), detail.error);
 		});
@@ -177,9 +214,38 @@ class LiteGraphScript extends Group
 		return graph;
 	}
 
-	initialize()
+	initialize(options = {})
 	{
 		super.initialize();
+		this.started = false;
+		this.startResult = undefined;
+		this.lifetime.dispose();
+		this.lifetime = new LifetimeScope();
+		this.getScene()?.behaviorRuntime?.registerScript(this, this.lifetime);
+		resetBehaviorVariables(this);
+		this.tickElapsed = 0;
+		try
+		{
+			if (this.behaviorId) this.graph = this.createGraph(instantiateBehavior(this));
+			for (const event of resolveBehavior(this)?.events || []) this.getScene()?.behaviorRuntime?.declareEvent(this.lifetime, event.name, event.type);
+		}
+		catch (error)
+		{
+			this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + error.message);
+			this.lifetime.dispose();
+			return false;
+		}
+		if (options.deferStart || this.behaviorId || this.getScene()?.behaviorScheduling === "phased") return;
+		return this.startBehavior();
+	}
+
+	startBehavior()
+	{
+		if (this.lifetime.closed) return false;
+		if (this.started) return this.startResult;
+		this.started = true;
+		const graph = this.graph;
+		const lifetime = this.lifetime;
 		if (this.graphVersion !== 1)
 		{
 			throw new Error("Unsupported visual script version " + this.graphVersion);
@@ -195,21 +261,51 @@ class LiteGraphScript extends Group
 		const started = this.graph.start(0, {manual: true});
 		const resize = () =>
 		{
-			if (this.viewportSize !== null && this.graph.status === LGraph.STATUS_RUNNING)
+			if (this.viewportSize !== null && graph.status === LGraph.STATUS_RUNNING && this.graph === graph && this.lifetime === lifetime)
 			{
-				this.graph.sendEventToAllNodes("onResize", this.viewportSize, null);
+				graph.sendEventToAllNodes("onResize", this.viewportSize, null);
 			}
 		};
 		if (started instanceof Promise)
 		{
-			return started.then((running) =>
+			this.startResult = started.then((running) =>
 			{
-				if (running) {resize();}
+				if (lifetime.closed || this.graph !== graph || this.lifetime !== lifetime) { graph.stop({dropQueued: true}); return false; }
+				if (running) resize();
 				return running;
 			});
+			return this.startResult;
 		}
 		resize();
 		return started;
+	}
+
+	dispatchPhase(phase, delta)
+	{
+		if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed || phase !== "ready" && !this.tickEnabled) return;
+		const phaseTime = phase === "beforePhysics" || phase === "afterPhysics" ? this.getScene()?.behaviorRuntime?.fixedTime || 0 : this.engineTime;
+		setGraphFrame(this.graph, phaseTime, delta, this.getProgram());
+		const visit = (graph) =>
+		{
+			for (const node of graph._nodes)
+			{
+			if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
+			if (node.mode === LiteGraph.NEVER) continue;
+			if (node.onBehaviorPhase && node.mode !== LiteGraph.NEVER)
+			{
+				try { node.onBehaviorPhase(phase, delta); }
+				catch (error)
+				{
+					node.operationError = error.message;
+					this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + error.message);
+					this.graph.stop({dropQueued: true});
+					this.lifetime.dispose();
+				}
+			}
+			if (node.subgraph && node.type !== "graph/function" && node.enabled !== false && node.properties?.enabled !== false) visit(node.subgraph);
+			}
+		};
+		visit(this.graph);
 	}
 
 	getProgram()
@@ -243,20 +339,29 @@ class LiteGraphScript extends Group
 
 	update(delta)
 	{
-		if (this.graph.status === LGraph.STATUS_RUNNING)
+		if (this.graph.status === LGraph.STATUS_RUNNING && !this.lifetime.closed)
 		{
 			const step = Number.isFinite(delta) && delta >= 0 ? delta : 0;
 			this.engineTime += step;
-			setGraphFrame(this.graph, this.engineTime, step, this.getProgram());
+			this.tickElapsed += step;
+			visitNodes(this.graph, (node) => { if (node.sampleRuntimeState) node.sampleRuntimeState(); });
+			if (!this.tickEnabled || this.tickElapsed < this.tickInterval) { super.update(delta); return; }
+			const tick = this.tickElapsed;
+			this.tickElapsed = 0;
+			setGraphFrame(this.graph, this.engineTime, tick, this.getProgram());
 			// Time nodes and nested graphs read the same simulation clock during this frame.
 			const previousClock = LiteGraph.getTime;
 			LiteGraph.getTime = () => this.engineTime * 1000;
 			try
 			{
+				this.dispatchPhase("frame", tick);
+				if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
+				const begin = performance.now();
 				this.graph.processCallbackHandlers("onBeforeStep", {def_cb: this.graph.onBeforeStep});
 				this.graph.runStep();
 				this.graph.globaltime = this.engineTime;
 				this.graph.processCallbackHandlers("onAfterStep", {def_cb: this.graph.onAfterStep});
+				this.getScene()?.behaviorRuntime?.record("tick", this, {duration: performance.now() - begin, nodes: this.graph._nodes.length});
 			}
 			finally
 			{
@@ -274,6 +379,9 @@ class LiteGraphScript extends Group
 		}
 		finally
 		{
+			this.started = false;
+			this.lifetime.dispose();
+			releaseScriptMaterials(this);
 			releaseSpawns(this);
 			super.dispose();
 		}
@@ -286,6 +394,7 @@ class LiteGraphScript extends Group
 	 */
 	remapReferences(uuids)
 	{
+		remapBehaviorReferences(this, uuids);
 		visitNodes(this.graph, (node) =>
 		{
 			const uuid = node.properties && node.properties.nunu_uuid;
@@ -304,6 +413,11 @@ class LiteGraphScript extends Group
 	getDiagnostics()
 	{
 		const issues = [];
+		if (this.graph.execution?.model && !this.graph.config.execution)
+		{
+			issues.push({severity: "warning", message: "Execution model metadata belongs in config.execution; this document uses legacy execution."});
+		}
+		issues.push(...behaviorDiagnostics(this));
 		const blocked = this.graph.getExecutionBlockReason();
 		if (blocked)
 		{
@@ -316,6 +430,9 @@ class LiteGraphScript extends Group
 		const scene = this.getScene();
 		visitNodes(this.graph, (node) =>
 		{
+			if (node.operationError) issues.push({severity: "error", node, message: node.operationError});
+			const capabilities = nodeCapabilities(node.type).filter((value) => value !== "scene");
+			if (capabilities.length) issues.push({severity: "info", node, message: (node.title || node.type) + " uses " + capabilities.join(", ") + "."});
 			if (node.type !== "nunu/object") return;
 			if (!node.properties.nunu_uuid)
 			{
@@ -340,6 +457,15 @@ class LiteGraphScript extends Group
 		const data = super.toJSON.call(view, meta);
 		data.object.graph = this.graph.serialize();
 		data.object.graphVersion = this.graphVersion;
+		data.object.behaviorId = this.behaviorId;
+		data.object.behaviorOverrides = JSON.parse(JSON.stringify(this.behaviorOverrides));
+		let definition = this.localBehavior;
+		try { definition = resolveBehavior(this) || definition; } catch { /* Preserve unresolved data for repair. */ }
+		data.object.localBehavior = definition ? JSON.parse(JSON.stringify(definition)) : null;
+		data.object.ownerUuid = this.ownerUuid;
+		data.object.behaviorReferenceRemap = {...this.behaviorReferenceRemap};
+		data.object.tickEnabled = this.tickEnabled;
+		data.object.tickInterval = this.tickInterval;
 		return data;
 	}
 }

@@ -267,6 +267,25 @@ class AnimationPlayback
 		this.addWidget("number", "speed", 1, null, {property: "speed", precision: 2, step: 0.1});
 	}
 
+	/** Polled by the host independently of action execution, including inside functions. */
+	sampleRuntimeState()
+	{
+		const object = this.getInputData(1);
+		const mixer = validObject(this, object) && object.mixer;
+		const clip = this.properties.clip;
+		const actions = mixer && Array.isArray(mixer._actions) ? mixer._actions.filter((item) => !clip || item.getClip().name === clip) : [];
+		const playing = Boolean(mixer && mixer.playing && actions.some((item) =>
+			typeof item.isRunning === "function" ? item.isRunning() : item.enabled !== false && !item.paused));
+		this.setOutputData(4, playing);
+		this.setOutputData(5, mixer && Number.isFinite(mixer.time) ? mixer.time : 0);
+	}
+
+	onStop()
+	{
+		this.setOutputData(4, false);
+		this.setOutputData(5, 0);
+	}
+
 	onAction(action, param, options)
 	{
 		var object = this.getInputData(1);
@@ -305,8 +324,7 @@ class AnimationPlayback
 				mixer.play();
 			}
 		}
-		this.setOutputData(4, Boolean(mixer.playing));
-		this.setOutputData(5, mixer.time);
+		this.sampleRuntimeState();
 		result(this, true, "", object, options);
 	}
 }
@@ -326,6 +344,15 @@ class AudioPlayback
 		this.addWidget("combo", "operation", "play", null, {property: "operation", values: audioOperations});
 	}
 
+	sampleRuntimeState()
+	{
+		const object = this.getInputData(1);
+		this.setOutputData(4, Boolean(validObject(this, object) &&
+			(object.type === "Audio" || object.type === "PositionalAudio") && object.isPlaying));
+	}
+
+	onStop() { this.setOutputData(4, false); }
+
 	onAction(action, param, options)
 	{
 		var object = this.getInputData(1);
@@ -342,7 +369,7 @@ class AudioPlayback
 		else if (operation === "pause" && object.isPlaying) { object.pause(); }
 		// Never-played emitters have no source; stop also rewinds a paused sound.
 		else if (operation === "stop" && object.source) { object.stop(); }
-		this.setOutputData(4, Boolean(object.isPlaying));
+		this.sampleRuntimeState();
 		result(this, true, "", object, options);
 	}
 }

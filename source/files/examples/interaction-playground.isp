@@ -1,0 +1,5816 @@
+{
+  "metadata": {
+    "version": 4.5,
+    "type": "Object",
+    "generator": "Object3D.toJSON"
+  },
+  "geometries": [
+    {
+      "uuid": "11111111-1111-4111-8111-111111111111",
+      "type": "BoxBufferGeometry",
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "widthSegments": 1,
+      "heightSegments": 1,
+      "depthSegments": 1
+    },
+    {
+      "uuid": "0c778d1a-d084-429f-b321-8f1c2a7c0796",
+      "type": "CylinderGeometry",
+      "name": "",
+      "radiusTop": 1,
+      "radiusBottom": 1,
+      "height": 1,
+      "radialSegments": 48,
+      "heightSegments": 1,
+      "openEnded": false,
+      "thetaStart": 0,
+      "thetaLength": 6.283185307179586
+    },
+    {
+      "uuid": "517d6320-2248-44d7-a45c-8bc516778899",
+      "type": "TorusGeometry",
+      "name": "",
+      "radius": 1.075,
+      "tube": 0.022,
+      "radialSegments": 10,
+      "tubularSegments": 64,
+      "arc": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 6.283185307179586
+    },
+    {
+      "uuid": "310e8ef1-d9be-41db-b6a2-78718e70a2ed",
+      "type": "BoxGeometry",
+      "name": "",
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "widthSegments": 1,
+      "heightSegments": 1,
+      "depthSegments": 1
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "22222222-2222-4222-8222-222222222222",
+      "type": "MeshStandardMaterial",
+      "color": 6220500,
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "emissive": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "stencilWrite": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680
+    },
+    {
+      "uuid": "d888bca3-b0a0-45c5-aa4f-1bf36c920000",
+      "type": "MeshStandardMaterial",
+      "blending": 1,
+      "side": 0,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 1252136,
+      "roughness": 0.66,
+      "metalness": 0,
+      "emissive": 0,
+      "emissiveIntensity": 1,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "envMapIntensity": 1,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "flatShading": false,
+      "fog": true
+    },
+    {
+      "uuid": "d52d9584-5b17-4c36-86e6-cef1f2d9153e",
+      "type": "MeshStandardMaterial",
+      "blending": 1,
+      "side": 0,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 3689829,
+      "roughness": 0.72,
+      "metalness": 0,
+      "emissive": 0,
+      "emissiveIntensity": 1,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "envMapIntensity": 1,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "flatShading": false,
+      "fog": true
+    },
+    {
+      "uuid": "b577a310-00a8-42dc-853f-706fdc37105d",
+      "type": "MeshBasicMaterial",
+      "blending": 1,
+      "side": 0,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": false,
+      "name": "",
+      "color": 6220500,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "fog": true
+    },
+    {
+      "uuid": "c776f890-06ea-4493-8a18-e906b1eca8cc",
+      "type": "MeshStandardMaterial",
+      "blending": 1,
+      "side": 0,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": true,
+      "name": "",
+      "color": 10006473,
+      "roughness": 0.4,
+      "metalness": 0.25,
+      "emissive": 0,
+      "emissiveIntensity": 1,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "envMapIntensity": 1,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "flatShading": false,
+      "fog": true
+    },
+    {
+      "uuid": "df472fc2-d95c-44f3-ba01-8e8c804a6e3f",
+      "type": "MeshBasicMaterial",
+      "blending": 1,
+      "side": 0,
+      "shadowSide": null,
+      "vertexColors": false,
+      "opacity": 1,
+      "transparent": false,
+      "blendSrc": 204,
+      "blendDst": 205,
+      "blendEquation": 100,
+      "blendSrcAlpha": null,
+      "blendDstAlpha": null,
+      "blendEquationAlpha": null,
+      "blendColor": 0,
+      "blendAlpha": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "colorWrite": true,
+      "clipIntersection": false,
+      "clipShadows": false,
+      "stencilWriteMask": 255,
+      "stencilFunc": 519,
+      "stencilRef": 0,
+      "stencilFuncMask": 255,
+      "stencilFail": 7680,
+      "stencilZFail": 7680,
+      "stencilZPass": 7680,
+      "stencilWrite": false,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "dithering": false,
+      "alphaTest": 0,
+      "alphaHash": false,
+      "alphaToCoverage": false,
+      "premultipliedAlpha": false,
+      "forceSinglePass": false,
+      "allowOverride": true,
+      "visible": true,
+      "toneMapped": false,
+      "name": "",
+      "color": 5024511,
+      "envMapRotation": [
+        0,
+        0,
+        0,
+        "XYZ"
+      ],
+      "reflectivity": 1,
+      "refractionRatio": 0.98,
+      "wireframe": false,
+      "wireframeLinewidth": 1,
+      "wireframeLinecap": "round",
+      "wireframeLinejoin": "round",
+      "fog": true
+    }
+  ],
+  "object": {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "type": "Program",
+    "name": "Interaction Playground",
+    "layers": 1,
+    "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "children": [
+      {
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "type": "Scene",
+        "name": "Reusable Doors",
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "children": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000000003",
+            "type": "PerspectiveCamera",
+            "name": "Camera",
+            "layers": 1,
+            "matrix": [
+              0.8690647313803969,
+              4.163336342344337e-17,
+              -0.49469838555499523,
+              0,
+              -0.1551309319963171,
+              0.9495595071532967,
+              -0.27252731296650295,
+              0,
+              0.4697455551771329,
+              0.3135868976452751,
+              0.8252286780138819,
+              0,
+              3.7,
+              2.8,
+              6.5,
+              1
+            ],
+            "fov": 50,
+            "zoom": 1,
+            "near": 0.1,
+            "far": 100,
+            "focus": 10,
+            "aspect": 1.5,
+            "filmGauge": 35,
+            "filmOffset": 0,
+            "visible": true,
+            "matrixAutoUpdate": true
+          },
+          {
+            "uuid": "00000000-0000-4000-8000-000000000004",
+            "type": "DirectionalLight",
+            "name": "Key light",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              5,
+              2,
+              1
+            ],
+            "color": 16777215,
+            "intensity": 1.7,
+            "shadow": {
+              "camera": {
+                "uuid": "00000000-0000-4000-8000-000000000006",
+                "type": "OrthographicCamera",
+                "layers": 1,
+                "zoom": 1,
+                "left": -5,
+                "right": 5,
+                "top": 5,
+                "bottom": -5,
+                "near": 0.5,
+                "far": 500
+              }
+            },
+            "visible": true,
+            "matrixAutoUpdate": true
+          },
+          {
+            "uuid": "00000000-0000-4000-8000-000000000005",
+            "type": "AmbientLight",
+            "name": "Ambient light",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "color": 11785215,
+            "intensity": 0.9,
+            "visible": true,
+            "matrixAutoUpdate": true
+          },
+          {
+            "uuid": "4f7b50d0-47dc-47fc-830d-95ae28582d46",
+            "type": "Group",
+            "name": "Workshop",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              3.8,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "children": [
+              {
+                "uuid": "90912f33-e4f1-4d93-bf40-31df4dfeed6b",
+                "type": "Mesh",
+                "name": "Pedestal",
+                "castShadow": false,
+                "receiveShadow": false,
+                "visible": true,
+                "frustumCulled": true,
+                "renderOrder": 0,
+                "static": false,
+                "matrixAutoUpdate": true,
+                "layers": 1,
+                "matrix": [
+                  1.25,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0.36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1.25,
+                  0,
+                  0,
+                  -0.73,
+                  0,
+                  1
+                ],
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "geometry": "0c778d1a-d084-429f-b321-8f1c2a7c0796",
+                "material": "d888bca3-b0a0-45c5-aa4f-1bf36c920000"
+              },
+              {
+                "uuid": "bd6f5ab4-00a3-4b0f-aa05-f36e0e457ee6",
+                "type": "Mesh",
+                "name": "Pedestal top",
+                "castShadow": false,
+                "receiveShadow": false,
+                "visible": true,
+                "frustumCulled": true,
+                "renderOrder": 0,
+                "static": false,
+                "matrixAutoUpdate": true,
+                "layers": 1,
+                "matrix": [
+                  1.1749999999999998,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0.1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1.1749999999999998,
+                  0,
+                  0,
+                  -0.55,
+                  0,
+                  1
+                ],
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "geometry": "0c778d1a-d084-429f-b321-8f1c2a7c0796",
+                "material": "d52d9584-5b17-4c36-86e6-cef1f2d9153e"
+              },
+              {
+                "uuid": "0c267c5a-d540-4ca9-bb54-9b8e49a5aa82",
+                "type": "Mesh",
+                "name": "Edge light",
+                "castShadow": false,
+                "receiveShadow": false,
+                "visible": true,
+                "frustumCulled": true,
+                "renderOrder": 0,
+                "static": false,
+                "matrixAutoUpdate": true,
+                "layers": 1,
+                "matrix": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.220446049250313e-16,
+                  1,
+                  0,
+                  0,
+                  -1,
+                  2.220446049250313e-16,
+                  0,
+                  0,
+                  -0.515,
+                  0,
+                  1
+                ],
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "geometry": "517d6320-2248-44d7-a45c-8bc516778899",
+                "material": "b577a310-00a8-42dc-853f-706fdc37105d"
+              }
+            ]
+          },
+          {
+            "uuid": "14d902ae-b9b4-403f-816f-0230208c2f1f",
+            "type": "TextSprite",
+            "name": "Title",
+            "visible": true,
+            "text": "REUSABLE DOORS",
+            "color": "#e6f1ff",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              1.85,
+              0
+            ],
+            "scale": [
+              2.6666666666666665,
+              0.5,
+              1
+            ]
+          },
+          {
+            "uuid": "9a23a3e2-69a3-4549-9682-91c08cabfb4f",
+            "type": "TextSprite",
+            "name": "Controls",
+            "visible": true,
+            "text": "E doors \u00b7 P drive \u00b7 WASD / stick move \u00b7 I AI \u00b7 O release \u00b7 K save \u00b7 L restore",
+            "color": "#5eead4",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              1.3800000000000001,
+              0
+            ],
+            "scale": [
+              7.8,
+              0.34,
+              1
+            ]
+          },
+          {
+            "uuid": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb0",
+            "type": "Mesh",
+            "name": "Door A",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              2.1,
+              0,
+              0,
+              0,
+              0,
+              0.2,
+              0,
+              -1.2,
+              0.4,
+              0,
+              1
+            ],
+            "matrixAutoUpdate": true,
+            "geometry": "11111111-1111-4111-8111-111111111111",
+            "material": "22222222-2222-4222-8222-222222222222",
+            "visible": true,
+            "scale": [
+              1.15,
+              0.62,
+              0.66
+            ],
+            "children": [
+              {
+                "uuid": "cccccccc-cccc-4ccc-8ccc-ccccccccccc0",
+                "type": "LiteGraphScript",
+                "name": "Door behavior A",
+                "graphVersion": 1,
+                "behaviorId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+                "behaviorOverrides": {
+                  "target": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb0",
+                  "closed": [
+                    -1.2,
+                    0.4,
+                    0
+                  ],
+                  "offset": [
+                    0,
+                    1.8,
+                    0
+                  ]
+                },
+                "graph": {
+                  "last_node_id": 16,
+                  "last_link_id": 18,
+                  "nodes": [
+                    {
+                      "id": 1,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        20,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        115
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            1
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "action": "Interact",
+                        "context": "Gameplay"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "type": "nunu/behavior/variable",
+                      "pos": [
+                        20,
+                        180
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            2
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "name": "open",
+                        "scope": "graph",
+                        "fallback": false
+                      }
+                    },
+                    {
+                      "id": 3,
+                      "type": "events/branch",
+                      "pos": [
+                        280,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [
+                        {
+                          "name": "in",
+                          "type": -1,
+                          "link": 1
+                        },
+                        {
+                          "name": "cond",
+                          "type": "boolean",
+                          "link": 2
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "true",
+                          "type": -1,
+                          "links": [
+                            3
+                          ]
+                        },
+                        {
+                          "name": "false",
+                          "type": -1,
+                          "links": [
+                            4
+                          ]
+                        }
+                      ],
+                      "properties": {}
+                    },
+                    {
+                      "id": 4,
+                      "type": "nunu/behavior/parameter",
+                      "pos": [
+                        20,
+                        310
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            5,
+                            6
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "target"
+                      }
+                    },
+                    {
+                      "id": 5,
+                      "type": "nunu/behavior/parameter",
+                      "pos": [
+                        20,
+                        420
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            7,
+                            8
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "closed"
+                      }
+                    },
+                    {
+                      "id": 6,
+                      "type": "nunu/behavior/parameter",
+                      "pos": [
+                        20,
+                        530
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            9
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "offset"
+                      }
+                    },
+                    {
+                      "id": 7,
+                      "type": "math3d/operation",
+                      "pos": [
+                        280,
+                        430
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [
+                        {
+                          "name": "A",
+                          "type": "number,vec3",
+                          "link": 8
+                        },
+                        {
+                          "name": "B",
+                          "type": "number,vec3",
+                          "link": 9
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "=",
+                          "type": "number,vec3",
+                          "links": [
+                            10
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "OP": "+"
+                      }
+                    },
+                    {
+                      "id": 8,
+                      "type": "nunu/transform_set",
+                      "pos": [
+                        540,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        155
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 3
+                        },
+                        {
+                          "name": "object",
+                          "type": "nunu_object,object",
+                          "link": 5
+                        },
+                        {
+                          "name": "position",
+                          "type": "vec3",
+                          "link": 7
+                        },
+                        {
+                          "name": "rotation",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "scale",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "visible",
+                          "type": "boolean",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            11,
+                            15
+                          ]
+                        }
+                      ],
+                      "properties": {},
+                      "title": "Close door"
+                    },
+                    {
+                      "id": 9,
+                      "type": "nunu/transform_set",
+                      "pos": [
+                        540,
+                        270
+                      ],
+                      "size": [
+                        210,
+                        155
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 4
+                        },
+                        {
+                          "name": "object",
+                          "type": "nunu_object,object",
+                          "link": 6
+                        },
+                        {
+                          "name": "position",
+                          "type": "vec3",
+                          "link": 10
+                        },
+                        {
+                          "name": "rotation",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "scale",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "visible",
+                          "type": "boolean",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            12,
+                            17
+                          ]
+                        }
+                      ],
+                      "properties": {},
+                      "title": "Open door"
+                    },
+                    {
+                      "id": 10,
+                      "type": "basic/boolean",
+                      "pos": [
+                        540,
+                        530
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "bool",
+                          "type": "boolean",
+                          "links": [
+                            13
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": false
+                      }
+                    },
+                    {
+                      "id": 11,
+                      "type": "basic/boolean",
+                      "pos": [
+                        540,
+                        630
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "bool",
+                          "type": "boolean",
+                          "links": [
+                            14
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": true
+                      }
+                    },
+                    {
+                      "id": 12,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        820,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 11
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 13
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "open",
+                        "scope": "graph"
+                      },
+                      "title": "Remember closed"
+                    },
+                    {
+                      "id": 13,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        820,
+                        270
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 12
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 14
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "open",
+                        "scope": "graph"
+                      },
+                      "title": "Remember open"
+                    },
+                    {
+                      "id": 14,
+                      "type": "basic/string",
+                      "pos": [
+                        820,
+                        510
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "string",
+                          "type": "string",
+                          "links": [
+                            16,
+                            18
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": "Door interaction delivered through the scene event queue."
+                      }
+                    },
+                    {
+                      "id": 15,
+                      "type": "nunu/behavior/emit",
+                      "pos": [
+                        1080,
+                        470
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 15
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 16
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "door_status"
+                      }
+                    },
+                    {
+                      "id": 16,
+                      "type": "nunu/behavior/emit",
+                      "pos": [
+                        1080,
+                        640
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 17
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 18
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "door_status"
+                      }
+                    }
+                  ],
+                  "links": [
+                    [
+                      1,
+                      1,
+                      2,
+                      3,
+                      0,
+                      -1
+                    ],
+                    [
+                      2,
+                      2,
+                      0,
+                      3,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      3,
+                      3,
+                      0,
+                      8,
+                      0,
+                      -1
+                    ],
+                    [
+                      4,
+                      3,
+                      1,
+                      9,
+                      0,
+                      -1
+                    ],
+                    [
+                      5,
+                      4,
+                      0,
+                      8,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      6,
+                      4,
+                      0,
+                      9,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      7,
+                      5,
+                      0,
+                      8,
+                      2,
+                      "vec3"
+                    ],
+                    [
+                      8,
+                      5,
+                      0,
+                      7,
+                      0,
+                      "vec3"
+                    ],
+                    [
+                      9,
+                      6,
+                      0,
+                      7,
+                      1,
+                      "vec3"
+                    ],
+                    [
+                      10,
+                      7,
+                      0,
+                      9,
+                      2,
+                      "vec3"
+                    ],
+                    [
+                      11,
+                      8,
+                      0,
+                      12,
+                      0,
+                      -1
+                    ],
+                    [
+                      12,
+                      9,
+                      0,
+                      13,
+                      0,
+                      -1
+                    ],
+                    [
+                      13,
+                      10,
+                      0,
+                      12,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      14,
+                      11,
+                      0,
+                      13,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      15,
+                      8,
+                      0,
+                      15,
+                      0,
+                      -1
+                    ],
+                    [
+                      16,
+                      14,
+                      0,
+                      15,
+                      1,
+                      "string"
+                    ],
+                    [
+                      17,
+                      9,
+                      0,
+                      16,
+                      0,
+                      -1
+                    ],
+                    [
+                      18,
+                      14,
+                      0,
+                      16,
+                      1,
+                      "string"
+                    ]
+                  ],
+                  "groups": [],
+                  "config": {
+                    "execution": "ancestors"
+                  },
+                  "extra": {},
+                  "version": 0.4,
+                  "litegraph_modes": 2
+                },
+                "visible": true
+              }
+            ]
+          },
+          {
+            "uuid": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+            "type": "Mesh",
+            "name": "Door B",
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              2.1,
+              0,
+              0,
+              0,
+              0,
+              0.2,
+              0,
+              1.2,
+              0.4,
+              0,
+              1
+            ],
+            "matrixAutoUpdate": true,
+            "geometry": "11111111-1111-4111-8111-111111111111",
+            "material": "22222222-2222-4222-8222-222222222222",
+            "visible": true,
+            "scale": [
+              1.15,
+              0.62,
+              0.66
+            ],
+            "children": [
+              {
+                "uuid": "cccccccc-cccc-4ccc-8ccc-ccccccccccc1",
+                "type": "LiteGraphScript",
+                "name": "Door behavior B",
+                "graphVersion": 1,
+                "behaviorId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+                "behaviorOverrides": {
+                  "target": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+                  "closed": [
+                    1.2,
+                    0.4,
+                    0
+                  ],
+                  "offset": [
+                    0,
+                    2.3,
+                    0
+                  ]
+                },
+                "graph": {
+                  "last_node_id": 16,
+                  "last_link_id": 18,
+                  "nodes": [
+                    {
+                      "id": 1,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        20,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        115
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            1
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "action": "Interact",
+                        "context": "Gameplay"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "type": "nunu/behavior/variable",
+                      "pos": [
+                        20,
+                        180
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            2
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "name": "open",
+                        "scope": "graph",
+                        "fallback": false
+                      }
+                    },
+                    {
+                      "id": 3,
+                      "type": "events/branch",
+                      "pos": [
+                        280,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [
+                        {
+                          "name": "in",
+                          "type": -1,
+                          "link": 1
+                        },
+                        {
+                          "name": "cond",
+                          "type": "boolean",
+                          "link": 2
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "true",
+                          "type": -1,
+                          "links": [
+                            3
+                          ]
+                        },
+                        {
+                          "name": "false",
+                          "type": -1,
+                          "links": [
+                            4
+                          ]
+                        }
+                      ],
+                      "properties": {}
+                    },
+                    {
+                      "id": 4,
+                      "type": "nunu/behavior/parameter",
+                      "pos": [
+                        20,
+                        310
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            5,
+                            6
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "target"
+                      }
+                    },
+                    {
+                      "id": 5,
+                      "type": "nunu/behavior/parameter",
+                      "pos": [
+                        20,
+                        420
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            7,
+                            8
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "closed"
+                      }
+                    },
+                    {
+                      "id": 6,
+                      "type": "nunu/behavior/parameter",
+                      "pos": [
+                        20,
+                        530
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            9
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "offset"
+                      }
+                    },
+                    {
+                      "id": 7,
+                      "type": "math3d/operation",
+                      "pos": [
+                        280,
+                        430
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [
+                        {
+                          "name": "A",
+                          "type": "number,vec3",
+                          "link": 8
+                        },
+                        {
+                          "name": "B",
+                          "type": "number,vec3",
+                          "link": 9
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "=",
+                          "type": "number,vec3",
+                          "links": [
+                            10
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "OP": "+"
+                      }
+                    },
+                    {
+                      "id": 8,
+                      "type": "nunu/transform_set",
+                      "pos": [
+                        540,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        155
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 3
+                        },
+                        {
+                          "name": "object",
+                          "type": "nunu_object,object",
+                          "link": 5
+                        },
+                        {
+                          "name": "position",
+                          "type": "vec3",
+                          "link": 7
+                        },
+                        {
+                          "name": "rotation",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "scale",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "visible",
+                          "type": "boolean",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            11,
+                            15
+                          ]
+                        }
+                      ],
+                      "properties": {},
+                      "title": "Close door"
+                    },
+                    {
+                      "id": 9,
+                      "type": "nunu/transform_set",
+                      "pos": [
+                        540,
+                        270
+                      ],
+                      "size": [
+                        210,
+                        155
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 4
+                        },
+                        {
+                          "name": "object",
+                          "type": "nunu_object,object",
+                          "link": 6
+                        },
+                        {
+                          "name": "position",
+                          "type": "vec3",
+                          "link": 10
+                        },
+                        {
+                          "name": "rotation",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "scale",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "visible",
+                          "type": "boolean",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            12,
+                            17
+                          ]
+                        }
+                      ],
+                      "properties": {},
+                      "title": "Open door"
+                    },
+                    {
+                      "id": 10,
+                      "type": "basic/boolean",
+                      "pos": [
+                        540,
+                        530
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "bool",
+                          "type": "boolean",
+                          "links": [
+                            13
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": false
+                      }
+                    },
+                    {
+                      "id": 11,
+                      "type": "basic/boolean",
+                      "pos": [
+                        540,
+                        630
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "bool",
+                          "type": "boolean",
+                          "links": [
+                            14
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": true
+                      }
+                    },
+                    {
+                      "id": 12,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        820,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 11
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 13
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "open",
+                        "scope": "graph"
+                      },
+                      "title": "Remember closed"
+                    },
+                    {
+                      "id": 13,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        820,
+                        270
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 12
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 14
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "open",
+                        "scope": "graph"
+                      },
+                      "title": "Remember open"
+                    },
+                    {
+                      "id": 14,
+                      "type": "basic/string",
+                      "pos": [
+                        820,
+                        510
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "string",
+                          "type": "string",
+                          "links": [
+                            16,
+                            18
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": "Door interaction delivered through the scene event queue."
+                      }
+                    },
+                    {
+                      "id": 15,
+                      "type": "nunu/behavior/emit",
+                      "pos": [
+                        1080,
+                        470
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 15
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 16
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "door_status"
+                      }
+                    },
+                    {
+                      "id": 16,
+                      "type": "nunu/behavior/emit",
+                      "pos": [
+                        1080,
+                        640
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 17
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 18
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "door_status"
+                      }
+                    }
+                  ],
+                  "links": [
+                    [
+                      1,
+                      1,
+                      2,
+                      3,
+                      0,
+                      -1
+                    ],
+                    [
+                      2,
+                      2,
+                      0,
+                      3,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      3,
+                      3,
+                      0,
+                      8,
+                      0,
+                      -1
+                    ],
+                    [
+                      4,
+                      3,
+                      1,
+                      9,
+                      0,
+                      -1
+                    ],
+                    [
+                      5,
+                      4,
+                      0,
+                      8,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      6,
+                      4,
+                      0,
+                      9,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      7,
+                      5,
+                      0,
+                      8,
+                      2,
+                      "vec3"
+                    ],
+                    [
+                      8,
+                      5,
+                      0,
+                      7,
+                      0,
+                      "vec3"
+                    ],
+                    [
+                      9,
+                      6,
+                      0,
+                      7,
+                      1,
+                      "vec3"
+                    ],
+                    [
+                      10,
+                      7,
+                      0,
+                      9,
+                      2,
+                      "vec3"
+                    ],
+                    [
+                      11,
+                      8,
+                      0,
+                      12,
+                      0,
+                      -1
+                    ],
+                    [
+                      12,
+                      9,
+                      0,
+                      13,
+                      0,
+                      -1
+                    ],
+                    [
+                      13,
+                      10,
+                      0,
+                      12,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      14,
+                      11,
+                      0,
+                      13,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      15,
+                      8,
+                      0,
+                      15,
+                      0,
+                      -1
+                    ],
+                    [
+                      16,
+                      14,
+                      0,
+                      15,
+                      1,
+                      "string"
+                    ],
+                    [
+                      17,
+                      9,
+                      0,
+                      16,
+                      0,
+                      -1
+                    ],
+                    [
+                      18,
+                      14,
+                      0,
+                      16,
+                      1,
+                      "string"
+                    ]
+                  ],
+                  "groups": [],
+                  "config": {
+                    "execution": "ancestors"
+                  },
+                  "extra": {},
+                  "version": 0.4,
+                  "litegraph_modes": 2
+                },
+                "visible": true
+              }
+            ]
+          },
+          {
+            "uuid": "dddddddd-dddd-4ddd-8ddd-ddddddddddd0",
+            "type": "TextSprite",
+            "name": "Event status",
+            "visible": true,
+            "text": "Waiting for a door interaction",
+            "color": "#5eead4",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              -1.3,
+              0
+            ],
+            "scale": [
+              7,
+              0.3,
+              1
+            ]
+          },
+          {
+            "uuid": "dddddddd-dddd-4ddd-8ddd-ddddddddddd1",
+            "type": "LiteGraphScript",
+            "name": "Event HUD",
+            "graphVersion": 1,
+            "graph": {
+              "last_node_id": 3,
+              "last_link_id": 2,
+              "nodes": [
+                {
+                  "id": 1,
+                  "type": "nunu/behavior/receive",
+                  "pos": [
+                    20,
+                    20
+                  ],
+                  "size": [
+                    210,
+                    95
+                  ],
+                  "flags": {},
+                  "mode": 1,
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "received",
+                      "type": -1,
+                      "links": []
+                    },
+                    {
+                      "name": "value",
+                      "type": 0,
+                      "links": [
+                        2
+                      ]
+                    },
+                    {
+                      "name": "sender",
+                      "type": "nunu_object",
+                      "links": []
+                    }
+                  ],
+                  "properties": {
+                    "name": "door_status"
+                  }
+                },
+                {
+                  "id": 2,
+                  "type": "nunu/object",
+                  "pos": [
+                    20,
+                    180
+                  ],
+                  "size": [
+                    210,
+                    75
+                  ],
+                  "flags": {},
+                  "mode": 0,
+                  "inputs": [],
+                  "outputs": [
+                    {
+                      "name": "object",
+                      "type": "nunu_object",
+                      "links": [
+                        1
+                      ]
+                    },
+                    {
+                      "name": "found",
+                      "type": "boolean",
+                      "links": []
+                    }
+                  ],
+                  "properties": {
+                    "nunu_uuid": "dddddddd-dddd-4ddd-8ddd-ddddddddddd0"
+                  }
+                },
+                {
+                  "id": 3,
+                  "type": "nunu/text/display",
+                  "pos": [
+                    310,
+                    80
+                  ],
+                  "size": [
+                    210,
+                    75
+                  ],
+                  "flags": {},
+                  "mode": 0,
+                  "inputs": [
+                    {
+                      "name": "text object",
+                      "type": "nunu_object,object",
+                      "link": 1
+                    },
+                    {
+                      "name": "text",
+                      "type": "string",
+                      "link": 2
+                    }
+                  ],
+                  "outputs": [],
+                  "properties": {}
+                }
+              ],
+              "links": [
+                [
+                  1,
+                  2,
+                  0,
+                  3,
+                  0,
+                  "nunu_object"
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  3,
+                  1,
+                  "string"
+                ]
+              ],
+              "groups": [],
+              "config": {
+                "execution": "ancestors"
+              },
+              "extra": {},
+              "version": 0.4,
+              "litegraph_modes": 2
+            },
+            "visible": true
+          },
+          {
+            "uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee0",
+            "type": "Group",
+            "name": "Player Controller",
+            "visible": true,
+            "children": [
+              {
+                "uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee4",
+                "type": "LiteGraphScript",
+                "name": "Rover controls",
+                "graphVersion": 1,
+                "graph": {
+                  "last_node_id": 40,
+                  "last_link_id": 48,
+                  "nodes": [
+                    {
+                      "id": 1,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        20,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        115
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            1
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "action": "Possess",
+                        "context": "Gameplay"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        20,
+                        180
+                      ],
+                      "size": [
+                        210,
+                        115
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            2,
+                            26
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "action": "Release",
+                        "context": "Gameplay"
+                      }
+                    },
+                    {
+                      "id": 3,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        20,
+                        340
+                      ],
+                      "size": [
+                        210,
+                        115
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": [
+                            7
+                          ]
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "action": "Move",
+                        "context": "Gameplay"
+                      }
+                    },
+                    {
+                      "id": 4,
+                      "type": "nunu/object",
+                      "pos": [
+                        280,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "object",
+                          "type": "nunu_object",
+                          "links": [
+                            3,
+                            4,
+                            17
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "nunu_uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee0"
+                      }
+                    },
+                    {
+                      "id": 5,
+                      "type": "nunu/object",
+                      "pos": [
+                        280,
+                        170
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "object",
+                          "type": "nunu_object",
+                          "links": [
+                            5,
+                            21,
+                            37,
+                            47
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "nunu_uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee1"
+                      }
+                    },
+                    {
+                      "id": 6,
+                      "type": "nunu/object",
+                      "pos": [
+                        280,
+                        320
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "object",
+                          "type": "nunu_object",
+                          "links": [
+                            6
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "nunu_uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee3"
+                      }
+                    },
+                    {
+                      "id": 7,
+                      "type": "nunu/behavior/possess",
+                      "pos": [
+                        550,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        135
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 1
+                        },
+                        {
+                          "name": "controller",
+                          "type": "nunu_object",
+                          "link": 3
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "link": 5
+                        },
+                        {
+                          "name": "release",
+                          "type": -1,
+                          "link": null
+                        },
+                        {
+                          "name": "camera",
+                          "type": "nunu_object",
+                          "link": 6
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            10
+                          ]
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "motor": "simple"
+                      }
+                    },
+                    {
+                      "id": 8,
+                      "type": "nunu/behavior/possess",
+                      "pos": [
+                        550,
+                        250
+                      ],
+                      "size": [
+                        210,
+                        135
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": null
+                        },
+                        {
+                          "name": "controller",
+                          "type": "nunu_object",
+                          "link": 4
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "link": null
+                        },
+                        {
+                          "name": "release",
+                          "type": -1,
+                          "link": 2
+                        },
+                        {
+                          "name": "camera",
+                          "type": "nunu_object",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            12,
+                            31
+                          ]
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "motor": "simple"
+                      }
+                    },
+                    {
+                      "id": 9,
+                      "type": "math3d/vec2-to-xy",
+                      "pos": [
+                        280,
+                        500
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [
+                        {
+                          "name": "vec2",
+                          "type": "vec2",
+                          "link": 7
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "x",
+                          "type": "number",
+                          "links": [
+                            8
+                          ]
+                        },
+                        {
+                          "name": "y",
+                          "type": "number",
+                          "links": [
+                            9
+                          ]
+                        }
+                      ],
+                      "properties": {}
+                    },
+                    {
+                      "id": 10,
+                      "type": "math3d/xyz-to-vec3",
+                      "pos": [
+                        550,
+                        520
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [
+                        {
+                          "name": "x",
+                          "type": "number",
+                          "link": 8
+                        },
+                        {
+                          "name": "y",
+                          "type": "number",
+                          "link": null
+                        },
+                        {
+                          "name": "z",
+                          "type": "number",
+                          "link": 9
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "vec3",
+                          "type": "vec3",
+                          "links": [
+                            18
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      }
+                    },
+                    {
+                      "id": 11,
+                      "type": "basic/boolean",
+                      "pos": [
+                        820,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "bool",
+                          "type": "boolean",
+                          "links": [
+                            11,
+                            23
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": true
+                      }
+                    },
+                    {
+                      "id": 12,
+                      "type": "basic/boolean",
+                      "pos": [
+                        820,
+                        160
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "bool",
+                          "type": "boolean",
+                          "links": [
+                            13,
+                            24,
+                            29,
+                            30
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "value": false
+                      }
+                    },
+                    {
+                      "id": 13,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        1080,
+                        20
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 10
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 11
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            28
+                          ]
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "controlling",
+                        "scope": "graph"
+                      }
+                    },
+                    {
+                      "id": 14,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        1080,
+                        250
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 12
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 13
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "name": "controlling",
+                        "scope": "graph"
+                      }
+                    },
+                    {
+                      "id": 15,
+                      "type": "nunu/phase/frame",
+                      "pos": [
+                        820,
+                        460
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "tick",
+                          "type": -1,
+                          "links": [
+                            14,
+                            32
+                          ]
+                        },
+                        {
+                          "name": "delta",
+                          "type": "number",
+                          "links": []
+                        },
+                        {
+                          "name": "time",
+                          "type": "number",
+                          "links": []
+                        }
+                      ],
+                      "properties": {
+                        "enabled": true,
+                        "interval": 0
+                      }
+                    },
+                    {
+                      "id": 16,
+                      "type": "nunu/behavior/variable",
+                      "pos": [
+                        820,
+                        620
+                      ],
+                      "size": [
+                        210,
+                        65
+                      ],
+                      "flags": {},
+                      "mode": 5,
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            15
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "name": "controlling",
+                        "scope": "graph",
+                        "fallback": false
+                      }
+                    },
+                    {
+                      "id": 17,
+                      "type": "events/branch",
+                      "pos": [
+                        1080,
+                        490
+                      ],
+                      "size": [
+                        210,
+                        75
+                      ],
+                      "flags": {},
+                      "mode": 0,
+                      "inputs": [
+                        {
+                          "name": "in",
+                          "type": -1,
+                          "link": 14
+                        },
+                        {
+                          "name": "cond",
+                          "type": "boolean",
+                          "link": 15
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "true",
+                          "type": -1,
+                          "links": [
+                            16
+                          ]
+                        },
+                        {
+                          "name": "false",
+                          "type": -1,
+                          "links": []
+                        }
+                      ],
+                      "properties": {}
+                    },
+                    {
+                      "id": 18,
+                      "type": "nunu/behavior/move",
+                      "pos": [
+                        1340,
+                        480
+                      ],
+                      "size": [
+                        210,
+                        95
+                      ],
+                      "flags": {},
+                      "mode": 1,
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 16
+                        },
+                        {
+                          "name": "controller",
+                          "type": "nunu_object",
+                          "link": 17
+                        },
+                        {
+                          "name": "velocity",
+                          "type": "vec3",
+                          "link": 18
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ],
+                      "properties": {}
+                    },
+                    {
+                      "id": 19,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        980,
+                        1130
+                      ],
+                      "mode": 0,
+                      "properties": {
+                        "action": "AI takeover",
+                        "context": "Gameplay"
+                      },
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            19
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 20,
+                      "type": "nunu/object",
+                      "pos": [
+                        0,
+                        1290
+                      ],
+                      "mode": 0,
+                      "properties": {
+                        "nunu_uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee5"
+                      },
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "object",
+                          "type": "nunu_object",
+                          "links": [
+                            20,
+                            27,
+                            35
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 21,
+                      "type": "nunu/behavior/possess",
+                      "pos": [
+                        245,
+                        1290
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "motor": "simple"
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 19
+                        },
+                        {
+                          "name": "controller",
+                          "type": "nunu_object",
+                          "link": 20
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "link": 21
+                        },
+                        {
+                          "name": "release",
+                          "type": -1,
+                          "link": null
+                        },
+                        {
+                          "name": "camera",
+                          "type": "nunu_object",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            22,
+                            25
+                          ]
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 22,
+                      "type": "nunu/behavior/possess",
+                      "pos": [
+                        490,
+                        1290
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "motor": "simple"
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": null
+                        },
+                        {
+                          "name": "controller",
+                          "type": "nunu_object",
+                          "link": 27
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "link": null
+                        },
+                        {
+                          "name": "release",
+                          "type": -1,
+                          "link": 26
+                        },
+                        {
+                          "name": "camera",
+                          "type": "nunu_object",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        },
+                        {
+                          "name": "target",
+                          "type": "nunu_object",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 23,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        735,
+                        1290
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "name": "ai",
+                        "scope": "graph"
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 22
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 23
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 24,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        980,
+                        1290
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "name": "ai",
+                        "scope": "graph"
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 28
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 29
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 25,
+                      "type": "nunu/behavior/variable",
+                      "pos": [
+                        0,
+                        1450
+                      ],
+                      "mode": 5,
+                      "properties": {
+                        "name": "ai",
+                        "scope": "graph",
+                        "fallback": false
+                      },
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "links": [
+                            33
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 26,
+                      "type": "events/branch",
+                      "pos": [
+                        245,
+                        1450
+                      ],
+                      "mode": 0,
+                      "properties": {},
+                      "inputs": [
+                        {
+                          "name": "in",
+                          "type": -1,
+                          "link": 32
+                        },
+                        {
+                          "name": "cond",
+                          "type": "boolean",
+                          "link": 33
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "true",
+                          "type": -1,
+                          "links": [
+                            34
+                          ]
+                        },
+                        {
+                          "name": "false",
+                          "type": -1,
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 27,
+                      "type": "math3d/xyz-to-vec3",
+                      "pos": [
+                        490,
+                        1450
+                      ],
+                      "mode": 0,
+                      "properties": {
+                        "x": 0.16,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "inputs": [
+                        {
+                          "name": "x",
+                          "type": "number",
+                          "link": null
+                        },
+                        {
+                          "name": "y",
+                          "type": "number",
+                          "link": null
+                        },
+                        {
+                          "name": "z",
+                          "type": "number",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "vec3",
+                          "type": "vec3",
+                          "links": [
+                            36
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 28,
+                      "type": "nunu/behavior/move",
+                      "pos": [
+                        735,
+                        1450
+                      ],
+                      "mode": 1,
+                      "properties": {},
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 34
+                        },
+                        {
+                          "name": "controller",
+                          "type": "nunu_object",
+                          "link": 35
+                        },
+                        {
+                          "name": "velocity",
+                          "type": "vec3",
+                          "link": 36
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 29,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        980,
+                        1450
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "name": "controlling",
+                        "scope": "graph"
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 25
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 24
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 30,
+                      "type": "nunu/behavior/variable_set",
+                      "pos": [
+                        0,
+                        1610
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "name": "ai",
+                        "scope": "graph"
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 31
+                        },
+                        {
+                          "name": "value",
+                          "type": 0,
+                          "link": 30
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 31,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        245,
+                        1610
+                      ],
+                      "mode": 0,
+                      "properties": {
+                        "action": "Save rover checkpoint",
+                        "context": "Gameplay"
+                      },
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            41
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 32,
+                      "type": "nunu/input/action",
+                      "pos": [
+                        490,
+                        1610
+                      ],
+                      "mode": 0,
+                      "properties": {
+                        "action": "Load rover checkpoint",
+                        "context": "Gameplay"
+                      },
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "value",
+                          "type": "boolean,number,vec2",
+                          "links": []
+                        },
+                        {
+                          "name": "down",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "pressed",
+                          "type": -1,
+                          "links": [
+                            42
+                          ]
+                        },
+                        {
+                          "name": "released",
+                          "type": -1,
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 33,
+                      "type": "nunu/transform_get",
+                      "pos": [
+                        735,
+                        1610
+                      ],
+                      "mode": 5,
+                      "properties": {},
+                      "inputs": [
+                        {
+                          "name": "object",
+                          "type": "nunu_object,object",
+                          "link": 37
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "position",
+                          "type": "vec3",
+                          "links": [
+                            39
+                          ]
+                        },
+                        {
+                          "name": "rotation",
+                          "type": "vec3",
+                          "links": []
+                        },
+                        {
+                          "name": "scale",
+                          "type": "vec3",
+                          "links": []
+                        },
+                        {
+                          "name": "visible",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 34,
+                      "type": "basic/object",
+                      "pos": [
+                        980,
+                        1610
+                      ],
+                      "mode": 0,
+                      "properties": {},
+                      "inputs": [],
+                      "outputs": [
+                        {
+                          "name": "object",
+                          "type": "object",
+                          "links": [
+                            38
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 35,
+                      "type": "objects/set_property",
+                      "pos": [
+                        0,
+                        1770
+                      ],
+                      "mode": 5,
+                      "properties": {
+                        "property": "position"
+                      },
+                      "inputs": [
+                        {
+                          "name": "obj",
+                          "type": "object",
+                          "link": 38
+                        },
+                        {
+                          "name": "value",
+                          "type": "",
+                          "link": 39
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "obj",
+                          "type": "object",
+                          "links": [
+                            40
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 36,
+                      "type": "nunu/save/slot",
+                      "pos": [
+                        245,
+                        1770
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "operation": "save",
+                        "slot": "rover",
+                        "version": 1,
+                        "data": {}
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 41
+                        },
+                        {
+                          "name": "data",
+                          "type": "object",
+                          "link": 40
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "success",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        },
+                        {
+                          "name": "data",
+                          "type": "object",
+                          "links": []
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 37,
+                      "type": "nunu/save/slot",
+                      "pos": [
+                        490,
+                        1770
+                      ],
+                      "mode": 1,
+                      "properties": {
+                        "operation": "load",
+                        "slot": "rover",
+                        "version": 1,
+                        "data": {}
+                      },
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 42
+                        },
+                        {
+                          "name": "data",
+                          "type": "object",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": [
+                            43
+                          ]
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "success",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        },
+                        {
+                          "name": "data",
+                          "type": "object",
+                          "links": [
+                            45
+                          ]
+                        },
+                        {
+                          "name": "found",
+                          "type": "boolean",
+                          "links": [
+                            44
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 38,
+                      "type": "events/branch",
+                      "pos": [
+                        735,
+                        1770
+                      ],
+                      "mode": 0,
+                      "properties": {},
+                      "inputs": [
+                        {
+                          "name": "in",
+                          "type": -1,
+                          "link": 43
+                        },
+                        {
+                          "name": "cond",
+                          "type": "boolean",
+                          "link": 44
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "true",
+                          "type": -1,
+                          "links": [
+                            46
+                          ]
+                        },
+                        {
+                          "name": "false",
+                          "type": -1,
+                          "links": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 39,
+                      "type": "objects/get_property",
+                      "pos": [
+                        980,
+                        1770
+                      ],
+                      "mode": 5,
+                      "properties": {
+                        "value": "position"
+                      },
+                      "inputs": [
+                        {
+                          "name": "obj",
+                          "type": "object",
+                          "link": 45
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "property",
+                          "type": 0,
+                          "links": [
+                            48
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 40,
+                      "type": "nunu/transform_set",
+                      "pos": [
+                        0,
+                        1930
+                      ],
+                      "mode": 1,
+                      "properties": {},
+                      "inputs": [
+                        {
+                          "name": "apply",
+                          "type": -1,
+                          "link": 46
+                        },
+                        {
+                          "name": "object",
+                          "type": "nunu_object,object",
+                          "link": 47
+                        },
+                        {
+                          "name": "position",
+                          "type": "vec3",
+                          "link": 48
+                        },
+                        {
+                          "name": "rotation",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "scale",
+                          "type": "vec3",
+                          "link": null
+                        },
+                        {
+                          "name": "visible",
+                          "type": "boolean",
+                          "link": null
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "done",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "failed",
+                          "type": -1,
+                          "links": []
+                        },
+                        {
+                          "name": "success",
+                          "type": "boolean",
+                          "links": []
+                        },
+                        {
+                          "name": "message",
+                          "type": "string",
+                          "links": []
+                        }
+                      ]
+                    }
+                  ],
+                  "links": [
+                    [
+                      1,
+                      1,
+                      2,
+                      7,
+                      0,
+                      -1
+                    ],
+                    [
+                      2,
+                      2,
+                      2,
+                      8,
+                      3,
+                      -1
+                    ],
+                    [
+                      3,
+                      4,
+                      0,
+                      7,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      4,
+                      4,
+                      0,
+                      8,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      5,
+                      5,
+                      0,
+                      7,
+                      2,
+                      "nunu_object"
+                    ],
+                    [
+                      6,
+                      6,
+                      0,
+                      7,
+                      4,
+                      "nunu_object"
+                    ],
+                    [
+                      7,
+                      3,
+                      0,
+                      9,
+                      0,
+                      "vec2"
+                    ],
+                    [
+                      8,
+                      9,
+                      0,
+                      10,
+                      0,
+                      "number"
+                    ],
+                    [
+                      9,
+                      9,
+                      1,
+                      10,
+                      2,
+                      "number"
+                    ],
+                    [
+                      10,
+                      7,
+                      0,
+                      13,
+                      0,
+                      -1
+                    ],
+                    [
+                      11,
+                      11,
+                      0,
+                      13,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      12,
+                      8,
+                      0,
+                      14,
+                      0,
+                      -1
+                    ],
+                    [
+                      13,
+                      12,
+                      0,
+                      14,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      14,
+                      15,
+                      0,
+                      17,
+                      0,
+                      -1
+                    ],
+                    [
+                      15,
+                      16,
+                      0,
+                      17,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      16,
+                      17,
+                      0,
+                      18,
+                      0,
+                      -1
+                    ],
+                    [
+                      17,
+                      4,
+                      0,
+                      18,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      18,
+                      10,
+                      0,
+                      18,
+                      2,
+                      "vec3"
+                    ],
+                    [
+                      19,
+                      19,
+                      2,
+                      21,
+                      0,
+                      -1
+                    ],
+                    [
+                      20,
+                      20,
+                      0,
+                      21,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      21,
+                      5,
+                      0,
+                      21,
+                      2,
+                      "nunu_object"
+                    ],
+                    [
+                      22,
+                      21,
+                      0,
+                      23,
+                      0,
+                      -1
+                    ],
+                    [
+                      23,
+                      11,
+                      0,
+                      23,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      24,
+                      12,
+                      0,
+                      29,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      25,
+                      21,
+                      0,
+                      29,
+                      0,
+                      -1
+                    ],
+                    [
+                      26,
+                      2,
+                      2,
+                      22,
+                      3,
+                      -1
+                    ],
+                    [
+                      27,
+                      20,
+                      0,
+                      22,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      28,
+                      13,
+                      0,
+                      24,
+                      0,
+                      -1
+                    ],
+                    [
+                      29,
+                      12,
+                      0,
+                      24,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      30,
+                      12,
+                      0,
+                      30,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      31,
+                      8,
+                      0,
+                      30,
+                      0,
+                      -1
+                    ],
+                    [
+                      32,
+                      15,
+                      0,
+                      26,
+                      0,
+                      -1
+                    ],
+                    [
+                      33,
+                      25,
+                      0,
+                      26,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      34,
+                      26,
+                      0,
+                      28,
+                      0,
+                      -1
+                    ],
+                    [
+                      35,
+                      20,
+                      0,
+                      28,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      36,
+                      27,
+                      0,
+                      28,
+                      2,
+                      "vec3"
+                    ],
+                    [
+                      37,
+                      5,
+                      0,
+                      33,
+                      0,
+                      "nunu_object"
+                    ],
+                    [
+                      38,
+                      34,
+                      0,
+                      35,
+                      0,
+                      "object"
+                    ],
+                    [
+                      39,
+                      33,
+                      0,
+                      35,
+                      1,
+                      "vec3"
+                    ],
+                    [
+                      40,
+                      35,
+                      0,
+                      36,
+                      1,
+                      "object"
+                    ],
+                    [
+                      41,
+                      31,
+                      2,
+                      36,
+                      0,
+                      -1
+                    ],
+                    [
+                      42,
+                      32,
+                      2,
+                      37,
+                      0,
+                      -1
+                    ],
+                    [
+                      43,
+                      37,
+                      0,
+                      38,
+                      0,
+                      -1
+                    ],
+                    [
+                      44,
+                      37,
+                      5,
+                      38,
+                      1,
+                      "boolean"
+                    ],
+                    [
+                      45,
+                      37,
+                      4,
+                      39,
+                      0,
+                      "object"
+                    ],
+                    [
+                      46,
+                      38,
+                      0,
+                      40,
+                      0,
+                      -1
+                    ],
+                    [
+                      47,
+                      5,
+                      0,
+                      40,
+                      1,
+                      "nunu_object"
+                    ],
+                    [
+                      48,
+                      39,
+                      0,
+                      40,
+                      2,
+                      "vec3"
+                    ]
+                  ],
+                  "groups": [],
+                  "config": {
+                    "execution": "ancestors"
+                  },
+                  "extra": {},
+                  "version": 0.4,
+                  "litegraph_modes": 2
+                },
+                "visible": true
+              }
+            ]
+          },
+          {
+            "uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee1",
+            "type": "Group",
+            "name": "Rover",
+            "visible": true,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -0.55,
+              1.5,
+              1
+            ],
+            "children": [
+              {
+                "uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee2",
+                "type": "Mesh",
+                "name": "Rover chassis",
+                "layers": 1,
+                "matrix": [
+                  0.8,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0.35,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1.2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "matrixAutoUpdate": true,
+                "geometry": "11111111-1111-4111-8111-111111111111",
+                "material": "22222222-2222-4222-8222-222222222222",
+                "visible": true,
+                "scale": [
+                  1.15,
+                  0.62,
+                  0.66
+                ],
+                "children": []
+              },
+              {
+                "uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee3",
+                "type": "PerspectiveCamera",
+                "name": "Rover camera",
+                "layers": 1,
+                "matrix": [
+                  0.8690647313803969,
+                  4.163336342344337e-17,
+                  -0.49469838555499523,
+                  0,
+                  -0.1551309319963171,
+                  0.9495595071532967,
+                  -0.27252731296650295,
+                  0,
+                  0.4697455551771329,
+                  0.3135868976452751,
+                  0.8252286780138819,
+                  0,
+                  3.7,
+                  2.8,
+                  6.5,
+                  1
+                ],
+                "fov": 50,
+                "zoom": 1,
+                "near": 0.1,
+                "far": 100,
+                "focus": 10,
+                "aspect": 1.5,
+                "filmGauge": 35,
+                "filmOffset": 0,
+                "visible": true,
+                "matrixAutoUpdate": true,
+                "active": false
+              }
+            ]
+          },
+          {
+            "type": "Group",
+            "name": "Rover AI",
+            "uuid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee5",
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "background": 1120552,
+        "visible": true,
+        "matrixAutoUpdate": true,
+        "usePhysics": false,
+        "cameras": [
+          "00000000-0000-4000-8000-000000000003"
+        ],
+        "behaviorScheduling": "phased"
+      }
+    ],
+    "visible": true,
+    "matrixAutoUpdate": true,
+    "author": "nunuStudio LiteGraph integration",
+    "description": "Rotate at one radian per second using engine delta.",
+    "version": "1.0.0",
+    "ar": false,
+    "vr": false,
+    "vrScale": 1,
+    "rendererConfig": {
+      "backgroundColor": null,
+      "backend": 2,
+      "autoClear": false,
+      "autoClearColor": false,
+      "autoClearDepth": false,
+      "autoClearStencil": false,
+      "antialiasing": true,
+      "shadows": true,
+      "stencil": true,
+      "shadowsType": 2,
+      "shadowsAutoUpdate": true,
+      "toneMapping": 0,
+      "toneMappingExposure": 1,
+      "sortObjects": true,
+      "checkShaderErrors": true,
+      "gammaFactor": 2,
+      "precision": "highp",
+      "alpha": true,
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance",
+      "logarithmicDepthBuffer": false,
+      "physicallyCorrectLights": false,
+      "maxMorphTargets": 8,
+      "maxMorphNormals": 4
+    },
+    "behaviors": [
+      {
+        "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "name": "Reusable Door",
+        "version": 1,
+        "graph": {
+          "last_node_id": 16,
+          "last_link_id": 18,
+          "nodes": [
+            {
+              "id": 1,
+              "type": "nunu/input/action",
+              "pos": [
+                20,
+                20
+              ],
+              "size": [
+                210,
+                115
+              ],
+              "flags": {},
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "value",
+                  "type": "boolean,number,vec2",
+                  "links": []
+                },
+                {
+                  "name": "down",
+                  "type": "boolean",
+                  "links": []
+                },
+                {
+                  "name": "pressed",
+                  "type": -1,
+                  "links": [
+                    1
+                  ]
+                },
+                {
+                  "name": "released",
+                  "type": -1,
+                  "links": []
+                }
+              ],
+              "properties": {
+                "action": "Interact",
+                "context": "Gameplay"
+              }
+            },
+            {
+              "id": 2,
+              "type": "nunu/behavior/variable",
+              "pos": [
+                20,
+                180
+              ],
+              "size": [
+                210,
+                65
+              ],
+              "flags": {},
+              "mode": 5,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "value",
+                  "type": 0,
+                  "links": [
+                    2
+                  ]
+                }
+              ],
+              "properties": {
+                "name": "open",
+                "scope": "graph",
+                "fallback": false
+              }
+            },
+            {
+              "id": 3,
+              "type": "events/branch",
+              "pos": [
+                280,
+                20
+              ],
+              "size": [
+                210,
+                75
+              ],
+              "flags": {},
+              "mode": 0,
+              "inputs": [
+                {
+                  "name": "in",
+                  "type": -1,
+                  "link": 1
+                },
+                {
+                  "name": "cond",
+                  "type": "boolean",
+                  "link": 2
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "true",
+                  "type": -1,
+                  "links": [
+                    3
+                  ]
+                },
+                {
+                  "name": "false",
+                  "type": -1,
+                  "links": [
+                    4
+                  ]
+                }
+              ],
+              "properties": {}
+            },
+            {
+              "id": 4,
+              "type": "nunu/behavior/parameter",
+              "pos": [
+                20,
+                310
+              ],
+              "size": [
+                210,
+                75
+              ],
+              "flags": {},
+              "mode": 5,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "value",
+                  "type": 0,
+                  "links": [
+                    5,
+                    6
+                  ]
+                },
+                {
+                  "name": "found",
+                  "type": "boolean",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "target"
+              }
+            },
+            {
+              "id": 5,
+              "type": "nunu/behavior/parameter",
+              "pos": [
+                20,
+                420
+              ],
+              "size": [
+                210,
+                75
+              ],
+              "flags": {},
+              "mode": 5,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "value",
+                  "type": 0,
+                  "links": [
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "name": "found",
+                  "type": "boolean",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "closed"
+              }
+            },
+            {
+              "id": 6,
+              "type": "nunu/behavior/parameter",
+              "pos": [
+                20,
+                530
+              ],
+              "size": [
+                210,
+                75
+              ],
+              "flags": {},
+              "mode": 5,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "value",
+                  "type": 0,
+                  "links": [
+                    9
+                  ]
+                },
+                {
+                  "name": "found",
+                  "type": "boolean",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "offset"
+              }
+            },
+            {
+              "id": 7,
+              "type": "math3d/operation",
+              "pos": [
+                280,
+                430
+              ],
+              "size": [
+                210,
+                75
+              ],
+              "flags": {},
+              "mode": 5,
+              "inputs": [
+                {
+                  "name": "A",
+                  "type": "number,vec3",
+                  "link": 8
+                },
+                {
+                  "name": "B",
+                  "type": "number,vec3",
+                  "link": 9
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "=",
+                  "type": "number,vec3",
+                  "links": [
+                    10
+                  ]
+                }
+              ],
+              "properties": {
+                "OP": "+"
+              }
+            },
+            {
+              "id": 8,
+              "type": "nunu/transform_set",
+              "pos": [
+                540,
+                20
+              ],
+              "size": [
+                210,
+                155
+              ],
+              "flags": {},
+              "mode": 1,
+              "inputs": [
+                {
+                  "name": "apply",
+                  "type": -1,
+                  "link": 3
+                },
+                {
+                  "name": "object",
+                  "type": "nunu_object,object",
+                  "link": 5
+                },
+                {
+                  "name": "position",
+                  "type": "vec3",
+                  "link": 7
+                },
+                {
+                  "name": "rotation",
+                  "type": "vec3",
+                  "link": null
+                },
+                {
+                  "name": "scale",
+                  "type": "vec3",
+                  "link": null
+                },
+                {
+                  "name": "visible",
+                  "type": "boolean",
+                  "link": null
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "done",
+                  "type": -1,
+                  "links": [
+                    11,
+                    15
+                  ]
+                }
+              ],
+              "properties": {},
+              "title": "Close door"
+            },
+            {
+              "id": 9,
+              "type": "nunu/transform_set",
+              "pos": [
+                540,
+                270
+              ],
+              "size": [
+                210,
+                155
+              ],
+              "flags": {},
+              "mode": 1,
+              "inputs": [
+                {
+                  "name": "apply",
+                  "type": -1,
+                  "link": 4
+                },
+                {
+                  "name": "object",
+                  "type": "nunu_object,object",
+                  "link": 6
+                },
+                {
+                  "name": "position",
+                  "type": "vec3",
+                  "link": 10
+                },
+                {
+                  "name": "rotation",
+                  "type": "vec3",
+                  "link": null
+                },
+                {
+                  "name": "scale",
+                  "type": "vec3",
+                  "link": null
+                },
+                {
+                  "name": "visible",
+                  "type": "boolean",
+                  "link": null
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "done",
+                  "type": -1,
+                  "links": [
+                    12,
+                    17
+                  ]
+                }
+              ],
+              "properties": {},
+              "title": "Open door"
+            },
+            {
+              "id": 10,
+              "type": "basic/boolean",
+              "pos": [
+                540,
+                530
+              ],
+              "size": [
+                210,
+                65
+              ],
+              "flags": {},
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "bool",
+                  "type": "boolean",
+                  "links": [
+                    13
+                  ]
+                }
+              ],
+              "properties": {
+                "value": false
+              }
+            },
+            {
+              "id": 11,
+              "type": "basic/boolean",
+              "pos": [
+                540,
+                630
+              ],
+              "size": [
+                210,
+                65
+              ],
+              "flags": {},
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "bool",
+                  "type": "boolean",
+                  "links": [
+                    14
+                  ]
+                }
+              ],
+              "properties": {
+                "value": true
+              }
+            },
+            {
+              "id": 12,
+              "type": "nunu/behavior/variable_set",
+              "pos": [
+                820,
+                20
+              ],
+              "size": [
+                210,
+                95
+              ],
+              "flags": {},
+              "mode": 1,
+              "inputs": [
+                {
+                  "name": "apply",
+                  "type": -1,
+                  "link": 11
+                },
+                {
+                  "name": "value",
+                  "type": 0,
+                  "link": 13
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "done",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "failed",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "open",
+                "scope": "graph"
+              },
+              "title": "Remember closed"
+            },
+            {
+              "id": 13,
+              "type": "nunu/behavior/variable_set",
+              "pos": [
+                820,
+                270
+              ],
+              "size": [
+                210,
+                95
+              ],
+              "flags": {},
+              "mode": 1,
+              "inputs": [
+                {
+                  "name": "apply",
+                  "type": -1,
+                  "link": 12
+                },
+                {
+                  "name": "value",
+                  "type": 0,
+                  "link": 14
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "done",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "failed",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "open",
+                "scope": "graph"
+              },
+              "title": "Remember open"
+            },
+            {
+              "id": 14,
+              "type": "basic/string",
+              "pos": [
+                820,
+                510
+              ],
+              "size": [
+                210,
+                65
+              ],
+              "flags": {},
+              "mode": 0,
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "string",
+                  "type": "string",
+                  "links": [
+                    16,
+                    18
+                  ]
+                }
+              ],
+              "properties": {
+                "value": "Door interaction delivered through the scene event queue."
+              }
+            },
+            {
+              "id": 15,
+              "type": "nunu/behavior/emit",
+              "pos": [
+                1080,
+                470
+              ],
+              "size": [
+                210,
+                95
+              ],
+              "flags": {},
+              "mode": 1,
+              "inputs": [
+                {
+                  "name": "apply",
+                  "type": -1,
+                  "link": 15
+                },
+                {
+                  "name": "value",
+                  "type": 0,
+                  "link": 16
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "done",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "failed",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "door_status"
+              }
+            },
+            {
+              "id": 16,
+              "type": "nunu/behavior/emit",
+              "pos": [
+                1080,
+                640
+              ],
+              "size": [
+                210,
+                95
+              ],
+              "flags": {},
+              "mode": 1,
+              "inputs": [
+                {
+                  "name": "apply",
+                  "type": -1,
+                  "link": 17
+                },
+                {
+                  "name": "value",
+                  "type": 0,
+                  "link": 18
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "done",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "failed",
+                  "type": -1,
+                  "links": []
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "links": []
+                }
+              ],
+              "properties": {
+                "name": "door_status"
+              }
+            }
+          ],
+          "links": [
+            [
+              1,
+              1,
+              2,
+              3,
+              0,
+              -1
+            ],
+            [
+              2,
+              2,
+              0,
+              3,
+              1,
+              "boolean"
+            ],
+            [
+              3,
+              3,
+              0,
+              8,
+              0,
+              -1
+            ],
+            [
+              4,
+              3,
+              1,
+              9,
+              0,
+              -1
+            ],
+            [
+              5,
+              4,
+              0,
+              8,
+              1,
+              "nunu_object"
+            ],
+            [
+              6,
+              4,
+              0,
+              9,
+              1,
+              "nunu_object"
+            ],
+            [
+              7,
+              5,
+              0,
+              8,
+              2,
+              "vec3"
+            ],
+            [
+              8,
+              5,
+              0,
+              7,
+              0,
+              "vec3"
+            ],
+            [
+              9,
+              6,
+              0,
+              7,
+              1,
+              "vec3"
+            ],
+            [
+              10,
+              7,
+              0,
+              9,
+              2,
+              "vec3"
+            ],
+            [
+              11,
+              8,
+              0,
+              12,
+              0,
+              -1
+            ],
+            [
+              12,
+              9,
+              0,
+              13,
+              0,
+              -1
+            ],
+            [
+              13,
+              10,
+              0,
+              12,
+              1,
+              "boolean"
+            ],
+            [
+              14,
+              11,
+              0,
+              13,
+              1,
+              "boolean"
+            ],
+            [
+              15,
+              8,
+              0,
+              15,
+              0,
+              -1
+            ],
+            [
+              16,
+              14,
+              0,
+              15,
+              1,
+              "string"
+            ],
+            [
+              17,
+              9,
+              0,
+              16,
+              0,
+              -1
+            ],
+            [
+              18,
+              14,
+              0,
+              16,
+              1,
+              "string"
+            ]
+          ],
+          "groups": [],
+          "config": {
+            "execution": "ancestors"
+          },
+          "extra": {},
+          "version": 0.4,
+          "litegraph_modes": 2
+        },
+        "parameters": [
+          {
+            "name": "target",
+            "type": "object",
+            "default": null,
+            "targetType": "Mesh"
+          },
+          {
+            "name": "closed",
+            "type": "vec3",
+            "default": [
+              0,
+              0.4,
+              0
+            ]
+          },
+          {
+            "name": "offset",
+            "type": "vec3",
+            "default": [
+              0,
+              1.8,
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "name": "door_status",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "inputActions": [
+      {
+        "name": "Gameplay",
+        "priority": 0,
+        "enabled": true,
+        "consume": false,
+        "actions": [
+          {
+            "name": "Interact",
+            "type": "boolean",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 69
+              },
+              {
+                "device": "gamepad",
+                "button": 0,
+                "pad": 0
+              }
+            ]
+          },
+          {
+            "name": "Possess",
+            "type": "boolean",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 80
+              }
+            ]
+          },
+          {
+            "name": "Release",
+            "type": "boolean",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 79
+              }
+            ]
+          },
+          {
+            "name": "Move",
+            "type": "vec2",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 65,
+                "component": 0,
+                "scale": -1
+              },
+              {
+                "device": "keyboard",
+                "key": 68,
+                "component": 0
+              },
+              {
+                "device": "keyboard",
+                "key": 87,
+                "component": 1,
+                "scale": -1
+              },
+              {
+                "device": "keyboard",
+                "key": 83,
+                "component": 1
+              },
+              {
+                "device": "gamepad",
+                "pad": 0,
+                "axis": 0,
+                "component": 0
+              },
+              {
+                "device": "gamepad",
+                "pad": 0,
+                "axis": 1,
+                "component": 1
+              }
+            ]
+          },
+          {
+            "name": "AI takeover",
+            "type": "boolean",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 73
+              }
+            ]
+          },
+          {
+            "name": "Save rover checkpoint",
+            "type": "boolean",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 75
+              }
+            ]
+          },
+          {
+            "name": "Load rover checkpoint",
+            "type": "boolean",
+            "bindings": [
+              {
+                "device": "keyboard",
+                "key": 76
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

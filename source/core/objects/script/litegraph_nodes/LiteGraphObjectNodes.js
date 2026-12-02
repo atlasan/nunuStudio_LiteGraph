@@ -291,6 +291,74 @@ LightSettings.title = "Light Settings";
 LightSettings.desc = "Set a light's finite non-negative intensity and color (#RRGGBB or normalized RGB). Does not alter shadow configuration.";
 
 const ownedMaterials = new WeakMap();
+const materialUsers = new WeakMap();
+
+/** Restore authored assignments and dispose only copies allocated by graph tinting. */
+function releaseMaterialNode(node)
+{
+	const script = scriptContext(node).self;
+	const users = script && materialUsers.get(script);
+	const entries = users && users.get(node);
+	if (!entries) return;
+	users.delete(node);
+	for (const entry of entries)
+	{
+		entry.users.delete(node);
+		if (!entry.users.size) entry.dispose();
+	}
+	if (!users.size) materialUsers.delete(script);
+}
+
+function releaseScriptMaterials(script)
+{
+	const users = materialUsers.get(script);
+	if (users) { for (const node of Array.from(users.keys())) releaseMaterialNode(node); }
+}
+
+function ownMaterialCopies(node, object, materials)
+{
+	const script = scriptContext(node).self;
+	let entry = ownedMaterials.get(object);
+	if (!entry || entry.assignment !== object.material)
+	{
+		const original = object.material;
+		const copies = materials.map((material) => material.clone());
+		const assignment = Array.isArray(original) ? copies : copies[0];
+		entry = {assignment, users: new Map(), disposed: false,
+			dispose()
+			{
+				if (this.disposed) return;
+				this.disposed = true;
+				if (object.material === assignment) object.material = original;
+				if (ownedMaterials.get(object) === this) ownedMaterials.delete(object);
+				for (const [user, owner] of this.users)
+				{
+					const registrations = materialUsers.get(owner);
+					const entries = registrations && registrations.get(user);
+					if (entries)
+					{
+						entries.delete(this);
+						if (!entries.size) registrations.delete(user);
+						if (!registrations.size) materialUsers.delete(owner);
+					}
+				}
+				this.users.clear();
+				for (const material of copies) material.dispose();
+			}};
+		object.material = assignment;
+		ownedMaterials.set(object, entry);
+		// Spawn teardown can precede script teardown. The idempotent lease prevents double disposal.
+		trackSpawnMaterials(object, [entry]);
+	}
+	let users = materialUsers.get(script);
+	if (!users) { users = new Map(); materialUsers.set(script, users); }
+	let entries = users.get(node);
+	if (!entries) { entries = new Set(); users.set(node, entries); }
+	entries.add(entry);
+	entry.users.set(node, script);
+	return Array.isArray(entry.assignment) ? entry.assignment : [entry.assignment];
+}
+
 class MaterialColor
 {
 	constructor()
@@ -308,17 +376,16 @@ class MaterialColor
 		var color = colorValue(this.getInputOrProperty("color"));
 		var materials = object && object.material ? Array.isArray(object.material) ? object.material : [object.material] : [];
 		if (!validObject(this, object) || !object.isMesh || !color || !materials.length || materials.some(function(material) { return !material || !material.color || typeof material.clone !== "function"; })) { result(this, false, "Use a mesh with color-capable materials and a valid color.", null, options); return; }
-		if (!this.properties.shared && ownedMaterials.get(object) !== object.material)
+		if (!this.properties.shared)
 		{
-			var copies = materials.map(function(material) { return material.clone(); });
-			object.material = Array.isArray(object.material) ? copies : copies[0];
-			ownedMaterials.set(object, object.material);
-			trackSpawnMaterials(object, copies);
-			materials = copies;
+			materials = ownMaterialCopies(this, object, materials);
 		}
 		for (var material of materials) { material.color.copy(color); }
 		result(this, true, "", object, options);
 	}
+
+	onStop() { releaseMaterialNode(this); }
+	onRemoved() { releaseMaterialNode(this); }
 }
 MaterialColor.title = "Mesh Color";
 MaterialColor.desc = "Tint a mesh's color-capable materials. By default clone once per object; opt in to modifying shared materials.";
@@ -341,4 +408,4 @@ for (var definition of definitions)
 	registerNunuNode(definition[0], definition[1], {category: definition[2], accepts: definition[3], effect: definition[4]});
 }
 
-export {validObject, actionPorts, result};
+export {validObject, actionPorts, result, releaseScriptMaterials, ownMaterialCopies, releaseMaterialNode};

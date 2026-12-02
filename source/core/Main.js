@@ -13,6 +13,12 @@ export {Keyboard} from "./input/Keyboard.js";
 export {TizenKeyboard} from "./input/TizenKeyboard.js";
 export {Mouse} from "./input/Mouse.js";
 export {Gamepad} from "./input/Gamepad.js";
+export {InputActions} from "./input/InputActions.js";
+export {BehaviorRuntime, LifetimeScope} from "./objects/script/BehaviorRuntime.js";
+export {BehaviorControls} from "./objects/script/BehaviorControls.js";
+export {instantiateTemplate, destroyTemplate, templateStats} from "./objects/script/BehaviorTemplates.js";
+export {getNunuNodeCatalog} from "./objects/script/LiteGraphNodeCatalog.js";
+export * from "./objects/script/BehaviorGraph.js";
 export {Gyroscope} from "./input/Gyroscope.js";
 
 export {RendererState} from "./renderer/RendererState.js";

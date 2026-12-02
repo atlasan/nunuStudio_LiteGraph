@@ -2,6 +2,16 @@
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
 import {scriptContext, vectorComponents, updateObjectMatrix, firstInputFrame} from "../LiteGraphContext.js";
+import {validObject, actionPorts, result} from "./LiteGraphObjectNodes.js";
+
+/** Old projects stored only the done output. Append outcomes without moving it. */
+function restoreOutcomes(node)
+{
+	for (const [index, port] of [[1, ["failed", LiteGraph.EVENT]], [2, ["success", "boolean"]], [3, ["message", "string"]]])
+	{
+		if (node.outputs.length === index) { node.addOutput(port[0], port[1]); }
+	}
+}
 
 class NunuContext
 {
@@ -162,6 +172,7 @@ class NunuGetTransform
 	onExecute()
 	{
 		var object = this.getInputData(0);
+		if (!validObject(this, object)) { object = null; }
 		for (var i = 0; i < 3; i++)
 		{
 			var value = object ? object[["position", "rotation", "scale"][i]] : null;
@@ -177,29 +188,36 @@ class NunuSetTransform
 {
 	constructor()
 	{
-		this.mode = LiteGraph.ON_EVENT;
-		this.addInput("apply", LiteGraph.ACTION);
-		this.addInput("object", "nunu_object,object");
+		actionPorts(this);
 		this.addInput("position", "vec3");
 		this.addInput("rotation", "vec3");
 		this.addInput("scale", "vec3");
 		this.addInput("visible", "boolean");
-		this.addOutput("done", LiteGraph.EVENT);
 	}
+
+	onConfigure() { restoreOutcomes(this); }
 
 	onAction(action, param, options)
 	{
 		var object = this.getInputData(1);
-		if (!object || !object.isObject3D) { return; }
+		if (!validObject(this, object)) { result(this, false, "Choose an object in this script's scene.", null, options); return; }
+		const values = [];
+		// Validate every connected field before changing any part of the transform.
 		for (var i = 0; i < 3; i++)
 		{
 			if (!this.isInputConnected(i + 2)) { continue; }
-			var value = vectorComponents(this.getInputData(i + 2));
-			if (value) { object[["position", "rotation", "scale"][i]].set(value[0], value[1], value[2]); }
+			values[i] = vectorComponents(this.getInputData(i + 2));
+			if (!values[i]) { result(this, false, "Transform vectors must contain three finite numbers.", null, options); return; }
 		}
-		if (this.isInputConnected(5) && typeof this.getInputData(5) === "boolean") { object.visible = this.getInputData(5); }
+		const visible = this.getInputData(5);
+		if (this.isInputConnected(5) && typeof visible !== "boolean") { result(this, false, "Visibility must be a boolean.", null, options); return; }
+		for (var index = 0; index < 3; index++)
+		{
+			if (values[index]) { object[["position", "rotation", "scale"][index]].fromArray(values[index]); }
+		}
+		if (this.isInputConnected(5)) { object.visible = visible; }
 		updateObjectMatrix(object);
-		this.triggerSlot(0, object, null, options);
+		result(this, true, "", object, options);
 	}
 }
 NunuSetTransform.title = "Set Transform";
@@ -211,13 +229,10 @@ function motionNode(rotation)
 	{
 		constructor()
 		{
-			this.mode = LiteGraph.ON_EVENT;
+			actionPorts(this);
 			this.properties = {velocity: rotation ? [0, 1, 0] : [1, 0, 0]};
-			this.addInput("apply", LiteGraph.ACTION);
-			this.addInput("object", "nunu_object,object");
 			this.addInput("velocity", "vec3");
 			this.addInput("delta", "number");
-			this.addOutput("done", LiteGraph.EVENT);
 			var self = this;
 			for (var index = 0; index < 3; index++)
 			{
@@ -241,18 +256,24 @@ function motionNode(rotation)
 			}
 		}
 
-		onConfigure() { this.onPropertyChanged("velocity", this.properties.velocity); }
+		onConfigure()
+		{
+			restoreOutcomes(this);
+			this.onPropertyChanged("velocity", this.properties.velocity);
+		}
 
 		onAction(action, param, options)
 		{
 			var object = this.getInputData(1);
 			var velocity = vectorComponents(this.getInputOrProperty("velocity"));
 			var delta = this.isInputConnected(3) ? this.getInputData(3) : this.graph.elapsed_time;
-			if (!object || !object.isObject3D || !velocity || !Number.isFinite(delta) || delta < 0) { return; }
+			if (!validObject(this, object) || !velocity || !Number.isFinite(delta) || delta < 0) { result(this, false, "Use an object in this scene, finite velocity and non-negative finite delta.", null, options); return; }
 			var target = rotation ? object.rotation : object.position;
-			target.set(target.x + velocity[0] * delta, target.y + velocity[1] * delta, target.z + velocity[2] * delta);
+			const next = [target.x + velocity[0] * delta, target.y + velocity[1] * delta, target.z + velocity[2] * delta];
+			if (!next.every(Number.isFinite)) { result(this, false, "Motion would produce a non-finite transform.", null, options); return; }
+			target.set(next[0], next[1], next[2]);
 			updateObjectMatrix(object);
-			this.triggerSlot(0, object, null, options);
+			result(this, true, "", object, options);
 		}
 	}
 	Motion.size = [260, 190];

@@ -841,6 +841,10 @@ Editor.pasteObject = function(target)
 		{
 			obj.traverse((child) =>
 			{
+				// A portable snapshot keeps pasted behavior parameters usable in another project.
+				// Existing destination definitions win, just like assets with matching UUIDs.
+				if (child.type === "LiteGraphScript" && child.behaviorId && child.localBehavior &&
+					!Editor.program.behaviors.some((definition) => definition.id === child.behaviorId)) child.behaviorId = "";
 				if (typeof child.remapReferences === "function") child.remapReferences(uuids);
 			});
 		}

@@ -217,9 +217,8 @@ const behaviors = {
 		const held = () => ["Keyboard status", "Mirror keyboard"].map((name) =>
 			window.starterPreview.program.getObjectByName(name).text);
 		await poll(page, held).toEqual(["Keys held: W  ·  W pressed", "Keys held: W  ·  W pressed"]);
-		await page.keyboard.up("w");
-		await expect.poll(() => count("Key up")).toEqual([2, 2, 2]);
-		await expect.poll(() => monitor.evaluate((canvas) =>
+		// Start sampling before release so slow software rendering cannot miss the short pulse.
+		const pulse = expect.poll(() => monitor.evaluate((canvas) =>
 		{
 			const {data} = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
 			for (let i = 0; i < data.length; i += 4)
@@ -227,7 +226,9 @@ const behaviors = {
 				if (data[i] === 117 && data[i + 1] === 248 && data[i + 2] === 198) {return true;}
 			}
 			return false;
-		}), {timeout: 1600, intervals: [20, 40, 80]}).toBe(true);
+		}), {timeout: 5000, intervals: [20, 40, 80]}).toBe(true);
+		await page.keyboard.up("w");
+		await Promise.all([pulse, expect.poll(() => count("Key up")).toEqual([2, 2, 2])]);
 
 		await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
 		await expect.poll(async () => (await count("Pointer moves", 1))[0]).toBeGreaterThan(0);
@@ -285,7 +286,7 @@ for (const {id, title, binary, json, nodes} of catalog)
 		}
 		await clickText(page, title);
 		expect((await request).ok()).toBe(true);
-		await poll(page, () => window.projectMessages).toEqual(["Project loaded"]);
+		await expect.poll(() => sample(page, () => window.projectMessages), {timeout: 20000}).toEqual(["Project loaded"]);
 		expect(await sample(page, () => window.Editor.openFile)).toBeNull();
 		expect(await sample(page, () => window.Editor.program.children[0].children
 			.find((object) => object.type === "LiteGraphScript").graph.getMissingNodes())).toEqual([]);

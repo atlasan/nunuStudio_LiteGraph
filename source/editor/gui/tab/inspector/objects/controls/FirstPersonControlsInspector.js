@@ -48,6 +48,14 @@ class FirstPersonControlsInspector extends ObjectInspector
 		this.form.add(this.movementEnabled);
 		this.form.nextRow();
 
+		this.form.addText("Speed per second");
+		this.useDeltaTime = new CheckBox(this.form);
+		this.useDeltaTime.element.setAttribute("aria-label", "Movement speed uses seconds");
+		this.useDeltaTime.size.set(18, 18);
+		this.useDeltaTime.setOnChange(() => Editor.addAction(new ChangeAction(this.object, "useDeltaTime", this.useDeltaTime.getValue())));
+		this.form.add(this.useDeltaTime);
+		this.form.nextRow();
+
 		// Move speed
 		this.form.addText(Locale.moveSpeed);
 		this.moveSpeed = new Slider(this.form);
@@ -80,6 +88,8 @@ class FirstPersonControlsInspector extends ObjectInspector
 		this.needsButtonPressed.setValue(this.object.needsButtonPressed);
 		this.movementEnabled.setValue(this.object.movementEnabled);
 		this.sensitivity.setValue(this.object.sensitivity);
+		this.useDeltaTime.setValue(this.object.useDeltaTime);
+		this.moveSpeed.setRange(0, this.object.useDeltaTime ? 50 : 0.5);
 		this.moveSpeed.setValue(this.object.moveSpeed);
 		this.moveOnPlane.setValue(this.object.moveOnPlane);
 	}

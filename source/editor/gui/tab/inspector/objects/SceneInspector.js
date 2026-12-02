@@ -23,6 +23,16 @@ class SceneInspector extends ObjectInspector
 
 		var self = this;
 
+		this.form.addText("Behavior scheduling");
+		this.behaviorScheduling = new DropdownList(this.form);
+		this.behaviorScheduling.size.set(140, 18);
+		this.behaviorScheduling.addValue("Legacy update", "legacy");
+		this.behaviorScheduling.addValue("Phased (60 Hz physics)", "phased");
+		this.behaviorScheduling.select.setAttribute("aria-label", "Behavior scheduling");
+		this.behaviorScheduling.setOnChange(() => Editor.addAction(new ChangeAction(this.object, "behaviorScheduling", this.behaviorScheduling.getValue())));
+		this.form.add(this.behaviorScheduling);
+		this.form.nextRow();
+
 		// Select scene as default
 		this.default = new CheckBox(this.form);
 		this.form.addText(Locale.defaultScene);
@@ -265,6 +275,7 @@ class SceneInspector extends ObjectInspector
 	// Update panel content from attached object
 	updateInspector() 
 	{
+		this.behaviorScheduling.setValue(this.object.behaviorScheduling || "legacy");
 		this.default.setValue(this.object.uuid === this.object.parent.defaultScene);
 
 		if (this.object.fog instanceof Fog)
