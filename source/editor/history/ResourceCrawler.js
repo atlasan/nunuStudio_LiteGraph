@@ -332,8 +332,10 @@ ResourceCrawler.searchObject = function(object, manager, target)
 		addTexture(material.envMap);
 		if (material.isShaderMaterial)
 		{
-			for (const {value} of Object.values(material.uniforms))
+			for (const [name, {value}] of Object.entries(material.uniforms))
 			{
+				// Shadow maps and light lookup tables belong to the renderer, not the project.
+				if (material.isSceneUniform && material.isSceneUniform(name)) continue;
 				if (value instanceof Texture) addTexture(value);
 			}
 		}

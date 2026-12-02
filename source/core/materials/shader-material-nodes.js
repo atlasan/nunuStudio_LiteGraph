@@ -360,6 +360,10 @@ float lgNoiseHash(vec2 p) { return lgNoiseHash(vec3(p, 0.0)); }`, this.shader_de
     }
 
 
+    // Let companion node modules share the per-stage dedupe and the simplex functions.
+    shaders.materialFunctionCode = functionCode;
+    shaders.materialSimplexGLSL = simplexGLSL;
+
     const generic = "T";
     const unary = [[generic, "value"]];
     const binary = [[generic, "a"], [generic, "b"]];

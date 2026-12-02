@@ -1,10 +1,12 @@
-import {Matrix4, ShaderMaterial, Vector4} from "three";
+import {Matrix4, ShaderMaterial, UniformsLib, UniformsUtils, Vector4} from "three";
 import {LGraph, LGShaderContext, LiteGraph} from "../../lib/litegraph/litegraph.mini.js";
 import {shaderGraphRenderToken, updateShaderShadowMaterial} from "../renderer/ShaderGraphShadows.js";
 import registerMaterialSurfaceNodes from "./shader-material-nodes.js";
+import registerShaderGraphNodes from "./ShaderGraphNodes.js";
 import {PlanarReflection} from "./PlanarReflection.js";
 
 registerMaterialSurfaceNodes(LiteGraph);
+registerShaderGraphNodes(LiteGraph);
 
 const outputType = "shader::output/fragcolor";
 const vertexOffsetType = "shader::output/vertex";
@@ -58,6 +60,11 @@ const shaderNodes = {
 	"shader::math/operation": "Operation",
 	"shader::math/noise": "Noise",
 	"shader::math/dither": "Dither",
+	"shader::math/uv_transform": "UV Transform",
+	"shader::math/fractal_noise": "Fractal Noise",
+	"shader::math/voronoi": "Voronoi",
+	"shader::math/hsv_adjust": "HSV Adjust",
+	"shader::texture/triplanar": "Triplanar Sample",
 	"shader::input/time": "Time",
 	"shader::input/scene_time": "Scene Time",
 	"shader::input/screen_coordinates": "Screen Coordinates",
@@ -69,6 +76,9 @@ const shaderNodes = {
 	"shader::lighting/normal_map": "Normal Map",
 	"shader::lighting/lambert": "Lambert Lighting",
 	"shader::lighting/pbr_metallic_roughness": "PBR Metallic/Roughness",
+	"shader::lighting/fresnel": "Fresnel",
+	"shader::lighting/scene": "Scene Lighting",
+	"shader::lighting/scene_fog": "Scene Fog",
 	[vertexOffsetType]: "Vertex Offset",
 	[outputType]: "Fragment Color"
 };
@@ -135,6 +145,22 @@ void main()
 	#include <project_vertex>
 	${graphVertexOutput}
 }`;
+
+// Scene Lighting and Scene Fog nodes use three.js chunks, so the program gets the matching declarations and uniforms.
+const sceneUniforms = {lights: UniformsLib.lights, fog: UniformsLib.fog};
+const sceneFragmentInputs = {
+	lights: "#include <common>\n#include <packing>\n#include <lights_pars_begin>\n#include <shadowmap_pars_fragment>",
+	fog: "#include <fog_pars_fragment>"
+};
+
+function applySceneVertex(source, {lights, fog})
+{
+	if (!lights && !fog) return source;
+	const declarations = [lights && "#include <shadowmap_pars_vertex>", fog && "#include <fog_pars_vertex>"];
+	const body = [lights && "#include <worldpos_vertex>\n\t#include <shadowmap_vertex>", fog && "#include <fog_vertex>"];
+	return source.replace("void main()", `${declarations.filter(Boolean).join("\n")}\nvoid main()`)
+		.replace(graphVertexOutput, `${graphVertexOutput}\n\t${body.filter(Boolean).join("\n\t")}`);
+}
 
 function legacyGraphUniforms(declared)
 {
@@ -227,6 +253,8 @@ class MaterialShaderContext extends LGShaderContext
 		super.clear();
 		this.materialRandoms = null;
 		this.planarReflection = null;
+		this.sceneLighting = false;
+		this.sceneFog = false;
 	}
 
 	addFunction(name, code)
@@ -256,6 +284,7 @@ class ShaderGraphMaterial extends ShaderMaterial
 		this.context = new MaterialShaderContext();
 		this.context.materialSurface = true;
 		this.context.allowPlanarReflection = true;
+		this.context.allowSceneLighting = true;
 		this.maskContext = new MaterialShaderContext();
 		this.shadowMask = null;
 		this.vertexGraph = null;
@@ -269,6 +298,7 @@ class ShaderGraphMaterial extends ShaderMaterial
 		this.compiledGraphVersion = null;
 		this.runtimeUniforms = [];
 		this.planarSettings = null;
+		this.sceneFeatures = {lights: false, fog: false};
 		this.planarUniforms = {
 			lg_graph_reflection_texture: {value: null},
 			lg_graph_reflection_matrix: {value: new Matrix4()},
@@ -555,6 +585,7 @@ class ShaderGraphMaterial extends ShaderMaterial
 		this.shadowMask = null;
 		this.vertexGraph = null;
 		this.planarSettings = null;
+		const scene = {lights: false, fog: false};
 		let code, uniforms, functions, shaderInputs;
 		try
 		{
@@ -572,7 +603,10 @@ class ShaderGraphMaterial extends ShaderMaterial
 			code = blocks.fs_code;
 			uniforms = blocks.uniforms;
 			functions = blocks.functions + (blocks.fs_functions || "");
-			shaderInputs = legacyShaderInputs(new Set(Object.keys(this.context._uniforms)));
+			scene.lights = Boolean(this.context.sceneLighting);
+			scene.fog = Boolean(this.context.sceneFog);
+			shaderInputs = [scene.lights && sceneFragmentInputs.lights, scene.fog && sceneFragmentInputs.fog,
+				legacyShaderInputs(new Set(Object.keys(this.context._uniforms)))].filter(Boolean).join("\n");
 			if (blocks.vs_code)
 			{
 				this.vertexGraph = {code: blocks.vs_code, uniforms, functions: blocks.vs_functions || "",
@@ -589,16 +623,50 @@ class ShaderGraphMaterial extends ShaderMaterial
 		catch (error)
 		{
 			this.shaderError = error.message;
+			// Scene chunks are only valid with the renderer's light and fog uniforms, so a failed graph renders blank.
+			if (scene.lights || scene.fog)
+			{
+				code = uniforms = functions = shaderInputs = undefined;
+				this.vertexGraph = null;
+			}
+			scene.lights = scene.fog = false;
 		}
 		if (!this.planarSettings) this.releasePlanarReflection();
+		this.useSceneFeatures(scene);
 		const next = fragmentShader(code, uniforms, functions, shaderInputs);
-		const nextVertex = applyVertexGraph(vertexShader, this.vertexGraph);
+		const nextVertex = applyVertexGraph(applySceneVertex(vertexShader, scene), this.vertexGraph);
 		if (next !== this.fragmentShader || nextVertex !== this.vertexShader)
 		{
 			this.fragmentShader = next;
 			this.vertexShader = nextVertex;
 			this.needsUpdate = true;
 		}
+	}
+
+	/**
+	 * Turn three.js scene lights and fog on or off for this material, with the uniforms the renderer fills for them.
+	 */
+	useSceneFeatures(features)
+	{
+		this.sceneFeatures = features;
+		this.lights = features.lights;
+		this.fog = features.fog;
+		for (const [feature, library] of Object.entries(sceneUniforms))
+		{
+			for (const name of Object.keys(library))
+			{
+				if (!features[feature]) delete this.uniforms[name];
+				else if (!Object.hasOwn(this.uniforms, name)) this.uniforms[name] = UniformsUtils.clone({[name]: library[name]})[name];
+			}
+		}
+	}
+
+	/**
+	 * Whether a uniform is filled by the renderer for scene lights or fog, rather than declared by the graph.
+	 */
+	isSceneUniform(name)
+	{
+		return Object.values(sceneUniforms).some((library) => Object.hasOwn(library, name));
 	}
 
 	resolveOutputType(source, slot)
@@ -622,6 +690,7 @@ class ShaderGraphMaterial extends ShaderMaterial
 			const context = new MaterialShaderContext();
 			context.materialSurface = true;
 			context.allowPlanarReflection = true;
+			context.allowSceneLighting = true;
 			context.computeCodeBlocks(graph);
 			return terminal.getInputData(0);
 		}
@@ -787,6 +856,10 @@ class ShaderGraphMaterial extends ShaderMaterial
 		delete data.fragmentShader;
 		for (const name of this.runtimeUniforms) delete data.uniforms[name];
 		delete data.uniforms.lg_graph_viewport;
+		for (const library of Object.values(sceneUniforms))
+		{
+			for (const name of Object.keys(library)) delete data.uniforms[name];
+		}
 		data.graph = this.graph.serialize();
 		data.graph.properties = this.uniformDefinitions;
 		return data;

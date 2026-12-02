@@ -102,6 +102,27 @@ Use **Export Graph** to share the authored defaults with WebGLStudio. Use **Expo
 
 The **PBR Metallic/Roughness** node uses a GGX BRDF with a single graph-controlled directional light in view space. It takes linear base color and can use the mesh normal or the output of **Normal Map**. Metallic is clamped to `0–1` and roughness to `0.12–1` to keep the direct highlight finite.
 
+### Scene lights, shadows and fog
+
+**Scene Lighting** shades a surface with the lights of the scene the mesh is drawn in. It uses ambient, hemisphere, directional, point and spot lights, and their shadows when the mesh has **Receive Shadow** on. It takes the same base color, metallic, roughness and view-space normal as **PBR Metallic/Roughness**, plus emissive and occlusion inputs. In **sRGB** mode, the default, base and emissive colors are decoded before lighting and the result is encoded for display, matching the scene's standard materials. Choose **Linear** to pass colors through unchanged.
+
+**Scene Fog** blends a color toward the scene's linear or exponential fog by camera depth. Its **factor** output is `0` when the scene has no fog. Place it after lighting, just before **Fragment Color**.
+
+Both nodes feed Fragment Color only. They cannot drive Vertex Offset, Discard or the shadow pass, and the editor reports where one is connected.
+
+### Surface helper nodes
+
+| Node | Use |
+| --- | --- |
+| **Fresnel** | `0` where the surface faces the camera, rising to `1` at grazing angles. Raise **power** for a thinner rim. |
+| **UV Transform** | Rotates UVs in degrees around their center, then tiles and offsets them. Without an input it uses the mesh UVs. |
+| **Triplanar Sample** | Projects a texture along the world axes and blends by the normal, for meshes without usable UVs. **Sharpness** narrows the blend. |
+| **Voronoi** | Distance to the nearest cell point and a random `0–1` value per cell. **Jitter** `0` gives a regular grid. 3D for vec3 and vec4 coordinates. |
+| **Fractal Noise** | Sums up to 8 octaves of simplex noise, normalized to the `-1–1` range of **Noise**. |
+| **HSV Adjust** | Shifts hue in turns and scales saturation and value. Keeps the alpha of a vec4 color. |
+
+In a LiteGraph script, **Set Material Uniform** drives a float or vector uniform of a mesh's Shader Graph material from numbers, arrays, vectors or colors. The material's own value returns when the script stops, the same as **Set Material Texture** for texture uniforms.
+
 ### Runnable shader examples
 
 Open **File → Examples → Shader Examples** in nunuStudio to load an editable copy of one of these projects.

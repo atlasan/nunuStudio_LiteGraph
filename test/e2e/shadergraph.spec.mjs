@@ -2029,7 +2029,7 @@ for (const example of [
 			};
 		}, example);
 		expect(structure).toEqual({editsAttachedMaterial: true, type: `shader::${example.type}`, link: example.upstream, label: example.label,
-			palette: ["Mesh Attribute", "Uniform", "Sample Texture 2D", "Sample Cubemap", "Planar Reflection", "Constant", "Compose / Split vec2", "Compose / Split vec3", "Compose / Split vec4", "GLSL Function", "Remap", "Operation", "Noise", "Dither", "Time", "Scene Time", "Screen Coordinates", "Random", "Scene Camera", "Object Transform", "Discard", "GLSL Snippet", "Normal Map", "Lambert Lighting", "PBR Metallic/Roughness", "Vertex Offset", "Fragment Color"]});
+			palette: ["Mesh Attribute", "Uniform", "Sample Texture 2D", "Sample Cubemap", "Planar Reflection", "Constant", "Compose / Split vec2", "Compose / Split vec3", "Compose / Split vec4", "GLSL Function", "Remap", "Operation", "Noise", "Dither", "UV Transform", "Fractal Noise", "Voronoi", "HSV Adjust", "Triplanar Sample", "Time", "Scene Time", "Screen Coordinates", "Random", "Scene Camera", "Object Transform", "Discard", "GLSL Snippet", "Normal Map", "Lambert Lighting", "PBR Metallic/Roughness", "Fresnel", "Scene Lighting", "Scene Fog", "Vertex Offset", "Fragment Color"]});
 		if (procedural)
 		{
 			expect(await previewColor(page)).toEqual([122, 61, 133, 255]);

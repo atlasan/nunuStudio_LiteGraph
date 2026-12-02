@@ -802,6 +802,73 @@ class SetMaterialTexture
 	onRemoved() {this.onStop();}
 }
 
+const uniformWidths = {float: 1, vec2: 2, vec3: 3, vec4: 4};
+
+/** Read a logic value as a shader graph uniform value of the given type, or null when it does not fit. */
+function graphUniformValue(value, type)
+{
+	const width = uniformWidths[type];
+	if (!width || value === null || value === undefined) return null;
+	if (typeof value === "number") return width === 1 ? value : new Array(width).fill(value);
+	let components = null;
+	if (value.isColor) components = width === 4 ? [value.r, value.g, value.b, 1] : [value.r, value.g, value.b];
+	else if (value.isVector2 || value.isVector3 || value.isVector4) components = value.toArray();
+	else if (Array.isArray(value) || ArrayBuffer.isView(value)) components = Array.from(value);
+	if (!components || components.length < width || !components.slice(0, width).every(Number.isFinite)) return null;
+	return width === 1 ? components[0] : components.slice(0, width);
+}
+
+function sameUniformValue(a, b)
+{
+	return Array.isArray(a) ? Array.isArray(b) && a.length === b.length && a.every((value, i) => value === b[i]) : a === b;
+}
+
+class SetMaterialUniform
+{
+	static get title() {return "Set Material Uniform";}
+	static get desc() {return "Drive a float or vector uniform of a mesh's Shader Graph material while the script runs. Takes numbers, arrays, vectors and colors; the material's value comes back when the script stops.";}
+
+	constructor()
+	{
+		this.addInput("object", "nunu_object,object");
+		this.addInput("value", "number,vec2,vec3,vec4,color,array");
+		this.addOutput("applied", "boolean");
+		this.addProperty("uniform", "", "string");
+		this.addWidget("text", "uniform", "", null, {property: "uniform"});
+	}
+
+	onExecute()
+	{
+		const object = this.getInputData(0);
+		const name = this.properties.uniform;
+		const materials = object && object.isMesh ? [].concat(object.material) : [];
+		const material = name ? materials.find((entry) => entry instanceof ShaderGraphMaterial &&
+			entry.uniformDefinitions.some((definition) => definition.name === name)) : null;
+		const definition = material && material.uniformDefinitions.find((entry) => entry.name === name);
+		const slot = definition && Object.hasOwn(uniformWidths, definition.type) && material.uniforms["u_" + name];
+		const value = slot ? graphUniformValue(this.getInputData(1), definition.type) : null;
+		if (this.binding && (this.binding.slot !== slot || value === null)) this.onStop();
+		this.setOutputData(0, value !== null);
+		if (value === null) return;
+		if (!this.binding) this.binding = {slot, original: slot.value, value: null};
+		if (this.binding.value !== null && sameUniformValue(this.binding.value, value) && slot.value === this.binding.value) return;
+		this.binding.value = value;
+		slot.value = value;
+		material.uniformsNeedUpdate = true;
+	}
+
+	onStop()
+	{
+		if (!this.binding) return;
+		const {slot, original, value} = this.binding;
+		// Keep a value something else wrote after this node.
+		if (slot.value === value) slot.value = original;
+		this.binding = null;
+	}
+
+	onRemoved() {this.onStop();}
+}
+
 // Three.js stores render-target faces directly and data-texture faces under .image.
 function firstCubeFace(texture)
 {
@@ -989,3 +1056,4 @@ registerNunuNode("texture/resize", TextureResize, {category: "Materials", accept
 registerNunuNode("texture/scaleOffset", TextureScaleOffset, {category: "Materials", accepts: "Texture", effect: "render"});
 registerNunuNode("texture/shaderGraph", ShaderTextureGraph, {category: "Materials", accepts: "Texture", effect: "render"});
 registerNunuNode("nunu/material/texture_set", SetMaterialTexture, {category: "Materials", accepts: "Mesh", effect: "write"});
+registerNunuNode("nunu/material/uniform_set", SetMaterialUniform, {category: "Materials", accepts: "Mesh", effect: "write"});
