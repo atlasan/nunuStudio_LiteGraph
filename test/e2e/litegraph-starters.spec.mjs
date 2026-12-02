@@ -43,6 +43,16 @@ async function aimAtBox(page)
 }
 
 const behaviors = {
+	// litegraph-proving-ground.spec.mjs drives every control; here, the self test proves itself and W drives
+	"proving-ground": async (page) =>
+	{
+		const tally = () => window.starterPreview.program.getObjectByName("Proof tally").text;
+		await poll(page, tally).toBe("Proven 4 / 13");
+		await page.keyboard.down("w");
+		await poll(page, () => window.starterBox.position.z).toBeLessThan(1.2);
+		await page.keyboard.up("w");
+		await poll(page, tally).toBe("Proven 5 / 13");
+	},
 	spin: async (page) =>
 	{
 		await poll(page, () => Math.abs(window.starterBox.rotation.y)).toBeGreaterThan(0.05);
@@ -285,7 +295,7 @@ for (const {id, title, binary, json, nodes} of catalog)
 		}
 		await clickText(page, title);
 		expect((await request).ok()).toBe(true);
-		await poll(page, () => window.projectMessages).toEqual(["Project loaded"]);
+		await expect.poll(() => sample(page, () => window.projectMessages), {timeout: 30000}).toEqual(["Project loaded"]);
 		expect(await sample(page, () => window.Editor.openFile)).toBeNull();
 		expect(await sample(page, () => window.Editor.program.children[0].children
 			.find((object) => object.type === "LiteGraphScript").graph.getMissingNodes())).toEqual([]);

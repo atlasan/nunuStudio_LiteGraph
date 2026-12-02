@@ -999,8 +999,9 @@ class ObjectLoader extends ResourceContainer
 		// Visibility
 		object.visible = data.visible === true;
 
-		// Aditional user data
-		if (data.userData !== undefined) {object.userData = data.userData;}
+		// Aditional user data, copied: Program.clone() parses toJSON() output, which holds the source objects' userData,
+		// so a running copy (Run) would otherwise write into the edited project
+		if (data.userData !== undefined) {object.userData = JSON.parse(JSON.stringify(data.userData));}
 		if (data.layers !== undefined) {object.layers.mask = data.layers;}
 
 		// Add children
