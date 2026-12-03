@@ -1,4 +1,4 @@
-import {Color, LineBasicMaterial, MeshBasicMaterial, NoBlending, PointsMaterial, SpriteMaterial, Vector2, WebGLRenderTarget} from "three";
+import {Color, LineBasicMaterial, MeshBasicMaterial, NoBlending, PointsMaterial, SpriteMaterial, Vector2, Vector4, WebGLRenderTarget} from "three";
 
 function flatPickingMaterial(object, surface, color)
 {
@@ -27,7 +27,7 @@ function flatPickingMaterial(object, surface, color)
 /** Read the object ID written by an imported WebGLStudio picking pass and its scene occluders. */
 export function pickLegacyShaderObject(renderer, scene, camera, position)
 {
-	if (!renderer || !scene || !camera || !camera.setViewOffset) return undefined;
+	if (!renderer || !renderer.isWebGLRenderer || !scene || !camera) return undefined;
 	const objects = [];
 	let authored = false;
 	scene.traverseVisible((object) =>
@@ -40,27 +40,27 @@ export function pickLegacyShaderObject(renderer, scene, camera, position)
 	});
 	if (!authored) return undefined;
 
-	const {x: width, y: height} = renderer.getDrawingBufferSize(new Vector2());
-	const x = Math.floor((position.x + 1) * width / 2);
-	const y = Math.floor((1 - position.y) * height / 2);
-	if (x < 0 || y < 0 || x >= width || y >= height) return null;
-	camera.updateWorldMatrix(true, false);
-	const pixelCamera = camera.clone(false);
-	camera.matrixWorld.decompose(pixelCamera.position, pixelCamera.quaternion, pixelCamera.scale);
-	pixelCamera.updateMatrix();
-	const view = camera.view;
-	if (view && view.enabled)
-	{
-		pixelCamera.setViewOffset(view.fullWidth, view.fullHeight, view.offsetX + x * view.width / width,
-			view.offsetY + y * view.height / height, view.width / width, view.height / height);
-	}
-	else pixelCamera.setViewOffset(width, height, x, y, 1, 1);
-	const target = new WebGLRenderTarget(1, 1);
+	const sourceTarget = renderer.getRenderTarget();
+	const mip = renderer.getActiveMipmapLevel();
+	const {x: width, y: height} = sourceTarget
+		? {x: Math.max(1, sourceTarget.width >> mip), y: Math.max(1, sourceTarget.height >> mip)}
+		: renderer.getDrawingBufferSize(new Vector2());
+	const x = Math.floor((1 + position.x) * width / 2);
+	const y = height - 1 - Math.floor((1 - position.y) * height / 2);
+	const viewport = renderer.getCurrentViewport(new Vector4());
+	if (x < 0 || x >= width || y < 0 || y >= height ||
+		x < viewport.x || x >= viewport.x + viewport.z || y < viewport.y || y >= viewport.y + viewport.w) return null;
+
+	// Preserve fragment coordinates and projection while rasterizing only the clicked pixel.
+	const target = new WebGLRenderTarget(width, height);
+	target.viewport.copy(viewport);
+	target.scissor.set(x, y, 1, 1);
+	target.scissorTest = true;
 	const pixel = new Uint8Array(4);
 	const materials = [];
 	const replacements = [];
 	const previous = {
-		target: renderer.getRenderTarget(), face: renderer.getActiveCubeFace(), mip: renderer.getActiveMipmapLevel(),
+		target: sourceTarget, face: renderer.getActiveCubeFace(), mip,
 		clearColor: renderer.getClearColor(new Color()), clearAlpha: renderer.getClearAlpha(),
 		background: scene.background, override: scene.overrideMaterial,
 		autoClear: renderer.autoClear, shadows: renderer.shadowMap.enabled
@@ -91,8 +91,8 @@ export function pickLegacyShaderObject(renderer, scene, camera, position)
 		renderer.shadowMap.enabled = false;
 		renderer.setRenderTarget(target);
 		renderer.clear(true, true, true);
-		renderer.render(scene, pixelCamera);
-		renderer.readRenderTargetPixels(target, 0, 0, 1, 1, pixel);
+		renderer.render(scene, camera);
+		renderer.readRenderTargetPixels(target, x, y, 1, 1, pixel);
 		const id = pixel[0] | (pixel[1] << 8) | (pixel[2] << 16);
 		return objects[id - 1] || null;
 	}

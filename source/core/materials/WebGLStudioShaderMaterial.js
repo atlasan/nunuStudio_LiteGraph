@@ -89,12 +89,14 @@ uniform vec2 lgLegacyFogRange;`,
 	}`,
 	fs_final: ""
 };
+const previousPointSizeAssignment = "gl_PointSize *= lgLegacyPointScale * a_extra2.x / gl_Position.w;";
+const pointSizeAssignment = "gl_PointSize = lgLegacyPointScale * a_extra2.x / gl_Position.w;";
 const vertexEvents = {
 	vs_attributes: "",
 	vs_functions: "",
 	vs_final_pass: "",
 	vs_final: `if (lgLegacyPointScale > 0.0 && gl_Position.w > 0.0) {
-		gl_PointSize *= lgLegacyPointScale * a_extra2.x / gl_Position.w;
+		${pointSizeAssignment}
 	}`
 };
 const vertexSnippets = {
@@ -165,12 +167,24 @@ async function readShaderFiles(files)
 	const sources = new Map(await Promise.all(Array.from(files, async (file) => [file.name, await file.text()])));
 	if (sources.size !== files.length) throw new Error("Shader files must have unique names.");
 	const dependencies = new Set();
+	const qualifiedPaths = new Map();
 	for (const source of sources.values())
 	{
 		for (const [, reference] of withoutComments(source).matchAll(includeDirective))
 		{
 			const [filename] = reference.split(":");
-			dependencies.add(includeFileKey(filename, sources));
+			const key = includeFileKey(filename, sources);
+			if (key !== filename && sources.has(key))
+			{
+				const path = filename.split(/[\\/]+/).filter((part) => part && part !== ".").join("/");
+				const previous = qualifiedPaths.get(key);
+				if (previous && previous !== path)
+				{
+					throw new Error(`Ambiguous shader includes "${previous}" and "${path}" match the same selected file "${key}". Rename one file and update its include path.`);
+				}
+				qualifiedPaths.set(key, path);
+			}
+			dependencies.add(key);
 		}
 	}
 	const primary = [...sources.keys()].filter((name) => !dependencies.has(name));
@@ -572,7 +586,6 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		material.lights = material.lights && (pixelStage.usedBlocks.has("light") || pixelStage.usedBlocks.has("applyIrradiance") || directShadow);
 		material.vertexShader = material.lights ? withLegacyShadowCoordinates(adapted.code) : adapted.code;
 		material.fragmentShader = material.lights ? withLegacyLightUniforms(pixelStage.code, directShadow) : pixelStage.code;
-		if (adapted.events.has("vs_final")) material.uniforms.lgLegacyPointScale = {value: 0};
 		if (pixelStage.events.has("fs_final_pass") || pixelStage.events.has("fs_functions"))
 		{
 			material.uniforms.lgLegacyFogMode = {value: 0};
@@ -596,8 +609,18 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 			material.pickingPass = {vertex: picking.code, fragment: pixel.code, vertexColors: picking.usesVertexColor};
 		}
 		if (renderState.lights && (material.lights || material.legacyReflection)) material.defines.LG_USE_LEGACY_LIGHTS = 1;
+		material.bindPointScaleUniform();
 		material.bindReflectionUniforms();
 		return material;
+	}
+
+	bindPointScaleUniform()
+	{
+		if ([this.vertexShader, this.shadowPass && this.shadowPass.vertex, this.pickingPass && this.pickingPass.vertex]
+			.some((code) => code && code.includes(pointSizeAssignment)))
+		{
+			this.uniforms.lgLegacyPointScale = {value: 0};
+		}
 	}
 
 	bindReflectionUniforms()
@@ -679,7 +702,9 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		if (pointScale)
 		{
 			const gl = renderer.getContext();
-			pointScale.value = object && object.isPoints && camera ? gl.getParameter(gl.VIEWPORT)[3] * camera.projectionMatrix.elements[5] : 0;
+			const size = this.uniforms.u_point_size;
+			pointScale.value = object && object.isPoints && camera
+				? (size ? size.value : 1) * gl.getParameter(gl.VIEWPORT)[3] * camera.projectionMatrix.elements[5] : 0;
 		}
 		if (fogMode)
 		{
@@ -838,8 +863,11 @@ class WebGLStudioShaderMaterial extends ShaderMaterial
 		this.legacyReflection = json.legacyReflection === true;
 		this.reflectionMode = json.reflectionMode;
 		if (planarReflectionResolutions.includes(json.planarReflectionResolution)) this.planarReflectionResolution = json.planarReflectionResolution;
-		this.shadowPass = json.shadowPass;
-		this.pickingPass = json.pickingPass;
+		const restorePointSizing = (vertex) => vertex.replaceAll(previousPointSizeAssignment, pointSizeAssignment);
+		this.vertexShader = restorePointSizing(this.vertexShader);
+		this.shadowPass = json.shadowPass && {...json.shadowPass, vertex: restorePointSizing(json.shadowPass.vertex)};
+		this.pickingPass = json.pickingPass && {...json.pickingPass, vertex: restorePointSizing(json.pickingPass.vertex)};
+		this.bindPointScaleUniform();
 		if (this.uniforms.u_camera_planes && !this.uniforms.u_camera_planes.value.isVector2)
 		{
 			this.uniforms.u_camera_planes.value = new Vector2().fromArray(this.uniforms.u_camera_planes.value);

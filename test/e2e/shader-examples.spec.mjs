@@ -114,3 +114,104 @@ for (const {title, json} of examples)
 		expect(await sample(page, objects)).toEqual(edited);
 	});
 }
+
+async function runShaderCodeGallery(page)
+{
+	await page.addInitScript(() => {window.alert = () => {};});
+	await page.goto("/");
+	await page.waitForFunction(() => window.Editor?.program);
+	await page.evaluate(() => window.Editor.loadExample("shadercode-gallery.isp"));
+	await page.waitForFunction(() => window.Editor.program.name === "ShaderCode Gallery");
+	await page.evaluate(() => window.Editor.runProject());
+}
+
+test("preserves screen-space coordinates in an authored picking pass", async ({page}) =>
+{
+	await runShaderCodeGallery(page);
+	const result = await page.evaluate((source) =>
+	{
+		const editor = window.Editor;
+		const {canvas, program} = editor.gui.tab.getActiveTab().find((tab) => tab.program && tab.program !== editor.program);
+		const {renderer, scene} = program;
+		const camera = scene.cameras[0];
+		const marker = program.getObjectByName("Picking marker");
+		for (const object of scene.children)
+		{
+			if (object.isMesh || object.isSprite || object.isPoints) object.visible = object === marker;
+		}
+		marker.position.set(0, 0, 0);
+		marker.updateMatrix();
+		const material = marker.material.constructor.fromSource(source);
+		marker.material = material;
+		program.render(renderer);
+
+		const gl = renderer.getContext();
+		const viewport = material.uniforms.u_viewport.value.clone();
+		renderer.setViewport(12, 8, viewport.z - 24, viewport.w - 16);
+		renderer.getCurrentViewport(viewport);
+		const picked = [-0.1, 0.1].map((x) => canvas.pickShaderObject(scene, camera, {x, y: 0}) === marker);
+		return {picked, shaderViewport: material.uniforms.u_viewport.value.toArray(),
+			restoredViewport: Array.from(gl.getParameter(gl.VIEWPORT)), viewport: viewport.toArray()};
+	}, String.raw`
+\color.fs
+void main() {
+	gl_FragColor = vec4(0.75, 0.25, 0.5, 1.0);
+}
+
+\picking.fs
+uniform vec4 u_material_color;
+uniform vec4 u_viewport;
+void main() {
+	if (gl_FragCoord.x < u_viewport.x + 0.5 * u_viewport.z) discard;
+	gl_FragColor = vec4(u_material_color.rgb, 1.0);
+}`);
+	expect(result.picked).toEqual([false, true]);
+	expect(result.shaderViewport).toEqual(result.viewport);
+	expect(result.restoredViewport).toEqual(result.viewport);
+});
+
+test("renders ShaderCode particles sized only by vs_final and restores earlier saves", async ({page}) =>
+{
+	const source = await readFile(new URL("../harness/legacy-point-particles.glsl", import.meta.url), "utf8");
+	await runShaderCodeGallery(page);
+	const counts = await page.evaluate((source) =>
+	{
+		const editor = window.Editor;
+		const {program} = editor.gui.tab.getActiveTab().find((tab) => tab.program && tab.program !== editor.program);
+		const {renderer, scene} = program;
+		const gl = renderer.getContext();
+		const particles = program.getObjectByName("Particle ribbon");
+		const Material = particles.material.constructor;
+		for (const object of scene.children)
+		{
+			if (object.isMesh || object.isSprite) object.visible = false;
+		}
+		const measure = (material) =>
+		{
+			particles.material = material;
+			program.render(renderer);
+			const pixels = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+			gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+			let count = 0;
+			for (let i = 0; i < pixels.length; i += 4)
+			{
+				if (Math.abs(pixels[i] - 178) < 3 && Math.abs(pixels[i + 1] - 102) < 3 && Math.abs(pixels[i + 2] - 26) < 3) count++;
+			}
+			return count;
+		};
+		const reference = measure(Material.fromSource(source));
+		const eventOnly = Material.fromSource(source.replace("gl_PointSize = u_point_size;", ""));
+		const sizedByEvent = measure(eventOnly);
+		const saved = eventOnly.toJSON();
+		saved.vertexShader = saved.vertexShader.replace("gl_PointSize = lgLegacyPointScale", "gl_PointSize *= lgLegacyPointScale");
+		const reopened = measure(new Material().fromJSON(saved, {}));
+		eventOnly.uniforms.u_point_size.value *= 0.5;
+		const reducedSize = measure(eventOnly);
+		return {reference, sizedByEvent, reopened, reducedSize};
+	}, source);
+	expect(counts.reference).toBeGreaterThan(100);
+	expect(counts.sizedByEvent).toBe(counts.reference);
+	expect(counts.reopened).toBe(counts.reference);
+	expect(counts.reducedSize).toBeGreaterThan(0);
+	expect(counts.reducedSize).toBeLessThan(counts.reference);
+});
