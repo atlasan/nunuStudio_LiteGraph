@@ -695,6 +695,7 @@ class ObjectLoader extends ResourceContainer
 				if (data.world !== undefined)
 				{
 					object.world.gravity.set(data.world.gravity.x, data.world.gravity.y, data.world.gravity.z);
+					if (Number.isFinite(data.world.friction) && data.world.friction >= 0) object.world.defaultContactMaterial.friction = data.world.friction;
 					object.world.quatNormalizeSkip = data.world.quatNormalizeSkip;
 					object.world.quatNormalizeFast = data.world.quatNormalizeFast;
 
@@ -1040,21 +1041,10 @@ class ObjectLoader extends ResourceContainer
 		{
 			object.copyResources(this);
 		}
-		// Get scene default cameras
+		// Resolve cameras without changing the project's serialized UUID list.
 		else if (data.type === "Scene")
 		{
-			for (var i = 0; i < object.cameras.length; i++)
-			{
-				var camera = object.getCamera(object.cameras[i]);
-				if (camera !== null)
-				{
-					object.cameras[i] = camera;
-				}
-				else
-				{
-					object.cameras.splice(i, 1);
-				}
-			}
+			object.cameras = object.cameras.map((uuid) => object.getCamera(uuid)).filter(Boolean);
 		}
 		// LOD objects
 		else if (data.type === "LOD")

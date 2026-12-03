@@ -28,7 +28,7 @@ function failed(node, error, options)
 
 class Possess
 {
-	static get title() {return "Possess Controllable";}
+	static get title() {return "Possess Object";}
 	static get desc() {return "Transfer player or AI ownership, optionally hand off the active camera. Stop and target removal release possession and held commands.";}
 	constructor()
 	{
@@ -66,13 +66,17 @@ class Possess
 
 class Move
 {
-	static get title() {return "Move Controllable";}
-	static get desc() {return "Set a retained world-space velocity command in units/second for either player or AI. Send zero when input ends. Motors run once per scene phase.";}
+	static get title() {return "Drive Possessed Object";}
+	static get desc() {return "Drive using world velocity, or a 2D movement action mapped to X/Z at the configured speed. Send zero when input ends.";}
 	constructor()
 	{
 		ports(this);
 		this.addInput("controller", "nunu_object");
 		this.addInput("velocity", "vec3");
+		this.addInput("move input", "vec2");
+		this.addInput("speed", "number");
+		this.properties = {speed: 3};
+		this.addWidget("number", "speed (units/s)", 3, null, {property: "speed", min: 0});
 	}
 
 	onAction(action, param, options)
@@ -81,7 +85,16 @@ class Move
 		{
 			const {runtime, owner} = context(this);
 			const controller = this.isInputConnected(1) ? this.getInputData(1) : owner;
-			const velocity = vectorComponents(this.getInputData(2));
+			let velocity = vectorComponents(this.getInputData(2));
+			if (this.isInputConnected(3))
+			{
+				if (this.isInputConnected(2)) throw new Error("Connect either velocity or 2D move input.");
+				const move = this.getInputData(3);
+				const speed = this.getInputOrProperty("speed");
+				if (!move || move.length !== 2 || !Array.from(move).every(Number.isFinite) || !Number.isFinite(speed) || speed < 0) throw new Error("Use a finite 2D move input and nonnegative speed.");
+				const length = Math.max(1, Math.hypot(...move));
+				velocity = [move[0] / length * speed, 0, move[1] / length * speed];
+			}
 			if (!velocity) throw new Error("Use a finite velocity in world units/second.");
 			const target = runtime.controls.command(controller, velocity);
 			this.operationError = null;

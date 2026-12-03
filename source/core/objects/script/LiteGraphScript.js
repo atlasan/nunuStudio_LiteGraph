@@ -8,6 +8,7 @@ import {instantiateBehavior, remapBehaviorReferences, resetBehaviorVariables, re
 import {releaseScriptMaterials} from "./litegraph_nodes/LiteGraphObjectNodes.js";
 import "./litegraph_nodes/LiteGraphBehaviorNodes.js";
 import "./litegraph_nodes/LiteGraphActionNodes.js";
+import "./litegraph_nodes/LiteGraphSpatialBehaviorNodes.js";
 import "./litegraph_nodes/LiteGraphRuntimeNodes.js";
 import "./litegraph_nodes/LiteGraphControlNodes.js";
 import "./litegraph_nodes/LiteGraphEngineAdapterNodes.js";

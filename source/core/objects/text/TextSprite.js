@@ -157,14 +157,20 @@ class TextSprite extends CanvasSprite
 		context.font = fontSize + "px " + this.font;
 
 		var size = context.measureText(this.text).width;
-		var width = MathUtils.ceilPowerOfTwo(size);
-		var ratio = width / height;
+		var width = Math.max(1, MathUtils.ceilPowerOfTwo(size));
 
-		this.texture.width = width;
-		this.texture.height = height;
-
+		// WebGL allocates immutable texture storage. Release it before changing the canvas dimensions.
+		if (width !== this.texture.width || height !== this.texture.height)
+		{
+			this.texture.dispose();
+			this.texture.width = width;
+			this.texture.height = height;
+		}
 		context.clearRect(0, 0, width, height);
-		
+		this.scale.x = width / height * this.scale.y;
+		this.updateMatrix();
+		this.texture.needsUpdate = true;
+
 		if (this.text.length === 0)
 		{
 			return;
@@ -183,8 +189,6 @@ class TextSprite extends CanvasSprite
 			context.strokeText(this.text, width / 2, height / 2);
 		}
 
-		this.scale.x = ratio * this.scale.y;
-		this.texture.needsUpdate = true;
 	}
 
 	toJSON(meta)

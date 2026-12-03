@@ -1,6 +1,6 @@
 {
   "version": 1,
   "examples": [
-    {"title": "Interaction Playground — Reusable Doors", "json": "interaction-playground.isp"}
+    {"title": "Interaction Playground — Rover Service Bay", "json": "interaction-playground.isp"}
   ]
 }

@@ -235,6 +235,18 @@ class SceneInspector extends ObjectInspector
 		this.form.nextRow();
 
 		// Gravity
+		this.form.addText("Contact friction");
+		this.friction = new NumberBox(this.form);
+		this.friction.size.set(60, 18);
+		this.friction.setStep(0.01);
+		this.friction.setOnChange(function()
+		{
+			const value = self.friction.getValue();
+			if (Number.isFinite(value) && value >= 0) Editor.addAction(new ChangeAction(self.object.world.defaultContactMaterial, "friction", value));
+		});
+		this.form.add(this.friction);
+		this.form.nextRow();
+
 		this.form.addText(Locale.gravity);
 		this.gravity = new VectorBox(this.form);
 		this.gravity.setOnChange(function()
@@ -321,6 +333,7 @@ class SceneInspector extends ObjectInspector
 
 		this.environment.setValue(this.object.environment);
 		this.usePhysics.setValue(this.object.usePhysics);
+		this.friction.setValue(this.object.world.defaultContactMaterial.friction);
 		this.gravity.setValue(this.object.world.gravity.x, this.object.world.gravity.y, this.object.world.gravity.z);
 		this.tolerance.setValue(this.object.world.solver.tolerance);
 		this.iterations.setValue(this.object.world.solver.iterations);

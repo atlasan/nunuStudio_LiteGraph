@@ -1,6 +1,6 @@
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
-import {firstInputFrame, scriptContext} from "../LiteGraphContext.js";
+import {firstInputFrame, scriptContext, canBindObject} from "../LiteGraphContext.js";
 
 const keyNames = new Map([
 	[9, "Tab"], [13, "Enter"], [16, "Shift"], [17, "Ctrl"], [18, "Alt"], [27, "Esc"],
@@ -104,20 +104,29 @@ class DisplayText
 	{
 		this.addInput("text object", "nunu_object,object");
 		this.addInput("text", "string");
+		this.addInput("apply", LiteGraph.ACTION);
 	}
 
 	onExecute()
 	{
+		if (!this.isInputConnected(2)) this.applyText();
+	}
+
+	onAction() { this.applyText(); }
+
+	applyText()
+	{
+		const script = scriptContext(this).self;
 		const object = this.getInputData(0);
 		const text = this.getInputData(1);
-		if (object && object.type === "TextSprite" && typeof text === "string" && object.text !== text)
+		if (script && canBindObject(script, object) && object.type === "TextSprite" && typeof text === "string" && object.text !== text)
 		{
 			object.text = text;
 		}
 	}
 }
-DisplayText.title = "Display Text";
-DisplayText.desc = "Set the text on a scene TextSprite.";
+DisplayText.title = "Set Text Sprite";
+DisplayText.desc = "Set a scene TextSprite when Apply fires. Leave Apply disconnected for a live text binding.";
 
 registerNunuNode("nunu/input/monitor", InputMonitor, {category: "Input", accepts: "Program", effect: "read"});
 registerNunuNode("nunu/text/display", DisplayText, {category: "Scene", accepts: "TextSprite", effect: "write"});

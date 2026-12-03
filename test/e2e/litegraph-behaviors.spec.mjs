@@ -3,7 +3,7 @@ import {test, expect} from "./fixtures.mjs";
 
 const playground = JSON.parse(readFileSync(new URL("../../source/files/examples/interaction-playground.isp", import.meta.url)));
 
-test("shared behaviors keep instance bindings and state through standalone reopen", async ({page, runtime}) =>
+test("shared service gates keep independent motion and settings through standalone reopen", async ({page, runtime}) =>
 {
 	await page.goto(`/harness/runtime.html?project=/harness/legacy-litegraph.isp&runtime=${runtime}`);
 	await page.waitForFunction(() => window.loaded === true);
@@ -15,55 +15,60 @@ test("shared behaviors keep instance bindings and state through standalone reope
 		const program = new Nunu.ObjectLoader().parse(data);
 		program.canvas = document.getElementById("canvas");
 		program.initialize();
-		window.behaviorProgram = program;
-		const a = program.getObjectByName("Door behavior A");
-		const b = program.getObjectByName("Door behavior B");
-		Nunu.setBehaviorVariable(a, "graph", "open", true);
-		const isolated = Nunu.getBehaviorVariable(b, "graph", "open", false) === false;
-		Nunu.resetBehaviorVariables(a);
-		Nunu.setBehaviorOverride(a, "offset", [0, 3, 0]);
+		const a = program.getObjectByName("Gate A · Service Gate");
+		const b = program.getObjectByName("Gate B · Service Gate");
+		const gateA = a.parent, gateB = b.parent;
+		const slide = (behavior) => behavior.graph._nodes.find((node) => node.type === "nunu/transform/toggle_slide");
+		const advance = (frames) => {for (let i = 0; i < frames; i++) program.scene.update(1 / 60);};
 		const invalid = [];
 		for (const value of [[0, NaN, 0], [1, 2], "bad"])
 		{
-			try { Nunu.setBehaviorOverride(a, "offset", value); } catch { invalid.push(true); }
+			try { Nunu.setBehaviorOverride(a, "travel", value); } catch { invalid.push(true); }
 		}
-		return {isolated, invalid: invalid.length, separate: a.graph !== b.graph, sameDefinition: a.behaviorId === b.behaviorId,
-			bound: Nunu.getBehaviorParameter(a, "target").name, otherOffset: Nunu.getBehaviorParameter(b, "offset"),
-			ready: program.scene.behaviorRuntime.ready};
-	}, playground);
-	expect(setup).toEqual({isolated: true, invalid: 3, separate: true, sameDefinition: true, bound: "Door A", otherOffset: [0, 2.3, 0], ready: true});
-	const toggles = await page.evaluate(() =>
-	{
-		const {Nunu, behaviorProgram: program} = window;
-		const a = program.getObjectByName("Door behavior A");
-		const b = program.getObjectByName("Door behavior B");
-		const doorA = program.getObjectByName("Door A");
-		const doorB = program.getObjectByName("Door B");
-		// Dispatch only A's input node to prove its state/target do not leak to B.
-		a.graph.getNodeById(1).triggerSlot(2, true);
-		const first = [doorA.position.y, doorB.position.y];
-		a.graph.getNodeById(1).triggerSlot(2, true);
-		const second = [doorA.position.y, doorB.position.y];
-		b.graph.getNodeById(1).triggerSlot(2, true);
-		const third = [doorA.position.y, doorB.position.y];
-		const saved = program.toJSON();
+		Nunu.setBehaviorOverride(a, "travel", [0, 1.8, 0]);
+		Nunu.setBehaviorVariable(a, "graph", "exampleCounter", 3);
+		const isolated = Nunu.getBehaviorVariable(b, "graph", "exampleCounter", 0) === 0;
+		advance(2);
+		const initial = gateA.position.y;
+		slide(a).onAction("toggle");
+		advance(12);
+		const halfway = gateA.position.y;
+		const otherStillClosed = gateB.position.y === initial;
+		const synchronized = gateA.body.position.y === halfway;
+		slide(a).onAction("toggle");
+		const continuous = gateA.position.y === halfway;
+		advance(60);
+		const closed = gateA.position.y;
+		slide(b).onAction("toggle");
+		advance(65);
+		const opened = gateB.position.y;
+		const saved = new Nunu.ObjectLoader().parse(data);
+		Nunu.setBehaviorOverride(saved.getObjectByName(a.name), "travel", [0, 1.8, 0]);
+		const serialized = saved.toJSON();
+		// Disposal during an active motion must clear the node’s state and the possession scope.
+		slide(a).onAction("toggle");
+		const runtime = program.scene.behaviorRuntime;
 		program.dispose();
-		const reopened = new Nunu.ObjectLoader().parse(saved);
+		const stopped = slide(a).slide === null && runtime.controllers.size === 0;
+		const reopened = new Nunu.ObjectLoader().parse(serialized);
 		reopened.canvas = document.getElementById("canvas");
 		reopened.initialize();
-		const again = reopened.getObjectByName("Door behavior A");
-		const result = {first, second, third, definitions: reopened.behaviors.length,
-			parameter: Nunu.getBehaviorParameter(again, "offset"), reset: Nunu.getBehaviorVariable(again, "graph", "open", false),
-			bound: Nunu.getBehaviorParameter(again, "target").name};
+		const again = reopened.getObjectByName(a.name);
+		reopened.resize(400, 800);
+		const viewport = reopened.scene.cameras[0].viewport.viewport.toArray();
+		const result = {initial, halfway, closed, opened, continuous, synchronized, otherStillClosed, stopped, isolated,
+			invalid: invalid.length, separate: a.graph !== b.graph, sameDefinition: a.behaviorId === b.behaviorId,
+			definitions: reopened.behaviors.length, viewport, friction: reopened.scene.world.defaultContactMaterial.friction, travel: Nunu.getBehaviorParameter(again, "travel"),
+			reset: Nunu.getBehaviorVariable(again, "graph", "exampleCounter", 0)};
 		reopened.dispose();
 		return result;
-	});
-	expect(toggles.first[0]).toBeCloseTo(3.4);
-	expect(toggles.first[1]).toBeCloseTo(0.4);
-	expect(toggles.second).toEqual([0.4, 0.4]);
-	expect(toggles.third[0]).toBeCloseTo(0.4);
-	expect(toggles.third[1]).toBeCloseTo(2.7);
-	expect(toggles).toMatchObject({definitions: 1, parameter: [0, 3, 0], reset: false, bound: "Door A"});
+	}, playground);
+	expect(setup).toMatchObject({continuous: true, synchronized: true, otherStillClosed: true, stopped: true,
+		isolated: true, invalid: 3, separate: true, sameDefinition: true, definitions: 2, viewport: [0, 287, 400, 225], friction: 0, travel: [0, 1.8, 0], reset: 0});
+	expect(setup.halfway).toBeGreaterThan(setup.initial + 0.1);
+	expect(setup.halfway).toBeLessThan(setup.initial + 1.8);
+	expect(setup.closed).toBeCloseTo(setup.initial);
+	expect(setup.opened).toBeCloseTo(setup.initial + 1.73);
 });
 
 test("behavior inspector creates, attaches and resets parameters with undo", async ({page}) =>
@@ -79,6 +84,7 @@ test("behavior inspector creates, attaches and resets parameters with undo", asy
 	await panel.getByLabel("New behavior name", {exact: true}).fill("Shared Motion");
 	await panel.getByRole("button", {name: "Create Behavior", exact: true}).click();
 	await expect(panel.getByLabel("Definition", {exact: true})).toHaveValue(/.+/);
+	await panel.getByText("Edit shared definition", {exact: true}).click();
 	await panel.getByLabel("Parameter name", {exact: true}).fill("speed");
 	await panel.getByLabel("Default (JSON; strings as text)", {exact: true}).fill("2");
 	await panel.getByRole("button", {name: "Add Parameter", exact: true}).click();
@@ -149,7 +155,7 @@ test("shared raw scene references remap on same-project and cross-project paste"
 	expect(crossProject).toEqual({local: true, snapshot: "Legacy Motion", moved: [3, 2, 1]});
 });
 
-test("Interaction Playground opens from Examples and supports mapped input, queued HUD and rover possession", async ({page}) =>
+test("Rover Service Bay opens from Examples and supports gated docking with keyboard and gamepad", async ({page}, testInfo) =>
 {
 	await page.addInitScript(() =>
 	{
@@ -167,44 +173,99 @@ test("Interaction Playground opens from Examples and supports mapped input, queu
 		await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
 	};
 	for (const label of ["File", "Examples", "Behavior Examples"]) await visible(label).hover();
-	await click("Interaction Playground — Reusable Doors");
-	await page.waitForFunction(() => window.Editor.program.name === "Interaction Playground");
+	await click("Interaction Playground — Rover Service Bay");
+	await page.waitForFunction(() => window.Editor.program.name === "Interaction Playground · Rover Service Bay");
+	const openGateGraph = await page.evaluate(() =>
+	{
+		const gate = window.Editor.program.getObjectByName("Gate B · Service Gate");
+		window.Editor.selectObject(gate);
+		return gate.graph.serialize().nodes.map((node) => node.title);
+	});
+	expect(openGateGraph).toEqual(["Gate action", "On gate press", "Open offset", "Travel time", "Raise or lower this gate"]);
+	await expect(page.locator(".behavior-inspector").getByLabel("Gate action (override)", {exact: true})).toHaveValue("Gate B");
+	await page.evaluate(() =>
+	{
+		const {gui, program} = window.Editor;
+		const gate = program.getObjectByName("Gate B · Service Gate");
+		gui.tree.traverse((node) =>
+		{
+			if (node.object === gate) node.element.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
+		});
+	});
+	await page.mouse.move(700, 300);
+	const graphCanvas = page.locator(".litegraph-script-editor canvas");
+	await expect(graphCanvas).toBeVisible();
+	await graphCanvas.screenshot({path: testInfo.outputPath("00-service-gate-graph.png")});
 	await click("Run");
 	await page.evaluate(() =>
 	{
 		window.behaviorPreview = window.Editor.gui.tab.getActiveTab().find((tab) => tab.program && tab.program !== window.Editor.program);
 	});
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.scene.behaviorRuntime.ready)).toBe(true);
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Door behavior A").graph._frame)).toBeGreaterThan(0);
-	await page.keyboard.press("e");
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Door A").position.y)).toBeGreaterThan(2);
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Event status").text)).toContain("scene event queue");
-	await page.evaluate(() => {window.mockBehaviorPads = [{connected: true, axes: [0, 0], buttons: [{value: 1}]}];});
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Door A").position.y)).toBeCloseTo(0.4);
-	await page.evaluate(() => {window.mockBehaviorPads = [];});
-	await page.keyboard.press("p");
 	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.scene.behaviorRuntime.controllers.size)).toBe(1);
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.scene.cameras[0].name)).toBe("Rover camera");
-	const start = await page.evaluate(() => window.behaviorPreview.program.getObjectByName("Rover").position.z);
+	// Exercise actual keyboard events and mapped gamepad samples without tying simulation progress to headless GPU throughput.
+	await page.evaluate(() => {
+		const {canvas, program} = window.behaviorPreview;
+		canvas.renderer.setAnimationLoop(null);
+		program.clock.update = () => ({getDelta: () => 1 / 60});
+		window.stepServiceBay = (frames, name, axis, threshold, direction) => {
+			const advance = () => program.update();
+			const object = name && program.getObjectByName(name);
+			const reached = () => axis === "text" ? object?.text === threshold : direction * (object?.position[axis] - threshold) > 0;
+			for (let frame = 0; frame < frames && !reached(); frame++) advance();
+		};
+	});
+	const step = (...args) => page.evaluate((args) => window.stepServiceBay(...args), args);
+	const position = (name, axis) => page.evaluate(([name, axis]) => window.behaviorPreview.program.getObjectByName(name).position[axis], [name, axis]);
+	const rover = (axis) => position("Service Rover", axis);
+	const height = (letter) => position(`Gate ${letter} shutter`, "y");
+	const status = () => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Dock Status").text);
+	const capture = async (name) => {
+		const canvas = await page.evaluateHandle(() => {
+			const {canvas, program} = window.behaviorPreview;
+			program.render(canvas.renderer);
+			return program.canvas;
+		});
+		const file = testInfo.outputPath(name + ".png");
+		await canvas.asElement().screenshot({path: file});
+		await testInfo.attach(name, {path: file, contentType: "image/png"});
+	};
+	expect(await status()).toContain("PARK ON ITS LIT PAD");
+	await capture("01-closed-service-bay");
+	await page.keyboard.down("a");
+	await step(120, "Service Rover", "x", -3.48, -1);
+	await page.keyboard.up("a");
+	expect(await rover("x")).toBeLessThan(-3.48);
 	await page.keyboard.down("w");
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Rover").position.z)).toBeLessThan(start - 0.1);
+	await step(150);
 	await page.keyboard.up("w");
-	await page.keyboard.press("o");
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.scene.behaviorRuntime.controllers.size)).toBe(0);
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.scene.cameras[0].name)).toBe("Camera");
-	const roverPosition = () => page.evaluate(() => window.behaviorPreview.program.getObjectByName("Rover").position.toArray());
-	const checkpoint = await roverPosition();
-	await page.keyboard.press("k");
-	await expect.poll(() => page.evaluate(() =>
-		localStorage.getItem("nunu:behavior:" + window.behaviorPreview.program.uuid + ":rover"))).toContain('"position"');
-	await page.keyboard.press("i");
-	await expect.poll(() => page.evaluate(() =>
-		[...window.behaviorPreview.program.scene.behaviorRuntime.controllers.keys()].map((object) => object.name))).toEqual(["Rover AI"]);
-	await expect.poll(async () => (await roverPosition())[0]).toBeGreaterThan(checkpoint[0] + 0.02);
-	await page.keyboard.press("o");
-	await expect.poll(() => page.evaluate(() => window.behaviorPreview.program.scene.behaviorRuntime.controllers.size)).toBe(0);
-	await page.keyboard.press("l");
-	await expect.poll(roverPosition).toEqual(checkpoint);
+	expect(await rover("z")).toBeLessThan(-0.2);
+	expect(await rover("z")).toBeGreaterThan(-0.75); // the closed shutter blocks the rigidbody
+	await page.keyboard.press("1");
+	await step(90);
+	expect(await height("A")).toBeGreaterThan(2.28);
+	expect(await height("B")).toBeCloseTo(0.74);
+	await page.keyboard.down("w");
+	await step(180, "Dock Status", "text", "LAST DOCK  /  BAY A");
+	await page.keyboard.up("w");
+	expect(await status()).toBe("LAST DOCK  /  BAY A");
+	await capture("02-docked-in-bay-a");
+	await page.evaluate(() => {
+		window.mockBehaviorPads = [{connected: true, axes: [0, 0], buttons: Array.from({length: 6}, (_, i) => ({value: i === 5 ? 1 : 0}))}];
+	});
+	await step(90);
+	expect(await height("B")).toBeGreaterThan(2.36);
+	await page.evaluate(() => {window.mockBehaviorPads[0].buttons[5].value = 0; window.mockBehaviorPads[0].axes[1] = 1;});
+	await step(180, "Service Rover", "z", 0.3, 1);
+	expect(await rover("z")).toBeGreaterThan(0.3);
+	await page.evaluate(() => {window.mockBehaviorPads[0].axes = [1, 0];});
+	await step(180, "Service Rover", "x", 3.48, 1);
+	expect(await rover("x")).toBeGreaterThan(3.48);
+	await page.evaluate(() => {window.mockBehaviorPads[0].axes = [0, -1];});
+	await step(180, "Dock Status", "text", "LAST DOCK  /  BAY B");
+	expect(await status()).toBe("LAST DOCK  /  BAY B");
+	await page.evaluate(() => {window.mockBehaviorPads = [];});
+	await step(2);
+	await capture("03-docked-in-bay-b");
 	const diagnostics = await page.evaluate(() =>
 	{
 		const errors = [];

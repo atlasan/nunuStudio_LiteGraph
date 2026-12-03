@@ -82,6 +82,19 @@ class LiteGraphScriptInspector extends ObjectInspector
 		const heading = document.createElement("h3");
 		heading.textContent = "Behavior";
 		panel.appendChild(heading);
+		let section = panel;
+		const disclosure = (title, state) =>
+		{
+			const details = document.createElement("details");
+			details.style.margin = "10px 0";
+			details.open = this[state] === true;
+			details.ontoggle = () => { if (details.isConnected) this[state] = details.open; };
+			const summary = document.createElement("summary");
+			summary.textContent = title;
+			details.appendChild(summary);
+			panel.appendChild(details);
+			return details;
+		};
 		const add = (label, element) =>
 		{
 			const row = document.createElement("label");
@@ -91,7 +104,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 			row.append(title, element);
 			element.setAttribute("aria-label", label);
 			element.style.cssText += ";min-width:0;flex:1;background:var(--box-color);color:var(--color-light);";
-			panel.appendChild(row);
+			section.appendChild(row);
 			return element;
 		};
 		const button = (label, callback) =>
@@ -101,7 +114,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 			element.textContent = label;
 			element.style.cssText = "margin:3px;padding:4px;";
 			element.onclick = () => this.edit(callback);
-			panel.appendChild(element);
+			section.appendChild(element);
 			return element;
 		};
 		const input = (label, value) =>
@@ -138,45 +151,19 @@ class LiteGraphScriptInspector extends ObjectInspector
 				});
 			});
 		}
-		const tickEnabled = add("Tick enabled", document.createElement("input"));
-		tickEnabled.type = "checkbox"; tickEnabled.checked = script.tickEnabled !== false;
-		tickEnabled.onchange = () => this.edit(() => { script.tickEnabled = tickEnabled.checked; });
-		const tickInterval = input("Tick interval (seconds)", script.tickInterval || 0);
-		tickInterval.type = "number"; tickInterval.min = "0"; tickInterval.step = "0.01";
-		tickInterval.onchange = () => this.edit(() =>
-		{
-			const value = Number(tickInterval.value);
-			if (!Number.isFinite(value) || value < 0) throw new Error("Use a finite nonnegative tick interval.");
-			script.tickInterval = value;
-		});
-		const owner = add("Owner", document.createElement("select"));
-		const ownerOptions = [{uuid: "", name: "Script parent"}];
-		script.getScene()?.traverse((object) => { if (object !== script && object !== script.getScene()) ownerOptions.push(object); });
-		for (const object of ownerOptions)
-		{
-			const option = document.createElement("option"); option.value = object.uuid; option.textContent = object.name || object.type; owner.appendChild(option);
-		}
-		owner.value = script.ownerUuid || "";
-		owner.onchange = () => this.edit(() => { script.ownerUuid = owner.value; });
 		let definition;
 		try { definition = resolveBehavior(script); } catch (error) { definition = null; }
 		if (definition)
 		{
-			for (const [key, label] of [["events", "Declared events"], ["stateMachines", "State machines"]])
+			if (definition.parameters?.length)
 			{
-				const field = add(label + " (JSON)", document.createElement("textarea"));
-				field.value = JSON.stringify(definition[key] || [], null, 2);
-				field.rows = 3;
-				button("Save " + label.toLowerCase(), () =>
-				{
-					const replacement = {...definition, [key]: JSON.parse(field.value)};
-					validateBehavior(replacement);
-					if (script.behaviorId) script.getProgram().behaviors = definitions.map((entry) => entry.id === definition.id ? replacement : entry);
-					else script.localBehavior = replacement;
-				});
+				const legend = document.createElement("h4");
+				legend.textContent = "Instance parameters";
+				panel.appendChild(legend);
 			}
 			for (const parameter of definition.parameters || [])
 			{
+				const label = parameter.label || parameter.name;
 				const overridden = Object.hasOwn(script.behaviorOverrides || {}, parameter.name);
 				const value = overridden ? script.behaviorOverrides[parameter.name] : parameter.default;
 				let field;
@@ -195,13 +182,39 @@ class LiteGraphScriptInspector extends ObjectInspector
 				}
 				else
 				{
-					field = document.createElement("input"); field.type = "text"; field.value = parameter.type === "string" ? value : JSON.stringify(value);
-					field.onchange = () => this.edit(() => setBehaviorOverride(script, parameter.name, parameter.type === "string" ? field.value : JSON.parse(field.value)));
+					field = document.createElement("input");
+					field.type = parameter.type === "boolean" ? "checkbox" : parameter.type === "number" ? "number" : "text";
+					field.step = "any";
+					if (parameter.type === "boolean") field.checked = value;
+					else field.value = parameter.type === "string" ? value : JSON.stringify(value);
+					field.onchange = () => this.edit(() => setBehaviorOverride(script, parameter.name,
+						parameter.type === "boolean" ? field.checked : parameter.type === "number" ? field.valueAsNumber :
+							parameter.type === "string" ? field.value : JSON.parse(field.value)));
 				}
-				add(parameter.name + (overridden ? " (override)" : " (default)"), field);
+				add(label + (overridden ? " (override)" : " (default)"), field);
+				if (parameter.description) field.title = parameter.description;
+				if (overridden) button("Reset " + label, () => { const overrides = Object.assign({}, script.behaviorOverrides); delete overrides[parameter.name]; script.behaviorOverrides = overrides; });
+			}
+			section = disclosure("Edit shared definition", "definitionExpanded");
+			for (const [key, label] of [["events", "Declared events"], ["stateMachines", "State machines"]])
+			{
+				const field = add(label + " (JSON)", document.createElement("textarea"));
+				field.value = JSON.stringify(definition[key] || [], null, 2);
+				field.rows = 3;
+				button("Save " + label.toLowerCase(), () =>
+				{
+					const replacement = {...definition, [key]: JSON.parse(field.value)};
+					validateBehavior(replacement);
+					if (script.behaviorId) script.getProgram().behaviors = definitions.map((entry) => entry.id === definition.id ? replacement : entry);
+					else script.localBehavior = replacement;
+				});
+			}
+			for (const parameter of definition.parameters || [])
+			{
+				const label = parameter.label || parameter.name;
 				if (!["object", "asset"].includes(parameter.type))
 				{
-					const editable = add("Allow runtime edits to " + parameter.name, document.createElement("input"));
+					const editable = add("Allow runtime edits to " + label, document.createElement("input"));
 					editable.type = "checkbox";
 					editable.checked = parameter.runtimeEditable === true;
 					editable.onchange = () => this.edit(() =>
@@ -212,8 +225,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 						else script.localBehavior = replacement;
 					});
 				}
-				button("Reset " + parameter.name, () => { const overrides = Object.assign({}, script.behaviorOverrides); delete overrides[parameter.name]; script.behaviorOverrides = overrides; });
-				const defaultField = input(parameter.name + " shared default", parameter.type === "string" ? parameter.default : JSON.stringify(parameter.default));
+				const defaultField = input(label + " shared default", parameter.type === "string" ? parameter.default : JSON.stringify(parameter.default));
 				defaultField.onchange = () => this.edit(() =>
 				{
 					const value = parameter.type === "string" ? defaultField.value : JSON.parse(defaultField.value);
@@ -241,6 +253,27 @@ class LiteGraphScriptInspector extends ObjectInspector
 				else script.localBehavior = replacement;
 			});
 		}
+		section = disclosure("Runtime settings", "runtimeExpanded");
+		const tickEnabled = add("Tick enabled", document.createElement("input"));
+		tickEnabled.type = "checkbox"; tickEnabled.checked = script.tickEnabled !== false;
+		tickEnabled.onchange = () => this.edit(() => { script.tickEnabled = tickEnabled.checked; });
+		const tickInterval = input("Tick interval (seconds)", script.tickInterval || 0);
+		tickInterval.type = "number"; tickInterval.min = "0"; tickInterval.step = "0.01";
+		tickInterval.onchange = () => this.edit(() =>
+		{
+			const value = Number(tickInterval.value);
+			if (!Number.isFinite(value) || value < 0) throw new Error("Use a finite nonnegative tick interval.");
+			script.tickInterval = value;
+		});
+		const owner = add("Owner", document.createElement("select"));
+		const ownerOptions = [{uuid: "", name: "Script parent"}];
+		script.getScene()?.traverse((object) => { if (object !== script && object !== script.getScene()) ownerOptions.push(object); });
+		for (const object of ownerOptions)
+		{
+			const option = document.createElement("option"); option.value = object.uuid; option.textContent = object.name || object.type; owner.appendChild(option);
+		}
+		owner.value = script.ownerUuid || "";
+		owner.onchange = () => this.edit(() => { script.ownerUuid = owner.value; });
 		this.message = document.createElement("output");
 		this.message.setAttribute("role", "status");
 		this.message.style.cssText = "display:block;margin:6px;white-space:normal;";

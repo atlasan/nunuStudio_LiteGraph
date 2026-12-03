@@ -46,6 +46,9 @@ class Viewport
 		 */
 		this.mode = mode !== undefined ? mode : Viewport.RELATIVE;
 
+		// Optional output aspect. The camera frame is centered inside the configured viewport.
+		this.fitAspect = 0;
+
 		/** 
 		 * Positioning anchor of the viewport.
 		 *
@@ -142,6 +145,13 @@ class Viewport
 		{
 			this.viewport.set(width - viewport.x - offset.x + x, height - viewport.y - offset.y + y, viewport.x, viewport.y);
 		}
+		if (this.fitAspect > 0 && this.viewport.z > 0 && this.viewport.w > 0)
+		{
+			const area = this.viewport;
+			const fitWidth = Math.max(1, Math.round(Math.min(area.z, area.w * this.fitAspect)));
+			const fitHeight = Math.max(1, Math.round(Math.min(area.w, area.z / this.fitAspect)));
+			area.set(area.x + Math.floor((area.z - fitWidth) / 2), area.y + Math.floor((area.w - fitHeight) / 2), fitWidth, fitHeight);
+		}
 	}
 
 	/**
@@ -196,7 +206,8 @@ class Viewport
 			offset: this.offset.toArray(),
 			size: this.size.toArray(),
 			mode: this.mode,
-			anchor: this.anchor
+			anchor: this.anchor,
+			...(this.fitAspect > 0 ? {fitAspect: this.fitAspect} : {})
 		};
 	}
 
@@ -212,6 +223,7 @@ class Viewport
 		this.size.fromArray(data.size);
 		this.mode = data.mode;
 		this.anchor = data.anchor;
+		this.fitAspect = Number.isFinite(data.fitAspect) && data.fitAspect > 0 ? data.fitAspect : 0;
 	}
 
 	/** 

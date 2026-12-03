@@ -5,7 +5,7 @@ import {getBehaviorParameter, resolveBehaviorOwner, getBehaviorVariable, setBeha
 
 class BehaviorOwner
 {
-	static get title() { return "Behavior Owner"; }
+	static get title() { return "Get Behavior Owner"; }
 	static get desc() { return "The configured receiver of this behavior; defaults to the script's parent."; }
 	constructor() { this.addOutput("owner", "nunu_object"); this.addOutput("found", "boolean"); }
 	onExecute()
@@ -19,7 +19,7 @@ class BehaviorOwner
 
 class BehaviorParameter
 {
-	static get title() { return "Behavior Parameter"; }
+	static get title() { return "Get Parameter"; }
 	static get desc() { return "Read an exposed typed parameter, using this instance's override or the shared default."; }
 	constructor()
 	{
@@ -49,13 +49,13 @@ class BehaviorParameter
 
 class BehaviorVariable
 {
-	static get title() { return "Behavior Variable"; }
-	static get desc() { return "Read isolated runtime state; graph, owner, scene and session scopes do not persist into project saves."; }
+	static get title() { return "Get Variable"; }
+	static get desc() { return "Read a runtime variable. Instance is private to this behavior; Owner, Scene and Play Session share values in their respective scopes."; }
 	constructor()
 	{
 		this.properties = {name: "value", scope: "graph", fallback: 0};
 		this.addWidget("text", "name", "value", null, {property: "name"});
-		this.addWidget("combo", "scope", "graph", null, {property: "scope", values: ["graph", "object", "scene", "session"]});
+		this.addWidget("combo", "scope", "graph", null, {property: "scope", values: {graph: "Instance", object: "Owner", scene: "Scene", session: "Play Session"}});
 		this.addOutput("value", 0);
 	}
 	onExecute()
@@ -73,8 +73,8 @@ class BehaviorVariable
 
 class SetBehaviorVariable
 {
-	static get title() { return "Set Behavior Variable"; }
-	static get desc() { return "Write a finite scalar/vector to an explicit runtime scope."; }
+	static get title() { return "Set Variable"; }
+	static get desc() { return "Write a runtime variable in Instance, Owner, Scene or Play Session scope. Variables reset when their scope ends."; }
 	constructor()
 	{
 		this.mode = LiteGraph.ON_EVENT;
@@ -85,7 +85,7 @@ class SetBehaviorVariable
 		this.addOutput("failed", LiteGraph.EVENT);
 		this.addOutput("message", "string");
 		this.addWidget("text", "name", "value", null, {property: "name"});
-		this.addWidget("combo", "scope", "graph", null, {property: "scope", values: ["graph", "object", "scene", "session"]});
+		this.addWidget("combo", "scope", "graph", null, {property: "scope", values: {graph: "Instance", object: "Owner", scene: "Scene", session: "Play Session"}});
 	}
 	onAction(action, parameter, options)
 	{

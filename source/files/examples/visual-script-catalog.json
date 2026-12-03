@@ -280,7 +280,7 @@
     },
     {
       "type": "nunu/behavior/owner",
-      "title": "Behavior Owner",
+      "title": "Get Behavior Owner",
       "description": "The configured receiver of this behavior; defaults to the script's parent.",
       "since": 1,
       "targetTypes": [
@@ -310,7 +310,7 @@
     },
     {
       "type": "nunu/behavior/parameter",
-      "title": "Behavior Parameter",
+      "title": "Get Parameter",
       "description": "Read an exposed typed parameter, using this instance's override or the shared default.",
       "since": 1,
       "targetTypes": [
@@ -500,8 +500,8 @@
     },
     {
       "type": "nunu/behavior/move",
-      "title": "Move Controllable",
-      "description": "Set a retained world-space velocity command in units/second for either player or AI. Send zero when input ends. Motors run once per scene phase.",
+      "title": "Drive Possessed Object",
+      "description": "Drive using world velocity, or a 2D movement action mapped to X/Z at the configured speed. Send zero when input ends.",
       "since": 1,
       "targetTypes": [
         "Object3D"
@@ -527,6 +527,14 @@
         {
           "name": "velocity",
           "type": "vec3"
+        },
+        {
+          "name": "move input",
+          "type": "vec2"
+        },
+        {
+          "name": "speed",
+          "type": "number"
         }
       ],
       "outputs": [
@@ -543,11 +551,13 @@
           "type": "string"
         }
       ],
-      "properties": {}
+      "properties": {
+        "speed": 3
+      }
     },
     {
       "type": "nunu/behavior/possess",
-      "title": "Possess Controllable",
+      "title": "Possess Object",
       "description": "Transfer player or AI ownership, optionally hand off the active camera. Stop and target removal release possession and held commands.",
       "since": 1,
       "targetTypes": [
@@ -607,36 +617,6 @@
       }
     },
     {
-      "type": "nunu/behavior/variable",
-      "title": "Behavior Variable",
-      "description": "Read isolated runtime state; graph, owner, scene and session scopes do not persist into project saves.",
-      "since": 1,
-      "targetTypes": [
-        "Behavior"
-      ],
-      "units": {},
-      "phase": "frame",
-      "capabilities": [
-        "scene"
-      ],
-      "deprecated": false,
-      "category": "Data",
-      "accepts": "Behavior",
-      "effect": "read",
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "value",
-          "type": 0
-        }
-      ],
-      "properties": {
-        "name": "value",
-        "scope": "graph",
-        "fallback": 0
-      }
-    },
-    {
       "type": "nunu/data/get",
       "title": "Get Object Data",
       "description": "Read an own userData field without invoking inherited properties; fallback defaults to zero.",
@@ -671,6 +651,36 @@
       ],
       "properties": {
         "key": "health",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "nunu/behavior/variable",
+      "title": "Get Variable",
+      "description": "Read a runtime variable. Instance is private to this behavior; Owner, Scene and Play Session share values in their respective scopes.",
+      "since": 1,
+      "targetTypes": [
+        "Behavior"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Behavior",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "properties": {
+        "name": "value",
+        "scope": "graph",
         "fallback": 0
       }
     },
@@ -735,52 +745,6 @@
       }
     },
     {
-      "type": "nunu/behavior/variable_set",
-      "title": "Set Behavior Variable",
-      "description": "Write a finite scalar/vector to an explicit runtime scope.",
-      "since": 1,
-      "targetTypes": [
-        "Behavior"
-      ],
-      "units": {},
-      "phase": "frame",
-      "capabilities": [
-        "scene"
-      ],
-      "deprecated": false,
-      "category": "Data",
-      "accepts": "Behavior",
-      "effect": "write",
-      "inputs": [
-        {
-          "name": "apply",
-          "type": -1
-        },
-        {
-          "name": "value",
-          "type": 0
-        }
-      ],
-      "outputs": [
-        {
-          "name": "done",
-          "type": -1
-        },
-        {
-          "name": "failed",
-          "type": -1
-        },
-        {
-          "name": "message",
-          "type": "string"
-        }
-      ],
-      "properties": {
-        "name": "value",
-        "scope": "graph"
-      }
-    },
-    {
       "type": "nunu/data/set",
       "title": "Set Object Data",
       "description": "Set a userData field to a JSON scalar (finite number, string, boolean or null). This is not arbitrary object-property reflection.",
@@ -832,6 +796,52 @@
       "properties": {
         "key": "health",
         "value": 100
+      }
+    },
+    {
+      "type": "nunu/behavior/variable_set",
+      "title": "Set Variable",
+      "description": "Write a runtime variable in Instance, Owner, Scene or Play Session scope. Variables reset when their scope ends.",
+      "since": 1,
+      "targetTypes": [
+        "Behavior"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Behavior",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": "value",
+        "scope": "graph"
       }
     },
     {
@@ -1251,7 +1261,12 @@
       "category": "Input",
       "accepts": "Program",
       "effect": "read",
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "action name",
+          "type": "string"
+        }
+      ],
       "outputs": [
         {
           "name": "value",
@@ -1598,6 +1613,58 @@
       "properties": {
         "hand": "right",
         "space": "ray"
+      }
+    },
+    {
+      "type": "nunu/query/proximity",
+      "title": "On Proximity",
+      "description": "Emit Entered and Exited when a target crosses a world-space radius around the behavior owner. Requires phased scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {
+        "radius": "scene units"
+      },
+      "phase": "late",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Interaction",
+      "accepts": "Object3D",
+      "effect": "events",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "nunu_object"
+        },
+        {
+          "name": "center",
+          "type": "nunu_object"
+        },
+        {
+          "name": "radius",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entered",
+          "type": -1
+        },
+        {
+          "name": "exited",
+          "type": -1
+        },
+        {
+          "name": "inside",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "radius": 1,
+        "hysteresis": 0.15
       }
     },
     {
@@ -4958,36 +5025,6 @@
       }
     },
     {
-      "type": "nunu/text/display",
-      "title": "Display Text",
-      "description": "Set the text on a scene TextSprite.",
-      "since": 1,
-      "targetTypes": [
-        "TextSprite"
-      ],
-      "units": {},
-      "phase": "frame",
-      "capabilities": [
-        "scene"
-      ],
-      "deprecated": false,
-      "category": "Scene",
-      "accepts": "TextSprite",
-      "effect": "write",
-      "inputs": [
-        {
-          "name": "text object",
-          "type": "nunu_object,object"
-        },
-        {
-          "name": "text",
-          "type": "string"
-        }
-      ],
-      "outputs": [],
-      "properties": {}
-    },
-    {
       "type": "nunu/objects/find",
       "title": "Find Object",
       "description": "Find exact names under a root (default: current scene). First match and all matches; UUID bindings are more stable.",
@@ -5203,6 +5240,40 @@
       "properties": {}
     },
     {
+      "type": "nunu/text/display",
+      "title": "Set Text Sprite",
+      "description": "Set a scene TextSprite when Apply fires. Leave Apply disconnected for a live text binding.",
+      "since": 1,
+      "targetTypes": [
+        "TextSprite"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "TextSprite",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "text object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "apply",
+          "type": -1
+        }
+      ],
+      "outputs": [],
+      "properties": {}
+    },
+    {
       "type": "nunu/objects/visibility",
       "title": "Visibility",
       "description": "Toggle visibility, or set it from the boolean input/widget. Hidden objects remain in the hierarchy and scripts still run.",
@@ -5254,6 +5325,71 @@
       "properties": {
         "operation": "toggle",
         "visible": true
+      }
+    },
+    {
+      "type": "nunu/transform/toggle_slide",
+      "title": "Toggle Slide",
+      "description": "Slide from the starting position by a local travel vector. Trigger again to reverse. Defaults to the behavior owner; also supports local kinematic bodies in phased physics scenes.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {
+        "travel": "scene units",
+        "seconds": "s"
+      },
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transform",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "toggle",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        },
+        {
+          "name": "travel",
+          "type": "vec3"
+        },
+        {
+          "name": "seconds",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "opened",
+          "type": -1
+        },
+        {
+          "name": "closed",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "travel": [
+          0,
+          2,
+          0
+        ],
+        "seconds": 0.6
       }
     },
     {

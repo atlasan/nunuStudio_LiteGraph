@@ -603,6 +603,7 @@ class Scene extends TScene
 
 		data.object.world = {};
 		data.object.world.gravity = this.world.gravity;
+		data.object.world.friction = this.world.defaultContactMaterial.friction;
 		data.object.world.quatNormalizeSkip = this.world.quatNormalizeSkip;
 		data.object.world.quatNormalizeFast = this.world.quatNormalizeFast;
 		data.object.world.solver = {};

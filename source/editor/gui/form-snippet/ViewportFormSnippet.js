@@ -4,6 +4,7 @@ import {ChangeAction} from "../../history/action/ChangeAction.js";
 import {ActionBundle} from "../../history/action/ActionBundle.js";
 import {Editor} from "../../Editor.js";
 import {VectorBox} from "../../components/input/VectorBox.js";
+import {NumberBox} from "../../components/input/NumberBox.js";
 import {DropdownList} from "../../components/input/DropdownList.js";
 import {FormSnippet} from "./FormSnippet.js";
 
@@ -84,6 +85,17 @@ class ViewportFormSnippet extends FormSnippet
 		});
 		this.form.add(this.anchor);
 		this.form.nextRow();
+		this.form.addText("Fit aspect (0 = off)");
+		this.fitAspect = new NumberBox(this.form);
+		this.fitAspect.size.set(0, 18);
+		this.fitAspect.setStep(0.01);
+		this.fitAspect.setOnChange(function()
+		{
+			const value = self.fitAspect.getValue();
+			if (Number.isFinite(value) && value >= 0) Editor.addAction(new ChangeAction(self.object, "fitAspect", value));
+		});
+		this.form.add(this.fitAspect);
+		this.form.nextRow();
 	}
 
 	updateValues() 
@@ -92,6 +104,7 @@ class ViewportFormSnippet extends FormSnippet
 		this.sizeBox.setValue(this.object.size);
 		this.modeDrop.setValue(this.object.mode);
 		this.anchor.setValue(this.object.anchor);
+		this.fitAspect.setValue(this.object.fitAspect);
 	}
 
 }

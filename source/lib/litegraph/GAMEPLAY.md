@@ -2,13 +2,27 @@
 
 ## Try it
 
-Open **File → Examples → Behavior Examples → Interaction Playground — Reusable Doors**.
-Run the project. Its on-screen instructions describe the door interaction and rover
-controls. The two doors share one definition while retaining separate object bindings
-and runtime state. Queued scene events update the HUD; possession transfers rover
-movement and camera ownership. Press **I** to give the rover to the scripted
-controller and **O** to release it. **K** saves its position to a browser-local
-checkpoint and **L** restores it. Gamepad mappings are included.
+Open **File → Examples → Behavior Examples → Interaction Playground — Rover Service Bay**,
+then press **Run**. Use **WASD** or the **left stick** to drive. Press **1 / 2**
+or **LB / RB** to move the cyan and amber gates. A closed gate blocks the rover.
+Drive onto a lit pad to update the status line. Press the same gate button again
+to close it, or reverse its motion while it is traveling.
+
+Explore the scene tree in the editor:
+
+| Object | Graph | What to try |
+| --- | --- | --- |
+| Gate A / Gate B shutter | **Service Gate** · 5 nodes | Change **Gate action**, **Open offset**, or **Travel time** in the Behavior inspector. Both shutters use the same graph with their own settings. The Slide node uses the shutter as its owner. |
+| Pad A / Pad B | **Dock Sensor** · 4 nodes | Change the **Rover** binding or **Arrival message**. **On Proximity** reports entry once per visit and sends a typed scene event. |
+| Rover Operator | **Drive the Rover** · 6 nodes | The operator possesses the rover at **Ready**. **Drive Possessed Object** reads the 2D movement action directly, using the rigidbody motor for collisions. |
+| Dock Status (under the overview camera) | **Show Dock Status** · 3 nodes | **Set Text Sprite** updates only when a dock event arrives. |
+
+The example uses editable nunuStudio scene objects and visual graphs. It has no
+external assets or native scripts. The overview camera uses **Fit aspect** to
+keep both bays in frame when the window narrows. Keyboard or a gamepad is needed
+to play. To rebuild the bundled project from its source, run
+`node scripts/generate-interaction-playground.mjs`; add `--check` to check it
+without writing.
 
 Select a LiteGraph Script in the scene tree to open its **Behavior** inspector:
 
@@ -65,9 +79,17 @@ Definitions live in `Program.behaviors` as version-1 records with `id`, `name`, 
 vec2/vec3/vec4, object and asset. Object/asset defaults and overrides are UUIDs or null.
 
 `LiteGraphScript.behaviorId`, `behaviorOverrides` and `ownerUuid` identify an instance.
-**Behavior Owner** is distinct from the existing Script Context self output. Runtime
-variables have explicit graph, object, scene or session scopes. They do not enter
-project saves; use Save Slot for intentional persistence.
+**Get Behavior Owner** returns the object receiving the behavior, usually the
+script's parent. Script Context still exposes the script object as self.
+
+Use **Get Parameter** for authored settings and bindings exposed in the Behavior
+inspector. Use **Get Variable** and **Set Variable** for mutable play state. The
+**Instance** scope is private to one running behavior; **Owner**, **Scene**, and
+**Play Session** share state at those levels. These scopes keep their existing
+serialized keys (`graph`, `object`, `scene`, `session`). Use **Save Slot** for
+data that needs to survive reopening the project. Nodes such as **Toggle Slide**
+and **On Proximity** own their internal state, so those interactions do not
+require a separate variable.
 
 The Program inspector has a validated input-mapping editor. Contexts contain named
 boolean, number or vec2 actions with keyboard, mouse, gamepad, touch and XR bindings. Context
@@ -177,3 +199,7 @@ The focused suites cover runtime lifetime/phase semantics, input actions and con
 controllers/motors, behavior instances/inspector/paste/playground, adapter validation,
 legacy graph authoring, starter projects and standalone playback. Graphics parity
 remains covered by the separate shader suites described in the integration guide.
+
+For vehicle graphs that set velocity directly, tune **Contact friction** in the
+Scene inspector to suit the motor. The Service Bay uses zero contact friction for
+direct top-down steering; its static walls and kinematic shutters still collide.

@@ -11,24 +11,26 @@ class InputAction
 		this.addOutput("down", "boolean");
 		this.addOutput("pressed", LiteGraph.EVENT);
 		this.addOutput("released", LiteGraph.EVENT);
+		this.addInput("action name", "string");
 		this.addWidget("text", "action", "Interact", null, {property: "action"});
 		this.addWidget("text", "context (optional)", "", null, {property: "context"});
 	}
 
 	samplePreviewInput(program)
 	{
-		const state = program.inputActions?.read(this.properties.action, this.properties.context);
+		const action = this.isInputConnected(0) ? this.getInputData(0) : this.properties.action;
+		const state = typeof action === "string" ? program.inputActions?.read(action, this.properties.context) : null;
 		this.setOutputData(0, state?.value ?? false);
 		this.setOutputData(1, state?.down ?? false);
+		return state;
 	}
 
 	onExecute()
 	{
 		const {program} = scriptContext(this);
 		if (!program) return;
-		this.samplePreviewInput(program);
+		const state = this.samplePreviewInput(program);
 		if (!firstInputFrame(this, program)) return;
-		const state = program.inputActions?.read(this.properties.action, this.properties.context);
 		if (state?.pressed) this.triggerSlot(2, state.value);
 		if (state?.released) this.triggerSlot(3, state.value);
 	}
