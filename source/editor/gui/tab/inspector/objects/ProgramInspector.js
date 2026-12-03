@@ -1,3 +1,5 @@
+import {Component} from "../../../../components/Component.js";
+import {InputMappingPanel} from "../../../form-snippet/InputMappingPanel.js";
 import {Locale} from "../../../../locale/LocaleManager.js";
 import {InputActions} from "../../../../../core/input/InputActions.js";
 import {Action} from "../../../../history/action/Action.js";
@@ -132,7 +134,14 @@ class ProgramInspector extends ObjectInspector
 		this.form.add(this.vrScale);
 		this.form.nextRow();
 
-		this.form.addText("Input Actions");
+		const mappingPanel = new Component(this.form);
+		mappingPanel.size.set(0, 360);
+		mappingPanel.element.style.cssText += ";overflow:auto;padding:7px;box-sizing:border-box;font-size:12px;";
+		this.form.add(mappingPanel);
+		this.form.nextRow();
+		this.mappingEditor = new InputMappingPanel(mappingPanel.element, object, (mappings) => this.applyInputMappings(mappings));
+		mappingPanel.element.addEventListener("show-input-mapping", ({detail}) => this.mappingEditor.show(detail.context, detail.action));
+		this.form.addText("Input Actions JSON (import/export)");
 		this.form.nextRow();
 		this.inputMappings = new TextArea(this.form);
 		this.inputMappings.size.set(220, 180);
@@ -148,8 +157,7 @@ class ProgramInspector extends ObjectInspector
 		{
 			try
 			{
-				const mappings = new InputActions(JSON.parse(this.inputMappings.getText())).toJSON();
-				if (JSON.stringify(mappings) !== JSON.stringify(this.object.inputActions.toJSON())) Editor.addAction(new InputActionsChange(this.object, mappings));
+				this.applyInputMappings(JSON.parse(this.inputMappings.getText()));
 				this.mappingStatus.setText("Input mappings applied.");
 			}
 			catch (error)
@@ -172,11 +180,18 @@ class ProgramInspector extends ObjectInspector
 		this.rendererConfig = new RendererConfigurationFormSnippet(this.form, object.rendererConfig);
 	}
 
+	applyInputMappings(mappings)
+	{
+		const valid = new InputActions(mappings).toJSON();
+		if (JSON.stringify(valid) !== JSON.stringify(this.object.inputActions.toJSON())) Editor.addAction(new InputActionsChange(this.object, valid));
+	}
+
 	updateInspector() 
 	{
 		super.updateInspector();
 	
 		this.inputMappings.setText(JSON.stringify(this.object.inputActions.toJSON(), null, 2));
+		this.mappingEditor.render();
 		this.author.setText(this.object.author);
 		this.version.setText(this.object.version);
 		this.lockPointer.setValue(this.object.lockPointer);

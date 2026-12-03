@@ -200,7 +200,10 @@ function makeBay(letter, x, accent, panel, padFinish, travel, seconds, hint) {
 		mesh(`${key}/pad-surface`, "Docking plate", [0, 0.018, 0], [2.28, 0.038, 2.24], padFinish),
 		...[-0.74, -0.37, 0, 0.37, 0.74].map((offset, index) => mesh(`${key}/pad-grid-${index}`, "Tread strip", [0, 0.045, offset], [1.96, 0.013, 0.045], accent)),
 		script(`${key}/dock-graph`, `Pad ${letter} · Dock Sensor`, dock, {rover: id("rover"), message: `LAST DOCK  /  BAY ${letter}`})]);
-	return entity(`${key}/bay`, `Bay ${letter} · ${letter === "A" ? "Cyan" : "Amber"}`, "Group", undefined, [...trim, gateObject, pad]);
+	const gateParts = trim.splice(0, 4);
+	gateParts.push(trim.splice(trim.findIndex((part) => part.name === "Shutter housing"), 1)[0], gateObject);
+	const entrance = entity(`${key}/entrance`, `Gate ${letter} entrance`, "Group", undefined, gateParts);
+	return entity(`${key}/bay`, `Bay ${letter} · ${letter === "A" ? "Cyan" : "Amber"}`, "Group", undefined, [entrance, ...trim, pad]);
 }
 
 const roverParts = [mesh("rover/undercarriage", "Undercarriage", [0, -0.13, 0], [1.15, 0.27, 1.66], "dark"),
@@ -224,7 +227,7 @@ camera.lookAt(0, 0.26, -1.5);
 camera.updateMatrix();
 const hud = [text("hud/title", "Service bay title", "ROVER SERVICE BAY", [0, 2.42, -8], 0.34, "#edf8ff", "system-ui", [], 8),
 	text("hud/status", "Dock Status", "OPEN A GATE AND PARK ON ITS LIT PAD", [0, 2.06, -8], 0.19, "#99e7ed", "monospace", [script("hud/graph", "Show Dock Status", display)]),
-	text("hud/controls", "Control hints", "MOVE  WASD / STICK     GATES  1–2 / LB–RB", [0, -2.37, -8], 0.19, "#d1e1f1")];
+	text("hud/controls", "Control hints", "MOVE: WASD / LEFT STICK     GATES: CLICK / 1–2 / GAMEPAD BUMPERS", [0, -2.37, -8], 0.19, "#d1e1f1")];
 const overview = entity("overview-camera", "Service Bay Overview", "PerspectiveCamera", undefined, hud, {
 	matrix: camera.matrix.toArray(), fov: camera.fov, aspect: camera.aspect, near: camera.near, far: camera.far,
 	viewport: {offset: [0, 0], size: [1, 1], mode: 200, anchor: 301, fitAspect: 16 / 9}
@@ -243,6 +246,7 @@ const scene = entity("scene", "Service Bay", "Scene", undefined, [overview,
 	{background: 0x0e1728, cameras: [overview.uuid], usePhysics: true, behaviorScheduling: "phased",
 		world: {gravity: {x: 0, y: -9.8, z: 0}, friction: 0, quatNormalizeSkip: 0, quatNormalizeFast: false, solver: {tolerance: 0.05, iterations: 7}}});
 const keyboard = (key, extra = {}) => ({device: "keyboard", key, ...extra});
+const clickGate = (letter) => ({device: "mouse", button: 0, target: id(letter + "/entrance")});
 const button = (button) => ({device: "gamepad", pad: 0, button});
 const axis = (axis) => ({device: "gamepad", pad: 0, axis, component: axis});
 const program = entity("program", "Interaction Playground · Rover Service Bay", "Program", undefined, [scene], {
@@ -253,8 +257,8 @@ const program = entity("program", "Interaction Playground · Rover Service Bay",
 		gammaFactor: 2, precision: "highp", alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: false,
 		powerPreference: "high-performance", logarithmicDepthBuffer: false, physicallyCorrectLights: false, maxMorphTargets: 8, maxMorphNormals: 4},
 	behaviors: [gate, dock], inputActions: [{name: "Service Bay", enabled: true, priority: 0, consume: false, actions: [
-		{name: "Gate A", type: "boolean", bindings: [keyboard(49), button(4)]},
-		{name: "Gate B", type: "boolean", bindings: [keyboard(50), button(5)]},
+		{name: "Gate A", type: "boolean", bindings: [keyboard(49), button(4), clickGate("a")]},
+		{name: "Gate B", type: "boolean", bindings: [keyboard(50), button(5), clickGate("b")]},
 		{name: "Steer Rover", type: "vec2", deadzone: 0.17, bindings: [keyboard(65, {component: 0, scale: -1}), keyboard(68, {component: 0}),
 			keyboard(87, {component: 1, scale: -1}), keyboard(83, {component: 1}), axis(0), axis(1)]}
 	]}]

@@ -143,6 +143,15 @@ test("program input mappings validate, undo, redo and round-trip through the pro
 		return program.clone(true).inputActions.toJSON();
 	});
 	expect(reopened).toEqual(authored);
+	const visual = page.locator(".input-mapping-panel");
+	await expect(visual.getByLabel("Mapped action")).toHaveValue("0");
+	await visual.getByText("KEYBOARD · E", {exact: true}).click();
+	await visual.getByLabel("Key", {exact: true}).fill("70");
+	await visual.getByLabel("Key", {exact: true}).press("Tab");
+	await expect(visual.getByText("KEYBOARD · F", {exact: true})).toBeVisible();
+	expect(await page.evaluate(() => window.Editor.program.inputActions.toJSON()[0].actions[0].bindings[0].key)).toBe(70);
+	await page.evaluate(() => window.Editor.undo());
+	await expect(visual.getByText("KEYBOARD · E", {exact: true})).toBeVisible();
 });
 
 test("touch and XR input share frame samples and release when the device disappears", async ({page}) =>

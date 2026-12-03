@@ -37,13 +37,20 @@ test("edits, plays, stops and reopens a legacy LiteGraphScript", async ({page}) 
 		const objectNode = graph.getNodeById(1);
 		window.Editor.selectObject(target);
 		canvas.getNodeMenuOptions(objectNode).find((item) => item?.content === "Bind selected scene object").callback();
+		window.Editor.selectObject(script);
+		const find = canvas.getNodeMenuOptions(objectNode).find((item) => item?.content === "Find bound object in Project Explorer");
+		find.callback();
+		const revealedFromMenu = window.Editor.selection[0] === target;
+		window.Editor.selectObject(script);
+		canvas.selectNode(objectNode);
+		const revealedFromSelection = window.Editor.selection[0] === target;
 		graph.getNodeById(2).setProperty("x", 7);
 		window.graphCanvasProbe = canvas;
 		window.savedProject = JSON.stringify(program.toJSON());
 		return {attached: canvas.graph === graph, nodes: graph._nodes.length, bound: objectNode.properties.nunu_uuid === target.uuid,
-			positionBeforePlay: target.position.toArray()};
+			positionBeforePlay: target.position.toArray(), revealedFromMenu, revealedFromSelection};
 	});
-	expect(editing).toEqual({attached: true, nodes: 3, bound: true, positionBeforePlay: [0, 0, 0]});
+	expect(editing).toEqual({attached: true, nodes: 3, bound: true, positionBeforePlay: [0, 0, 0], revealedFromMenu: true, revealedFromSelection: true});
 
 	await page.evaluate(() =>
 	{

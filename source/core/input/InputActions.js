@@ -1,3 +1,4 @@
+import {Raycaster, Vector2} from "three";
 import {ActionDevices} from "./ActionDevices.js";
 
 const actionTypes = new Set(["boolean", "number", "vec2"]);
@@ -20,6 +21,9 @@ class InputActions
 		this.states = new Map();
 		this.selected = new Map();
 		this.devices = new ActionDevices();
+		this.clickHits = new Map();
+		this.pointerRay = new Raycaster();
+		this.pointer = new Vector2();
 		this.configure(contexts);
 	}
 
@@ -62,6 +66,11 @@ class InputActions
 			if (binding.component !== undefined && (!safeInteger(binding.component, 1) || type !== "vec2")) throw new Error("Only vec2 bindings accept component 0 or 1.");
 			if (binding.device === "keyboard" && !safeInteger(binding.key, 255)) throw new Error("Keyboard bindings need a key code from 0 to 255.");
 			if (binding.device === "mouse" && !safeInteger(binding.button, 4) && !["x", "y", "wheel"].includes(binding.axis)) throw new Error("Mouse bindings need a button or x, y or wheel axis.");
+			if (binding.target !== undefined && (type !== "boolean" || binding.device !== "mouse" || binding.axis !== undefined ||
+				!safeInteger(binding.button, 4) || typeof binding.target !== "string" || !binding.target))
+			{
+				throw new Error("A click target requires a mouse button and a boolean action.");
+			}
 			if (binding.device === "gamepad" && (!safeInteger(binding.pad ?? 0, 15) || !safeInteger(binding.button, 127) && !safeInteger(binding.axis, 31))) throw new Error("Gamepad bindings need a valid pad and button or axis.");
 			if (binding.device === "touch" && binding.axis !== undefined && !["x", "y"].includes(binding.axis)) throw new Error("Touch bindings use contact or an x/y axis.");
 			if (binding.device === "xr" && (!["left", "right", "none"].includes(binding.hand) ||
@@ -108,6 +117,42 @@ class InputActions
 		this.devices.clearTouch();
 	}
 
+	/** Raycast once on a sampled click. Match the first visible hit and its ancestors. */
+	clickedObject(program, button)
+	{
+		if (this.clickHits.has(button)) return this.clickHits.get(button);
+		const mouse = program.mouse;
+		const scene = program.scene;
+		const camera = scene?.cameras[0] || scene?.defaultCamera;
+		const canvas = program.canvas;
+		let hit = null;
+		if (camera && canvas && mouse?.buttonJustPressed(button) && mouse.insideCanvas())
+		{
+			const rect = canvas.getBoundingClientRect();
+			const viewport = camera.viewport?.viewport;
+			const width = camera.viewport?.width || canvas.width;
+			const height = camera.viewport?.height || canvas.height;
+			if (viewport && rect.width && rect.height && viewport.z && viewport.w)
+			{
+				const x = mouse.position.x / rect.width * width;
+				const y = height - mouse.position.y / rect.height * height;
+				if (x >= viewport.x && x <= viewport.x + viewport.z && y >= viewport.y && y <= viewport.y + viewport.w)
+				{
+					this.pointer.set(2 * (x - viewport.x) / viewport.z - 1, 2 * (y - viewport.y) / viewport.w - 1);
+					scene.updateMatrixWorld(true);
+					this.pointerRay.setFromCamera(this.pointer, camera);
+					hit = this.pointerRay.intersectObjects(scene.children, true).find(({object}) =>
+					{
+						for (let parent = object; parent; parent = parent.parent) if (!parent.visible) return false;
+						return true;
+					})?.object || null;
+				}
+			}
+		}
+		this.clickHits.set(button, hit);
+		return hit;
+	}
+
 	bindingValue(binding, program, gamepads)
 	{
 		if (binding.device === "touch" || binding.device === "xr") return this.devices.read(binding);
@@ -123,7 +168,14 @@ class InputActions
 		}
 		else if (binding.device === "mouse")
 		{
-			if (binding.axis) value = binding.axis === "wheel" ? mouse?.wheel || 0 : mouse?.delta?.[binding.axis] || 0;
+			if (binding.target)
+			{
+				for (let hit = this.clickedObject(program, binding.button); hit; hit = hit.parent)
+				{
+					if (hit.uuid === binding.target) { pressed = released = true; break; }
+				}
+			}
+			else if (binding.axis) value = binding.axis === "wheel" ? mouse?.wheel || 0 : mouse?.delta?.[binding.axis] || 0;
 			else
 			{
 				value = mouse?.buttonPressed?.(binding.button) ? 1 : 0;
@@ -148,6 +200,7 @@ class InputActions
 	{
 		if (this.frame === program.inputFrame) return;
 		this.frame = program.inputFrame;
+		this.clickHits.clear();
 		this.devices.setCanvas(this.deviceKinds.has("touch") ? program.canvas : null);
 		this.devices.setSession(this.deviceKinds.has("xr") ? program.renderer?.xr?.getSession?.() || null : null);
 		const focused = !program.keyboard?.inputTarget || typeof document === "undefined" || document.activeElement === program.keyboard.inputTarget;
@@ -175,7 +228,7 @@ class InputActions
 						const key = this.bindingKey(binding);
 						if (blocked.has(key)) continue;
 						const sample = this.bindingValue(binding, program, gamepads);
-						if (context.consume || action.consume) contextConsumes.add(key);
+						if ((context.consume || action.consume) && (!binding.target || sample.pressed)) contextConsumes.add(key);
 						const contribution = sample.value * (binding.scale ?? 1) * action.sensitivity;
 						if (Array.isArray(value)) value[binding.component ?? 0] += contribution;
 						else value += contribution;

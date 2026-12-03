@@ -3,8 +3,9 @@
 ## Try it
 
 Open **File → Examples → Behavior Examples → Interaction Playground — Rover Service Bay**,
-then press **Run**. Use **WASD** or the **left stick** to drive. Press **1 / 2**
-or **LB / RB** to move the cyan and amber gates. A closed gate blocks the rover.
+then press **Run**. Use **WASD** or the **left stick** to drive. Click a gate with the left mouse button,
+press **1 / 2**, or use the gamepad **left / right bumpers** to move the gates.
+Click inside the Run view first if keyboard input is going to the editor. A closed gate blocks the rover.
 Drive onto a lit pad to update the status line. Press the same gate button again
 to close it, or reverse its motion while it is traveling.
 
@@ -91,7 +92,16 @@ data that needs to survive reopening the project. Nodes such as **Toggle Slide**
 and **On Proximity** own their internal state, so those interactions do not
 require a separate variable.
 
-The Program inspector has a validated input-mapping editor. Contexts contain named
+Select the project root and open **Input mappings** to edit contexts, actions,
+and device bindings. The **Find input mapping in Project Explorer** command on an
+Input Action node brings you to the matching action, including a name supplied by
+Get Parameter. Keep device bindings here so remapping and context priority are
+applied once. Behaviors choose which action to listen to, either directly or through
+an instance parameter. A mouse button on a boolean action can optionally target
+an object: a click counts when the first visible hit belongs to that object or one
+of its children. The Service Bay uses this for each gate entrance.
+
+Contexts contain named
 boolean, number or vec2 actions with keyboard, mouse, gamepad, touch and XR bindings. Context
 priority and consumption are resolved before graphs run. All listeners read the same
 frozen sample; remapping or disabling a context releases suppressed held actions.
@@ -130,11 +140,26 @@ so encapsulation does not silently change when a graph executes.
 **Compare Definition** summarizes changes to nodes and links. The diagnostics panel
 offers an explicit execution-model correction for legacy metadata stored in the wrong field.
 
-In the Behavior inspector, declare events and state machines in their JSON fields.
-A state machine record has `name`, `initial`, `states` and `transitions`. Each
-transition specifies `from` and `to`. **Behavior State Machine** exposes the active
-state and enter, exit, tick and rejected-transition flows. Its optional guard must
-be true before a transition runs.
+Open **Edit shared definition** in the Behavior inspector to author variables,
+scene events, and state machines using forms. Use names such as `timesUsed` and
+`gateOpened`. Right-click the corresponding Get Variable, Set Variable, Emit
+Behavior Event, On Behavior Event, or State Machine node to choose a declaration.
+Events may be picked from other behaviors in the same scene.
+
+- An **instance variable** such as `timesUsed` has an initial value and a type.
+  Get Variable reads that initial value until Set Variable changes it during Run.
+  Each attached instance resets independently. Owner, Scene and Play Session
+  variables remain shared by scope and can be created by writes as before.
+- A **scene event** such as `gateOpened` carries a typed payload to listeners.
+  Use it to notify unrelated behaviors, for example to update a sound or display.
+- A **state machine** such as `Gate` can start at `Idle` and allow `Idle → Open`
+  and `Open → Idle`. Connect the desired state to the node's Target input and
+  trigger Transition. Entered and Exited expose the state names. The optional
+  guard must be true before a transition runs.
+
+Selecting a **Scene Object** node reveals its bound object in Project Explorer.
+The same command is available in the node's context menu. A colored edge marks
+the binding type, gray means unassigned, and red means the target is missing.
 
 To tune a scalar or vector during preview, enable **Allow runtime edits** on
 the parameter and use **Set Runtime Parameter**. **Apply runtime values** in Graph

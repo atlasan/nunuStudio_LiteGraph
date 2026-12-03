@@ -61,6 +61,26 @@ class NunuObject
 		this.addProperty("nunu_uuid", "", "string");
 	}
 
+	getTitle()
+	{
+		const object = getSceneObject(this, this.properties.nunu_uuid);
+		if (this.title && this.title !== NunuObject.title) return this.title;
+		return object ? (object.name || object.type) : this.properties.nunu_uuid ? "Missing Scene Object" : "Unassigned Scene Object";
+	}
+
+	onDrawForeground(ctx)
+	{
+		if (this.flags.collapsed) return;
+		const object = getSceneObject(this, this.properties.nunu_uuid);
+		const type = object?.isCamera ? "camera" : object?.isLight ? "light" : object?.type === "Physics" ? "physics" :
+			object?.isMesh ? "mesh" : object?.type === "TextSprite" ? "text" : "object";
+		const colors = {camera: "#7fbaff", light: "#ffcf72", physics: "#edac76", mesh: "#6ddac0", text: "#ce9af3", object: "#88bfa9"};
+		ctx.save();
+		ctx.fillStyle = object ? colors[type] : this.properties.nunu_uuid ? "#ff7575" : "#aaa5aa";
+		ctx.fillRect(0, 3, 3, Math.max(12, this.size[1] - 6));
+		ctx.restore();
+	}
+
 	onExecute()
 	{
 		const object = getSceneObject(this, this.properties.nunu_uuid) ?? null;

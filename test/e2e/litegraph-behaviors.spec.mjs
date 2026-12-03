@@ -85,6 +85,22 @@ test("behavior inspector creates, attaches and resets parameters with undo", asy
 	await panel.getByRole("button", {name: "Create Behavior", exact: true}).click();
 	await expect(panel.getByLabel("Definition", {exact: true})).toHaveValue(/.+/);
 	await panel.getByText("Edit shared definition", {exact: true}).click();
+	await panel.getByLabel("New variable name", {exact: true}).fill("uses");
+	await panel.getByLabel("Variable type", {exact: true}).selectOption("number");
+	await panel.getByRole("button", {name: "Add instance variable", exact: true}).click();
+	await panel.getByLabel("Initial value for uses", {exact: true}).fill("4");
+	await panel.getByRole("button", {name: "Save initial value", exact: true}).click();
+	await panel.getByLabel("New event name", {exact: true}).fill("gate_opened");
+	await panel.getByRole("button", {name: "Declare scene event", exact: true}).click();
+	await panel.getByLabel("New machine name", {exact: true}).fill("Gate");
+	await panel.getByRole("button", {name: "Add state machine", exact: true}).click();
+	await panel.getByLabel("New state in Gate", {exact: true}).fill("Open");
+	await panel.getByRole("button", {name: "Add state", exact: true}).click();
+	await panel.getByRole("button", {name: "Add transition", exact: true}).click();
+	const declaration = await page.evaluate(() => window.Editor.program.behaviors[0]);
+	expect(declaration.variables).toEqual([{name: "uses", type: "number", default: 4}]);
+	expect(declaration.events).toEqual([{name: "gate_opened", type: "string"}]);
+	expect(declaration.stateMachines).toEqual([{name: "Gate", initial: "Idle", states: ["Idle", "Open"], transitions: [{from: "Idle", to: "Open"}]}]);
 	await panel.getByLabel("Parameter name", {exact: true}).fill("speed");
 	await panel.getByLabel("Default (JSON; strings as text)", {exact: true}).fill("2");
 	await panel.getByRole("button", {name: "Add Parameter", exact: true}).click();
@@ -196,6 +212,15 @@ test("Rover Service Bay opens from Examples and supports gated docking with keyb
 	const graphCanvas = page.locator(".litegraph-script-editor canvas");
 	await expect(graphCanvas).toBeVisible();
 	await graphCanvas.screenshot({path: testInfo.outputPath("00-service-gate-graph.png")});
+	await page.evaluate(() =>
+	{
+		const gate = window.Editor.program.getObjectByName("Gate B · Service Gate");
+		const input = gate.graph._nodes.find((node) => node.type === "nunu/input/action");
+		gate.graph.getCanvas().getNodeMenuOptions(input).find((item) => item?.content === "Find input mapping in Project Explorer").callback();
+	});
+	const selectedAction = page.locator(".input-mapping-panel").getByLabel("Mapped action");
+	await expect(selectedAction.locator("option:checked")).toHaveText("Gate B");
+	await expect(page.locator(".input-mapping-panel").getByText("MOUSE · Left click · Gate B entrance")).toBeVisible();
 	await click("Run");
 	await page.evaluate(() =>
 	{
@@ -231,6 +256,28 @@ test("Rover Service Bay opens from Examples and supports gated docking with keyb
 	};
 	expect(await status()).toContain("PARK ON ITS LIT PAD");
 	await capture("01-closed-service-bay");
+	const clickGate = async (side) =>
+	{
+		const point = await page.evaluate((side) =>
+		{
+			const program = window.behaviorPreview.program;
+			const bay = program.getObjectByName(side === "A" ? "Bay A · Cyan" : "Bay B · Amber");
+			const face = bay.getObjectByName("Shutter housing");
+			const camera = program.scene.cameras[0];
+			const {viewport, width, height} = camera.viewport;
+			const box = program.canvas.getBoundingClientRect();
+			const position = face.getWorldPosition(face.position.clone()).project(camera);
+			return [box.left + (viewport.x + (position.x + 1) / 2 * viewport.z) / width * box.width,
+				box.top + (height - viewport.y - (position.y + 1) / 2 * viewport.w) / height * box.height];
+		}, side);
+		await page.mouse.click(...point);
+		await step(90);
+	};
+	await clickGate("B");
+	expect(await height("B")).toBeGreaterThan(2.36);
+	expect(await height("A")).toBeCloseTo(0.74);
+	await clickGate("B");
+	expect(await height("B")).toBeCloseTo(0.74);
 	await page.keyboard.down("a");
 	await step(120, "Service Rover", "x", -3.48, -1);
 	await page.keyboard.up("a");

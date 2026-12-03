@@ -10,7 +10,7 @@ import {Locale} from "../../../locale/LocaleManager.js";
 import {DragBuffer} from "../../DragBuffer.js";
 import {recordGraphHistory} from "./GraphHistory.js";
 import {dropSceneObject} from "./GraphObjectDrop.js";
-import {resolveBehavior} from "../../../../core/objects/script/BehaviorGraph.js";
+import {resolveBehavior, getBehaviorParameter} from "../../../../core/objects/script/BehaviorGraph.js";
 
 function graphChanges(before, after)
 {
@@ -41,6 +41,20 @@ class LiteGraphEditor extends TabComponent
 		this.message = "";
 		this.canvas = new Canvas(this);
 		this.graphCanvas = new LGraphCanvas(this.canvas.element, null, {skip_render: true});
+		// LiteGraph selects a node before opening its menu. Preserve the explorer
+		// selection for Bind Selected; only a normal graph selection reveals it.
+		let openingMenu = false;
+		this.canvas.element.addEventListener("pointerdown", (event) =>
+		{
+			if (event.button !== 2) return;
+			openingMenu = true;
+			queueMicrotask(() => { openingMenu = false; });
+		}, true);
+		this.graphCanvas.onSelectionChange = (selected) =>
+		{
+			const nodes = Object.values(selected || {});
+			if (!openingMenu && nodes.length === 1 && nodes[0].type === "nunu/object") this.findBoundObject(nodes[0]);
+		};
 		const toolbar = document.createElement("div");
 		toolbar.className = "litegraph-script-toolbar";
 		this.element.appendChild(toolbar);
@@ -71,14 +85,68 @@ class LiteGraphEditor extends TabComponent
 		this.element.appendChild(this.status);
 		this.removeBindingMenu = LiteGraph.menus.register("node", ({canvas, node}) =>
 		{
-			if (canvas !== this.graphCanvas || this.script === null || node.type !== "nunu/object")
+			if (canvas !== this.graphCanvas || this.script === null)
 			{
 				return [];
 			}
 
+			if (node.type === "nunu/input/action" || node.type === "nunu/input/context")
+			{
+				return [{content: "Find input mapping in Project Explorer", callback: () =>
+				{
+					const program = this.script.getProgram();
+					if (!program) return;
+					Editor.selectObject(program);
+					document.querySelector(".input-mapping-panel")?.dispatchEvent(new CustomEvent("show-input-mapping", {
+						detail: {context: node.properties.context, action: this.mappedAction(node)}
+					}));
+				}}];
+			}
+			const kind = {"nunu/behavior/variable": "variables", "nunu/behavior/variable_set": "variables",
+				"nunu/behavior/emit": "events", "nunu/behavior/receive": "events", "nunu/behavior/state_machine": "stateMachines"}[node.type];
+			if (kind)
+			{
+				let definitions = [];
+				try
+				{
+					definitions = resolveBehavior(this.script, false)?.[kind] || [];
+					if (kind === "events")
+					{
+						const names = new Map(definitions.map((entry) => [entry.name, entry]));
+						this.script.getScene()?.traverse((object) =>
+						{
+							if (object.type !== "LiteGraphScript") return;
+							try { for (const event of resolveBehavior(object, false)?.events || []) names.set(event.name, event); } catch { /* Missing definitions appear in diagnostics. */ }
+						});
+						definitions = [...names.values()];
+					}
+				}
+				catch { /* The inspector explains the missing definition. */ }
+				return [{content: "Edit behavior declarations", callback: () =>
+				{
+					Editor.selectObject(this.script);
+					const panel = document.querySelector(".behavior-inspector");
+					const summary = [...(panel?.querySelectorAll("summary") || [])].find((item) => item.textContent === "Edit shared definition");
+					if (summary) {summary.parentElement.open = true; summary.scrollIntoView({block: "nearest"});}
+				}}, ...definitions.slice(0, 30).map(({name}) => ({
+					content: "Use " + name,
+					callback: () => node.graph.transact("bindDeclaration", () =>
+					{
+						node.setProperty("name", name);
+						if (kind === "variables") node.setProperty("scope", "graph");
+						canvas.setDirty(true, true);
+					})
+				}))];
+			}
+			if (node.type !== "nunu/object") return [];
+
 			const object = Editor.selection[0];
 			const scene = this.script.getScene();
 			return [{
+				content: "Find bound object in Project Explorer",
+				disabled: !this.boundObject(node),
+				callback: () => this.findBoundObject(node)
+			}, {
 				content: Locale.bindSelectedSceneObject,
 				disabled: !object || !scene || scene.getObjectByProperty("uuid", object.uuid) !== object,
 				callback: () => node.graph.transact("bindSceneObject", () =>
@@ -110,6 +178,29 @@ class LiteGraphEditor extends TabComponent
 				this.dropObject(object, event);
 			}
 		}, true);
+	}
+
+	mappedAction(node)
+	{
+		if (node.type !== "nunu/input/action") return "";
+		if (!node.isInputConnected(0)) return node.properties.action;
+		const source = node.getInputNode(0);
+		if (source?.type !== "nunu/behavior/parameter") return "";
+		try { return getBehaviorParameter(this.script, source.properties.name); }
+		catch { return ""; }
+	}
+
+	boundObject(node)
+	{
+		const uuid = node.properties.nunu_uuid;
+		return uuid ? this.script?.getScene()?.getObjectByProperty("uuid", uuid) : null;
+	}
+
+	findBoundObject(node)
+	{
+		const target = this.boundObject(node);
+		if (target && Editor.selection[0] !== target) Editor.selectObject(target);
+		else if (target) target.gui?.node?.expandToRoot();
 	}
 
 	attach(script)

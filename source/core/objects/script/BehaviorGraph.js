@@ -5,6 +5,7 @@ const variableStores = new WeakMap();
 const runtimeParameters = new WeakMap();
 const validatedDefinitions = new WeakMap();
 const parameterTypes = ["boolean", "number", "string", "vec2", "vec3", "vec4", "object", "asset"];
+const variableTypes = parameterTypes.slice(0, 6);
 const assetLibraries = ["textures", "materials", "geometries", "images", "videos", "audio", "fonts", "resources"];
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const safeName = (name) => typeof name === "string" && /^[A-Za-z_][A-Za-z0-9_]*$/.test(name) && !["__proto__", "prototype", "constructor"].includes(name);
@@ -25,7 +26,7 @@ function validateBehavior(definition, graph = true)
 	{
 		throw new Error("Behavior requires an ID, name and supported version (1).");
 	}
-	const metadata = JSON.stringify([definition.id, definition.name, definition.version, definition.parameters, definition.events, definition.stateMachines]);
+	const metadata = JSON.stringify([definition.id, definition.name, definition.version, definition.parameters, definition.events, definition.stateMachines, definition.variables]);
 	const previous = validatedDefinitions.get(definition);
 	if (previous?.metadata === metadata && !graph) return definition;
 	if (definition.parameters !== undefined && !Array.isArray(definition.parameters) || definition.events !== undefined && !Array.isArray(definition.events)) throw new Error("Behavior parameters and events must be arrays.");
@@ -43,6 +44,15 @@ function validateBehavior(definition, graph = true)
 	{
 		if (!event || !safeName(event.name) || events.has(event.name) || !parameterTypes.includes(event.type)) throw new Error("Behavior has an invalid or duplicate event declaration.");
 		events.add(event.name);
+	}
+	const variables = new Set();
+	if (definition.variables !== undefined && !Array.isArray(definition.variables)) throw new Error("Instance variables must be an array.");
+	for (const variable of definition.variables || [])
+	{
+		if (!variable || !safeName(variable.name) || variables.has(variable.name) ||
+			!variableTypes.includes(variable.type) || !validParameterValue(variable.type, variable.default))
+			throw new Error("Instance variables need a unique identifier, a type, and a matching initial value.");
+		variables.add(variable.name);
 	}
 	const machines = new Set();
 	if (definition.stateMachines !== undefined && !Array.isArray(definition.stateMachines)) throw new Error("State machines must be an array.");
@@ -187,7 +197,7 @@ function createBehavior(script, name = script.name)
 	if (!program) throw new Error("Attach the script to a project before creating a behavior.");
 	const source = resolveBehavior(script);
 	const definition = {id: MathUtils.generateUUID(), name, version: 1, graph: script.graph.serialize(),
-		parameters: clone(source?.parameters || []), events: clone(source?.events || []),
+		parameters: clone(source?.parameters || []), variables: clone(source?.variables || []), events: clone(source?.events || []),
 		stateMachines: clone(source?.stateMachines || [])};
 	validateBehavior(definition);
 	program.behaviors = [...(program.behaviors || []), clone(definition)];
@@ -227,18 +237,25 @@ function variableSubject(script, scope)
 	throw new Error("Choose graph, object, scene or session variable scope.");
 }
 
+function declaredVariable(script, scope, name)
+{
+	return scope === "graph" ? resolveBehavior(script, false)?.variables?.find((variable) => variable.name === name) : null;
+}
+
 function getBehaviorVariable(script, scope, name, fallback = 0)
 {
 	if (!safeName(name)) throw new Error("Use a safe variable name.");
 	const subject = variableSubject(script, scope);
 	const runtime = scope === "session" ? script.getProgram() : script.getScene()?.behaviorRuntime || script.getScene();
 	const store = subject && variableStores.get(subject);
-	return store && store.runtime === runtime && store.values.has(name) ? clone(store.values.get(name)) : clone(fallback);
+	return store && store.runtime === runtime && store.values.has(name) ? clone(store.values.get(name)) : clone(declaredVariable(script, scope, name)?.default ?? fallback);
 }
 
 function setBehaviorVariable(script, scope, name, value)
 {
-	if (!safeName(name) || value !== null && !parameterTypes.slice(0, 6).some((type) => validParameterValue(type, value))) throw new Error("Variables accept named finite scalar or vector data.");
+	if (!safeName(name) || value !== null && !variableTypes.some((type) => validParameterValue(type, value))) throw new Error("Variables accept named finite scalar or vector data.");
+	const declaration = declaredVariable(script, scope, name);
+	if (declaration && !validParameterValue(declaration.type, value)) throw new Error("Variable " + name + " requires " + declaration.type + ".");
 	const subject = variableSubject(script, scope);
 	if (!subject) throw new Error("Variable scope is unavailable.");
 	const runtime = scope === "session" ? script.getProgram() : script.getScene()?.behaviorRuntime || script.getScene();
@@ -303,7 +320,7 @@ function remapBehaviorReferences(script, uuids)
 	}
 }
 
-export {parameterTypes, validParameterValue, validateBehavior, resolveBehavior, resolveBehaviorOwner, instantiateBehavior,
+export {parameterTypes, variableTypes, validParameterValue, validateBehavior, resolveBehavior, resolveBehaviorOwner, instantiateBehavior,
 	setRuntimeParameter, getApplicableRuntimeParameters,
 	getBehaviorParameter, setBehaviorOverride, createBehavior, attachBehavior, makeBehaviorLocal,
 	getBehaviorVariable, setBehaviorVariable, resetBehaviorVariables, remapBehaviorReferences, behaviorDiagnostics};

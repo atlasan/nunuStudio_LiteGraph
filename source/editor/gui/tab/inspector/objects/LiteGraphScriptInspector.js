@@ -1,3 +1,4 @@
+import {renderBehaviorDeclarations} from "../../../form-snippet/BehaviorDeclarations.js";
 import {ObjectInspector} from "./ObjectInspector.js";
 import {Component} from "../../../../components/Component.js";
 import {Action} from "../../../../history/action/Action.js";
@@ -196,19 +197,15 @@ class LiteGraphScriptInspector extends ObjectInspector
 				if (overridden) button("Reset " + label, () => { const overrides = Object.assign({}, script.behaviorOverrides); delete overrides[parameter.name]; script.behaviorOverrides = overrides; });
 			}
 			section = disclosure("Edit shared definition", "definitionExpanded");
-			for (const [key, label] of [["events", "Declared events"], ["stateMachines", "State machines"]])
+			renderBehaviorDeclarations(section, definition, (key, change) => this.edit(() =>
 			{
-				const field = add(label + " (JSON)", document.createElement("textarea"));
-				field.value = JSON.stringify(definition[key] || [], null, 2);
-				field.rows = 3;
-				button("Save " + label.toLowerCase(), () =>
-				{
-					const replacement = {...definition, [key]: JSON.parse(field.value)};
-					validateBehavior(replacement);
-					if (script.behaviorId) script.getProgram().behaviors = definitions.map((entry) => entry.id === definition.id ? replacement : entry);
-					else script.localBehavior = replacement;
-				});
-			}
+				const values = JSON.parse(JSON.stringify(definition[key] || []));
+				change(values);
+				const replacement = {...definition, [key]: values};
+				validateBehavior(replacement);
+				if (script.behaviorId) script.getProgram().behaviors = definitions.map((entry) => entry.id === definition.id ? replacement : entry);
+				else script.localBehavior = replacement;
+			}));
 			for (const parameter of definition.parameters || [])
 			{
 				const label = parameter.label || parameter.name;

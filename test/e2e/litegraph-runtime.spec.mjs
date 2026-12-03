@@ -198,11 +198,20 @@ test("state machines enforce guards and runtime parameters require explicit appl
 		const script = new Nunu.LiteGraphScript(data);
 		script.localBehavior = {id: "local", name: "Test", version: 1, graph: data,
 			parameters: [{name: "speed", type: "number", default: 1, runtimeEditable: true}],
+			variables: [{name: "travel", type: "vec3", default: [1, 2, 3]}],
 			stateMachines: [{name: "Movement", initial: "Idle", states: ["Idle", "Moving"], transitions: [{from: "Idle", to: "Moving"}]}]};
 		scene.add(script);
 		program.add(scene);
 		const authored = new Nunu.ObjectLoader().parse(program.toJSON()).getObjectByProperty("uuid", script.uuid);
 		program.initialize();
+		const authoredVariable = Nunu.getBehaviorVariable(script, "graph", "travel");
+		authoredVariable[0] = 77;
+		const isolatedDefault = Nunu.getBehaviorVariable(script, "graph", "travel");
+		let rejectedVariable = false;
+		try { Nunu.setBehaviorVariable(script, "graph", "travel", "bad"); } catch { rejectedVariable = true; }
+		Nunu.setBehaviorVariable(script, "graph", "travel", [4, 5, 6]);
+		const liveVariable = Nunu.getBehaviorVariable(script, "graph", "travel");
+		const authoredDefault = Nunu.getBehaviorVariable(authored, "graph", "travel");
 		const machine = script.graph.getNodeById(1);
 		const initial = machine.activeState;
 		machine.actionDo("transition", "Unknown");
@@ -214,9 +223,10 @@ test("state machines enforce guards and runtime parameters require explicit appl
 		const stored = program.toJSON().object.children[0].children[0].behaviorOverrides;
 		const applicable = Nunu.getApplicableRuntimeParameters(script, authored);
 		program.dispose();
-		return {initial, rejected, moved, live, stored, applicable};
+		return {initial, rejected, moved, live, stored, applicable, isolatedDefault, rejectedVariable, liveVariable, authoredDefault};
 	});
-	expect(result).toEqual({initial: "Idle", rejected: "Idle", moved: "Moving", live: 3, stored: {}, applicable: {speed: 3}});
+	expect(result).toEqual({initial: "Idle", rejected: "Idle", moved: "Moving", live: 3, stored: {}, applicable: {speed: 3},
+		isolatedDefault: [1, 2, 3], rejectedVariable: true, liveVariable: [4, 5, 6], authoredDefault: [1, 2, 3]});
 });
 
 test("node breakpoints pause again on subsequent frames and unregister on Stop", async ({page, runtime}) =>
