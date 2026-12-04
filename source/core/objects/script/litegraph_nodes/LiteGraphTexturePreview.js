@@ -12,6 +12,7 @@ class TexturePreview extends TexturePassNode
 	constructor()
 	{
 		super();
+		this.draw_background_in_overview = true;
 		this.addInput("Texture", "texture");
 		this.addProperty("flipY", false, "boolean");
 		this.addWidget("toggle", "Flip Y", false, null, {property: "flipY"});

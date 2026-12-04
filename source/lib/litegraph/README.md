@@ -1,6 +1,6 @@
 # LiteGraph integration
 
-The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.1 development build (`ec5b93c4` on `LG/dev`). Its MIT license is included here.
+The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.1 development build (`8702d990` on `LG/dev`). Its MIT license is included here.
 
 The build embeds the full [LiteGraph MIT notice](LICENSE) in the editor and standalone runtime JavaScript. Project exports carry the notice in the runtime script they copy.
 
@@ -261,7 +261,7 @@ Use **Color Texture** for a one-pixel RGBA tint and **Gradient Texture** for an 
 
 **Matte** replaces alpha with a mask based on the chosen key color. **Edges** detects color changes between neighboring pixels and preserves that alpha. **Blur** softens both the color and the mask. Use **Import Graph** to open the [Green Screen Outline graph](../../../test/harness/green-screen-outline.GRAPH.json). Connect Blur and a bound **Scene Object** to **Set Material Texture** to see the result on a mesh. Enable **threshold** on Edges, lower its factor to **0.75**, and set Blur to **2** iterations with scale X **1** and scale Y **0** for a feathered horizontal outline.
 
-Connect **Texture Preview** to any 2D texture output. Select **Run**, then **Graph Debug** in the editor toolbar. The running graph shows a thumbnail with a checkerboard behind transparent pixels. The node’s **Flip Y** setting changes the orientation of the thumbnail. The Green Screen Outline graph already has a preview on Blur’s output.
+Connect **Texture Preview** to any 2D texture output. Select **Run**, then **Graph Debug** in the editor toolbar. The running graph shows a thumbnail with a checkerboard behind transparent pixels. The node’s **Flip Y** setting changes the orientation of the thumbnail. The thumbnail stays visible when Graph Debug zooms out to fit a large graph, below the zoom where other nodes hide their values. The Green Screen Outline graph already has a preview on Blur’s output.
 
 Use **Texture Average** to estimate the mean color of a 2D texture. It provides a 1×1 texture, an RGBA vector, and the mean of the three RGB channels. The default measures 32 evenly spaced samples. **High quality** filters a 512×512 copy down to its smallest mip level to include more of the image. **Previous frame** delays the result by one graph step after the first sample. Connect the 1×1 output to **Temporal Smooth** to blend it with previous results. Lower the factor to make the meter react more slowly.
 
