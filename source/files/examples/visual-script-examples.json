@@ -5,7 +5,7 @@
       "id": "proving-ground",
       "title": "Graph Proving Ground",
       "accepts": "Program",
-      "description": "Nine scripts use every scene, input, physics, lifecycle, audio and animation node together. The Proof board marks each part once it has run.",
+      "description": "A core arena and a gameplay wing use every scene, input, physics, behavior, query, template and scene node together. The Proof board marks each part once it has run.",
       "nodes": [
         "nunu/events",
         "events/sequence",

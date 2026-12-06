@@ -43,15 +43,18 @@ async function aimAtBox(page)
 }
 
 const behaviors = {
-	// litegraph-proving-ground.spec.mjs drives every control; here, the self test proves itself and W drives
+	// litegraph-proving-ground.spec.mjs drives every control; here, the eight automatic rows prove themselves
+	// (self test, sentinel, phase clock, chime, windmill loops, scanner) and W drives
 	"proving-ground": async (page) =>
 	{
 		const tally = () => window.starterPreview.program.getObjectByName("Proof tally").text;
-		await poll(page, tally).toBe("Proven 4 / 13");
+		// The windmill-loop row needs a full 2 s loop; software WebGL can take longer than the default wait
+		await expect.poll(() => sample(page, tally), {timeout: 15000}).toBe("Proven 8 / 33");
 		await page.keyboard.down("w");
 		await poll(page, () => window.starterBox.position.z).toBeLessThan(1.2);
 		await page.keyboard.up("w");
-		await poll(page, tally).toBe("Proven 5 / 13");
+		// Other rows may prove themselves meanwhile: check the drive row itself
+		await poll(page, () => window.starterPreview.program.getObjectByName("WASD · keyboard, branch, translate").userData.proven).toBe(1);
 	},
 	spin: async (page) =>
 	{

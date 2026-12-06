@@ -31,7 +31,9 @@ Open **Graph Debug** to inspect a running script in the **Live Graph** tab. Sele
 
 **Input monitor** shows what two independent scripts receive when you press keys and mouse buttons, move the pointer, or scroll. The second script also contains a nested listener. All listeners read the same frame of input.
 
-**Graph Proving Ground** puts every scene node to work in one arena. Nine scripts share it, and each one marks its row on the **Proof board** once its part has run:
+**Graph Proving Ground** puts every scene and gameplay node to work in one phased scene. The **core arena** in front proves the scene nodes; the **gameplay wing** behind its two gates proves the behavior layer from [the gameplay guide](GAMEPLAY.md). Each script marks its row on the camera-mounted **Proof board** once its part has run, and the tally counts to 33.
+
+Core arena:
 
 | Script | Nodes | What to try |
 | --- | --- | --- |
@@ -39,13 +41,30 @@ Open **Graph Debug** to inspect a running script in the **Live Graph** tab. Sele
 | Rover drive | Keyboard, Branch, Translate, Set Transform, World Transform, Set Position, Get Transform, and the **Format position** subgraph | Hold W, A, S or D to drive; R returns to the start. The ring follows the rover and the readout prints its position. |
 | Beacon collector | Proximity, Once, Visibility, Time, Trigonometry, Counter, Set Object Data, Audio Playback | Drive into a beacon to collect it once and hear the chime. |
 | Sentinel watch | Look At, Proximity, Light Settings | The sentinel turns to face the rover; its light turns red when the rover comes close. |
+| Sentinel sight | Frame Tick, Scene Raycast, vector **Operation** (add, subtract, dot) | Drive behind the crate: the ray from the sentinel's eye toward the rover hits it, and the sight line says the rover hides. |
 | Bouncer jump | Collision, Branch, Physics Body, Counter | Press Space while the ball rests on its pad. |
 | Crystal pointer | Rotate, Pointer, Mesh Color, Spawn Copy, Delete Spawned Object | Hover the crystal to tint it, click to copy it, press X to remove the latest copy. |
 | Windmill control | Animation Playback | Press P to pause or resume the windmill. |
 | Camera zoom | Mouse, Camera Projection | Hold the right mouse button to zoom. |
-| Proof board | Get Object Data, Keyboard and Mouse Monitor, Timer, Display Text, and 13 linked instances of the **Proof row** subgraph | Read the board: each row reads its own `proven` flag, and the rows chain a running count into the tally. |
+| Media monitor | Ready, Audio Settings, Audio State, Animation State | Nothing: the chime is set to half volume at Ready, and every windmill loop is counted. |
+| Proof board | Get Object Data, Keyboard and Mouse Monitor, Timer, Display Text, and 33 linked instances of the **Proof row** subgraph | Read the board: each row reads its own `proven` flag, and the rows chain a running count into the tally. |
 
-Scripts talk to each other only through object data. Beacon collector, Bouncer jump and Crystal pointer publish their counts on the **Arena stats** group, and every script sets `proven` on its board row. Open **Graph Debug** to follow any of the nine graphs while you play. The project is built by `test/tools/build-proving-ground.mjs`, which composes the scene and builds every graph with the editor's LiteGraph. Rebuild it after changing a node's ports or the arena, and run `test/e2e/litegraph-proving-ground.spec.mjs` to check that the board reaches 13 of 13.
+Gameplay wing:
+
+| Script | Nodes | What to try |
+| --- | --- | --- |
+| Phase clock | Ready, Before Physics, After Physics, Frame Tick, Late Tick | Watch the clock: fixed steps run at 60 Hz, independent of the frame rate. |
+| Scout operator (**Scout controller** behavior) | Get Parameter, Possess Object, Input Action, Drive Possessed Object, Set Runtime Parameter, Call Behavior Interface | Fly the scout with the arrow keys or the left stick. Hold Shift to raise its runtime-editable speed. Press F to call Pylon A's **Amplify** interface. |
+| Input lock | Set Input Context | Hold L: the Scout context is disabled, so the arrows stop flying the scout. |
+| Gate west / Gate east (**Slide gate** behavior) | Get Parameter, Input Action, Toggle Slide | Press G or H, or click a gate, to sink or raise it. Both gates run one definition with their own action and timing. |
+| Pylon A / Pylon B (**Signal pylon** behavior) | On Proximity, Behavior State Machine, Behavior Tween, Get Behavior Owner, Set Material Uniform, Get Variable, Set Variable, Emit Behavior Event, Expose Function Interface and its **Amplify** function | Fly the scout to a pylon: it enters its Charged state once, tweens the glow uniform of its own material copy, counts itself in a scene variable and announces itself. |
+| Wing display | On Behavior Event, Behavior Delay, Save Slot, Condition, Object properties | Read the event line; it returns to a hint after 3 s. Once both pylons are charged the run time is saved, and the next Ready shows it. |
+| Drone bay, Helper drone | Instantiate Template, Destroy Template, Overlap Sphere, Get Behavior Owner | Press E to instantiate up to four helpers, each with its own spinning script; Q destroys the latest. The scanner counts helpers in range. |
+| Camera director | Behavior State, Activate Camera | Press C to switch to the wing camera and back. |
+| Vault door, Vault keeper | Change Scene Safely, Get Variable and Set Variable in **Play Session** scope | Press V to visit the second scene and V again to return; the session variable proves the trip. |
+| XR probe | XR Input Pose, XR Haptic Pulse | With a headset, F pulses the right controller. Without one, the XR line says so and nothing fails. |
+
+The core scripts talk through object data on the **Arena stats** group. The wing uses the behavior layer: shared definitions with parameters, scene events, variables and an interface, and the **Scout** and **Wing** input contexts under the project's input mappings. Capability notes in the diagnostics bar (audio, gpu, storage, xr) are expected. Open **Graph Debug** to follow any running graph while you play. The project is built by `test/tools/build-proving-ground.mjs`, which composes both scenes and builds every graph and behavior definition with the editor's LiteGraph. Rebuild it after changing a node's ports or the layout, and run `test/e2e/litegraph-proving-ground.spec.mjs` to check that the board reaches 33 of 33.
 
 ## Preview input
 
