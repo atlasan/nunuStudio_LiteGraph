@@ -880,7 +880,7 @@ test("imports, edits and exports a WebGLStudio texture graph from the LiteGraph 
 		const graph = window.texturePreview.getObjectByName("Texture Baker").graph;
 		const node = graph.getNodeById(4);
 		const view = graph.list_of_graphcanvas.find((view) => view.canvas === canvas);
-		if (!view || !node.thumbnail) return null;
+		if (!view || view.widgetDetail() !== "overview" || !node.thumbnail) return null;
 		const [left, top] = view.ds.convertOffsetToCanvas([node.pos[0], node.pos[1] + 54]);
 		const [right, bottom] = view.ds.convertOffsetToCanvas([node.pos[0] + node.size[0], node.pos[1] + node.size[1]]);
 		const ratio = canvas.width / canvas.clientWidth;

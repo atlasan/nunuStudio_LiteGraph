@@ -3,23 +3,23 @@ import {test, expect} from "./fixtures.mjs";
 const project = "/harness/legacy-litegraph.isp";
 const editor = (page, fn, arg) => page.evaluate(fn, arg);
 
-/** Load the prototype project and open its script in a LiteGraph tab. */
-async function openScript(page)
+/** Load a project and open its script in a LiteGraph tab. */
+async function openScript(page, url = project, name = "Legacy Motion")
 {
 	await page.addInitScript(() => {window.alert = () => {};});
 	await page.goto("/");
 	await page.waitForFunction(() => window.Editor?.program);
-	await editor(page, (url) => window.Editor.loadProgram(url, false), project);
-	await page.waitForFunction(() => window.Editor.program.getObjectByName("Legacy Motion"));
-	await editor(page, () =>
+	await editor(page, (url) => window.Editor.loadProgram(url, false), url);
+	await page.waitForFunction((name) => window.Editor.program.getObjectByName(name), name);
+	await editor(page, (name) =>
 	{
 		const {program, gui} = window.Editor;
-		const script = program.getObjectByName("Legacy Motion");
+		const script = program.getObjectByName(name);
 		gui.tree.traverse((node) =>
 		{
 			if (node.object === script) node.element.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
 		});
-	});
+	}, name);
 	await expect(page.locator(".litegraph-script-editor canvas")).toBeVisible();
 }
 
@@ -81,6 +81,36 @@ test("graph edits share the project undo history with the scene", async ({page})
 	await page.keyboard.press("Delete");
 	await page.keyboard.press("F2");
 	expect(await editor(page, () => window.Editor.program.getObjectByName("Legacy Target") !== undefined)).toBe(true);
+});
+
+test("undo and redo keep the canvas on the restored subgraph", async ({page}) =>
+{
+	await openScript(page, "/files/examples/visual-script-input-monitor.isp", "Listener B");
+	const result = await editor(page, () =>
+	{
+		const {Editor} = window;
+		const {graph} = Editor.program.getObjectByName("Listener B");
+		const canvas = graph.getCanvas();
+		const {id, subgraph} = graph._nodes.find((node) => node.subgraph);
+		const inspect = () =>
+		{
+			const current = graph.getNodeById(id).subgraph;
+			return {nodes: current._nodes.length, attached: canvas.graph === current, scale: canvas.ds.scale};
+		};
+
+		canvas.openSubgraph(subgraph);
+		canvas.ds.scale = 0.8;
+		const original = inspect();
+		subgraph.add(subgraph._nodes.find((node) => node.type.startsWith("nunu/")).clone());
+		const edited = inspect();
+		Editor.undo();
+		const undone = inspect();
+		Editor.redo();
+		return {original, edited, undone, redone: inspect()};
+	});
+	expect(result.edited.nodes).toBe(result.original.nodes + 1);
+	expect(result.undone).toEqual(result.original);
+	expect(result.redone).toEqual(result.edited);
 });
 
 test("dropping scene tree objects on the graph adds and rebinds Scene Object nodes", async ({page}) =>

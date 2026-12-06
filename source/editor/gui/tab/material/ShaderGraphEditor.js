@@ -160,7 +160,7 @@ class ShaderGraphEditor extends TabComponent
 		this.workingGraph = null;
 		const {graph} = material;
 		this.graphCanvas.setGraph(graph);
-		const {state, stop} = recordGraphHistory(graph, {syncSubgraphs: false});
+		const {state, stop} = recordGraphHistory(graph, this.graphCanvas, {syncSubgraphs: false});
 		this.graphState = state;
 		this.stopRecordingGraph = stop;
 	}
