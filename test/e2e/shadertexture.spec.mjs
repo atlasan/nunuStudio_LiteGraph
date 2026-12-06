@@ -862,7 +862,10 @@ test("imports, edits and exports a WebGLStudio texture graph from the LiteGraph 
 	expect(await graphState()).toEqual(original);
 
 	await importGraph("green-screen-outline.GRAPH.json");
-	await expect(status).toHaveText("Imported green-screen-outline.GRAPH.json");
+	// Texture nodes add a "uses gpu" capability note below the import message.
+	await expect(status).toContainText("Imported green-screen-outline.GRAPH.json");
+	await expect(status).toContainText("Matte uses gpu.");
+	await expect(status).not.toContainText(/Error:|Warning:/);
 	const imported = {attached: true, types: ["texture/shader", "texture/matte", "texture/edges", "texture/blur", "texture/preview"]};
 	expect(await graphState()).toEqual(imported);
 	await page.evaluate(() => window.Editor.undo());
@@ -923,7 +926,8 @@ test("imports, edits and exports a WebGLStudio texture graph from the LiteGraph 
 	await (await chooser).setFiles({
 		name: exported.suggestedFilename(), mimeType: "application/json", buffer: body
 	});
-	await expect(status).toHaveText("Imported Texture Baker.GRAPH.json");
+	await expect(status).toContainText("Imported Texture Baker.GRAPH.json");
+	await expect(status).not.toContainText(/Error:|Warning:/);
 	await reopenSavedProject(page);
 	await play(page);
 	const reopened = await renderedTexture(page);
