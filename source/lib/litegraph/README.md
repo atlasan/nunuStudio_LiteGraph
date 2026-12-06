@@ -31,6 +31,22 @@ Open **Graph Debug** to inspect a running script in the **Live Graph** tab. Sele
 
 **Input monitor** shows what two independent scripts receive when you press keys and mouse buttons, move the pointer, or scroll. The second script also contains a nested listener. All listeners read the same frame of input.
 
+**Graph Proving Ground** puts every scene node to work in one arena. Nine scripts share it, and each one marks its row on the **Proof board** once its part has run:
+
+| Script | Nodes | What to try |
+| --- | --- | --- |
+| Self test | Scene Events, Sequence, Spawn Primitive, Delay, Delete Spawned Object, Camera Projection, Script Context, Find Object, Object Info, Compare | Nothing: on start it spawns a probe and deletes it 0.6 s later, sets a 45° lens, and checks that finding "Rover" by name returns the object its Scene Object node is bound to. |
+| Rover drive | Keyboard, Branch, Translate, Set Transform, World Transform, Set Position, Get Transform, and the **Format position** subgraph | Hold W, A, S or D to drive; R returns to the start. The ring follows the rover and the readout prints its position. |
+| Beacon collector | Proximity, Once, Visibility, Time, Trigonometry, Counter, Set Object Data, Audio Playback | Drive into a beacon to collect it once and hear the chime. |
+| Sentinel watch | Look At, Proximity, Light Settings | The sentinel turns to face the rover; its light turns red when the rover comes close. |
+| Bouncer jump | Collision, Branch, Physics Body, Counter | Press Space while the ball rests on its pad. |
+| Crystal pointer | Rotate, Pointer, Mesh Color, Spawn Copy, Delete Spawned Object | Hover the crystal to tint it, click to copy it, press X to remove the latest copy. |
+| Windmill control | Animation Playback | Press P to pause or resume the windmill. |
+| Camera zoom | Mouse, Camera Projection | Hold the right mouse button to zoom. |
+| Proof board | Get Object Data, Keyboard and Mouse Monitor, Timer, Display Text, and 13 linked instances of the **Proof row** subgraph | Read the board: each row reads its own `proven` flag, and the rows chain a running count into the tally. |
+
+Scripts talk to each other only through object data. Beacon collector, Bouncer jump and Crystal pointer publish their counts on the **Arena stats** group, and every script sets `proven` on its board row. Open **Graph Debug** to follow any of the nine graphs while you play. The project is built by `test/tools/build-proving-ground.mjs`, which composes the scene and builds every graph with the editor's LiteGraph. Rebuild it after changing a node's ports or the arena, and run `test/e2e/litegraph-proving-ground.spec.mjs` to check that the board reaches 13 of 13.
+
 ## Preview input
 
 The runtime samples keyboard and mouse state before updating the scene. A key or mouse button pressed and released between frames exposes both transitions in the next sample. Each listening node sees those transitions once per sample, including when a nested graph runs twice. Switching the graph shown in Graph Debug changes only the view.
