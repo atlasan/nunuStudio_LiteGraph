@@ -1,8 +1,8 @@
 import {SphereGeometry, Mesh, Points, Line, Sprite, AmbientLight, PointLight, Material, SpriteMaterial, LineBasicMaterial, PointsMaterial} from "three";
 import {OrthographicCamera} from "../../../core/objects/cameras/OrthographicCamera.js";
-import {PreviewRenderer} from "./PreviewRenderer.js";
 import {LightConverter} from "../../../core/utils/LightConverter.js";
 import {ShaderGraphMaterial} from "../../../core/materials/ShaderGraphMaterial.js";
+import {PreviewRenderer} from "./PreviewRenderer.js";
 
 /** 
  * The material renderer is used to generate preview thumbnails.

@@ -14,7 +14,7 @@
 		"start": "webpack-dev-server --open --hot --config webpack.dev.js",
 		"start-https": "webpack-dev-server --open --hot --host 0.0.0.0 --server-type https --config webpack.dev.js",
 		"start-docker": "http-server ./docs/editor -p 8081 --cors -o",
-		"start-nwjs": "webpack --config webpack.dev.js && run --with-ffmpeg --mirror https://dl.nwjs.io/ ./docs/editor",
+		"start-nwjs": "webpack --config webpack.dev.js && run --with-ffmpeg --mirror https://dl.nwjs.io ./docs/editor",
 		"serve": "http-server . -p 8081 --cors -o",
 		"docs-jsdoc": "jsdoc -d jsdocs -r ./source/core",
 		"docs": "yuidoc -o ./docs/docs  -N -C -t  ./source/theme-docs -x lib ./source/core/",
@@ -33,8 +33,8 @@
 		"build-page": "cd ./source/page && npm run build && cd ../.. && npm run docs && npm run build-editor",
 		"build-runtime": "webpack --config webpack.runtime.js",
 		"build-editor": "webpack --config webpack.prod.js",
-		"build-nwjs-win": "build --mirror https://dl.nwjs.io/ --concurrent --with-ffmpeg --tasks win-x64 ./build/editor/",
-		"build-nwjs": "build --mirror https://dl.nwjs.io/ --concurrent --with-ffmpeg --tasks win-x64,mac-x64,linux-x64 ./build/editor/"
+		"build-nwjs-win": "build --mirror https://dl.nwjs.io --concurrent --with-ffmpeg --tasks win-x64 ./docs/editor/",
+		"build-nwjs": "build --mirror https://dl.nwjs.io --concurrent --with-ffmpeg --tasks win-x64,mac-x64,linux-x64 ./docs/editor/"
 	},
 	"repository": {
 		"type": "git",
@@ -71,6 +71,8 @@
 		"tern": "0.24.3",
 		"three": "0.187.0",
 		"three-bmfont-text": "3.0.1",
+		"three-bvh-csg": "0.0.19",
+		"three-mesh-bvh": "0.10.0",
 		"three-to-cannon": "5.0.2",
 		"troika-three-text": "0.44.0"
 	},
@@ -124,7 +126,7 @@
 		"double_tap_to_zoom_enabled": false
 	},
 	"build": {
-		"nwVersion": "0.51.2",
+		"nwVersion": "0.121.0",
 		"appId": "io.tentone.nunustudio",
 		"output": "./build/desktop/",
 		"outputPattern": "${NAME}_${VERSION}_${PLATFORM}_${ARCH}",

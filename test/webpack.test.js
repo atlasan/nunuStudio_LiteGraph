@@ -26,7 +26,6 @@ module.exports = dev.map((config, index) =>
 	}
 
 	return Object.assign({}, config, {
-		plugins: config.plugins.filter((plugin) => plugin.constructor.name !== "HotModuleReplacementPlugin"),
 		devServer: {
 			port: port,
 			hot: false,

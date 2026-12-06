@@ -10,10 +10,7 @@ module.exports = [
 	merge(common[0], {
 		mode: "development",
 		optimization: {minimize: false},
-		devtool: 'inline-source-map',
-		performance: {
-			hints: false,
-		},
+		devtool: "inline-source-map",
 		// Keep inotify usage small. When the system watch limit is reached anyway,
 		// watchpack falls back to polling instead of failing (or set WATCHPACK_POLLING=true).
 		watchOptions: {

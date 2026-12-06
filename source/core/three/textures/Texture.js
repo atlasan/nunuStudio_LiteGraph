@@ -33,7 +33,6 @@ THREE.Texture.prototype.toJSON = function(meta)
 
 		format: this.format,
 		type: this.type,
-		encoding: this.encoding,
 		colorSpace: this.colorSpace,
 		channel: this.channel,
 		generateMipmaps: this.generateMipmaps,

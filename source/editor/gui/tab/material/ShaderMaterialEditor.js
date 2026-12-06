@@ -17,12 +17,12 @@ import {Component} from "../../../components/Component.js";
 import {CheckBox} from "../../../components/input/CheckBox.js";
 import {DualDivision} from "../../../components/containers/DualDivision.js";
 import {DualContainer} from "../../../components/containers/DualContainer.js";
-import {MaterialEditor} from "./MaterialEditor.js";
 import {ShaderGraphEditor} from "./ShaderGraphEditor.js";
 import {ShaderGraphMaterial, findShaderTexture, shaderGraphMarker, textureUniforms, uniformTypes} from "../../../../core/materials/ShaderGraphMaterial.js";
 import {WebGLStudioShaderMaterial} from "../../../../core/materials/WebGLStudioShaderMaterial.js";
 import {planarReflectionResolutions} from "../../../../core/materials/PlanarReflection.js";
 import {LightConverter} from "../../../../core/utils/LightConverter.js";
+import {MaterialEditor} from "./MaterialEditor.js";
 
 const previewDistance = 2.5;
 

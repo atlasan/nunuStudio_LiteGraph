@@ -1222,8 +1222,8 @@ Editor.loadProgram = function(file, binary, {asCopy = false} = {})
 	if (file instanceof File)
 	{
 		const reader = new FileReader();
-		reader.onload = () => onload(reader.result);
-		reader.onerror = () => onerror(reader.error);
+		reader.onload = () => {return onload(reader.result);};
+		reader.onerror = () => {return onerror(reader.error);};
 		if (binary === true)
 		{
 			reader.readAsArrayBuffer(file);
