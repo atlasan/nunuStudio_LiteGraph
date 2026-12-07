@@ -76,7 +76,7 @@ const specs = {
 	"nunu/behavior/emit": [1, [["apply", event], ["value", 0]], [["done", event], ["failed", event], ["message", "string"]]],
 	"nunu/behavior/receive": [1, [], [["received", event], ["value", 0], ["sender", "nunu_object"]]],
 	"nunu/text/display": [1, [["text object", "nunu_object,object"], ["text", "string"], ["apply", event]], []],
-	"nunu/object": [0, [], [["object", "nunu_object"], ["found", "boolean"]]],
+	"nunu/object/binding": [0, [], [["object", "nunu_object"], ["found", "boolean"]]],
 	"nunu/phase/ready": [1, [], [["tick", event], ["delta", "number"], ["time", "number"]]],
 	"nunu/phase/frame": [1, [], [["tick", event], ["delta", "number"], ["time", "number"]]],
 	"nunu/behavior/possess": [1, [["apply", event], ["controller", "nunu_object"], ["target", "nunu_object"], ["release", event], ["camera", "nunu_object"]], [["done", event], ["failed", event], ["message", "string"], ["target", "nunu_object"]]],
@@ -135,7 +135,7 @@ const controller = makeGraph((node, link, group) => {
 	group("01   /   Take control when the scene is ready", [20, 20, 650, 220], "#2c6074");
 	group("02   /   Drive from the same input action on any device", [20, 263, 650, 308], "#416481");
 	const ready = node("nunu/phase/ready", "Scene is ready", 55, 75);
-	const rover = node("nunu/object", "Service rover", 55, 158, {nunu_uuid: id("rover")});
+	const rover = node("nunu/object/binding", "Service rover", 55, 158, {nunu_uuid: id("rover")});
 	const possess = node("nunu/behavior/possess", "Take the rover controls", 410, 88, {motor: "rigidbody"}, 225);
 	const tick = node("nunu/phase/frame", "Every frame", 55, 319);
 	const move = node("nunu/input/action", "Steering input", 55, 417, {action: "Steer Rover", context: "Service Bay"});

@@ -63,7 +63,7 @@ test("save slots enforce data versions and uniform writes own their material cop
 	const result = await page.evaluate(async () =>
 	{
 		const {Nunu, app} = window;
-		const script = window.makeAdapterScript(["nunu/save/slot", "nunu/materials/uniform_set", "nunu/camera/activate"]);
+		const script = window.makeAdapterScript(["nunu/save/slot", "nunu/material/uniform_apply", "nunu/camera/activate"]);
 		const [save, uniform, cameraNode] = script.graph._nodes;
 		await script.initialize();
 		save.properties.slot = "adapter-test";

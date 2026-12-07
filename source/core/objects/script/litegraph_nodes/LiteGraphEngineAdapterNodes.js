@@ -422,7 +422,7 @@ for (const [type, constructor, category, accepts, effect, capabilities] of [
 	["nunu/audio/settings", AudioSettings, "Audio", "Audio", "write", ["audio"]],
 	["nunu/audio/state", AudioState, "Audio", "Audio", "read", ["audio"]],
 	["nunu/animation/state", AnimationState, "Animation", "Animated", "read", ["scene"]],
-	["nunu/materials/uniform_set", MaterialUniform, "Material", "Mesh", "write", ["gpu", "scene"]],
+	["nunu/material/uniform_apply", MaterialUniform, "Materials", "Mesh", "write", ["gpu", "scene"]],
 	["nunu/camera/activate", ActivateCamera, "Camera", "Camera", "write", ["scene"]],
 	["nunu/save/slot", SaveSlot, "Data", "Program", "write", ["storage"]]
 ]) registerNunuNode(type, constructor, {category, accepts, effect, capabilities});

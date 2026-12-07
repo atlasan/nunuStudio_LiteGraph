@@ -179,7 +179,7 @@ test("the project uses every scene and gameplay node, with clean graphs and one 
 	const uuids = new Set();
 	const collect = (object) => {uuids.add(object.uuid); (object.children ?? []).forEach(collect);};
 	collect(project.object);
-	const bindings = graphs.flatMap((graph) => documentNodes(graph)).filter((node) => node.type === "nunu/object");
+	const bindings = graphs.flatMap((graph) => documentNodes(graph)).filter((node) => node.type === "nunu/object/binding");
 	expect(bindings.filter((node) => !uuids.has(node.properties.nunu_uuid))).toEqual([]);
 });
 

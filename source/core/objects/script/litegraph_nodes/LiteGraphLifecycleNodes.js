@@ -139,6 +139,6 @@ DeleteSpawned.title = "Delete Spawned Object";
 DeleteSpawned.desc = "Delete a live primitive or copy owned by this visual script and free its allocated geometry/materials. Authored objects, other scripts' objects and objects with children are rejected. Repeat deletion fails safely.";
 DeleteSpawned.size = [280, 170];
 
-registerNunuNode("nunu/objects/spawn", SpawnPrimitive, {category: "Lifecycle", accepts: "Object3D", effect: "write"});
-registerNunuNode("nunu/objects/spawn_copy", SpawnCopy, {category: "Lifecycle", accepts: "Object3D", effect: "write"});
-registerNunuNode("nunu/objects/delete", DeleteSpawned, {category: "Lifecycle", accepts: "Spawned Object3D", effect: "write"});
+registerNunuNode("nunu/object/spawn", SpawnPrimitive, {category: "Lifecycle", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/object/spawn_copy", SpawnCopy, {category: "Lifecycle", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/object/delete", DeleteSpawned, {category: "Lifecycle", accepts: "Spawned Object3D", effect: "write"});

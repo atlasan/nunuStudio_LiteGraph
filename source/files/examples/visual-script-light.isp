@@ -595,7 +595,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -628,7 +628,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     40,
                     440
@@ -694,7 +694,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/lights/settings",
+                  "type": "nunu/light/settings",
                   "pos": [
                     360,
                     60

@@ -91,5 +91,5 @@ class DestroyTemplate
 	}
 }
 
-registerNunuNode("nunu/objects/instantiate", InstantiateTemplate, {category: "Lifecycle", accepts: "Object3D", effect: "write", capabilities: ["scene", "audio", "gpu"]});
-registerNunuNode("nunu/objects/destroy_template", DestroyTemplate, {category: "Lifecycle", accepts: "Owned Template", effect: "write", capabilities: ["scene"]});
+registerNunuNode("nunu/object/instantiate", InstantiateTemplate, {category: "Lifecycle", accepts: "Object3D", effect: "write", capabilities: ["scene", "audio", "gpu"]});
+registerNunuNode("nunu/object/destroy_template", DestroyTemplate, {category: "Lifecycle", accepts: "Owned Template", effect: "write", capabilities: ["scene"]});

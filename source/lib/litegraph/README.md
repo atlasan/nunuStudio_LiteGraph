@@ -22,7 +22,7 @@ Graph edits are steps in the project history, so **Edit → Undo**, Ctrl+Z and C
 
 When a running graph fails, it stops and nunuStudio reports the script and node in the console. A graph saved with an execution model this build does not provide stays editable and does not run.
 
-Earlier projects with `LiteGraphScript` data and the `nunu/object` and `nunu/position_set` nodes open through the normal project loader. The integration uses nunuStudio’s frame loop and saves graph data with the owning project. The prototype-format fixture is in [the browser harness](../../../test/harness/legacy-litegraph.isp).
+Earlier projects with `LiteGraphScript` data and the `nunu/object` and `nunu/position_set` nodes open through the normal project loader. Node types follow `nunu/<domain>/<name>`. Types renamed since a project was saved, such as `nunu/object` (now `nunu/object/binding`) and `nunu/position_set` (now `nunu/transform/position_set`), load as their new types; the table is in [LiteGraphNodeRenames.js](../../core/objects/script/LiteGraphNodeRenames.js), and `node scripts/migrate-litegraph-node-types.mjs` rewrites stored projects with it. The integration uses nunuStudio’s frame loop and saves graph data with the owning project. The prototype-format fixture is in [the browser harness](../../../test/harness/legacy-litegraph.isp).
 
 Invalid graph data fails project loading with a validation error. Missing node types are preserved as placeholders so their saved configuration remains available.
 

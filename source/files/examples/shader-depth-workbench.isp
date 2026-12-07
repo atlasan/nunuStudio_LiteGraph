@@ -324,7 +324,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     280,
                     310
@@ -648,7 +648,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     280,
                     310

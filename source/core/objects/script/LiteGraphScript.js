@@ -130,8 +130,8 @@ class NunuPosition
 	}
 }
 
-registerNunuNode("nunu/object", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
-registerNunuNode("nunu/position_set", NunuPosition, {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/object/binding", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
+registerNunuNode("nunu/transform/position_set", NunuPosition, {category: "Transforms", accepts: "Object3D", effect: "write"});
 
 /** Fixes the validated loader made to each graph, shown until the project is saved and reopened. */
 const loadIssues = new WeakMap();
@@ -469,7 +469,7 @@ class LiteGraphScript extends Group
 			if (node.operationError) issues.push({severity: "error", node, message: node.operationError});
 			const capabilities = nodeCapabilities(node.type).filter((value) => value !== "scene");
 			if (capabilities.length) issues.push({severity: "info", node, message: (node.title || node.type) + " uses " + capabilities.join(", ") + "."});
-			if (node.type !== "nunu/object") return;
+			if (node.type !== "nunu/object/binding") return;
 			if (!node.properties.nunu_uuid)
 			{
 				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " is not bound to an object."});

@@ -136,5 +136,5 @@ class OnProximity
 	}
 }
 
-registerNunuNode("nunu/transform/toggle_slide", SlideObject, {category: "Transform", accepts: "Object3D", effect: "write", units: {travel: "scene units", seconds: "s"}});
+registerNunuNode("nunu/transform/toggle_slide", SlideObject, {category: "Transforms", accepts: "Object3D", effect: "write", units: {travel: "scene units", seconds: "s"}});
 registerNunuNode("nunu/query/proximity", OnProximity, {category: "Interaction", accepts: "Object3D", effect: "events", units: {radius: "scene units"}, phase: "late"});

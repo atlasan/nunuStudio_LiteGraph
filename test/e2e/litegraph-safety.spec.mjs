@@ -25,7 +25,7 @@ test("transform actions reject stale references and invalid fields atomically wi
 	{
 		const {Nunu, app} = window;
 		const scene = app.program.scene;
-		const script = window.makeSafetyScript(["nunu/transform_set", "nunu/translate", "nunu/rotate", "nunu/transform_get"]);
+		const script = window.makeSafetyScript(["nunu/transform/set", "nunu/transform/translate", "nunu/transform/rotate", "nunu/transform/get"]);
 		const [set, translate, rotate, read] = script.graph._nodes;
 		const object = new Nunu.Group();
 		const foreign = new Nunu.Group();
@@ -116,8 +116,8 @@ test("material copy leases restore originals and dispose once after the last gra
 		const original = mesh.material;
 		let originalDisposals = 0;
 		original.addEventListener("dispose", () => originalDisposals++);
-		const first = window.makeSafetyScript(["nunu/materials/color"]);
-		const second = window.makeSafetyScript(["nunu/materials/color"]);
+		const first = window.makeSafetyScript(["nunu/material/color"]);
+		const second = window.makeSafetyScript(["nunu/material/color"]);
 		await first.initialize();
 		await second.initialize();
 		for (const script of [first, second])
@@ -135,7 +135,7 @@ test("material copy leases restore originals and dispose once after the last gra
 		second.dispose();
 		const restored = mesh.material === original;
 		// Removing a tint node also releases its material while its graph remains alive.
-		const third = window.makeSafetyScript(["nunu/materials/color"]);
+		const third = window.makeSafetyScript(["nunu/material/color"]);
 		await third.initialize();
 		const node = third.graph._nodes[0];
 		node.getInputData = () => mesh;

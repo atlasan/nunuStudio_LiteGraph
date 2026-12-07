@@ -543,7 +543,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -576,7 +576,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     440
@@ -614,7 +614,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/objects/visibility",
+                  "type": "nunu/object/visibility",
                   "pos": [
                     360,
                     60

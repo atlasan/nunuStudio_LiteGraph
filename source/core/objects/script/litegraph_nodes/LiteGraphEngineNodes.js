@@ -282,11 +282,11 @@ function motionNode(rotation)
 	return Motion;
 }
 
-registerNunuNode("nunu/context", NunuContext, {category: "Scene", accepts: "Object3D", effect: "read"});
-registerNunuNode("nunu/events", NunuEvents, {category: "Lifecycle", accepts: "Program", effect: "events"});
-registerNunuNode("nunu/keyboard", NunuKeyboard, {category: "Input", accepts: "Program", effect: "read"});
-registerNunuNode("nunu/mouse", NunuMouse, {category: "Input", accepts: "Program", effect: "read"});
-registerNunuNode("nunu/transform_get", NunuGetTransform, {category: "Transforms", accepts: "Object3D", effect: "read"});
-registerNunuNode("nunu/transform_set", NunuSetTransform, {category: "Transforms", accepts: "Object3D", effect: "write"});
-registerNunuNode("nunu/translate", motionNode(false), {category: "Transforms", accepts: "Object3D", effect: "write"});
-registerNunuNode("nunu/rotate", motionNode(true), {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/script/context", NunuContext, {category: "Scene", accepts: "Object3D", effect: "read"});
+registerNunuNode("nunu/script/events", NunuEvents, {category: "Lifecycle", accepts: "Program", effect: "events"});
+registerNunuNode("nunu/input/keyboard", NunuKeyboard, {category: "Input", accepts: "Program", effect: "read"});
+registerNunuNode("nunu/input/mouse", NunuMouse, {category: "Input", accepts: "Program", effect: "read"});
+registerNunuNode("nunu/transform/get", NunuGetTransform, {category: "Transforms", accepts: "Object3D", effect: "read"});
+registerNunuNode("nunu/transform/set", NunuSetTransform, {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/transform/translate", motionNode(false), {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/transform/rotate", motionNode(true), {category: "Transforms", accepts: "Object3D", effect: "write"});

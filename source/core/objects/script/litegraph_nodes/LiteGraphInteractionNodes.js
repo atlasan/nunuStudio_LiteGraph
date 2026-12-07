@@ -378,7 +378,7 @@ AudioPlayback.desc = "Play, restart, pause, stop or toggle an audio emitter. Pla
 AudioPlayback.size = [260, 150];
 
 registerNunuNode("nunu/input/pointer", Pointer, {category: "Input", accepts: "Object3D", effect: "read"});
-registerNunuNode("nunu/objects/proximity", Proximity, {category: "Scene", accepts: "Object3D", effect: "read"});
+registerNunuNode("nunu/query/distance", Proximity, {category: "Scene", accepts: "Object3D", effect: "read"});
 registerNunuNode("nunu/physics/body", PhysicsBody, {category: "Physics", accepts: "Physics", effect: "write"});
 registerNunuNode("nunu/physics/collision", Collision, {category: "Physics", accepts: "Physics", effect: "read"});
 registerNunuNode("nunu/animation/playback", AnimationPlayback, {category: "Animation", accepts: "Animated", effect: "write"});

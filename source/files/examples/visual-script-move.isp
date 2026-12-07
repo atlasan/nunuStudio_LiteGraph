@@ -937,7 +937,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -1008,7 +1008,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     440
@@ -1049,7 +1049,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     360,
                     60
@@ -1162,7 +1162,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "pos": [
                     680,
                     60
@@ -1214,7 +1214,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "title": "S · Reverse",
                   "pos": [
                     40,
@@ -1297,7 +1297,7 @@
                 },
                 {
                   "id": 8,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "title": "Drive backward",
                   "pos": [
                     680,
@@ -1349,7 +1349,7 @@
                 },
                 {
                   "id": 9,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "title": "R · Reset",
                   "pos": [
                     40,
@@ -1388,7 +1388,7 @@
                 },
                 {
                   "id": 10,
-                  "type": "nunu/transform_set",
+                  "type": "nunu/transform/set",
                   "title": "Return to start",
                   "pos": [
                     680,
@@ -1491,7 +1491,7 @@
                 },
                 {
                   "id": 13,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "pos": [
                     1015,
                     440
@@ -1543,7 +1543,7 @@
                 },
                 {
                   "id": 14,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "title": "Step backward",
                   "pos": [
                     1015,

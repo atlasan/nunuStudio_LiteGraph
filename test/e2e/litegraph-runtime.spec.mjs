@@ -160,7 +160,7 @@ test("template instances remap scene bindings and release their physics bodies",
 		const source = new Nunu.Group();
 		const body = new Nunu.PhysicsObject();
 		const behavior = new Nunu.LiteGraphScript({
-			config: {execution: "ancestors"}, nodes: [{id: 1, type: "nunu/object", properties: {nunu_uuid: body.uuid}}], links: []
+			config: {execution: "ancestors"}, nodes: [{id: 1, type: "nunu/object/binding", properties: {nunu_uuid: body.uuid}}], links: []
 		});
 		source.add(body, behavior);
 		scene.add(source, spawner);

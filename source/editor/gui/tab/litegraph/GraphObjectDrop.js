@@ -35,7 +35,7 @@ function dropSceneObject(graph, script, object, position, target = null, slot = 
 	}
 
 	const label = object.name || object.type;
-	if (target && target.type === "nunu/object")
+	if (target && target.type === "nunu/object/binding")
 	{
 		graph.transact("bindSceneObject", () => target.setProperty("nunu_uuid", object.uuid));
 		return {ok: true, message: "Bound " + target.title + " to " + label + ".", node: target};
@@ -47,7 +47,7 @@ function dropSceneObject(graph, script, object, position, target = null, slot = 
 		return {ok: false, message: "Input " + input.name + " of " + target.title + " does not take scene objects."};
 	}
 
-	const node = LiteGraph.createNode("nunu/object");
+	const node = LiteGraph.createNode("nunu/object/binding");
 	graph.transact("referenceSceneObject", () =>
 	{
 		if (input)

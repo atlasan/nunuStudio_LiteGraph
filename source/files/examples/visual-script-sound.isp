@@ -891,7 +891,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -924,7 +924,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     440
@@ -1021,7 +1021,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "title": "Activity light",
                   "pos": [
                     40,
@@ -1055,7 +1055,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "title": "Scene Events",
                   "pos": [
                     40,
@@ -1122,7 +1122,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/objects/visibility",
+                  "type": "nunu/object/visibility",
                   "title": "Light while Space is held",
                   "pos": [
                     670,

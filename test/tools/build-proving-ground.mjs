@@ -389,8 +389,8 @@ const vaultScene = object("Scene", "Vault", {background: 0x140d06, cameras: [uui
 ], "Vault scene");
 
 // Graph specifications. Links are [from, output, to, input], slots by name or index.
-const ref = (id, name) => ({id, type: "nunu/object", title: name, props: {nunu_uuid: uuid(name)}});
-const proof = (id, key) => [{id: id + " row", type: "nunu/object", title: "Proof · " + key, props: {nunu_uuid: uuid(rowName(key))}},
+const ref = (id, name) => ({id, type: "nunu/object/binding", title: name, props: {nunu_uuid: uuid(name)}});
+const proof = (id, key) => [{id: id + " row", type: "nunu/object/binding", title: "Proof · " + key, props: {nunu_uuid: uuid(rowName(key))}},
 	{id: id + " once", type: "events/once", title: "First time"},
 	{id: id, type: "nunu/data/set", title: "Prove " + key, props: {key: "proven", value: 1}}];
 const proofLinks = (id, from, output) => [[from, output, id + " once", "in"], [id + " once", "out", id, "apply"], [id + " row", "object", id, "object"]];
@@ -432,20 +432,20 @@ const scripts = [];
 const definitions = [];
 
 scripts.push({name: "Self test", nodes: [
-	{id: "events", type: "nunu/events"},
+	{id: "events", type: "nunu/script/events"},
 	{id: "sequence", type: "events/sequence", title: "On start"},
-	{id: "spawn", type: "nunu/objects/spawn", title: "Spawn probe", props: {shape: "sphere", name: "Self-test probe", position: [0, 1.6, 1.5], size: 0.45, color: "#7cebc5", limit: 1}},
+	{id: "spawn", type: "nunu/object/spawn", title: "Spawn probe", props: {shape: "sphere", name: "Self-test probe", position: [0, 1.6, 1.5], size: 0.45, color: "#7cebc5", limit: 1}},
 	{id: "delay", type: "events/delay", title: "Hold 0.6 s", props: {time_in_ms: 600}},
-	{id: "delete", type: "nunu/objects/delete", title: "Delete probe"},
+	{id: "delete", type: "nunu/object/delete", title: "Delete probe"},
 	...proof("prove lifecycle", "lifecycle"),
 	ref("camera", "Camera"),
 	{id: "projection", type: "nunu/camera/projection", title: "Set 45° lens", props: {fov: 45, near: 0.1, far: 200}},
 	...proof("prove camera", "camera"),
-	{id: "context", type: "nunu/context"},
-	{id: "find", type: "nunu/objects/find", title: "Find \"Rover\"", props: {name: "Rover"}},
+	{id: "context", type: "nunu/script/context"},
+	{id: "find", type: "nunu/object/find", title: "Find \"Rover\"", props: {name: "Rover"}},
 	ref("rover", "Rover"),
-	{id: "found info", type: "nunu/objects/info", title: "Found object"},
-	{id: "bound info", type: "nunu/objects/info", title: "Bound object"},
+	{id: "found info", type: "nunu/object/info", title: "Found object"},
+	{id: "bound info", type: "nunu/object/info", title: "Bound object"},
 	{id: "same", type: "string/compare", title: "Same UUID?"},
 	{id: "branch", type: "events/branch", title: "Matches"},
 	...proof("prove query", "query")
@@ -471,24 +471,24 @@ scripts.push({name: "Self test", nodes: [
 
 const drive = [["W", 87, [0, 0, -3]], ["A", 65, [-3, 0, 0]], ["S", 83, [0, 0, 3]], ["D", 68, [3, 0, 0]]];
 scripts.push({name: "Rover drive", nodes: [
-	{id: "events", type: "nunu/events"},
+	{id: "events", type: "nunu/script/events"},
 	ref("rover", "Rover"),
 	...drive.flatMap(([key, code, velocity]) => [
-		{id: "key " + key, type: "nunu/keyboard", title: key + " key", props: {key: code}},
+		{id: "key " + key, type: "nunu/input/keyboard", title: key + " key", props: {key: code}},
 		{id: "held " + key, type: "events/branch", title: key + " held"},
-		{id: "move " + key, type: "nunu/translate", title: "Drive " + key, props: {velocity}}
+		{id: "move " + key, type: "nunu/transform/translate", title: "Drive " + key, props: {velocity}}
 	]),
 	{id: "moved", type: "events/sequence", title: "Any move"},
 	...proof("prove drive", "drive"),
-	{id: "key R", type: "nunu/keyboard", title: "R key", props: {key: 82}},
+	{id: "key R", type: "nunu/input/keyboard", title: "R key", props: {key: 82}},
 	{id: "home", type: "math3d/xyz-to-vec3", title: "Start position", props: {x: 0, y: 0.15, z: 1.5}},
-	{id: "reset", type: "nunu/transform_set", title: "Return to start"},
+	{id: "reset", type: "nunu/transform/set", title: "Return to start"},
 	ref("marker", "Rover marker"),
-	{id: "world", type: "nunu/objects/world_transform", title: "Rover in world"},
+	{id: "world", type: "nunu/object/world_transform", title: "Rover in world"},
 	{id: "split", type: "math3d/vec3-to-xyz"},
 	{id: "ground", type: "math3d/xyz-to-vec3", title: "On the floor", props: {x: 0, y: 0.02, z: 0}},
-	{id: "follow", type: "nunu/position_set", title: "Marker follows"},
-	{id: "local", type: "nunu/transform_get", title: "Rover transform"},
+	{id: "follow", type: "nunu/transform/position_set", title: "Marker follows"},
+	{id: "local", type: "nunu/transform/get", title: "Rover transform"},
 	ref("readout", "Rover readout"),
 	{id: "readout split", type: "math3d/vec3-to-xyz"},
 	{id: "x text", type: "string/toFixed", props: {precision: 1}},
@@ -541,11 +541,11 @@ scripts.push({name: "Beacon collector", nodes: [
 	{id: "bob", type: "math/trigonometry", title: "Bob", props: {amplitude: 0.12, offset: 0.62}},
 	...beacons.flatMap((name) => [
 		ref("beacon " + name, "Beacon " + name),
-		{id: "near " + name, type: "nunu/objects/proximity", title: "Rover near " + name, props: {radius: 0.95}},
+		{id: "near " + name, type: "nunu/query/distance", title: "Rover near " + name, props: {radius: 0.95}},
 		{id: "first " + name, type: "events/once", title: "Collect " + name + " once"},
-		{id: "hide " + name, type: "nunu/objects/visibility", title: "Hide " + name, props: {operation: "set", visible: false}},
+		{id: "hide " + name, type: "nunu/object/visibility", title: "Hide " + name, props: {operation: "set", visible: false}},
 		{id: "place " + name, type: "math3d/xyz-to-vec3", title: "Beacon " + name + " spot", props: {x: beaconSpots[name][0], y: 0.6, z: beaconSpots[name][1]}},
-		{id: "move " + name, type: "nunu/position_set", title: "Bob " + name}
+		{id: "move " + name, type: "nunu/transform/position_set", title: "Bob " + name}
 	]),
 	{id: "collected", type: "events/sequence", title: "Collected"},
 	{id: "fanout", type: "events/sequence", title: "Then"},
@@ -579,17 +579,17 @@ scripts.push({name: "Beacon collector", nodes: [
 ] });
 
 scripts.push({name: "Sentinel watch", nodes: [
-	{id: "events", type: "nunu/events"},
+	{id: "events", type: "nunu/script/events"},
 	ref("sentinel", "Sentinel"),
 	ref("rover", "Rover"),
 	ref("light", "Alarm light"),
 	// On request: pulled fresh when Track rover runs, instead of holding the previous step's position
-	{id: "world", type: "nunu/objects/world_transform", title: "Rover in world", mode: "ON_REQUEST"},
-	{id: "look", type: "nunu/objects/look_at", title: "Track rover"},
+	{id: "world", type: "nunu/object/world_transform", title: "Rover in world", mode: "ON_REQUEST"},
+	{id: "look", type: "nunu/object/look_at", title: "Track rover"},
 	...proof("prove sentinel", "sentinel"),
-	{id: "range", type: "nunu/objects/proximity", title: "Alarm range", props: {radius: 2.4}},
-	{id: "alarm", type: "nunu/lights/settings", title: "Alarm red", props: {intensity: 3, color: "#ff4d4d"}},
-	{id: "calm", type: "nunu/lights/settings", title: "Calm green", props: {intensity: 1.2, color: "#4dff88"}},
+	{id: "range", type: "nunu/query/distance", title: "Alarm range", props: {radius: 2.4}},
+	{id: "alarm", type: "nunu/light/settings", title: "Alarm red", props: {intensity: 3, color: "#ff4d4d"}},
+	{id: "calm", type: "nunu/light/settings", title: "Calm green", props: {intensity: 1.2, color: "#4dff88"}},
 	...proof("prove alarm", "alarm")
 ], links: [
 	["rover", "object", "world", "object"],
@@ -609,7 +609,7 @@ scripts.push({name: "Sentinel watch", nodes: [
 scripts.push({name: "Bouncer jump", nodes: [
 	ref("ball", "Bouncer"),
 	ref("board", "Arena stats"),
-	{id: "space", type: "nunu/keyboard", title: "Space", props: {key: 32}},
+	{id: "space", type: "nunu/input/keyboard", title: "Space", props: {key: 32}},
 	{id: "contact", type: "nunu/physics/collision", title: "Contacts"},
 	{id: "grounded", type: "events/branch", title: "Grounded?"},
 	{id: "impulse", type: "nunu/physics/body", title: "Jump", props: {operation: "apply impulse", vector: [0, 6, 0]}},
@@ -630,17 +630,17 @@ scripts.push({name: "Bouncer jump", nodes: [
 ]});
 
 scripts.push({name: "Crystal pointer", nodes: [
-	{id: "events", type: "nunu/events"},
+	{id: "events", type: "nunu/script/events"},
 	ref("crystal", "Crystal"),
 	ref("board", "Arena stats"),
-	{id: "spin", type: "nunu/rotate", title: "Spin", props: {velocity: [0, 0.8, 0]}},
+	{id: "spin", type: "nunu/transform/rotate", title: "Spin", props: {velocity: [0, 0.8, 0]}},
 	{id: "pointer", type: "nunu/input/pointer", title: "Pointer on crystal"},
-	{id: "hot", type: "nunu/materials/color", title: "Hover gold", props: {color: "#ffd166"}},
-	{id: "cool", type: "nunu/materials/color", title: "Rest violet", props: {color: "#b48cff"}},
-	{id: "copy", type: "nunu/objects/spawn_copy", title: "Copy crystal", props: {offset: [1.1, 0, 0], stack: true, limit: 4}},
+	{id: "hot", type: "nunu/material/color", title: "Hover gold", props: {color: "#ffd166"}},
+	{id: "cool", type: "nunu/material/color", title: "Rest violet", props: {color: "#b48cff"}},
+	{id: "copy", type: "nunu/object/spawn_copy", title: "Copy crystal", props: {offset: [1.1, 0, 0], stack: true, limit: 4}},
 	...proof("prove copy", "copy"),
-	{id: "key X", type: "nunu/keyboard", title: "X key", props: {key: 88}},
-	{id: "recycle", type: "nunu/objects/delete", title: "Recycle latest copy"},
+	{id: "key X", type: "nunu/input/keyboard", title: "X key", props: {key: 88}},
+	{id: "recycle", type: "nunu/object/delete", title: "Recycle latest copy"},
 	...proof("prove recycle", "recycle"),
 	{id: "copies", type: "events/counter", title: "Live copies"},
 	{id: "store", type: "nunu/data/set", title: "Publish copies", props: {key: "copies", value: 0}}
@@ -667,7 +667,7 @@ scripts.push({name: "Crystal pointer", nodes: [
 
 scripts.push({name: "Windmill control", nodes: [
 	ref("windmill", "Windmill"),
-	{id: "key P", type: "nunu/keyboard", title: "P key", props: {key: 80}},
+	{id: "key P", type: "nunu/input/keyboard", title: "P key", props: {key: 80}},
 	{id: "toggle", type: "nunu/animation/playback", title: "Pause or resume", props: {operation: "toggle"}},
 	...proof("prove animation", "animation")
 ], links: [
@@ -678,7 +678,7 @@ scripts.push({name: "Windmill control", nodes: [
 
 scripts.push({name: "Camera zoom", nodes: [
 	ref("camera", "Camera"),
-	{id: "mouse", type: "nunu/mouse", title: "Right button", props: {button: 2}},
+	{id: "mouse", type: "nunu/input/mouse", title: "Right button", props: {button: 2}},
 	{id: "in", type: "nunu/camera/projection", title: "Zoom in", props: {fov: 26, near: 0.1, far: 200}},
 	{id: "out", type: "nunu/camera/projection", title: "Zoom out", props: {fov: 45, near: 0.1, far: 200}},
 	...proof("prove zoom", "zoom")
@@ -696,12 +696,12 @@ const uptime = label("uptime show", ["Uptime ", ["seconds", "num", "number"], " 
 scripts.push({name: "Proof board", nodes: [
 	ref("board", "Arena stats"),
 	{id: "zero", type: "basic/const", title: "None proven", props: {value: 0}},
-	...PROOFS.map(([key, label]) => ({id: "row " + key, type: "nunu/object", title: label, props: {nunu_uuid: uuid(label)}})),
+	...PROOFS.map(([key, label]) => ({id: "row " + key, type: "nunu/object/binding", title: label, props: {nunu_uuid: uuid(label)}})),
 	{id: "data", type: "nunu/data/get", title: "Proven?", props: {key: "proven", fallback: 0}},
 	{id: "mark", type: "logic/selector", title: "Mark"},
 	{id: "todo", type: "basic/string", title: "Pending", props: {value: "○ "}},
 	{id: "done", type: "basic/string", title: "Proven", props: {value: "✓ "}},
-	{id: "info", type: "nunu/objects/info", title: "Row label"},
+	{id: "info", type: "nunu/object/info", title: "Row label"},
 	{id: "line", type: "string/concatenate", title: "Line"},
 	{id: "show", type: "nunu/text/display", title: "Show row"},
 	{id: "sum", type: "math/operation", title: "Count", props: {OP: "+"}},
@@ -797,8 +797,8 @@ scripts.push({name: "Sentinel sight", nodes: [
 	ref("sentinel", "Sentinel"),
 	ref("rover", "Rover"),
 	ref("crate", "Cover crate"),
-	{id: "eye", type: "nunu/objects/world_transform", title: "Sentinel in world"},
-	{id: "target", type: "nunu/objects/world_transform", title: "Rover in world"},
+	{id: "eye", type: "nunu/object/world_transform", title: "Sentinel in world"},
+	{id: "target", type: "nunu/object/world_transform", title: "Rover in world"},
 	{id: "lift", type: "math3d/xyz-to-vec3", title: "Eye height", props: {x: 0, y: 0.2, z: 0}},
 	{id: "origin", type: "math3d/operation", title: "Eye position", props: {OP: "+"}},
 	{id: "toward", type: "math3d/operation", title: "Eye → rover", props: {OP: "-"}},
@@ -893,7 +893,7 @@ const pylon = {key: "signal pylon", name: "Signal pylon", nodes: [
 	{id: "then", type: "events/sequence", title: "Then"},
 	{id: "tween", type: "nunu/behavior/tween", title: "Glow up", props: {from: 0.05, to: 1, seconds: 1.2}},
 	{id: "owner", type: "nunu/behavior/owner", title: "This pylon"},
-	{id: "glow", type: "nunu/materials/uniform_set", title: "Set glow uniform", props: {name: "glow", slot: 0, value: 0.05, shared: false}},
+	{id: "glow", type: "nunu/material/uniform_apply", title: "Set glow uniform", props: {name: "glow", slot: 0, value: 0.05, shared: false}},
 	{id: "count", type: "nunu/behavior/variable", title: "Pylons charged", props: {name: "pylons", scope: "scene", fallback: 0}},
 	{id: "one", type: "basic/const", props: {value: 1}},
 	{id: "add", type: "math/operation", title: "One more", props: {OP: "+"}},
@@ -1062,10 +1062,10 @@ scripts.push({name: "Drone bay", parent: "script bay", nodes: [
 	{id: "next", type: "math/operation", title: "Next slot", props: {OP: "+", B: 1}},
 	{id: "spacing", type: "math3d/xyz-to-vec3", title: "Slot spacing", props: {x: -1.2, y: 0, z: 0}},
 	{id: "offset", type: "math3d/operation", title: "Slot offset", props: {OP: "*"}},
-	{id: "spawn", type: "nunu/objects/instantiate", title: "Instantiate helper", props: {limit: 4}},
-	{id: "despawn", type: "nunu/objects/destroy_template", title: "Destroy latest helper"},
+	{id: "spawn", type: "nunu/object/instantiate", title: "Instantiate helper", props: {limit: 4}},
+	{id: "despawn", type: "nunu/object/destroy_template", title: "Destroy latest helper"},
 	{id: "timer", type: "events/timer", title: "Scan twice a second", props: {interval: 500}},
-	{id: "context", type: "nunu/context"},
+	{id: "context", type: "nunu/script/context"},
 	{id: "center", type: "math3d/xyz-to-vec3", title: "Bay center", props: {x: 2.2, y: 0.85, z: -7.4}},
 	{id: "scan", type: "nunu/query/overlap_sphere", title: "Helpers in range", props: {radius: 2.8}},
 	...bayStatus.nodes,
@@ -1093,9 +1093,9 @@ scripts.push({name: "Drone bay", parent: "script bay", nodes: [
 ]});
 
 scripts.push({name: "Helper drone · spin", parent: "script helper", nodes: [
-	{id: "events", type: "nunu/events"},
+	{id: "events", type: "nunu/script/events"},
 	{id: "owner", type: "nunu/behavior/owner", title: "This helper"},
-	{id: "spin", type: "nunu/rotate", title: "Spin", props: {velocity: [0, 2.4, 0]}}
+	{id: "spin", type: "nunu/transform/rotate", title: "Spin", props: {velocity: [0, 2.4, 0]}}
 ], links: [
 	["events", "update", "spin", "apply"],
 	["owner", "owner", "spin", "object"]
@@ -1167,9 +1167,9 @@ scripts.push({name: "Vault keeper", parent: "script vault keeper", nodes: [
 	{id: "store", type: "nunu/behavior/variable_set", title: "Count this visit", props: {name: "vaultVisits", scope: "session"}},
 	{id: "visits after", type: "nunu/behavior/variable", title: "Vault visits", props: {name: "vaultVisits", scope: "session", fallback: 0}},
 	...visits.nodes,
-	{id: "events", type: "nunu/events"},
+	{id: "events", type: "nunu/script/events"},
 	ref("ring", "Vault ring"),
-	{id: "spin", type: "nunu/rotate", title: "Turn the ring", props: {velocity: [0.3, 0.6, 0]}},
+	{id: "spin", type: "nunu/transform/rotate", title: "Turn the ring", props: {velocity: [0.3, 0.6, 0]}},
 	{id: "key", type: "nunu/input/action", title: "Vault", props: {action: "Vault", context: "Wing"}},
 	{id: "travel", type: "nunu/behavior/scene", title: "Back to the proving ground", props: {scene: uuid("Scene")}}
 ], links: [

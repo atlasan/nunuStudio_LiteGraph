@@ -651,7 +651,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -744,7 +744,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/objects/spawn_copy",
+                  "type": "nunu/object/spawn_copy",
                   "pos": [
                     360,
                     60

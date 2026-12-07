@@ -143,7 +143,7 @@ test("dropping scene tree objects on the graph adds and rebinds Scene Object nod
 		const node = graph._nodes.at(-1);
 		return {nodes: graph._nodes.length, type: node.type, bound: node.properties.nunu_uuid === program.getObjectByName("Replacement Target").uuid};
 	});
-	expect(added).toEqual({nodes: 4, type: "nunu/object", bound: true});
+	expect(added).toEqual({nodes: 4, type: "nunu/object/binding", bound: true});
 	await expect(page.locator(".litegraph-script-status")).toContainText("Added a Scene Object node for Replacement Target.");
 
 	const center = await editor(page, () =>

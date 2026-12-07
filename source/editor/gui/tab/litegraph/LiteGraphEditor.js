@@ -51,7 +51,7 @@ class LiteGraphEditor extends GraphCanvasTab
 		this.graphCanvas.onSelectionChange = (selected) =>
 		{
 			const nodes = Object.values(selected || {});
-			if (!openingMenu && nodes.length === 1 && nodes[0].type === "nunu/object") this.findBoundObject(nodes[0]);
+			if (!openingMenu && nodes.length === 1 && nodes[0].type === "nunu/object/binding") this.findBoundObject(nodes[0]);
 		};
 		this.palette = new GraphNodePalette(this.element, this.graphCanvas);
 		this.paletteButton = this.addToolbarButton(Locale.nodePalette, Locale.nodePaletteHint, () => this.togglePalette());
@@ -135,7 +135,7 @@ class LiteGraphEditor extends GraphCanvasTab
 					})
 				}))];
 			}
-			if (node.type !== "nunu/object") return [];
+			if (node.type !== "nunu/object/binding") return [];
 
 			const object = Editor.selection[0];
 			const scene = this.script.getScene();

@@ -391,16 +391,16 @@ MaterialColor.title = "Mesh Color";
 MaterialColor.desc = "Tint a mesh's color-capable materials. By default clone once per object; opt in to modifying shared materials.";
 
 const definitions = [
-	["nunu/objects/find", FindObject, "Scene", "Object3D", "read"],
-	["nunu/objects/info", ObjectInfo, "Scene", "Object3D", "read"],
-	["nunu/objects/world_transform", WorldTransform, "Transforms", "Object3D", "read"],
-	["nunu/objects/look_at", LookAt, "Transforms", "Object3D", "write"],
-	["nunu/objects/visibility", Visibility, "Scene", "Object3D", "write"],
+	["nunu/object/find", FindObject, "Scene", "Object3D", "read"],
+	["nunu/object/info", ObjectInfo, "Scene", "Object3D", "read"],
+	["nunu/object/world_transform", WorldTransform, "Transforms", "Object3D", "read"],
+	["nunu/object/look_at", LookAt, "Transforms", "Object3D", "write"],
+	["nunu/object/visibility", Visibility, "Scene", "Object3D", "write"],
 	["nunu/data/get", GetData, "Data", "Object3D", "read"],
 	["nunu/data/set", SetData, "Data", "Object3D", "write"],
 	["nunu/camera/projection", Projection, "Camera", "Camera", "write"],
-	["nunu/lights/settings", LightSettings, "Light", "Light", "write"],
-	["nunu/materials/color", MaterialColor, "Material", "Mesh", "write"]
+	["nunu/light/settings", LightSettings, "Light", "Light", "write"],
+	["nunu/material/color", MaterialColor, "Materials", "Mesh", "write"]
 ];
 for (var definition of definitions)
 {

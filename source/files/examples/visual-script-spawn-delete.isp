@@ -653,7 +653,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -686,7 +686,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     440
@@ -724,7 +724,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/objects/spawn",
+                  "type": "nunu/object/spawn",
                   "pos": [
                     360,
                     60
@@ -797,7 +797,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     360,
                     440
@@ -835,7 +835,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/objects/delete",
+                  "type": "nunu/object/delete",
                   "pos": [
                     680,
                     60

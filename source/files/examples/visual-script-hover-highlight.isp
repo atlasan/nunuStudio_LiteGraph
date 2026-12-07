@@ -524,7 +524,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -620,7 +620,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/materials/color",
+                  "type": "nunu/material/color",
                   "pos": [
                     360,
                     60
@@ -678,7 +678,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/materials/color",
+                  "type": "nunu/material/color",
                   "pos": [
                     360,
                     440

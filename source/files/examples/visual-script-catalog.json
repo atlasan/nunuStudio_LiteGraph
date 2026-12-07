@@ -1291,7 +1291,7 @@
       }
     },
     {
-      "type": "nunu/keyboard",
+      "type": "nunu/input/keyboard",
       "title": "Keyboard",
       "description": "Read nunuStudio's frame-synchronized input. 32 = Space, 65 = A, 87 = W.",
       "since": 1,
@@ -1385,7 +1385,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/mouse",
+      "type": "nunu/input/mouse",
       "title": "Mouse",
       "description": "Read the running program's mouse; position and movement use canvas pixels.",
       "since": 1,
@@ -1742,7 +1742,7 @@
       }
     },
     {
-      "type": "nunu/objects/delete",
+      "type": "nunu/object/delete",
       "title": "Delete Spawned Object",
       "description": "Delete a live primitive or copy owned by this visual script and free its allocated geometry/materials. Authored objects, other scripts' objects and objects with children are rejected. Repeat deletion fails safely.",
       "since": 1,
@@ -1789,7 +1789,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/objects/destroy_template",
+      "type": "nunu/object/destroy_template",
       "title": "Destroy Template",
       "description": "Remove only a template root owned by this script, disposing instance state in reverse initialization order while retaining shared project assets.",
       "since": 1,
@@ -1873,7 +1873,7 @@
       }
     },
     {
-      "type": "nunu/objects/instantiate",
+      "type": "nunu/object/instantiate",
       "title": "Instantiate Template",
       "description": "Create an owned authored subtree with isolated LiteGraph behaviors, physics, basic cameras and audio. Done fires after Ready. Stop or node removal cancels pending instances and removes live ones. Unsupported object types fail explicitly.",
       "since": 1,
@@ -2011,7 +2011,7 @@
       }
     },
     {
-      "type": "nunu/events",
+      "type": "nunu/script/events",
       "title": "Scene Events",
       "description": "Engine lifecycle. Update fires once per frame; delta and time are seconds.",
       "since": 1,
@@ -2069,7 +2069,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/objects/spawn_copy",
+      "type": "nunu/object/spawn_copy",
       "title": "Spawn Copy",
       "description": "Copy an authored object (meshes, groups, lights) into this running script. The copy keeps the source's world rotation and scale, is placed at a world offset from it (stacked per live copy), shares its geometry and materials, and is removed on stop. Objects with scripts, physics, audio or cameras are rejected.",
       "since": 1,
@@ -2132,7 +2132,7 @@
       }
     },
     {
-      "type": "nunu/objects/spawn",
+      "type": "nunu/object/spawn",
       "title": "Spawn Primitive",
       "description": "Spawn a box, sphere or group owned by this running script. Position is script-local, or a world offset from a connected anchor. Cleans up on stop; runtime objects are not saved. Per-node limit 1–128, per-script cap 128.",
       "since": 1,
@@ -2198,7 +2198,7 @@
       }
     },
     {
-      "type": "nunu/lights/settings",
+      "type": "nunu/light/settings",
       "title": "Light Settings",
       "description": "Set a light's finite non-negative intensity and color (#RRGGBB or normalized RGB). Does not alter shadow configuration.",
       "since": 1,
@@ -2256,7 +2256,7 @@
       }
     },
     {
-      "type": "nunu/materials/color",
+      "type": "nunu/material/color",
       "title": "Mesh Color",
       "description": "Tint a mesh's color-capable materials. By default clone once per object; opt in to modifying shared materials.",
       "since": 1,
@@ -2269,7 +2269,7 @@
         "scene"
       ],
       "deprecated": false,
-      "category": "Material",
+      "category": "Materials",
       "accepts": "Mesh",
       "effect": "write",
       "inputs": [
@@ -2310,7 +2310,7 @@
       }
     },
     {
-      "type": "nunu/materials/uniform_set",
+      "type": "nunu/material/uniform_apply",
       "title": "Set Material Uniform",
       "description": "Set a declared float/vector Shader Graph uniform by name on one material slot. Uses owned per-object copies by default; Stop restores the original material. Texture uniforms use existing texture binding nodes.",
       "since": 1,
@@ -2324,7 +2324,7 @@
         "scene"
       ],
       "deprecated": false,
-      "category": "Material",
+      "category": "Materials",
       "accepts": "Mesh",
       "effect": "write",
       "inputs": [
@@ -5025,7 +5025,7 @@
       }
     },
     {
-      "type": "nunu/objects/find",
+      "type": "nunu/object/find",
       "title": "Find Object",
       "description": "Find exact names under a root (default: current scene). First match and all matches; UUID bindings are more stable.",
       "since": 1,
@@ -5066,7 +5066,7 @@
       }
     },
     {
-      "type": "nunu/objects/info",
+      "type": "nunu/object/info",
       "title": "Object Info",
       "description": "Read identity and hierarchy of an object in this scene. Children is a copied list; hierarchy is not changed.",
       "since": 1,
@@ -5117,7 +5117,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/objects/proximity",
+      "type": "nunu/query/distance",
       "title": "Proximity",
       "description": "World-space distance between two objects. Entered/exited fire once when the distance crosses the radius; a missing object counts as outside.",
       "since": 1,
@@ -5170,7 +5170,7 @@
       }
     },
     {
-      "type": "nunu/object",
+      "type": "nunu/object/binding",
       "title": "Scene Object",
       "description": "Resolve a scene object by its saved UUID.",
       "since": 1,
@@ -5202,7 +5202,7 @@
       }
     },
     {
-      "type": "nunu/context",
+      "type": "nunu/script/context",
       "title": "Script Context",
       "description": "Objects belonging to this running script, never the editor preview.",
       "since": 1,
@@ -5274,7 +5274,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/objects/visibility",
+      "type": "nunu/object/visibility",
       "title": "Visibility",
       "description": "Toggle visibility, or set it from the boolean input/widget. Hidden objects remain in the hierarchy and scripts still run.",
       "since": 1,
@@ -5344,7 +5344,7 @@
         "scene"
       ],
       "deprecated": false,
-      "category": "Transform",
+      "category": "Transforms",
       "accepts": "Object3D",
       "effect": "write",
       "inputs": [
@@ -5393,7 +5393,7 @@
       }
     },
     {
-      "type": "nunu/transform_get",
+      "type": "nunu/transform/get",
       "title": "Get Transform",
       "description": "Read local position, Euler rotation in radians, scale and visibility.",
       "since": 1,
@@ -5436,7 +5436,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/objects/look_at",
+      "type": "nunu/object/look_at",
       "title": "Look At",
       "description": "Face a world-space target. Uses Three.js camera/object forward conventions; non-uniformly scaled parents are not supported.",
       "since": 1,
@@ -5493,7 +5493,7 @@
       }
     },
     {
-      "type": "nunu/rotate",
+      "type": "nunu/transform/rotate",
       "title": "Rotate",
       "description": "On apply, integrate velocity using delta seconds (engine delta if unconnected). Local Euler rotation, radians/sec.",
       "since": 1,
@@ -5554,7 +5554,7 @@
       }
     },
     {
-      "type": "nunu/position_set",
+      "type": "nunu/transform/position_set",
       "title": "Set Position",
       "description": "Set a scene object's position from a three-component vector.",
       "since": 1,
@@ -5593,7 +5593,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/transform_set",
+      "type": "nunu/transform/set",
       "title": "Set Transform",
       "description": "On apply, set connected local transform values. Rotation is radians; unconnected fields stay unchanged.",
       "since": 1,
@@ -5656,7 +5656,7 @@
       "properties": {}
     },
     {
-      "type": "nunu/translate",
+      "type": "nunu/transform/translate",
       "title": "Translate",
       "description": "On apply, integrate velocity using delta seconds (engine delta if unconnected). Position in parent axes, units/sec.",
       "since": 1,
@@ -5717,7 +5717,7 @@
       }
     },
     {
-      "type": "nunu/objects/world_transform",
+      "type": "nunu/object/world_transform",
       "title": "World Transform",
       "description": "Read parent-aware world position, quaternion, scale and forward direction (camera looks along -Z).",
       "since": 1,

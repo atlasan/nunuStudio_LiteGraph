@@ -10155,7 +10155,7 @@
             },
             {
               "id": 6,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 486
@@ -10873,7 +10873,7 @@
             },
             {
               "id": 10,
-              "type": "nunu/materials/uniform_set",
+              "type": "nunu/material/uniform_apply",
               "pos": [
                 1777.1640625,
                 60
@@ -11204,7 +11204,7 @@
             },
             {
               "id": 21,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 978
@@ -11335,7 +11335,7 @@
             },
             {
               "id": 24,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 1088
@@ -11466,7 +11466,7 @@
             },
             {
               "id": 27,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 1198
@@ -12422,7 +12422,7 @@
             },
             {
               "id": 8,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 922
@@ -12771,7 +12771,7 @@
             },
             {
               "id": 16,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 1472
@@ -12953,7 +12953,7 @@
             },
             {
               "id": 20,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 1788
@@ -13182,7 +13182,7 @@
             },
             {
               "id": 26,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 2082
@@ -13251,7 +13251,7 @@
             },
             {
               "id": 28,
-              "type": "nunu/object",
+              "type": "nunu/object/binding",
               "pos": [
                 40,
                 2192
@@ -16451,7 +16451,7 @@
                         },
                         {
                           "id": 6,
-                          "type": "nunu/object",
+                          "type": "nunu/object/binding",
                           "pos": [
                             40,
                             486
@@ -16956,7 +16956,7 @@
                         },
                         {
                           "id": 6,
-                          "type": "nunu/object",
+                          "type": "nunu/object/binding",
                           "pos": [
                             40,
                             486
@@ -17770,7 +17770,7 @@
                     },
                     {
                       "id": 8,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         922
@@ -18119,7 +18119,7 @@
                     },
                     {
                       "id": 16,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1472
@@ -18301,7 +18301,7 @@
                     },
                     {
                       "id": 20,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1788
@@ -18530,7 +18530,7 @@
                     },
                     {
                       "id": 26,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         2082
@@ -18599,7 +18599,7 @@
                     },
                     {
                       "id": 28,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         2192
@@ -19491,7 +19491,7 @@
                     },
                     {
                       "id": 10,
-                      "type": "nunu/materials/uniform_set",
+                      "type": "nunu/material/uniform_apply",
                       "pos": [
                         1777.1640625,
                         60
@@ -19822,7 +19822,7 @@
                     },
                     {
                       "id": 21,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         978
@@ -19953,7 +19953,7 @@
                     },
                     {
                       "id": 24,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1088
@@ -20084,7 +20084,7 @@
                     },
                     {
                       "id": 27,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1198
@@ -21185,7 +21185,7 @@
                     },
                     {
                       "id": 10,
-                      "type": "nunu/materials/uniform_set",
+                      "type": "nunu/material/uniform_apply",
                       "pos": [
                         1777.1640625,
                         60
@@ -21516,7 +21516,7 @@
                     },
                     {
                       "id": 21,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         978
@@ -21647,7 +21647,7 @@
                     },
                     {
                       "id": 24,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1088
@@ -21778,7 +21778,7 @@
                     },
                     {
                       "id": 27,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1198
@@ -22445,7 +22445,7 @@
                       "nodes": [
                         {
                           "id": 1,
-                          "type": "nunu/events",
+                          "type": "nunu/script/events",
                           "pos": [
                             40,
                             60
@@ -22543,7 +22543,7 @@
                         },
                         {
                           "id": 3,
-                          "type": "nunu/rotate",
+                          "type": "nunu/transform/rotate",
                           "pos": [
                             256.59600830078125,
                             60
@@ -22765,7 +22765,7 @@
                     },
                     {
                       "id": 3,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         472
@@ -22979,7 +22979,7 @@
                     },
                     {
                       "id": 8,
-                      "type": "nunu/objects/instantiate",
+                      "type": "nunu/object/instantiate",
                       "pos": [
                         746.2059936523438,
                         60
@@ -23052,7 +23052,7 @@
                     },
                     {
                       "id": 9,
-                      "type": "nunu/objects/destroy_template",
+                      "type": "nunu/object/destroy_template",
                       "pos": [
                         1096.2060546875,
                         60
@@ -23136,7 +23136,7 @@
                     },
                     {
                       "id": 11,
-                      "type": "nunu/context",
+                      "type": "nunu/script/context",
                       "pos": [
                         40,
                         802
@@ -23547,7 +23547,7 @@
                     },
                     {
                       "id": 21,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1266
@@ -23616,7 +23616,7 @@
                     },
                     {
                       "id": 23,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1376
@@ -23747,7 +23747,7 @@
                     },
                     {
                       "id": 26,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1486
@@ -23878,7 +23878,7 @@
                     },
                     {
                       "id": 29,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "pos": [
                         40,
                         1596
@@ -24310,7 +24310,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     40,
                     60
@@ -24454,7 +24454,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/objects/spawn",
+                  "type": "nunu/object/spawn",
                   "pos": [
                     576.2059936523438,
                     60
@@ -24565,7 +24565,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/objects/delete",
+                  "type": "nunu/object/delete",
                   "pos": [
                     1156.2060546875,
                     60
@@ -24618,7 +24618,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     310
@@ -24749,7 +24749,7 @@
                 },
                 {
                   "id": 9,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     420
@@ -24855,7 +24855,7 @@
                 },
                 {
                   "id": 11,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     530
@@ -24986,7 +24986,7 @@
                 },
                 {
                   "id": 14,
-                  "type": "nunu/context",
+                  "type": "nunu/script/context",
                   "pos": [
                     40,
                     640
@@ -25027,7 +25027,7 @@
                 },
                 {
                   "id": 15,
-                  "type": "nunu/objects/find",
+                  "type": "nunu/object/find",
                   "pos": [
                     286.20599365234375,
                     162
@@ -25072,7 +25072,7 @@
                 },
                 {
                   "id": 16,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     790
@@ -25106,7 +25106,7 @@
                 },
                 {
                   "id": 17,
-                  "type": "nunu/objects/info",
+                  "type": "nunu/object/info",
                   "pos": [
                     576.2059936523438,
                     750
@@ -25164,7 +25164,7 @@
                 },
                 {
                   "id": 18,
-                  "type": "nunu/objects/info",
+                  "type": "nunu/object/info",
                   "pos": [
                     286.20599365234375,
                     382
@@ -25303,7 +25303,7 @@
                 },
                 {
                   "id": 21,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     900
@@ -25653,7 +25653,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     40,
                     60
@@ -25722,7 +25722,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     310
@@ -25762,7 +25762,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     420
@@ -25844,7 +25844,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "pos": [
                     576.2059936523438,
                     60
@@ -25913,7 +25913,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     582
@@ -25995,7 +25995,7 @@
                 },
                 {
                   "id": 8,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "pos": [
                     576.2059936523438,
                     310
@@ -26064,7 +26064,7 @@
                 },
                 {
                   "id": 9,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     744
@@ -26146,7 +26146,7 @@
                 },
                 {
                   "id": 11,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "pos": [
                     576.2059936523438,
                     560
@@ -26215,7 +26215,7 @@
                 },
                 {
                   "id": 12,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     906
@@ -26297,7 +26297,7 @@
                 },
                 {
                   "id": 14,
-                  "type": "nunu/translate",
+                  "type": "nunu/transform/translate",
                   "pos": [
                     576.2059936523438,
                     810
@@ -26458,7 +26458,7 @@
                 },
                 {
                   "id": 16,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1068
@@ -26589,7 +26589,7 @@
                 },
                 {
                   "id": 19,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     1178
@@ -26675,7 +26675,7 @@
                 },
                 {
                   "id": 21,
-                  "type": "nunu/transform_set",
+                  "type": "nunu/transform/set",
                   "pos": [
                     286.20599365234375,
                     540
@@ -26746,7 +26746,7 @@
                 },
                 {
                   "id": 22,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1470
@@ -26780,7 +26780,7 @@
                 },
                 {
                   "id": 23,
-                  "type": "nunu/objects/world_transform",
+                  "type": "nunu/object/world_transform",
                   "pos": [
                     286.20599365234375,
                     730
@@ -26919,7 +26919,7 @@
                 },
                 {
                   "id": 26,
-                  "type": "nunu/position_set",
+                  "type": "nunu/transform/position_set",
                   "pos": [
                     1105.0360107421875,
                     202
@@ -26960,7 +26960,7 @@
                 },
                 {
                   "id": 27,
-                  "type": "nunu/transform_get",
+                  "type": "nunu/transform/get",
                   "pos": [
                     286.20599365234375,
                     950
@@ -27008,7 +27008,7 @@
                 },
                 {
                   "id": 28,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1580
@@ -27905,7 +27905,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -27941,7 +27941,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     170
@@ -27975,7 +27975,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     280
@@ -28078,7 +28078,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     500
@@ -28114,7 +28114,7 @@
                 },
                 {
                   "id": 7,
-                  "type": "nunu/objects/proximity",
+                  "type": "nunu/query/distance",
                   "pos": [
                     286.20599365234375,
                     150
@@ -28212,7 +28212,7 @@
                 },
                 {
                   "id": 9,
-                  "type": "nunu/objects/visibility",
+                  "type": "nunu/object/visibility",
                   "pos": [
                     806.2059936523438,
                     60
@@ -28320,7 +28320,7 @@
                 },
                 {
                   "id": 11,
-                  "type": "nunu/position_set",
+                  "type": "nunu/transform/position_set",
                   "pos": [
                     806.2059936523438,
                     360
@@ -28361,7 +28361,7 @@
                 },
                 {
                   "id": 12,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     610
@@ -28397,7 +28397,7 @@
                 },
                 {
                   "id": 13,
-                  "type": "nunu/objects/proximity",
+                  "type": "nunu/query/distance",
                   "pos": [
                     286.20599365234375,
                     340
@@ -28495,7 +28495,7 @@
                 },
                 {
                   "id": 15,
-                  "type": "nunu/objects/visibility",
+                  "type": "nunu/object/visibility",
                   "pos": [
                     806.2059936523438,
                     470
@@ -28603,7 +28603,7 @@
                 },
                 {
                   "id": 17,
-                  "type": "nunu/position_set",
+                  "type": "nunu/transform/position_set",
                   "pos": [
                     806.2059936523438,
                     770
@@ -28644,7 +28644,7 @@
                 },
                 {
                   "id": 18,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     720
@@ -28680,7 +28680,7 @@
                 },
                 {
                   "id": 19,
-                  "type": "nunu/objects/proximity",
+                  "type": "nunu/query/distance",
                   "pos": [
                     286.20599365234375,
                     530
@@ -28778,7 +28778,7 @@
                 },
                 {
                   "id": 21,
-                  "type": "nunu/objects/visibility",
+                  "type": "nunu/object/visibility",
                   "pos": [
                     806.2059936523438,
                     880
@@ -28886,7 +28886,7 @@
                 },
                 {
                   "id": 23,
-                  "type": "nunu/position_set",
+                  "type": "nunu/transform/position_set",
                   "pos": [
                     806.2059936523438,
                     1180
@@ -29268,7 +29268,7 @@
                 },
                 {
                   "id": 29,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     830
@@ -29399,7 +29399,7 @@
                 },
                 {
                   "id": 32,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     940
@@ -29893,7 +29893,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     40,
                     60
@@ -29959,7 +29959,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     310
@@ -29994,7 +29994,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     420
@@ -30029,7 +30029,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     530
@@ -30064,7 +30064,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/objects/world_transform",
+                  "type": "nunu/object/world_transform",
                   "pos": [
                     286.20599365234375,
                     60
@@ -30112,7 +30112,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/objects/look_at",
+                  "type": "nunu/object/look_at",
                   "pos": [
                     596.2059936523438,
                     60
@@ -30176,7 +30176,7 @@
                 },
                 {
                   "id": 7,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     640
@@ -30307,7 +30307,7 @@
                 },
                 {
                   "id": 10,
-                  "type": "nunu/objects/proximity",
+                  "type": "nunu/query/distance",
                   "pos": [
                     286.20599365234375,
                     280
@@ -30369,7 +30369,7 @@
                 },
                 {
                   "id": 11,
-                  "type": "nunu/lights/settings",
+                  "type": "nunu/light/settings",
                   "pos": [
                     596.2059936523438,
                     360
@@ -30435,7 +30435,7 @@
                 },
                 {
                   "id": 12,
-                  "type": "nunu/lights/settings",
+                  "type": "nunu/light/settings",
                   "pos": [
                     596.2059936523438,
                     660
@@ -30499,7 +30499,7 @@
                 },
                 {
                   "id": 13,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     750
@@ -30793,7 +30793,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -30828,7 +30828,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     170
@@ -30862,7 +30862,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     280
@@ -31069,7 +31069,7 @@
                 },
                 {
                   "id": 7,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     442
@@ -31442,7 +31442,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     40,
                     60
@@ -31508,7 +31508,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     310
@@ -31546,7 +31546,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     420
@@ -31580,7 +31580,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/rotate",
+                  "type": "nunu/transform/rotate",
                   "pos": [
                     286.20599365234375,
                     60
@@ -31711,7 +31711,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/materials/color",
+                  "type": "nunu/material/color",
                   "pos": [
                     616.2059936523438,
                     60
@@ -31770,7 +31770,7 @@
                 },
                 {
                   "id": 7,
-                  "type": "nunu/materials/color",
+                  "type": "nunu/material/color",
                   "pos": [
                     616.2059936523438,
                     360
@@ -31829,7 +31829,7 @@
                 },
                 {
                   "id": 8,
-                  "type": "nunu/objects/spawn_copy",
+                  "type": "nunu/object/spawn_copy",
                   "pos": [
                     616.2059936523438,
                     660
@@ -31903,7 +31903,7 @@
                 },
                 {
                   "id": 9,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     530
@@ -32034,7 +32034,7 @@
                 },
                 {
                   "id": 12,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     640
@@ -32073,7 +32073,7 @@
                 },
                 {
                   "id": 13,
-                  "type": "nunu/objects/delete",
+                  "type": "nunu/object/delete",
                   "pos": [
                     986.2059936523438,
                     202
@@ -32127,7 +32127,7 @@
                 },
                 {
                   "id": 14,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     802
@@ -32580,7 +32580,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -32614,7 +32614,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/keyboard",
+                  "type": "nunu/input/keyboard",
                   "pos": [
                     40,
                     170
@@ -32725,7 +32725,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     332
@@ -32931,7 +32931,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -32966,7 +32966,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/mouse",
+                  "type": "nunu/input/mouse",
                   "pos": [
                     40,
                     170
@@ -33164,7 +33164,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     392
@@ -33386,7 +33386,7 @@
               "nodes": [
                 {
                   "id": 1,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     60
@@ -33455,7 +33455,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     262
@@ -33489,7 +33489,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     372
@@ -33523,7 +33523,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     482
@@ -33557,7 +33557,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     592
@@ -33591,7 +33591,7 @@
                 },
                 {
                   "id": 7,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     702
@@ -33625,7 +33625,7 @@
                 },
                 {
                   "id": 8,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     812
@@ -33659,7 +33659,7 @@
                 },
                 {
                   "id": 9,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     922
@@ -33693,7 +33693,7 @@
                 },
                 {
                   "id": 10,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1032
@@ -33727,7 +33727,7 @@
                 },
                 {
                   "id": 11,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1142
@@ -33761,7 +33761,7 @@
                 },
                 {
                   "id": 12,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1252
@@ -33795,7 +33795,7 @@
                 },
                 {
                   "id": 13,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1362
@@ -33829,7 +33829,7 @@
                 },
                 {
                   "id": 14,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1472
@@ -33863,7 +33863,7 @@
                 },
                 {
                   "id": 15,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1582
@@ -33897,7 +33897,7 @@
                 },
                 {
                   "id": 16,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1692
@@ -33931,7 +33931,7 @@
                 },
                 {
                   "id": 17,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1802
@@ -33965,7 +33965,7 @@
                 },
                 {
                   "id": 18,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1912
@@ -33999,7 +33999,7 @@
                 },
                 {
                   "id": 19,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2022
@@ -34033,7 +34033,7 @@
                 },
                 {
                   "id": 20,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2132
@@ -34067,7 +34067,7 @@
                 },
                 {
                   "id": 21,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2242
@@ -34101,7 +34101,7 @@
                 },
                 {
                   "id": 22,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2352
@@ -34135,7 +34135,7 @@
                 },
                 {
                   "id": 23,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2462
@@ -34169,7 +34169,7 @@
                 },
                 {
                   "id": 24,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2572
@@ -34203,7 +34203,7 @@
                 },
                 {
                   "id": 25,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2682
@@ -34237,7 +34237,7 @@
                 },
                 {
                   "id": 26,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2792
@@ -34271,7 +34271,7 @@
                 },
                 {
                   "id": 27,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     2902
@@ -34305,7 +34305,7 @@
                 },
                 {
                   "id": 28,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3012
@@ -34339,7 +34339,7 @@
                 },
                 {
                   "id": 29,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3122
@@ -34373,7 +34373,7 @@
                 },
                 {
                   "id": 30,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3232
@@ -34407,7 +34407,7 @@
                 },
                 {
                   "id": 31,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3342
@@ -34441,7 +34441,7 @@
                 },
                 {
                   "id": 32,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3452
@@ -34475,7 +34475,7 @@
                 },
                 {
                   "id": 33,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3562
@@ -34509,7 +34509,7 @@
                 },
                 {
                   "id": 34,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3672
@@ -34543,7 +34543,7 @@
                 },
                 {
                   "id": 35,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3782
@@ -34577,7 +34577,7 @@
                 },
                 {
                   "id": 44,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     3892
@@ -35451,7 +35451,7 @@
                 },
                 {
                   "id": 69,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     4554
@@ -35586,7 +35586,7 @@
                 },
                 {
                   "id": 72,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     4914
@@ -35899,7 +35899,7 @@
                 },
                 {
                   "id": 81,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     5298
@@ -38465,7 +38465,7 @@
                       },
                       {
                         "id": 40,
-                        "type": "nunu/objects/info",
+                        "type": "nunu/object/info",
                         "pos": [
                           290,
                           280
@@ -39564,7 +39564,7 @@
                 },
                 {
                   "id": 21,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1266
@@ -39633,7 +39633,7 @@
                 },
                 {
                   "id": 23,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1376
@@ -40039,7 +40039,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     246
@@ -40073,7 +40073,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     356
@@ -40107,7 +40107,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     466
@@ -40141,7 +40141,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/objects/world_transform",
+                  "type": "nunu/object/world_transform",
                   "pos": [
                     290,
                     60
@@ -40189,7 +40189,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/objects/world_transform",
+                  "type": "nunu/object/world_transform",
                   "pos": [
                     290,
                     280
@@ -40631,7 +40631,7 @@
                 },
                 {
                   "id": 15,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     798
@@ -40728,7 +40728,7 @@
                 },
                 {
                   "id": 18,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1000
@@ -40797,7 +40797,7 @@
                 },
                 {
                   "id": 20,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1110
@@ -41203,7 +41203,7 @@
                 },
                 {
                   "id": 2,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     246
@@ -41238,7 +41238,7 @@
                 },
                 {
                   "id": 3,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     356
@@ -41843,7 +41843,7 @@
                 },
                 {
                   "id": 18,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     834
@@ -41912,7 +41912,7 @@
                 },
                 {
                   "id": 20,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     944
@@ -42043,7 +42043,7 @@
                 },
                 {
                   "id": 23,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1054
@@ -42564,7 +42564,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     266
@@ -42950,7 +42950,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     222
@@ -43047,7 +43047,7 @@
                 },
                 {
                   "id": 7,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     424
@@ -43312,7 +43312,7 @@
                 },
                 {
                   "id": 15,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     864
@@ -44035,7 +44035,7 @@
                 },
                 {
                   "id": 33,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1620
@@ -44104,7 +44104,7 @@
                 },
                 {
                   "id": 35,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1730
@@ -44235,7 +44235,7 @@
                 },
                 {
                   "id": 38,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1840
@@ -44366,7 +44366,7 @@
                 },
                 {
                   "id": 41,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1950
@@ -45045,7 +45045,7 @@
                 },
                 {
                   "id": 4,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     266
@@ -45079,7 +45079,7 @@
                 },
                 {
                   "id": 5,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     376
@@ -45223,7 +45223,7 @@
                 },
                 {
                   "id": 8,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     486
@@ -45685,7 +45685,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     598
@@ -46076,7 +46076,7 @@
                 },
                 {
                   "id": 6,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     430
@@ -46930,7 +46930,7 @@
                 },
                 {
                   "id": 10,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     722
@@ -46999,7 +46999,7 @@
                 },
                 {
                   "id": 12,
-                  "type": "nunu/events",
+                  "type": "nunu/script/events",
                   "pos": [
                     40,
                     832
@@ -47065,7 +47065,7 @@
                 },
                 {
                   "id": 13,
-                  "type": "nunu/object",
+                  "type": "nunu/object/binding",
                   "pos": [
                     40,
                     1082
@@ -47099,7 +47099,7 @@
                 },
                 {
                   "id": 14,
-                  "type": "nunu/rotate",
+                  "type": "nunu/transform/rotate",
                   "pos": [
                     290,
                     260

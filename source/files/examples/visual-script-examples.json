@@ -7,27 +7,27 @@
       "accepts": "Program",
       "description": "A core arena and a gameplay wing use every scene, input, physics, behavior, query, template and scene node together. The Proof board marks each part once it has run.",
       "nodes": [
-        "nunu/events",
+        "nunu/script/events",
         "events/sequence",
-        "nunu/objects/spawn",
+        "nunu/object/spawn",
         "events/delay",
-        "nunu/objects/delete",
-        "nunu/object",
+        "nunu/object/delete",
+        "nunu/object/binding",
         "events/once",
         "nunu/data/set",
-        "nunu/object",
+        "nunu/object/binding",
         "nunu/camera/projection",
-        "nunu/object",
+        "nunu/object/binding",
         "events/once",
         "nunu/data/set",
-        "nunu/context",
-        "nunu/objects/find",
-        "nunu/object",
-        "nunu/objects/info",
-        "nunu/objects/info",
+        "nunu/script/context",
+        "nunu/object/find",
+        "nunu/object/binding",
+        "nunu/object/info",
+        "nunu/object/info",
         "string/compare",
         "events/branch",
-        "nunu/object",
+        "nunu/object/binding",
         "events/once",
         "nunu/data/set"
       ],
@@ -40,9 +40,9 @@
       "accepts": "Object3D",
       "description": "Rotate at one radian per second using engine delta.",
       "nodes": [
-        "nunu/object",
-        "nunu/events",
-        "nunu/rotate"
+        "nunu/object/binding",
+        "nunu/script/events",
+        "nunu/transform/rotate"
       ],
       "json": "visual-script-spin.isp",
       "binary": "visual-script-spin.nsp"
@@ -53,20 +53,20 @@
       "accepts": "Object3D",
       "description": "Tap W or S to take a step. Hold either key to keep driving. Press R to return to the start.",
       "nodes": [
-        "nunu/object",
+        "nunu/object/binding",
         "basic/const",
-        "nunu/keyboard",
-        "nunu/events",
+        "nunu/input/keyboard",
+        "nunu/script/events",
         "events/branch",
-        "nunu/translate",
-        "nunu/keyboard",
+        "nunu/transform/translate",
+        "nunu/input/keyboard",
         "events/branch",
-        "nunu/translate",
-        "nunu/keyboard",
-        "nunu/transform_set",
+        "nunu/transform/translate",
+        "nunu/input/keyboard",
+        "nunu/transform/set",
         "math3d/xyz-to-vec3",
-        "nunu/translate",
-        "nunu/translate"
+        "nunu/transform/translate",
+        "nunu/transform/translate"
       ],
       "json": "visual-script-move.isp",
       "binary": "visual-script-move.nsp"
@@ -77,9 +77,9 @@
       "accepts": "Object3D",
       "description": "Press Space to hide/show the selected object.",
       "nodes": [
-        "nunu/object",
-        "nunu/keyboard",
-        "nunu/objects/visibility"
+        "nunu/object/binding",
+        "nunu/input/keyboard",
+        "nunu/object/visibility"
       ],
       "json": "visual-script-visibility.isp",
       "binary": "visual-script-visibility.nsp"
@@ -90,9 +90,9 @@
       "accepts": "Mesh",
       "description": "Set the mesh green on start without recoloring shared objects.",
       "nodes": [
-        "nunu/object",
-        "nunu/events",
-        "nunu/materials/color"
+        "nunu/object/binding",
+        "nunu/script/events",
+        "nunu/material/color"
       ],
       "json": "visual-script-tint.isp",
       "binary": "visual-script-tint.nsp"
@@ -103,8 +103,8 @@
       "accepts": "PerspectiveCamera",
       "description": "Set perspective FOV to 35 degrees and clipping to 0.1–100 on start.",
       "nodes": [
-        "nunu/object",
-        "nunu/events",
+        "nunu/object/binding",
+        "nunu/script/events",
         "nunu/camera/projection"
       ],
       "json": "visual-script-camera.isp",
@@ -116,9 +116,9 @@
       "accepts": "Object3D",
       "description": "Spawn a box two world units right of the selected anchor on start. Stop cleans it up.",
       "nodes": [
-        "nunu/object",
-        "nunu/events",
-        "nunu/objects/spawn"
+        "nunu/object/binding",
+        "nunu/script/events",
+        "nunu/object/spawn"
       ],
       "json": "visual-script-spawn.isp",
       "binary": "visual-script-spawn.nsp"
@@ -129,11 +129,11 @@
       "accepts": "Object3D",
       "description": "Press Space to spawn one sphere beside the anchor; D deletes it. Delete before spawning again; Stop cleans up.",
       "nodes": [
-        "nunu/object",
-        "nunu/keyboard",
-        "nunu/objects/spawn",
-        "nunu/keyboard",
-        "nunu/objects/delete"
+        "nunu/object/binding",
+        "nunu/input/keyboard",
+        "nunu/object/spawn",
+        "nunu/input/keyboard",
+        "nunu/object/delete"
       ],
       "json": "visual-script-spawn-delete.isp",
       "binary": "visual-script-spawn-delete.nsp"
@@ -144,9 +144,9 @@
       "accepts": "Light",
       "description": "Set light intensity to 2 and white color on start.",
       "nodes": [
-        "nunu/object",
-        "nunu/events",
-        "nunu/lights/settings"
+        "nunu/object/binding",
+        "nunu/script/events",
+        "nunu/light/settings"
       ],
       "json": "visual-script-light.isp",
       "binary": "visual-script-light.nsp"
@@ -157,10 +157,10 @@
       "accepts": "Mesh",
       "description": "Turn the mesh yellow while the mouse is over it and blue again when it leaves.",
       "nodes": [
-        "nunu/object",
+        "nunu/object/binding",
         "nunu/input/pointer",
-        "nunu/materials/color",
-        "nunu/materials/color"
+        "nunu/material/color",
+        "nunu/material/color"
       ],
       "json": "visual-script-hover-highlight.isp",
       "binary": "visual-script-hover-highlight.nsp"
@@ -171,9 +171,9 @@
       "accepts": "Mesh",
       "description": "Click the blue part to fill four assembly slots. Stop clears the copies.",
       "nodes": [
-        "nunu/object",
+        "nunu/object/binding",
         "nunu/input/pointer",
-        "nunu/objects/spawn_copy"
+        "nunu/object/spawn_copy"
       ],
       "json": "visual-script-click-copy.isp",
       "binary": "visual-script-click-copy.nsp"
@@ -184,8 +184,8 @@
       "accepts": "Physics",
       "description": "Press Space to push the physics object up, only while it touches something, so it cannot jump in mid-air.",
       "nodes": [
-        "nunu/object",
-        "nunu/keyboard",
+        "nunu/object/binding",
+        "nunu/input/keyboard",
         "nunu/physics/collision",
         "events/branch",
         "nunu/physics/body"
@@ -199,12 +199,12 @@
       "accepts": "Audio",
       "description": "Press Space to play the audio emitter from the start.",
       "nodes": [
-        "nunu/object",
-        "nunu/keyboard",
+        "nunu/object/binding",
+        "nunu/input/keyboard",
         "nunu/audio/playback",
-        "nunu/object",
-        "nunu/events",
-        "nunu/objects/visibility"
+        "nunu/object/binding",
+        "nunu/script/events",
+        "nunu/object/visibility"
       ],
       "json": "visual-script-sound.isp",
       "binary": "visual-script-sound.nsp"
@@ -215,8 +215,8 @@
       "accepts": "Animated",
       "description": "Press Space to pause or resume the object's animation clips.",
       "nodes": [
-        "nunu/object",
-        "nunu/keyboard",
+        "nunu/object/binding",
+        "nunu/input/keyboard",
         "nunu/animation/playback"
       ],
       "json": "visual-script-animation.isp",
@@ -229,11 +229,11 @@
       "description": "Press any key or mouse button, move, or scroll. Two graphs listen to the same input. Open Graph Debug to watch their connections.",
       "nodes": [
         "nunu/input/monitor",
-        "nunu/object",
+        "nunu/object/binding",
         "nunu/text/display",
-        "nunu/object",
+        "nunu/object/binding",
         "nunu/text/display",
-        "nunu/object",
+        "nunu/object/binding",
         "nunu/text/display",
         "events/counter",
         "events/counter",

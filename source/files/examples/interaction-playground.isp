@@ -4415,7 +4415,7 @@
                     },
                     {
                       "id": 2,
-                      "type": "nunu/object",
+                      "type": "nunu/object/binding",
                       "title": "Service rover",
                       "pos": [55,187],
                       "size": [190,67],
