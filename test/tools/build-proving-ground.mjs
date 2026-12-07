@@ -516,7 +516,7 @@ scripts.push({name: "Rover drive", nodes: [
 	["split", "x", "ground", "x"],
 	["split", "z", "ground", "z"],
 	["marker", "object", "follow", "object"],
-	["ground", "vec3", "follow", "vec3"],
+	["ground", "vec3", "follow", "position"],
 	["rover", "object", "local", "object"],
 	["local", "position", "readout split", "vec3"],
 	["readout split", "x", "x text", "a"],
@@ -539,13 +539,18 @@ scripts.push({name: "Beacon collector", nodes: [
 	ref("board", "Arena stats"),
 	{id: "time", type: "basic/time"},
 	{id: "bob", type: "math/trigonometry", title: "Bob", props: {amplitude: 0.12, offset: 0.62}},
+	{id: "turn", type: "math3d/xyz-to-vec3", title: "Turn with time", props: {x: 0, y: 0, z: 0}},
+	{id: "pulse", type: "math/trigonometry", title: "Pulse", props: {amplitude: 0.12, offset: 1}},
+	{id: "pulse size", type: "math3d/xyz-to-vec3", title: "Pulse size", props: {x: 1, y: 1, z: 1}},
 	...beacons.flatMap((name) => [
 		ref("beacon " + name, "Beacon " + name),
 		{id: "near " + name, type: "nunu/query/distance", title: "Rover near " + name, props: {radius: 0.95}},
 		{id: "first " + name, type: "events/once", title: "Collect " + name + " once"},
 		{id: "hide " + name, type: "nunu/object/visibility", title: "Hide " + name, props: {operation: "set", visible: false}},
 		{id: "place " + name, type: "math3d/xyz-to-vec3", title: "Beacon " + name + " spot", props: {x: beaconSpots[name][0], y: 0.6, z: beaconSpots[name][1]}},
-		{id: "move " + name, type: "nunu/transform/position_set", title: "Bob " + name}
+		{id: "move " + name, type: "nunu/transform/position_set", title: "Bob " + name},
+		{id: "spin " + name, type: "nunu/transform/rotation_set", title: "Turn " + name},
+		{id: "size " + name, type: "nunu/transform/scale_set", title: "Pulse " + name}
 	]),
 	{id: "collected", type: "events/sequence", title: "Collected"},
 	{id: "fanout", type: "events/sequence", title: "Then"},
@@ -556,6 +561,11 @@ scripts.push({name: "Beacon collector", nodes: [
 	...proof("prove audio", "audio")
 ], links: [
 	["time", "in sec", "bob", "v"],
+	["time", "in sec", "turn", "y"],
+	["time", "in sec", "pulse", "v"],
+	["pulse", "sin", "pulse size", "x"],
+	["pulse", "sin", "pulse size", "y"],
+	["pulse", "sin", "pulse size", "z"],
 	...beacons.flatMap((name, index) => [
 		["rover", "object", "near " + name, "a"],
 		["beacon " + name, "object", "near " + name, "b"],
@@ -565,7 +575,11 @@ scripts.push({name: "Beacon collector", nodes: [
 		["hide " + name, "done", "collected", index],
 		["bob", "sin", "place " + name, "y"],
 		["beacon " + name, "object", "move " + name, "object"],
-		["place " + name, "vec3", "move " + name, "vec3"]
+		["place " + name, "vec3", "move " + name, "position"],
+		["beacon " + name, "object", "spin " + name, "object"],
+		["turn", "vec3", "spin " + name, "rotation"],
+		["beacon " + name, "object", "size " + name, "object"],
+		["pulse size", "vec3", "size " + name, "scale"]
 	]),
 	["collected", 0, "fanout", 0],
 	["fanout", 0, "count", "inc"],
@@ -1431,7 +1445,7 @@ try
 	sprites.forEach((sprite, index) => {sprite.scale[0] = Math.round(ratios[index] * sprite.scale[1] * 1e4) / 1e4;});
 
 	const sceneId = uuid("Scene");
-	const project = {
+	let project = {
 		metadata: {version: 4.5, type: "Object", generator: "Object3D.toJSON"},
 		geometries,
 		materials,
@@ -1460,6 +1474,20 @@ try
 		(entry.children || []).forEach(unique);
 	};
 	unique(project.object);
+
+	// LiteGraph gives new subgraph definitions and their boundary slots random ids. Replace every UUID that uuid() did not
+	// make, in document order, so rebuilding only changes what the builder changed. These keys come last and leave earlier
+	// UUIDs in place.
+	const stableIds = new Set(uuids.values());
+	const generatedIds = new Map();
+	let text = JSON.stringify(project);
+	text = text.replace(/"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"/g, (match, id) =>
+	{
+		if (stableIds.has(id)) {return match;}
+		if (!generatedIds.has(id)) {generatedIds.set(id, uuid("generated " + generatedIds.size));}
+		return JSON.stringify(generatedIds.get(id));
+	});
+	project = JSON.parse(text);
 
 	// Check that the editor loads it with every node type available before writing anything. Capability notes
 	// (audio, gpu, storage, xr) are information; any warning or error fails the build.

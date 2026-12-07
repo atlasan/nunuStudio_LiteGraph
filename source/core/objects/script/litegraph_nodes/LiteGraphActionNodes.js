@@ -1,6 +1,6 @@
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
-import {scriptContext, firstInputFrame} from "../LiteGraphContext.js";
+import {scriptContext, emitInputTransitions} from "../LiteGraphContext.js";
 
 class InputAction
 {
@@ -30,13 +30,12 @@ class InputAction
 		const {program} = scriptContext(this);
 		if (!program) return;
 		const state = this.samplePreviewInput(program);
-		if (!firstInputFrame(this, program)) return;
-		if (state?.pressed) this.triggerSlot(2, state.value);
-		if (state?.released) this.triggerSlot(3, state.value);
+		emitInputTransitions(this, program, state, 2, 3, state ? state.value : undefined);
 	}
 }
 InputAction.title = "Input Action";
-InputAction.desc = "Read a named boolean, scalar or vector action from the program's shared input frame.";
+InputAction.desc = "Read a named boolean, scalar or vector action from the program's shared input frame. " +
+	"Actions are bound to keys, buttons and gamepads in the project's input mappings; for one fixed key or the mouse position, use Keyboard or Mouse.";
 
 class InputContext
 {

@@ -13,6 +13,33 @@ function firstInputFrame(node, program)
 	return true;
 }
 
+/**
+ * Fire a button-like input's pressed and released events once per input frame. Keyboard, Mouse and Input Action share it,
+ * so nested graphs and repeated steps in one frame see each transition once.
+ *
+ * @param {LGraphNode} node Input node.
+ * @param {Program} program Running program, or null.
+ * @param {{pressed: boolean, released: boolean}} state Transitions sampled this frame.
+ * @param {number} pressedSlot Output fired on press.
+ * @param {number} releasedSlot Output fired on release.
+ * @param {*} value Value sent with the events.
+ */
+function emitInputTransitions(node, program, state, pressedSlot, releasedSlot, value)
+{
+	if (!state || !firstInputFrame(node, program))
+	{
+		return;
+	}
+	if (state.pressed)
+	{
+		node.triggerSlot(pressedSlot, value);
+	}
+	if (state.released)
+	{
+		node.triggerSlot(releasedSlot, value);
+	}
+}
+
 function scriptContext(node)
 {
 	const graph = node.graph && node.graph.rootGraph;
@@ -51,4 +78,4 @@ function updateObjectMatrix(object)
 	object.matrixWorldNeedsUpdate = true;
 }
 
-export {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix, firstInputFrame};
+export {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix, firstInputFrame, emitInputTransitions};

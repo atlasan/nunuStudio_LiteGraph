@@ -39,4 +39,15 @@ const renamedNodeTypes = Object.freeze({
 	"nunu/transform_set": "nunu/transform/set"
 });
 
-export {renamedNodeTypes};
+/**
+ * Inputs renamed together with a node type, by old type: old input name to new input name.
+ *
+ * LiteGraph carries links over by slot name, so a renamed input needs an entry here or its link is dropped on load.
+ *
+ * @static
+ * @property renamedNodeInputs
+ * @type {Object}
+ */
+const renamedNodeInputs = Object.freeze({"nunu/position_set": Object.freeze({vec3: "position"})});
+
+export {renamedNodeTypes, renamedNodeInputs};

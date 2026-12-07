@@ -1,6 +1,6 @@
 import {Group} from "three";
 import {LGraph, LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
-import {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix} from "./LiteGraphContext.js";
+import {owners, scriptContext, canBindObject} from "./LiteGraphContext.js";
 import {authoredChildren, releaseSpawns} from "./LiteGraphSpawnContext.js";
 import {registerNunuNode, nodeCapabilities} from "./LiteGraphNodeCatalog.js";
 import {LifetimeScope} from "./BehaviorRuntime.js";
@@ -101,37 +101,7 @@ class NunuObject
 	}
 }
 
-class NunuPosition
-{
-	static get title() {return "Set Position";}
-	static get desc() {return "Set a scene object's position from a three-component vector.";}
-
-	constructor()
-	{
-		this.addInput("object", "nunu_object,object");
-		this.addInput("vec3", "vec3");
-		this.addOutput("success", "boolean");
-		this.addOutput("message", "string");
-	}
-
-	onExecute()
-	{
-		const object = this.getInputData(0);
-		const position = vectorComponents(this.getInputData(1));
-		const {self} = scriptContext(this);
-		const valid = self && canBindObject(self, object) && position;
-		this.setOutputData(0, Boolean(valid));
-		this.setOutputData(1, valid ? "" : "Use an object in this scene and a finite vec3.");
-		if (valid)
-		{
-			object.position.set(position[0], position[1], position[2]);
-			updateObjectMatrix(object);
-		}
-	}
-}
-
 registerNunuNode("nunu/object/binding", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
-registerNunuNode("nunu/transform/position_set", NunuPosition, {category: "Transforms", accepts: "Object3D", effect: "write"});
 
 /** Fixes the validated loader made to each graph, shown until the project is saved and reopened. */
 const loadIssues = new WeakMap();

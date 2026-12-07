@@ -40,7 +40,7 @@ Core arena:
 | --- | --- | --- |
 | Self test | Scene Events, Sequence, Spawn Primitive, Delay, Delete Spawned Object, Camera Projection, Script Context, Find Object, Object Info, Compare | Nothing: on start it spawns a probe and deletes it 0.6 s later, sets a 45° lens, and checks that finding "Rover" by name returns the object its Scene Object node is bound to. |
 | Rover drive | Keyboard, Branch, Translate, Set Transform, World Transform, Set Position, Get Transform, and the **Format position** subgraph | Hold W, A, S or D to drive; R returns to the start. The ring follows the rover and the readout prints its position. |
-| Beacon collector | Proximity, Once, Visibility, Time, Trigonometry, Counter, Set Object Data, Audio Playback | Drive into a beacon to collect it once and hear the chime. |
+| Beacon collector | Proximity, Once, Visibility, Time, Trigonometry, Set Position, Set Rotation, Set Scale, Counter, Set Object Data, Audio Playback | The beacons bob, turn and pulse. Drive into one to collect it once and hear the chime. |
 | Sentinel watch | Look At, Proximity, Light Settings | The sentinel turns to face the rover; its light turns red when the rover comes close. |
 | Sentinel sight | Frame Tick, Scene Raycast, vector **Operation** (add, subtract, dot) | Drive behind the crate: the ray from the sentinel's eye toward the rover hits it, and the sight line says the rover hides. |
 | Bouncer jump | Collision, Branch, Physics Body, Counter | Press Space while the ball rests on its pad. |

@@ -1,5 +1,5 @@
 import {LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
-import {renamedNodeTypes} from "./LiteGraphNodeRenames.js";
+import {renamedNodeTypes, renamedNodeInputs} from "./LiteGraphNodeRenames.js";
 
 const catalog = new Map();
 const schemas = new Map();
@@ -49,7 +49,12 @@ function getNunuNodeDefinition(type)
 for (const [oldType, newType] of Object.entries(renamedNodeTypes))
 {
 	// LiteGraph names replacement fields in snake case.
-	LiteGraph.registerNodeReplacement({old_type: oldType, new_type: newType, auto: true, reason: "Renamed nunuStudio node type"}); // eslint-disable-line camelcase
+	const mapping = {old_type: oldType, new_type: newType, auto: true, reason: "Renamed nunuStudio node type"}; // eslint-disable-line camelcase
+	if (renamedNodeInputs[oldType])
+	{
+		mapping.inputs = renamedNodeInputs[oldType];
+	}
+	LiteGraph.registerNodeReplacement(mapping);
 }
 
 /** Portable, detached copies: safe for UI, docs and exported catalog JSON. */

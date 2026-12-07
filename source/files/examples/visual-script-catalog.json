@@ -1247,7 +1247,7 @@
     {
       "type": "nunu/input/action",
       "title": "Input Action",
-      "description": "Read a named boolean, scalar or vector action from the program's shared input frame.",
+      "description": "Read a named boolean, scalar or vector action from the program's shared input frame. Actions are bound to keys, buttons and gamepads in the project's input mappings; for one fixed key or the mouse position, use Keyboard or Mouse.",
       "since": 1,
       "targetTypes": [
         "Program"
@@ -1293,7 +1293,7 @@
     {
       "type": "nunu/input/keyboard",
       "title": "Keyboard",
-      "description": "Read nunuStudio's frame-synchronized input. 32 = Space, 65 = A, 87 = W.",
+      "description": "Read one key directly from nunuStudio's frame-synchronized input. 32 = Space, 65 = A, 87 = W. For controls players can rebind, or a gamepad, use Input Action.",
       "since": 1,
       "targetTypes": [
         "Program"
@@ -1387,7 +1387,7 @@
     {
       "type": "nunu/input/mouse",
       "title": "Mouse",
-      "description": "Read the running program's mouse; position and movement use canvas pixels.",
+      "description": "Read the running program's mouse; position and movement use canvas pixels. For rebindable buttons, use Input Action; to hover or click an object, use Pointer.",
       "since": 1,
       "targetTypes": [
         "Program"
@@ -2013,7 +2013,7 @@
     {
       "type": "nunu/script/events",
       "title": "Scene Events",
-      "description": "Engine lifecycle. Update fires once per frame; delta and time are seconds.",
+      "description": "Engine lifecycle: started, update once per frame, stopped, resized and app data; delta and time are seconds. Ready and Frame Tick give the same start and update with an interval, and the physics and late phases.",
       "since": 1,
       "targetTypes": [
         "Program"
@@ -5556,7 +5556,7 @@
     {
       "type": "nunu/transform/position_set",
       "title": "Set Position",
-      "description": "Set a scene object's position from a three-component vector.",
+      "description": "Set a scene object's local position from a three-component vector. Writes every step; for several fields at once on an event, use Set Transform.",
       "since": 1,
       "targetTypes": [
         "Object3D"
@@ -5576,7 +5576,85 @@
           "type": "nunu_object,object"
         },
         {
-          "name": "vec3",
+          "name": "position",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/transform/rotation_set",
+      "title": "Set Rotation",
+      "description": "Set a scene object's local Euler rotation, in radians, from a three-component vector. Writes every step; for several fields at once on an event, use Set Transform.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "rotation",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/transform/scale_set",
+      "title": "Set Scale",
+      "description": "Set a scene object's local scale from a three-component vector. Writes every step; for several fields at once on an event, use Set Transform.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "scale",
           "type": "vec3"
         }
       ],
@@ -5595,7 +5673,7 @@
     {
       "type": "nunu/transform/set",
       "title": "Set Transform",
-      "description": "On apply, set connected local transform values. Rotation is radians; unconnected fields stay unchanged.",
+      "description": "On apply, set connected local transform values. Rotation is radians; unconnected fields stay unchanged. To keep one field following a value every step, use Set Position, Set Rotation or Set Scale.",
       "since": 1,
       "targetTypes": [
         "Object3D"

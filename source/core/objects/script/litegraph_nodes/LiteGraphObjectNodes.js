@@ -2,14 +2,15 @@
 import {Vector3, Quaternion, Color} from "three";
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
-import {scriptContext, vectorComponents, updateObjectMatrix} from "../LiteGraphContext.js";
+import {scriptContext, canBindObject, vectorComponents, updateObjectMatrix} from "../LiteGraphContext.js";
 
 import {trackSpawnMaterials} from "../LiteGraphSpawnContext.js";
 
+/** Whether a value is an object in the scene of the script that runs this node. */
 function validObject(node, value)
 {
-	var scene = scriptContext(node).scene;
-	return Boolean(scene && value && value.isObject3D && scene.getObjectByProperty("uuid", value.uuid) === value);
+	const {self} = scriptContext(node);
+	return Boolean(self) && canBindObject(self, value);
 }
 
 function actionPorts(node, type)

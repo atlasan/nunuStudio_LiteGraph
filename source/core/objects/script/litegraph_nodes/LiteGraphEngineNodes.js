@@ -1,7 +1,7 @@
 /* eslint-disable camelcase -- LiteGraph and persisted node APIs. */
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
-import {scriptContext, vectorComponents, updateObjectMatrix, firstInputFrame} from "../LiteGraphContext.js";
+import {scriptContext, vectorComponents, updateObjectMatrix, emitInputTransitions} from "../LiteGraphContext.js";
 import {validObject, actionPorts, result} from "./LiteGraphObjectNodes.js";
 
 /** Old projects stored only the done output. Append outcomes without moving it. */
@@ -86,7 +86,8 @@ class NunuEvents
 	}
 }
 NunuEvents.title = "Scene Events";
-NunuEvents.desc = "Engine lifecycle. Update fires once per frame; delta and time are seconds.";
+NunuEvents.desc = "Engine lifecycle: started, update once per frame, stopped, resized and app data; delta and time are seconds. " +
+	"Ready and Frame Tick give the same start and update with an interval, and the physics and late phases.";
 
 class NunuKeyboard
 {
@@ -107,17 +108,16 @@ class NunuKeyboard
 
 	onExecute()
 	{
-		var program = scriptContext(this).program;
-		var keyboard = program ? program.keyboard : null;
-		var key = Number(this.properties.key);
-		var valid = Number.isInteger(key) && key >= 0 && key <= 255;
-		if (!firstInputFrame(this, program)) {return;}
-		if (valid && keyboard && keyboard.keyJustPressed(key)) { this.triggerSlot(1, key); }
-		if (valid && keyboard && keyboard.keyJustReleased(key)) { this.triggerSlot(2, key); }
+		const program = scriptContext(this).program;
+		const keyboard = program ? program.keyboard : null;
+		const key = Number(this.properties.key);
+		const valid = Number.isInteger(key) && key >= 0 && key <= 255 && keyboard;
+		emitInputTransitions(this, program, valid ? {pressed: keyboard.keyJustPressed(key), released: keyboard.keyJustReleased(key)} : null, 1, 2, key);
 	}
 }
 NunuKeyboard.title = "Keyboard";
-NunuKeyboard.desc = "Read nunuStudio's frame-synchronized input. 32 = Space, 65 = A, 87 = W.";
+NunuKeyboard.desc = "Read one key directly from nunuStudio's frame-synchronized input. 32 = Space, 65 = A, 87 = W. " +
+	"For controls players can rebind, or a gamepad, use Input Action.";
 
 class NunuMouse
 {
@@ -149,14 +149,13 @@ class NunuMouse
 		const {program} = scriptContext(this);
 		const mouse = program ? program.mouse : null;
 		const button = Number(this.properties.button);
-		const valid = Number.isInteger(button) && button >= 0 && button < 5;
-		if (!firstInputFrame(this, program)) {return;}
-		if (valid && mouse && mouse.buttonJustPressed(button)) { this.triggerSlot(4, button); }
-		if (valid && mouse && mouse.buttonJustReleased(button)) { this.triggerSlot(5, button); }
+		const valid = Number.isInteger(button) && button >= 0 && button < 5 && mouse;
+		emitInputTransitions(this, program, valid ? {pressed: mouse.buttonJustPressed(button), released: mouse.buttonJustReleased(button)} : null, 4, 5, button);
 	}
 }
 NunuMouse.title = "Mouse";
-NunuMouse.desc = "Read the running program's mouse; position and movement use canvas pixels.";
+NunuMouse.desc = "Read the running program's mouse; position and movement use canvas pixels. " +
+	"For rebindable buttons, use Input Action; to hover or click an object, use Pointer.";
 
 class NunuGetTransform
 {
@@ -184,14 +183,58 @@ class NunuGetTransform
 NunuGetTransform.title = "Get Transform";
 NunuGetTransform.desc = "Read local position, Euler rotation in radians, scale and visibility.";
 
+/** Local transform fields the transform nodes write, in input order. */
+const transformFields = ["position", "rotation", "scale"];
+
+/**
+ * Write local transform values to an object as one change. Every given value is checked before any is written, so an
+ * invalid value leaves the object unchanged. Set Transform and the Set Position, Set Rotation and Set Scale nodes share it.
+ *
+ * @param {Object3D} object Object in the script's scene.
+ * @param {Object} values Fields to write: position, rotation (Euler radians) and scale as three finite numbers, and visible
+ * as a boolean. Fields that are not given stay unchanged.
+ * @return {string} Why nothing was written, or an empty string when the values were written.
+ */
+function writeTransform(object, values)
+{
+	const vectors = {};
+	for (const field of transformFields)
+	{
+		if (!Object.hasOwn(values, field))
+		{
+			continue;
+		}
+		vectors[field] = vectorComponents(values[field]);
+		if (vectors[field] === null)
+		{
+			return "Transform vectors must contain three finite numbers.";
+		}
+	}
+	if (Object.hasOwn(values, "visible") && typeof values.visible !== "boolean")
+	{
+		return "Visibility must be a boolean.";
+	}
+	for (const field of Object.keys(vectors))
+	{
+		object[field].fromArray(vectors[field]);
+	}
+	if (Object.hasOwn(values, "visible"))
+	{
+		object.visible = values.visible;
+	}
+	updateObjectMatrix(object);
+	return "";
+}
+
 class NunuSetTransform
 {
 	constructor()
 	{
 		actionPorts(this);
-		this.addInput("position", "vec3");
-		this.addInput("rotation", "vec3");
-		this.addInput("scale", "vec3");
+		for (const field of transformFields)
+		{
+			this.addInput(field, "vec3");
+		}
 		this.addInput("visible", "boolean");
 	}
 
@@ -199,29 +242,59 @@ class NunuSetTransform
 
 	onAction(action, param, options)
 	{
-		var object = this.getInputData(1);
+		const object = this.getInputData(1);
 		if (!validObject(this, object)) { result(this, false, "Choose an object in this script's scene.", null, options); return; }
-		const values = [];
-		// Validate every connected field before changing any part of the transform.
-		for (var i = 0; i < 3; i++)
+		// Only connected inputs change the transform; a connected input without a value is an error.
+		const values = {};
+		transformFields.concat("visible").forEach((field, index) =>
 		{
-			if (!this.isInputConnected(i + 2)) { continue; }
-			values[i] = vectorComponents(this.getInputData(i + 2));
-			if (!values[i]) { result(this, false, "Transform vectors must contain three finite numbers.", null, options); return; }
-		}
-		const visible = this.getInputData(5);
-		if (this.isInputConnected(5) && typeof visible !== "boolean") { result(this, false, "Visibility must be a boolean.", null, options); return; }
-		for (var index = 0; index < 3; index++)
-		{
-			if (values[index]) { object[["position", "rotation", "scale"][index]].fromArray(values[index]); }
-		}
-		if (this.isInputConnected(5)) { object.visible = visible; }
-		updateObjectMatrix(object);
-		result(this, true, "", object, options);
+			if (this.isInputConnected(index + 2))
+			{
+				const value = this.getInputData(index + 2);
+				values[field] = value === undefined ? null : value;
+			}
+		});
+		const message = writeTransform(object, values);
+		result(this, message === "", message, message === "" ? object : null, options);
 	}
 }
 NunuSetTransform.title = "Set Transform";
-NunuSetTransform.desc = "On apply, set connected local transform values. Rotation is radians; unconnected fields stay unchanged.";
+NunuSetTransform.desc = "On apply, set connected local transform values. Rotation is radians; unconnected fields stay unchanged. " +
+	"To keep one field following a value every step, use Set Position, Set Rotation or Set Scale.";
+
+/**
+ * A small node that keeps one transform field of an object following a vector every step its inputs have values.
+ *
+ * @param {string} field Transform field: position, rotation or scale.
+ * @param {string} title Node title.
+ * @param {string} description What the vector means.
+ * @return {Function} Node class.
+ */
+function transformFieldNode(field, title, description)
+{
+	class SetTransformField
+	{
+		constructor()
+		{
+			this.addInput("object", "nunu_object,object");
+			this.addInput(field, "vec3");
+			this.addOutput("success", "boolean");
+			this.addOutput("message", "string");
+		}
+
+		onExecute()
+		{
+			const object = this.getInputData(0);
+			const value = this.getInputData(1);
+			const message = validObject(this, object) ? writeTransform(object, {[field]: value === undefined ? null : value}) : "Use an object in this scene and a finite vec3.";
+			this.setOutputData(0, message === "");
+			this.setOutputData(1, message);
+		}
+	}
+	SetTransformField.title = title;
+	SetTransformField.desc = description + " Writes every step; for several fields at once on an event, use Set Transform.";
+	return SetTransformField;
+}
 
 function motionNode(rotation)
 {
@@ -288,5 +361,8 @@ registerNunuNode("nunu/input/keyboard", NunuKeyboard, {category: "Input", accept
 registerNunuNode("nunu/input/mouse", NunuMouse, {category: "Input", accepts: "Program", effect: "read"});
 registerNunuNode("nunu/transform/get", NunuGetTransform, {category: "Transforms", accepts: "Object3D", effect: "read"});
 registerNunuNode("nunu/transform/set", NunuSetTransform, {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/transform/position_set", transformFieldNode("position", "Set Position", "Set a scene object's local position from a three-component vector."), {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/transform/rotation_set", transformFieldNode("rotation", "Set Rotation", "Set a scene object's local Euler rotation, in radians, from a three-component vector."), {category: "Transforms", accepts: "Object3D", effect: "write"});
+registerNunuNode("nunu/transform/scale_set", transformFieldNode("scale", "Set Scale", "Set a scene object's local scale from a three-component vector."), {category: "Transforms", accepts: "Object3D", effect: "write"});
 registerNunuNode("nunu/transform/translate", motionNode(false), {category: "Transforms", accepts: "Object3D", effect: "write"});
 registerNunuNode("nunu/transform/rotate", motionNode(true), {category: "Transforms", accepts: "Object3D", effect: "write"});
