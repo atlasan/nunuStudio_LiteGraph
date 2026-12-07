@@ -559,16 +559,9 @@ Editor.addObject = function(object, parent)
 		parent = Editor.getScene();
 	}
 
-	var actions = [new AddAction(object, parent)];
 	var resources = ResourceCrawler.searchObject(object, Editor.program);
-
-	for (var category in resources)
-	{
-		for (var resource in resources[category])
-		{
-			actions.push(new AddResourceAction(resources[category][resource], Editor.program, category));
-		}
-	}
+	var actions = Editor.addResourceActions(resources);
+	actions.push(new AddAction(object, parent));
 
 	Editor.addAction(new ActionBundle(actions));
 };
@@ -590,24 +583,52 @@ Editor.addObjects = function(objects, parent)
 		parent = Editor.getScene();
 	}
 
-	var actions = [];
 	const resources = new ResourceContainer();
 
 	for (var i = 0; i < objects.length; i++) 
 	{
-		actions.push(new AddAction(objects[i], parent));
 		ResourceCrawler.searchObject(objects[i], Editor.program, resources);
 	}
 
-	for (const category in resources)
+	var actions = Editor.addResourceActions(resources);
+
+	for (var i = 0; i < objects.length; i++) 
 	{
-		for (const resource in resources[category])
+		actions.push(new AddAction(objects[i], parent));
+	}
+
+	Editor.addAction(new ActionBundle(actions));
+};
+
+/**
+ * Create the actions that add resources found in new objects to the program.
+ *
+ * Resources come before the resources and objects that use them (materials after textures). Action bundles revert in
+ * reverse order, so undo removes the objects first and does not replace their resources with defaults.
+ *
+ * @static
+ * @method addResourceActions
+ * @param {ResourceContainer} resources Resources to add, as returned by ResourceCrawler.searchObject.
+ * @return {Array} Actions that add the resources, in dependency order.
+ */
+Editor.addResourceActions = function(resources)
+{
+	var actions = [];
+	var categories = Object.keys(resources).sort(function(a, b)
+	{
+		return (a === "materials") - (b === "materials");
+	});
+
+	for (var c = 0; c < categories.length; c++)
+	{
+		var category = categories[c];
+		for (var resource in resources[category])
 		{
 			actions.push(new AddResourceAction(resources[category][resource], Editor.program, category));
 		}
 	}
 
-	Editor.addAction(new ActionBundle(actions));
+	return actions;
 };
 
 /**
