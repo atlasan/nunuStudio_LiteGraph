@@ -1095,7 +1095,7 @@ test("captures live planar foil reflections and reopens the edited material", {t
 	await nativeAsset.dblclick();
 	await expect(page.locator(".shader-graph-editor canvas")).toBeVisible();
 	await page.getByRole("button", {name: "Find Node", exact: true}).click();
-	const search = page.getByRole("textbox", {name: "Search shader nodes"});
+	const search = page.getByRole("combobox", {name: "Search shader nodes"});
 	await search.fill("Planar Reflection");
 	await expect(page.getByText("Planar Reflection", {exact: true})).toBeVisible();
 	await search.press("Escape");
@@ -1236,7 +1236,7 @@ test("creates a native shader graph, assigns it with undo, and exports and reope
 	await expect.poll(() => previewColor(page, "box")).toEqual(widgetColor);
 
 	const openOutputPicker = () => dragShaderSocket(page, "shader::const/const", 0, {fromInput: false});
-	const outputPicker = page.getByRole("textbox", {name: "Connect shader output"});
+	const outputPicker = page.getByRole("combobox", {name: "Connect shader output"});
 	const choices = page.locator(".litesearchbox .helper");
 	await openOutputPicker();
 	await expect(outputPicker).toBeFocused();
@@ -1541,7 +1541,7 @@ test("renames and removes uniforms while preserving live graph references", asyn
 		tab.tab.selectTab(tab.graphEditor);
 	});
 	await page.getByRole("button", {name: "Find Node", exact: true}).click();
-	const search = page.getByRole("textbox", {name: "Search shader nodes"});
+	const search = page.getByRole("combobox", {name: "Search shader nodes"});
 	const results = page.locator(".litesearchbox .helper");
 	await expect(search).toBeFocused();
 	await expect(results.getByText("PBR Metallic/Roughness", {exact: true})).toBeVisible();
@@ -1558,7 +1558,7 @@ test("renames and removes uniforms while preserving live graph references", asyn
 		output.disconnectInput(0);
 	});
 	await dragShaderSocket(page, "shader::output/fragcolor", 0);
-	const connect = page.getByRole("textbox", {name: "Connect shader input"});
+	const connect = page.getByRole("combobox", {name: "Connect shader input"});
 	await expect(connect).toBeFocused();
 	await expect(results.getByText("Uniform: glaze_color", {exact: true})).toBeVisible();
 	await expect(results.getByText("Vertex Color", {exact: true})).toBeVisible();
@@ -1843,7 +1843,7 @@ for (const example of [
 		if (example.name === "painted-tiles")
 		{
 			await dragShaderSocket(page, "shader::input/uniform", 0, {fromInput: false});
-			const downstream = page.getByRole("textbox", {name: "Connect shader output"});
+			const downstream = page.getByRole("combobox", {name: "Connect shader output"});
 			await expect(downstream).toBeFocused();
 			const downstreamChoices = page.locator(".litesearchbox .helper");
 			await expect(downstreamChoices.getByText("Sample Texture 2D · uv (sampler2D)", {exact: true})).toHaveCount(0);
@@ -1864,7 +1864,7 @@ for (const example of [
 				tab.material.graph.findNodesByType("shader::texture/sampler2D")[0].disconnectInput(0);
 			});
 			await dragShaderSocket(page, "shader::texture/sampler2D", 0);
-			const connect = page.getByRole("textbox", {name: "Connect shader input"});
+			const connect = page.getByRole("combobox", {name: "Connect shader input"});
 			await expect(connect).toBeFocused();
 			const results = page.locator(".litesearchbox .helper");
 			await expect(results.getByText("Uniform: tile_texture", {exact: true})).toBeVisible();
