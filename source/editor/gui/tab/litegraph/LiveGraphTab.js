@@ -102,10 +102,16 @@ class LiveGraphTab extends TabComponent
 			if (run.active) {run.focusPreview();}
 			else {run.select();}
 		});
+		this.up = document.createElement("button");
+		this.up.textContent = Locale.liveGraphUp;
+		this.up.title = Locale.liveGraphUpHint;
+		this.up.addEventListener("click", () => this.leaveSubgraph());
+		this.breadcrumb = document.createElement("span");
+		this.breadcrumb.className = "live-graph-breadcrumb";
 		this.status = document.createElement("span");
-		header.append(this.picker, this.fit, this.focusPreview, this.status);
+		header.append(this.picker, this.up, this.breadcrumb, this.fit, this.focusPreview, this.status);
 		this.pause = document.createElement("button");
-		this.pause.textContent = "Pause simulation";
+		this.pause.textContent = Locale.pauseSimulation;
 		this.pause.onclick = () =>
 		{
 			const run = Editor.gui.tab.getTab(RunProject, Editor.program);
@@ -117,7 +123,7 @@ class LiveGraphTab extends TabComponent
 			run.program.inputActions.reset();
 		};
 		this.step = document.createElement("button");
-		this.step.textContent = "Step frame";
+		this.step.textContent = Locale.stepFrame;
 		this.step.onclick = () =>
 		{
 			const run = Editor.gui.tab.getTab(RunProject, Editor.program);
@@ -133,7 +139,7 @@ class LiveGraphTab extends TabComponent
 		header.insertBefore(this.pause, this.status);
 		header.insertBefore(this.step, this.status);
 		this.breakpoint = document.createElement("button");
-		this.breakpoint.textContent = "Toggle breakpoint";
+		this.breakpoint.textContent = Locale.toggleBreakpoint;
 		this.breakpoint.onclick = () =>
 		{
 			const runtime = this.selection?.getScene()?.behaviorRuntime;
@@ -142,7 +148,7 @@ class LiveGraphTab extends TabComponent
 		};
 		header.insertBefore(this.breakpoint, this.status);
 		this.applyRuntime = document.createElement("button");
-		this.applyRuntime.textContent = "Apply runtime values";
+		this.applyRuntime.textContent = Locale.applyRuntimeValues;
 		this.applyRuntime.onclick = () =>
 		{
 			const target = Editor.program.getObjectByProperty("uuid", this.selection?.uuid);
@@ -163,6 +169,14 @@ class LiveGraphTab extends TabComponent
 		this.selection = null;
 		this.node = null;
 
+		/**
+		 * Subgraph nodes opened from the selected script's graph, outermost first.
+		 *
+		 * @attribute subgraphPath
+		 * @type {LGraphNode[]}
+		 */
+		this.subgraphPath = [];
+
 		this.picker.addEventListener("change", () => this.attach(this.entries[this.picker.selectedIndex]));
 		this.canvas.element.addEventListener("wheel", (event) =>
 		{
@@ -173,6 +187,77 @@ class LiveGraphTab extends TabComponent
 			this.graphCanvas.ds.changeScale(scale, center);
 		});
 		this.canvas.element.addEventListener("pointerdown", (event) => this.panOrInspect(event));
+		this.canvas.element.addEventListener("dblclick", (event) =>
+		{
+			const view = this.graphCanvas;
+			if (!view.graph) {return;}
+			const [x, y] = view.convertEventToCanvasOffset(event);
+			const node = view.graph.getNodeOnPos(x, y);
+			if (node && node.subgraph instanceof LGraph)
+			{
+				this.enterSubgraph(node);
+			}
+		});
+	}
+
+	/**
+	 * Show the inner graph of a subgraph or function node of the graph on view.
+	 *
+	 * @method enterSubgraph
+	 * @param {LGraphNode} node Node that owns the subgraph.
+	 */
+	enterSubgraph(node)
+	{
+		this.subgraphPath.push(node);
+		this.showGraph(node.subgraph);
+	}
+
+	/**
+	 * Return to the graph that contains the subgraph on view.
+	 *
+	 * @method leaveSubgraph
+	 */
+	leaveSubgraph()
+	{
+		if (this.subgraphPath.length === 0) {return;}
+		const node = this.subgraphPath.pop();
+		this.showGraph(node.graph);
+		this.node = node;
+	}
+
+	/**
+	 * Graph the drill-down path leads to, dropping the part of the path that no longer exists.
+	 *
+	 * A script that restarts, or a subgraph whose definition is refreshed, replaces the inner graphs.
+	 *
+	 * @method resolveSubgraphPath
+	 * @return {LGraph} Graph to show, or null without a selected script.
+	 */
+	resolveSubgraphPath()
+	{
+		if (this.selection === null) {return null;}
+		let graph = this.selection.graph;
+		for (let i = 0; i < this.subgraphPath.length; i++)
+		{
+			const node = this.subgraphPath[i];
+			if (node.graph !== graph || !(node.subgraph instanceof LGraph))
+			{
+				this.subgraphPath.length = i;
+				break;
+			}
+			graph = node.subgraph;
+		}
+		return graph;
+	}
+
+	showGraph(graph)
+	{
+		const view = this.graphCanvas;
+		this.node = null;
+		view.activity.clear();
+		view.setGraph(graph);
+		this.fitGraph();
+		view.setDirty(true, true);
 	}
 
 	panOrInspect(event)
@@ -230,6 +315,14 @@ class LiveGraphTab extends TabComponent
 			}));
 			this.attach(entries.includes(this.selection) ? this.selection : entries[0]);
 		}
+		const graph = this.resolveSubgraphPath();
+		if (graph !== null && this.graphCanvas.graph !== graph)
+		{
+			this.showGraph(graph);
+		}
+		this.up.disabled = this.subgraphPath.length === 0;
+		const breadcrumb = this.subgraphPath.map((node) => node.getTitle()).join(" › ");
+		if (this.breadcrumb.textContent !== breadcrumb) {this.breadcrumb.textContent = breadcrumb;}
 		this.picker.disabled = entries.length === 0;
 		this.fit.disabled = this.picker.disabled;
 		this.focusPreview.disabled = !run || !run.program;
@@ -239,7 +332,7 @@ class LiveGraphTab extends TabComponent
 		this.breakpoint.disabled = !runtime || !this.node;
 		this.applyRuntime.disabled = !this.selection;
 		this.step.disabled = !runtime?.paused;
-		this.pause.textContent = runtime?.paused ? "Resume simulation" : "Pause simulation";
+		this.pause.textContent = runtime?.paused ? Locale.resumeSimulation : Locale.pauseSimulation;
 		const status = entries.length ? Locale.liveGraphInspect : run ? Locale.noRunningGraphs : Locale.runToInspectGraphs;
 		if (this.status.textContent !== status) {this.status.textContent = status;}
 		if (this.graphCanvas.graph)
@@ -259,12 +352,8 @@ class LiveGraphTab extends TabComponent
 	{
 		this.selection = script || null;
 		this.picker.selectedIndex = this.entries.indexOf(script);
-		this.node = null;
-		const view = this.graphCanvas;
-		view.activity.clear();
-		view.setGraph(script ? script.graph : null);
-		this.fitGraph();
-		view.setDirty(true, true);
+		this.subgraphPath = [];
+		this.showGraph(script ? script.graph : null);
 	}
 
 	fitGraph()

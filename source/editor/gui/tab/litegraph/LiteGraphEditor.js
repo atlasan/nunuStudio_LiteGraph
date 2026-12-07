@@ -1,16 +1,17 @@
-import {LGraphCanvas, LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
-import "../../../../lib/litegraph/litegraph.css";
+import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {FileSystem} from "../../../../core/FileSystem.js";
-import {Canvas} from "../../../components/Canvas.js";
-import {TabComponent} from "../../../components/tabs/TabComponent.js";
 import {Editor} from "../../../Editor.js";
 import {Global} from "../../../Global.js";
 import {ChangeAction} from "../../../history/action/ChangeAction.js";
 import {Locale} from "../../../locale/LocaleManager.js";
 import {DragBuffer} from "../../DragBuffer.js";
+import {GraphCanvasTab} from "./GraphCanvasTab.js";
+import {GraphNodePalette} from "./GraphNodePalette.js";
 import {recordGraphHistory} from "./GraphHistory.js";
 import {dropSceneObject} from "./GraphObjectDrop.js";
 import {resolveBehavior, getBehaviorParameter} from "../../../../core/objects/script/BehaviorGraph.js";
+import {LiteGraphScriptInspector} from "../inspector/objects/LiteGraphScriptInspector.js";
+import {ProgramInspector} from "../inspector/objects/ProgramInspector.js";
 
 function graphChanges(before, after)
 {
@@ -27,20 +28,17 @@ function graphChanges(before, after)
 	return `${added} node(s) added, ${removed} removed, ${changed} changed, ${rewired} link change(s).`;
 }
 
-class LiteGraphEditor extends TabComponent
+class LiteGraphEditor extends GraphCanvasTab
 {
 	constructor(parent, closeable, container, index)
 	{
-		super(parent, closeable, container, index, Locale.liteGraphScript, Global.FILE_PATH + "icons/script/workflow.png");
+		super(parent, closeable, container, index, Locale.liteGraphScript, Global.FILE_PATH + "icons/script/workflow.png", "litegraph-script-editor");
 
-		this.element.classList.add("litegraph", "litegraph-script-editor");
 		this.script = null;
 		this.graph = null;
 		this.stopRecording = null;
 		this.stopStatus = null;
 		this.message = "";
-		this.canvas = new Canvas(this);
-		this.graphCanvas = new LGraphCanvas(this.canvas.element, null, {skip_render: true});
 		// LiteGraph selects a node before opening its menu. Preserve the explorer
 		// selection for Bind Selected; only a normal graph selection reveals it.
 		let openingMenu = false;
@@ -55,30 +53,25 @@ class LiteGraphEditor extends TabComponent
 			const nodes = Object.values(selected || {});
 			if (!openingMenu && nodes.length === 1 && nodes[0].type === "nunu/object") this.findBoundObject(nodes[0]);
 		};
-		const toolbar = document.createElement("div");
-		toolbar.className = "litegraph-script-toolbar";
-		this.element.appendChild(toolbar);
+		this.palette = new GraphNodePalette(this.element, this.graphCanvas);
+		this.paletteButton = this.addToolbarButton(Locale.nodePalette, Locale.nodePaletteHint, () => this.togglePalette());
+		this.paletteButton.setAttribute("aria-pressed", String(this.palette.isOpen()));
 		for (const [label, title, action] of [
-			["Import Graph", "Replace this script’s graph from a .GRAPH.json file. You can undo the import.", () => this.importGraph()],
-			["Export Graph", "Download this script’s graph as .GRAPH.json", () => this.exportGraph()],
-			["Extract Subgraph", "Encapsulate selected nodes, preserving their connections, as one undoable edit.", () => this.extractSubgraph()],
-			["Add Function Call", "Create a synchronous call to the selected subgraph definition.", () => this.addFunctionCall()],
-			["Compare Definition", "Summarize differences from the shared behavior definition.", () => this.compareDefinition()]
+			[Locale.importGraph, Locale.importGraphHint, () => this.importGraph()],
+			[Locale.exportGraph, Locale.exportScriptGraphHint, () => this.exportGraph()],
+			[Locale.extractSubgraph, Locale.extractSubgraphHint, () => this.extractSubgraph()],
+			[Locale.addFunctionCall, Locale.addFunctionCallHint, () => this.addFunctionCall()],
+			[Locale.compareDefinition, Locale.compareDefinitionHint, () => this.compareDefinition()]
 		])
 		{
-			const button = document.createElement("button");
-			button.type = "button";
-			button.textContent = label;
-			button.title = title;
-			button.addEventListener("click", action);
-			toolbar.appendChild(button);
+			this.addToolbarButton(label, title, action);
 		}
 		this.diagnosticFilter = document.createElement("input");
 		this.diagnosticFilter.type = "search";
-		this.diagnosticFilter.placeholder = "Find references / diagnostics";
-		this.diagnosticFilter.setAttribute("aria-label", "Find references and diagnostics");
+		this.diagnosticFilter.placeholder = Locale.findGraphReferences;
+		this.diagnosticFilter.setAttribute("aria-label", Locale.findGraphReferencesLabel);
 		this.diagnosticFilter.addEventListener("input", () => this.updateStatus());
-		toolbar.appendChild(this.diagnosticFilter);
+		this.toolbar.appendChild(this.diagnosticFilter);
 		this.status = document.createElement("div");
 		this.status.className = "litegraph-script-status";
 		this.status.setAttribute("role", "status");
@@ -92,14 +85,16 @@ class LiteGraphEditor extends TabComponent
 
 			if (node.type === "nunu/input/action" || node.type === "nunu/input/context")
 			{
-				return [{content: "Find input mapping in Project Explorer", callback: () =>
+				return [{content: Locale.findInputMapping, callback: () =>
 				{
 					const program = this.script.getProgram();
 					if (!program) return;
 					Editor.selectObject(program);
-					document.querySelector(".input-mapping-panel")?.dispatchEvent(new CustomEvent("show-input-mapping", {
-						detail: {context: node.properties.context, action: this.mappedAction(node)}
-					}));
+					const inspector = Editor.gui.inspector?.panel;
+					if (inspector instanceof ProgramInspector && inspector.object === program)
+					{
+						inspector.showInputMapping(node.properties.context, this.mappedAction(node));
+					}
 				}}];
 			}
 			const kind = {"nunu/behavior/variable": "variables", "nunu/behavior/variable_set": "variables",
@@ -122,14 +117,16 @@ class LiteGraphEditor extends TabComponent
 					}
 				}
 				catch { /* The inspector explains the missing definition. */ }
-				return [{content: "Edit behavior declarations", callback: () =>
+				return [{content: Locale.editBehaviorDeclarations, callback: () =>
 				{
 					Editor.selectObject(this.script);
-					const panel = document.querySelector(".behavior-inspector");
-					const summary = [...(panel?.querySelectorAll("summary") || [])].find((item) => item.textContent === "Edit shared definition");
-					if (summary) {summary.parentElement.open = true; summary.scrollIntoView({block: "nearest"});}
+					const inspector = Editor.gui.inspector?.panel;
+					if (inspector instanceof LiteGraphScriptInspector && inspector.object === this.script)
+					{
+						inspector.showDefinition();
+					}
 				}}, ...definitions.slice(0, 30).map(({name}) => ({
-					content: "Use " + name,
+					content: Locale.useDeclaration + " " + name,
 					callback: () => node.graph.transact("bindDeclaration", () =>
 					{
 						node.setProperty("name", name);
@@ -143,7 +140,7 @@ class LiteGraphEditor extends TabComponent
 			const object = Editor.selection[0];
 			const scene = this.script.getScene();
 			return [{
-				content: "Find bound object in Project Explorer",
+				content: Locale.findBoundObject,
 				disabled: !this.boundObject(node),
 				callback: () => this.findBoundObject(node)
 			}, {
@@ -269,7 +266,7 @@ class LiteGraphEditor extends TabComponent
 			{
 				for (const node of graph._nodes)
 				{
-					if (JSON.stringify([node.title, node.type, node.properties]).toLowerCase().includes(filter)) issues.push({severity: "info", node, message: "Reference: " + node.title});
+					if (JSON.stringify([node.title, node.type, node.properties]).toLowerCase().includes(filter)) issues.push({severity: "info", node, message: Locale.graphReference + ": " + node.title});
 					if (node.subgraph) visit(node.subgraph);
 				}
 			};
@@ -281,7 +278,7 @@ class LiteGraphEditor extends TabComponent
 		{
 			if (filter && !message.toLowerCase().includes(filter) && !JSON.stringify(node?.properties || {}).toLowerCase().includes(filter)) continue;
 			const entry = document.createElement(node ? "button" : "div");
-			entry.textContent = (severity === "error" ? "Error: " : severity === "warning" ? "Warning: " : "") + message;
+			entry.textContent = (severity === "error" ? Locale.error + ": " : severity === "warning" ? Locale.warning + ": " : "") + message;
 			if (node) entry.onclick = () =>
 			{
 				if (this.graphCanvas.graph !== node.graph) this.graphCanvas.setGraph(node.graph);
@@ -294,10 +291,10 @@ class LiteGraphEditor extends TabComponent
 		if (!filter && model && !this.graph.config.execution)
 		{
 			const migrate = document.createElement("button");
-			migrate.textContent = "Apply execution model: " + model;
+			migrate.textContent = Locale.applyExecutionModel + ": " + model;
 			migrate.onclick = () =>
 			{
-				try { this.graph.setExecutionModel(model); this.setMessage("Applied execution model " + model + "."); }
+				try { this.graph.setExecutionModel(model); this.setMessage(Locale.appliedExecutionModel + " " + model + "."); }
 				catch (error) { this.setMessage(error.message); }
 			};
 			this.status.appendChild(migrate);
@@ -309,7 +306,7 @@ class LiteGraphEditor extends TabComponent
 		try
 		{
 			const definition = this.script.behaviorId && resolveBehavior(this.script);
-			this.setMessage(definition ? graphChanges(definition.graph, this.graph.serialize()) : "Attach a shared behavior to compare its definition.");
+			this.setMessage(definition ? graphChanges(definition.graph, this.graph.serialize()) : Locale.attachBehaviorToCompare);
 		}
 		catch (error) { this.setMessage(error.message); }
 	}
@@ -319,9 +316,9 @@ class LiteGraphEditor extends TabComponent
 		try
 		{
 			const node = this.graphCanvas.graph.convertToSubgraph(Object.values(this.graphCanvas.selected_nodes || {}));
-			if (!node) { this.setMessage("Select nodes to extract first."); return; }
+			if (!node) { this.setMessage(Locale.selectNodesToExtract); return; }
 			this.graphCanvas.selectNode(node);
-			this.setMessage("Extracted subgraph. Select it and Add Function Call to reuse its definition.");
+			this.setMessage(Locale.extractedSubgraph);
 		}
 		catch (error) { this.setMessage(error.message); }
 	}
@@ -329,7 +326,7 @@ class LiteGraphEditor extends TabComponent
 	addFunctionCall()
 	{
 		const source = Object.values(this.graphCanvas.selected_nodes || {}).find((node) => node.subgraph);
-		if (!source) { this.setMessage("Select a subgraph definition first."); return; }
+		if (!source) { this.setMessage(Locale.selectSubgraphDefinition); return; }
 		const graph = this.graphCanvas.graph;
 		try
 		{
@@ -339,10 +336,10 @@ class LiteGraphEditor extends TabComponent
 				const node = LiteGraph.createNode("graph/function");
 				graph.add(node);
 				node.pos = [source.pos[0] + source.size[0] + 60, source.pos[1]];
-				if (!node.setDefinition(source.properties.subgraph_id)) throw new Error("This subgraph cannot be called here.");
+				if (!node.setDefinition(source.properties.subgraph_id)) throw new Error(Locale.subgraphNotCallable);
 				this.graphCanvas.selectNode(node);
 			}, {rollback: true});
-			this.setMessage("Function call added. Connect its call input to the flow that should invoke it.");
+			this.setMessage(Locale.functionCallAdded);
 		}
 		catch (error) { this.setMessage(error.message); }
 	}
@@ -390,15 +387,15 @@ class LiteGraphEditor extends TabComponent
 			{
 				const data = JSON.parse(await file.text());
 				if (!current()) return;
-				if (!data || !Array.isArray(data.nodes)) throw new Error("Choose a LiteGraph graph file with a nodes array.");
-				if (data.type === 2) throw new Error("Import material shader graphs from Assets → Import → Shader Graph.");
+				if (!data || !Array.isArray(data.nodes)) throw new Error(Locale.graphFileNeedsNodes);
+				if (data.type === 2) throw new Error(Locale.importShaderGraphFromAssets);
 				const graph = script.createGraph(data);
 				Editor.addAction(new ChangeAction(script, "graph", graph));
-				this.setMessage("Imported " + file.name);
+				this.setMessage(Locale.importedGraph + " " + file.name);
 			}
 			catch (error)
 			{
-				if (current()) this.setMessage("Could not import the graph. " + error.message);
+				if (current()) this.setMessage(Locale.graphImportFailed + " " + error.message);
 			}
 		}, ".json");
 	}
@@ -406,16 +403,7 @@ class LiteGraphEditor extends TabComponent
 	exportGraph()
 	{
 		const data = JSON.stringify(this.script.graph.serialize({format: "inline"}), null, 2);
-		const name = this.script.name.trim().replace(/[\\/:*?"<>|]/g, "-") || "LiteGraph Script";
-		const filename = name + ".GRAPH.json";
-		if (FileSystem.fs)
-		{
-			FileSystem.chooseFile((files) =>
-			{
-				if (files.length) FileSystem.writeFile(files[0].path, data);
-			}, ".json", filename);
-		}
-		else FileSystem.writeFile(filename, data);
+		this.saveGraphFile(this.script.name, "LiteGraph Script", data);
 	}
 
 	activate()
@@ -430,12 +418,15 @@ class LiteGraphEditor extends TabComponent
 		super.deactivate();
 	}
 
-	updateSize()
+	/**
+	 * Show or hide the node palette.
+	 *
+	 * @method togglePalette
+	 */
+	togglePalette()
 	{
-		super.updateSize();
-		this.canvas.size.copy(this.size);
-		this.canvas.updateInterface();
-		this.graphCanvas.setDirty(true, true);
+		this.palette.setOpen(!this.palette.isOpen());
+		this.paletteButton.setAttribute("aria-pressed", String(this.palette.isOpen()));
 	}
 
 	destroy()
@@ -443,7 +434,7 @@ class LiteGraphEditor extends TabComponent
 		this.unbindGraph();
 		this.script = null;
 		this.removeBindingMenu();
-		this.graphCanvas.dispose();
+		this.palette.destroy();
 		super.destroy();
 	}
 }

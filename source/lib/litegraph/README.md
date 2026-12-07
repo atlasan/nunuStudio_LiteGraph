@@ -7,15 +7,16 @@ The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM
 
 The build embeds the full [LiteGraph MIT notice](LICENSE) in the editor and standalone runtime JavaScript. Project exports carry the notice in the runtime script they copy.
 
-To refresh the bundle and stylesheet, copy a milestone bundle from the LiteGraph checkout's `build/` directory and its stylesheet into this directory. To try unreleased LiteGraph changes, run `npm run build` there and copy `.lg/local-build/build/litegraph.mini.js` instead. Update the revision above, then check the editor, Play and Stop, and exported playback.
+To refresh the bundle and stylesheet, run `npm run sync-litegraph`. It copies the milestone bundle from the LiteGraph checkout's `build/` directory and its stylesheet into this directory, and records the version and revision above. To try unreleased LiteGraph changes, run `npm run build` in the LiteGraph checkout, then `npm run sync-litegraph -- --local` here. Pass `--source <path>` when the checkout is not `../litegraph.js`. Then check the editor, Play and Stop, and exported playback.
 
 ```sh
-cp ../litegraph.js/build/litegraph.mini.js source/lib/litegraph/
-cp ../litegraph.js/css/litegraph.css source/lib/litegraph/
+npm run sync-litegraph -- --local
 npm run test:e2e -- test/e2e/litegraph
 ```
 
-In nunuStudio, add a **LiteGraph Script** from the scene editor’s script drawer. Double-click it in the project tree to open the graph. Drag an object from the project tree onto the graph to add a **Scene Object** node bound to it. Drop it on an existing Scene Object node to rebind that node, or on an object input to add a bound node already connected to it. You can also select the target in the project tree, right-click a Scene Object node, and choose **Bind selected scene object**. A **Set Position** node accepts that object and a three-component vector. The binding stores the object UUID and resolves it inside the script’s scene, including when Play runs a clone of the project.
+The [integration audit](INTEGRATION-AUDIT.md) lists what nunuStudio works around in LiteGraph, what moves upstream, and the open integration tasks.
+
+In nunuStudio, add a **LiteGraph Script** from the scene editor’s script drawer. Double-click it in the project tree to open the graph. Click **Nodes** in the graph toolbar for the node palette: search it, star favourites, and drag a node onto the graph or double-click it to add it. Drag an object from the project tree onto the graph to add a **Scene Object** node bound to it. Drop it on an existing Scene Object node to rebind that node, or on an object input to add a bound node already connected to it. You can also select the target in the project tree, right-click a Scene Object node, and choose **Bind selected scene object**. A **Set Position** node accepts that object and a three-component vector. The binding stores the object UUID and resolves it inside the script’s scene, including when Play runs a clone of the project.
 
 Graph edits are steps in the project history, so **Edit → Undo**, Ctrl+Z and Ctrl+Y undo and redo graph and scene changes in the order they were made. The bar at the bottom of the graph lists Scene Object nodes that are unbound or point at an object outside the scene, unavailable node types, and fixes the loader made when the project was opened. Copy and paste a script together with the objects it references, and the copy refers to the pasted objects. References to objects outside the pasted selection are kept.
 
@@ -57,7 +58,7 @@ Gameplay wing:
 | Scout operator (**Scout controller** behavior) | Get Parameter, Possess Object, Input Action, Drive Possessed Object, Set Runtime Parameter, Call Behavior Interface | Fly the scout with the arrow keys or the left stick. Hold Shift to raise its runtime-editable speed. Press F to call Pylon A's **Amplify** interface. |
 | Input lock | Set Input Context | Hold L: the Scout context is disabled, so the arrows stop flying the scout. |
 | Gate west / Gate east (**Slide gate** behavior) | Get Parameter, Input Action, Toggle Slide | Press G or H, or click a gate, to sink or raise it. Both gates run one definition with their own action and timing. |
-| Pylon A / Pylon B (**Signal pylon** behavior) | On Proximity, Behavior State Machine, Behavior Tween, Get Behavior Owner, Set Material Uniform, Get Variable, Set Variable, Emit Behavior Event, Expose Function Interface and its **Amplify** function | Fly the scout to a pylon: it enters its Charged state once, tweens the glow uniform of its own material copy, counts itself in a scene variable and announces itself. |
+| Pylon A / Pylon B (**Signal pylon** behavior) | On Proximity, Behavior State Machine, Behavior Tween, Get Behavior Owner, Apply Material Uniform, Get Variable, Set Variable, Emit Behavior Event, Expose Function Interface and its **Amplify** function | Fly the scout to a pylon: it enters its Charged state once, tweens the glow uniform of its own material copy, counts itself in a scene variable and announces itself. |
 | Wing display | On Behavior Event, Behavior Delay, Save Slot, Condition, Object properties | Read the event line; it returns to a hint after 3 s. Once both pylons are charged the run time is saved, and the next Ready shows it. |
 | Drone bay, Helper drone | Instantiate Template, Destroy Template, Overlap Sphere, Get Behavior Owner | Press E to instantiate up to four helpers, each with its own spinning script; Q destroys the latest. The scanner counts helpers in range. |
 | Camera director | Behavior State, Activate Camera | Press C to switch to the wing camera and back. |

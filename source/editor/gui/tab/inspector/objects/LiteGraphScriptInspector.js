@@ -53,6 +53,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 		this.form.add(this.behaviorPanel);
 		this.form.nextRow();
 		this.signature = "";
+		this.definitionSection = null;
 		this.renderBehavior();
 	}
 
@@ -197,6 +198,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 				if (overridden) button("Reset " + label, () => { const overrides = Object.assign({}, script.behaviorOverrides); delete overrides[parameter.name]; script.behaviorOverrides = overrides; });
 			}
 			section = disclosure("Edit shared definition", "definitionExpanded");
+			this.definitionSection = section;
 			renderBehaviorDeclarations(section, definition, (key, change) => this.edit(() =>
 			{
 				const values = JSON.parse(JSON.stringify(definition[key] || []));
@@ -281,6 +283,21 @@ class LiteGraphScriptInspector extends ObjectInspector
 			this.message.textContent = script.behaviorId ? "Shared definition. Update Definition refreshes every attached editor instance and future runs." : "Local graph. Create Behavior to reuse it in this project.";
 		}
 		catch (error) { this.message.textContent = error.message; }
+	}
+
+	/**
+	 * Open and reveal the declarations of the script's behavior definition.
+	 *
+	 * @method showDefinition
+	 */
+	showDefinition()
+	{
+		this.definitionExpanded = true;
+		if (this.definitionSection !== null && this.definitionSection.isConnected)
+		{
+			this.definitionSection.open = true;
+			this.definitionSection.scrollIntoView({block: "nearest"});
+		}
 	}
 
 	updateInspector()

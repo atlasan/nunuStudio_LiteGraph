@@ -212,12 +212,7 @@ class LiteGraphScript extends Group
 		graph.events.on("node-error", ({detail}) =>
 		{
 			if (this.graph !== graph) return;
-			this.lifetime.dispose();
-			releaseScriptMaterials(this);
-			releaseSpawns(this);
-			this.getScene()?.behaviorRuntime?.record("error", this, {node: detail.node?.id, message: String(detail.error)});
-			const node = detail.node ? " node " + (detail.node.title || detail.node.type) + " (" + detail.node.id + ")" : "";
-			console.error("nunuStudio: LiteGraph script \"" + this.name + "\"" + node + " stopped: " + (detail.error instanceof Error ? detail.error.message : detail.error), detail.error);
+			this.releaseAfterError(detail.node, detail.error);
 		});
 		if (data !== undefined)
 		{
@@ -310,23 +305,43 @@ class LiteGraphScript extends Group
 		{
 			for (const node of graph._nodes)
 			{
-			if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
-			if (node.mode === LiteGraph.NEVER) continue;
-			if (node.onBehaviorPhase && node.mode !== LiteGraph.NEVER)
-			{
-				try { node.onBehaviorPhase(phase, delta); }
-				catch (error)
+				if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
+				if (node.mode === LiteGraph.NEVER) continue;
+				if (node.onBehaviorPhase)
 				{
-					node.operationError = error.message;
-					this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + error.message);
-					this.graph.stop({dropQueued: true});
-					this.lifetime.dispose();
+					try { node.onBehaviorPhase(phase, delta); }
+					catch (error)
+					{
+						node.operationError = error instanceof Error ? error.message : String(error);
+						this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + node.operationError);
+						this.graph.stop({dropQueued: true});
+						this.releaseAfterError(node, error);
+					}
 				}
-			}
-			if (node.subgraph && node.type !== "graph/function" && node.enabled !== false && node.properties?.enabled !== false) visit(node.subgraph);
+				if (node.subgraph && node.type !== "graph/function" && node.enabled !== false && node.properties?.enabled !== false) visit(node.subgraph);
 			}
 		};
 		visit(this.graph);
+	}
+
+	/**
+	 * Release what a failed graph owns and report the failure.
+	 *
+	 * Runs once the graph has stopped, whether a node failed while LiteGraph stepped the graph or during a scene phase.
+	 * Disposes the script lifetime, removes spawned objects and restores owned material copies.
+	 *
+	 * @method releaseAfterError
+	 * @param {LGraphNode} node Node that failed, when known.
+	 * @param {*} error Value the node threw.
+	 */
+	releaseAfterError(node, error)
+	{
+		this.lifetime.dispose();
+		releaseScriptMaterials(this);
+		releaseSpawns(this);
+		this.getScene()?.behaviorRuntime?.record("error", this, {node: node?.id, message: String(error)});
+		const label = node ? " node " + (node.title || node.type) + " (" + node.id + ")" : "";
+		console.error("nunuStudio: LiteGraph script \"" + this.name + "\"" + label + " stopped: " + (error instanceof Error ? error.message : error), error);
 	}
 
 	getProgram()

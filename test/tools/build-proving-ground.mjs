@@ -151,7 +151,7 @@ const m = {
 	vault: material("vault", 0xffc65c, {emissive: 0x6a4210, roughness: 0.3, metalness: 0.6})
 };
 
-/** A lit Shader Graph material with a "glow" uniform that Set Material Uniform drives (from the Scene Lighting Lab). */
+/** A lit Shader Graph material with a "glow" uniform that Apply Material Uniform drives (from the Scene Lighting Lab). */
 function glowMaterial(key, name, ember, shell)
 {
 	const id = uuid("material " + key);

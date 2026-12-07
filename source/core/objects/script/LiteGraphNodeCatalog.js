@@ -33,6 +33,17 @@ function nodeCapabilities(type)
 	return Array.from(result);
 }
 
+/**
+ * Catalog entry of a nunu node type, without building a node.
+ *
+ * @param {string} type Node type.
+ * @return {Object} Frozen catalog entry, or null for types registered outside nunuStudio.
+ */
+function getNunuNodeDefinition(type)
+{
+	return catalog.get(type) || null;
+}
+
 /** Portable, detached copies: safe for UI, docs and exported catalog JSON. */
 function getNunuNodeCatalog()
 {
@@ -51,4 +62,4 @@ function getNunuNodeCatalog()
 	}).sort(function(a, b) { return a.category.localeCompare(b.category) || a.title.localeCompare(b.title); });
 }
 
-export {registerNunuNode, getNunuNodeCatalog, nodeCapabilities};
+export {registerNunuNode, getNunuNodeDefinition, getNunuNodeCatalog, nodeCapabilities};

@@ -1,14 +1,12 @@
 import {LGraph, LGraphCanvas, LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
-import "../../../../lib/litegraph/litegraph.css";
-import {FileSystem} from "../../../../core/FileSystem.js";
 import {attributeNodeType, meshAttributes, outputType, shaderNodes, textureUniforms, uniformNodeType, uniformTypes, vertexOffsetType} from "../../../../core/materials/ShaderGraphMaterial.js";
 import {Global} from "../../../Global.js";
 import {Editor} from "../../../Editor.js";
 import {ActionBundle} from "../../../history/action/ActionBundle.js";
 import {ChangeAction} from "../../../history/action/ChangeAction.js";
+import {Locale} from "../../../locale/LocaleManager.js";
 import {graphMaterialAssignment} from "../../../history/action/GraphMaterialAssignment.js";
-import {Canvas} from "../../../components/Canvas.js";
-import {TabComponent} from "../../../components/tabs/TabComponent.js";
+import {GraphCanvasTab} from "../litegraph/GraphCanvasTab.js";
 import {recordGraphHistory} from "../litegraph/GraphHistory.js";
 
 const sourceType = (type) => textureUniforms[type] || type;
@@ -29,14 +27,11 @@ function createShaderNode({type, definition, properties}, position)
 	return node;
 }
 
-class ShaderGraphEditor extends TabComponent
+class ShaderGraphEditor extends GraphCanvasTab
 {
 	constructor(parent, closeable, container, index)
 	{
-		super(parent, closeable, container, index, "Shader Graph", Global.FILE_PATH + "icons/script/workflow.png");
-		this.element.classList.add("litegraph", "shader-graph-editor");
-		this.canvas = new Canvas(this);
-		this.graphCanvas = new LGraphCanvas(this.canvas.element, null, {skip_render: true});
+		super(parent, closeable, container, index, Locale.shaderGraph, Global.FILE_PATH + "icons/script/workflow.png", "shader-graph-editor");
 		this.graphCanvas.allow_searchbox = false;
 		this.graphCanvas.onSearchBox = (_results, query) =>
 		{
@@ -84,7 +79,7 @@ class ShaderGraphEditor extends TabComponent
 			const addNode = (type, definition) => this.addNode({type, definition}, position);
 			const unavailable = ["Search", "Insert subgraph", "Convert selection to subgraph"];
 			return getOptions(...args).filter((item) => !item || !unavailable.includes(item.content)).map((item) => item && item.content === "Add Node" ? {
-				content: "Add Shader Node",
+				content: Locale.addShaderNode,
 				has_submenu: true,
 				submenu: {options: Object.entries(shaderNodes).map(([type, label]) => type === attributeNodeType ? {
 					content: label,
@@ -101,43 +96,28 @@ class ShaderGraphEditor extends TabComponent
 							content: definition.name,
 							callback: () => addNode(type, definition)
 						})),
-						{content: "Add Uniform…", callback: () => this.openUniforms()}
+						{content: Locale.addUniform, callback: () => this.openUniforms()}
 					]}
 				} : {content: label, callback: () => addNode(type)})}
 			} : item);
 		};
 
-		const toolbar = document.createElement("div");
-		Object.assign(toolbar.style, {
-			position: "absolute", top: "8px", right: "8px", maxWidth: "calc(100% - 16px)",
-			display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: "6px"
-		});
-		this.element.appendChild(toolbar);
-		const makeButton = (label, title, onClick) =>
-		{
-			const button = document.createElement("button");
-			button.type = "button";
-			button.textContent = label;
-			button.title = title;
-			button.addEventListener("click", onClick);
-			toolbar.appendChild(button);
-			return button;
-		};
+		const makeButton = (label, title, onClick) => {return this.addToolbarButton(label, title, onClick);};
 		this.slotPicker = document.createElement("select");
-		this.slotPicker.setAttribute("aria-label", "Material slot");
+		this.slotPicker.setAttribute("aria-label", Locale.materialSlot);
 		this.slotPicker.hidden = true;
-		toolbar.appendChild(this.slotPicker);
-		this.applyButton = makeButton("Apply to Selection", "Apply this material to the selected scene meshes", () =>
+		this.toolbar.appendChild(this.slotPicker);
+		this.applyButton = makeButton(Locale.applyToSelection, Locale.applyToSelectionHint, () =>
 		{
 			const {meshes, slot} = this.assignmentTarget();
 			const actions = meshes.map((mesh) => graphMaterialAssignment(mesh, this.material, slot)).filter(Boolean);
 			if (actions.length) Editor.addAction(new ActionBundle(actions));
 		});
 		this.applyButton.disabled = true;
-		makeButton("Find Node", "Search shader nodes, mesh attributes, and material uniforms", () => this.openNodeSearch());
-		makeButton("Export Graph", "Download a WebGLStudio-compatible .GRAPH.json graph", () => this.exportGraph());
-		makeButton("Export Tuned Graph", "Use the current material values as defaults in the exported graph", () => this.exportGraph(true));
-		this.restoreButton = makeButton("Restore Working Graph", "Restore the last graph that rendered successfully in this editor",
+		makeButton(Locale.findNode, Locale.findShaderNodeHint, () => this.openNodeSearch());
+		makeButton(Locale.exportGraph, Locale.exportShaderGraphHint, () => this.exportGraph());
+		makeButton(Locale.exportTunedGraph, Locale.exportTunedGraphHint, () => this.exportGraph(true));
+		this.restoreButton = makeButton(Locale.restoreWorkingGraph, Locale.restoreWorkingGraphHint,
 			() => this.restoreWorkingGraph());
 		this.restoreButton.hidden = true;
 
@@ -296,8 +276,8 @@ class ShaderGraphEditor extends TabComponent
 		LGraphCanvas.active_canvas = graphCanvas;
 		const dialog = graphCanvas.showSearchBox(event,
 			{do_type_filter: false, show_all_on_open: true});
-		dialog.querySelector("input").setAttribute("aria-label", input ? "Connect shader input" : output ? "Connect shader output" : "Search shader nodes");
-		if (connection) dialog.querySelector(".name").textContent = input ? "Connect Input" : "Connect Output";
+		dialog.querySelector("input").setAttribute("aria-label", input ? Locale.connectShaderInput : output ? Locale.connectShaderOutput : Locale.searchShaderNodes);
+		if (connection) dialog.querySelector(".name").textContent = input ? Locale.connectInput : Locale.connectOutput;
 	}
 
 	exportGraph(useMaterialValues = false)
@@ -309,19 +289,10 @@ class ShaderGraphEditor extends TabComponent
 		}
 		catch (error)
 		{
-			Editor.alert("Could not export the shader graph.\n" + error.message);
+			Editor.alert(Locale.shaderGraphExportFailed + "\n" + error.message);
 			return;
 		}
-		const name = this.material.name.trim().replace(/[\\/:*?"<>|]/g, "-") || "Shader Graph";
-		const filename = name + (useMaterialValues ? "-tuned" : "") + ".GRAPH.json";
-		if (FileSystem.fs)
-		{
-			FileSystem.chooseFile((files) =>
-			{
-				if (files.length) FileSystem.writeFile(files[0].path, data);
-			}, ".json", filename);
-		}
-		else FileSystem.writeFile(filename, data);
+		this.saveGraphFile(this.material.name, "Shader Graph", data, useMaterialValues ? "-tuned" : "");
 	}
 
 	assignmentTarget()
@@ -335,7 +306,7 @@ class ShaderGraphEditor extends TabComponent
 			this.slotMesh = mesh;
 			this.slots = slots;
 			this.slotPicker.hidden = !slots || slots.length < 2;
-			this.slotPicker.replaceChildren(new Option("All slots", ""));
+			this.slotPicker.replaceChildren(new Option(Locale.allSlots, ""));
 			if (slots) slots.forEach((material, index) =>
 			{
 				const name = material && (material.name || material.type);
@@ -383,19 +354,10 @@ class ShaderGraphEditor extends TabComponent
 		}
 	}
 
-	updateSize()
-	{
-		super.updateSize();
-		this.canvas.size.copy(this.size);
-		this.canvas.updateInterface();
-		this.graphCanvas.setDirty(true, true);
-	}
-
 	destroy()
 	{
 		if (this.stopRecordingGraph) this.stopRecordingGraph();
 		this.graphState = null;
-		this.graphCanvas.dispose();
 		super.destroy();
 	}
 }

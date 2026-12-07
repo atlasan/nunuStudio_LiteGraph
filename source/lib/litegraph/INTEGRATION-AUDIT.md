@@ -1,0 +1,90 @@
+# LiteGraph integration audit
+
+> **Date** 2026-12-07 · **Base** `nunu_litegraph` @ `81752030`, vendoring LiteGraph `LG/dev` @ `2405b437`
+
+This is a read-only review of how nunuStudio hosts LiteGraph: what is done, what nunuStudio works around, and what to do next. It has two counterparts in the LiteGraph repository (sibling checkout `../litegraph.js`), covering the LiteGraph side:
+
+- the [nunuStudio host integration audit](https://github.com/atlasan/litegraph.js/blob/LG/dev/agents/audits/2026-12-07-nunustudio-host-integration.md) (findings **A1–A16**);
+- the [host runtime contract](https://github.com/atlasan/litegraph.js/blob/LG/dev/agents/plans/2026-12-07-host-runtime-contract.md) plan (workstreams **A–H**).
+
+## Where the integration stands
+
+**What works:**
+- Script graphs run on the engine frame loop, in fixed-step phases (`ready`, `beforePhysics`, `afterPhysics`, `frame`, `late`).
+- The behavior layer ([GAMEPLAY.md](GAMEPLAY.md)) provides shared definitions with parameters and overrides, scoped variables, typed events, interfaces, state machine, tween, templates, input actions and contexts, and save slots.
+- Graph Debug, Shader Graph materials ([SHADER-INVENTORY.md](SHADER-INVENTORY.md)) and WebGLStudio `.GRAPH.json` import and export are in place.
+
+**Evidence that it works:**
+- 14 LiteGraph Starters and the Graph Proving Ground (33/33);
+- about 40 LiteGraph and about 68 shader Playwright tests.
+
+**What nunuStudio uses from LiteGraph:**
+- **Document APIs:** `validateGraphData`, `configureValidated`, `transact`, typed `events`, `getMissingNodes`, `getExecutionBlockReason`, `start(0, {manual: true})`, `onHook`, `menus.register`, subgraph definitions.
+- **Extension seams:** none (packs, `static def`, `declareCapabilities`, link styles, search providers, value types).
+
+## Workarounds that wait on LiteGraph
+
+Each of these needs a LiteGraph core change first; the right column names the plan workstream. Keep them as they are until the matching LiteGraph change lands, then delete them in the same pair of changes.
+
+| Workaround | Where | LiteGraph plan |
+|---|---|---|
+| Swaps the process-wide `LiteGraph.getTime` around `runStep`; writes graph timing fields by hand | `core/objects/script/LiteGraphScript.js` (`setGraphFrame`, `update`) | A1 host clock |
+| Walks `graph._nodes` for duck-typed `onBehaviorPhase` and `sampleRuntimeState`, with different subgraph descent rules | `LiteGraphScript.dispatchPhase`, `update`; `Scene.js` phased scheduling | A2 phases, A6 traversal |
+| A node error stops the graph; the host repeats the cleanup | `LiteGraphScript.createGraph` (`node-error`), `dispatchPhase` | A4 error policy |
+| `owners` WeakMap and `scriptContext()`; reads `graph.ancestorsCall` | `core/objects/script/LiteGraphContext.js` | A3 host context |
+| Side catalog, capabilities guessed by regex, `createNode` to read ports | `core/objects/script/LiteGraphNodeCatalog.js` | B1 metadata, B2 capability probes |
+| JSON walk over `properties.nunu_uuid` on paste and instancing | `BehaviorGraph.remapGraphNodes`, `LiteGraphScript.remapReferences` | C1 reference kinds |
+| A full `localBehavior` copy in every instance; definitions, parameters and overrides implemented here | `BehaviorGraph.js`, `LiteGraphScript.toJSON` | C2 definition library |
+| Diagnostics merged from seven sources | `LiteGraphScript.getDiagnostics` | C4 diagnostics store |
+| Whole-graph snapshots into project history; reads `_graph_stack`, `_view_stack`, `_subgraph_node` | `editor/gui/tab/litegraph/GraphHistory.js` | D1 history adapter |
+| Canvas menu filtered by English labels | `editor/gui/tab/material/ShaderGraphEditor.js` | D2 menu ids |
+| Fakes `_subgraph_node` to open a shader graph from a texture node | `litegraph_nodes/LiteGraphShaderTextureNodes.js` | D3 |
+| `renderLinkPath` override, `link._last_time`, `link_styles = []` | `editor/gui/tab/litegraph/LiveGraphTab.js` | E1 activity link style |
+| Breakpoints on `onHook`; own trace | `BehaviorRuntime.js` | E2 debugger |
+| Reads `output._data` and `link.data` | `LiteGraphSpawnContext.js` | A6 |
+| Re-registers about 46 vendored texture, fx and `math3d` ids; reads private GLSL fields | `litegraph_nodes/LiteGraphTexture*.js` | B4 |
+| Global patches to `math/func`, `input/uniform`, `output/fragcolor`, `Shaders.computeMaterialMask`; uniforms added by regex | `core/materials/shader-material-nodes.js`, `ShaderGraphMaterial.js` | G codegen |
+| Event bus, scoped variables, state machine, tween, delay, interfaces | `BehaviorRuntime.js`, `BehaviorGraph.js`, `LiteGraphBehaviorNodes.js` | F behavior pack (moves upstream) |
+
+## Tasks that do not wait on LiteGraph
+
+| # | Task | Status |
+|---|---|---|
+| N1 | One cleanup path when a graph fails. Phase errors leaked spawns and owned materials and logged nothing; `node-error` cleaned up and logged. | done |
+| N2 | Two different nodes were titled **Set Material Uniform**. The action node `nunu/materials/uniform_set`, which writes to an owned copy, is now **Apply Material Uniform**. The continuous `nunu/material/uniform_set` keeps the name. | done |
+| N3 | `shader-material-nodes.js` claimed a shared copy in LiteGraph (none exists), was a CommonJS/UMD wrapper, and failed lint with 680 errors | done: an ES module that passes lint |
+| N4 | Node menu entries found editor panels by CSS class and by matching summary text | done: they call `ProgramInspector.showInputMapping` and `LiteGraphScriptInspector.showDefinition` |
+| N5 | Hard-coded English in the LiteGraph and Shader Graph tabs, Graph Debug and the behavior inspector | done for the tab toolbars, status bar, node menus and Graph Debug; the behavior inspector is still open |
+| N6 | The LiteGraph and Shader Graph tabs duplicate canvas setup, export and resize code | done: shared `GraphCanvasTab` helpers |
+| N7 | Refreshing the vendored LiteGraph is a manual `cp` with no recorded revision | done: `scripts/sync-litegraph.mjs` copies the bundle and stylesheet and updates the revision |
+| N8 | Graph Debug showed only the root graph | done: double-click a subgraph or function node to open it; **Up** and a breadcrumb lead back. Breakpoints and values work on inner nodes |
+| N9 | The script graph tab had no node palette (the ES5 editor had one) | done: **Nodes** in the toolbar opens `GraphNodePalette`, built on `LiteGraph.palette`. It lists Recent, nunuStudio nodes by catalog category and the LiteGraph library by pack, with search and favourites. Drag or double-click adds a node as one undoable edit; shader-only types are left out |
+| N10 | Node ids mix namespaces: `nunu/material` vs `nunu/materials`, `nunu/object` vs `nunu/objects`, `objects/proximity` vs `query/proximity` | open. Needs `registerNodeReplacement` aliases plus regenerated examples and specs |
+| N11 | Older nodes overlap newer ones: `nunu/events` vs phases, `nunu/keyboard`/`mouse` vs `input/action`, `position_set` vs `transform_set` | open. Mark deprecated once N10 decides the names |
+| N12 | About 200 vendored node types (html, midi, network…) appear in script graphs unfiltered | open: needs a decision on which packs a game script should offer |
+| N13 | Capability notes repeat for every tagged node | open. The Proving Ground spec pins the current notes |
+| N14 | `BehaviorTemplates` wraps `dispose`, `update` and `setBuffer` on instance objects and repeats `Scene.initialize`'s start sequence | open. Deliberate and covered by specs; revisit with A2 and A4 |
+| N15 | `BehaviorEdit` snapshots every LiteGraph script in the project on each inspector edit | open |
+| N16 | Untested editor paths need a manual checklist (see below) | done |
+
+## Manual checklist for untested paths
+
+Run `npm start`, open **File → Examples → LiteGraph Starters → Graph Proving Ground**, and check the console stays clean throughout.
+
+1. **Toolbar:**
+   - Select two connected nodes, then **Extract Subgraph**.
+   - Undo, then redo.
+   - Select a subgraph definition, then **Add Function Call**.
+   - On a behavior instance, **Compare Definition**.
+2. **Diagnostics bar:**
+   - Load a project with an unknown node type: "Unavailable node type" appears.
+   - Load one the loader repaired: "Repaired when loaded" appears.
+   - Load a graph with legacy execution metadata, then click the fix.
+3. **Graph Debug:**
+   - Pause, Step frame, toggle a breakpoint, Apply runtime values.
+   - Double-click a **Proof row** on the Proof board, select an inner node, then **Up**.
+   - Switch scripts with the picker, then **Focus preview**.
+4. **Node palette:** click **Nodes**, search, star a node, double-click one and drag another onto the graph, then undo and redo.
+5. **Script inspector:** change Tick interval and toggle Tick enabled; the graph's rate follows. **Make local** on a behavior instance.
+6. **Phase errors:** a node that throws in a phase stops only its script. Its spawns and owned material copies are released, and the console names the script and node.
+7. **Save and reopen:** the project reopens with the same graphs, and Play runs them.

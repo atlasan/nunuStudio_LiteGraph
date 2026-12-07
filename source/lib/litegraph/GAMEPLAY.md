@@ -177,7 +177,7 @@ their existing per-update movement setting.
   render bounds. These are not exact Cannon collision-shape overlap queries.
 - Audio settings/state expose readiness, volume, seek and observed completion;
   animation state exposes clips and completion/loop events.
-- Set Material Uniform writes declared numeric Shader Graph uniforms through owned
+- Apply Material Uniform writes declared numeric Shader Graph uniforms through owned
   per-object material copies. Existing texture nodes handle texture bindings.
 - Activate Camera controls the scene's active cameras. Change Scene Safely defers
   the transition until the current update finishes.

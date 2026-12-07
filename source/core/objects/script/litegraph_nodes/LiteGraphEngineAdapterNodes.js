@@ -311,7 +311,7 @@ class MaterialUniform
 	onStop() { releaseMaterialNode(this); }
 	onRemoved() { releaseMaterialNode(this); }
 }
-MaterialUniform.title = "Set Material Uniform";
+MaterialUniform.title = "Apply Material Uniform";
 MaterialUniform.desc = "Set a declared float/vector Shader Graph uniform by name on one material slot. Uses owned per-object copies by default; Stop restores the original material. Texture uniforms use existing texture binding nodes.";
 
 class ActivateCamera

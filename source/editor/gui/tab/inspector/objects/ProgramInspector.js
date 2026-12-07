@@ -140,7 +140,6 @@ class ProgramInspector extends ObjectInspector
 		this.form.add(mappingPanel);
 		this.form.nextRow();
 		this.mappingEditor = new InputMappingPanel(mappingPanel.element, object, (mappings) => this.applyInputMappings(mappings));
-		mappingPanel.element.addEventListener("show-input-mapping", ({detail}) => this.mappingEditor.show(detail.context, detail.action));
 		this.form.addText("Input Actions JSON (import/export)");
 		this.form.nextRow();
 		this.inputMappings = new TextArea(this.form);
@@ -178,6 +177,18 @@ class ProgramInspector extends ObjectInspector
 		this.form.addText(Locale.rendering);
 		this.form.nextRow();
 		this.rendererConfig = new RendererConfigurationFormSnippet(this.form, object.rendererConfig);
+	}
+
+	/**
+	 * Reveal an input action in the input mapping editor.
+	 *
+	 * @method showInputMapping
+	 * @param {string} context Input context name. When empty, the first context that has the action is shown.
+	 * @param {string} action Input action name.
+	 */
+	showInputMapping(context, action)
+	{
+		this.mappingEditor.show(context, action);
 	}
 
 	applyInputMappings(mappings)
