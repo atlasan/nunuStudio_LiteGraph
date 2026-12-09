@@ -3,6 +3,7 @@ import {LGraph, LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
 import {owners, scriptContext, canBindObject} from "./LiteGraphContext.js";
 import {authoredChildren, releaseSpawns} from "./LiteGraphSpawnContext.js";
 import {registerNunuNode, nodeCapabilities} from "./LiteGraphNodeCatalog.js";
+import {registerNunuNodePacks} from "./LiteGraphNodePacks.js";
 import {LifetimeScope} from "./BehaviorRuntime.js";
 import {instantiateBehavior, remapBehaviorReferences, resetBehaviorVariables, resolveBehavior, behaviorDiagnostics} from "./BehaviorGraph.js";
 import {releaseScriptMaterials} from "./litegraph_nodes/LiteGraphObjectNodes.js";
@@ -102,6 +103,8 @@ class NunuObject
 }
 
 registerNunuNode("nunu/object/binding", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
+// Every nunuStudio node type is registered by now: group them into packs and offer the game flavour.
+registerNunuNodePacks();
 
 /** What loading changed in each graph, as diagnostics shown until the project is saved and reopened. */
 const loadIssues = new WeakMap();

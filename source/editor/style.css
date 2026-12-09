@@ -225,6 +225,49 @@ input[type=number]::-webkit-outer-spin-button
 	cursor: pointer;
 }
 
+.graph-node-packs-flavor {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px 6px;
+}
+
+.graph-node-packs-flavor select {
+	flex: 1;
+	min-width: 0;
+}
+
+.graph-node-packs-item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 8px 1px 14px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.graph-node-packs-item:hover {
+	background: var(--button-over-color);
+}
+
+.graph-node-packs-item span:first-of-type {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.graph-node-packs-tuned span:first-of-type {
+	font-style: italic;
+}
+
+.graph-node-packs-count {
+	color: var(--color-gray-light);
+}
+
+.graph-node-packs-reset {
+	margin: 6px 8px;
+}
+
 .graph-node-palette-empty {
 	padding: 8px;
 	color: var(--color-gray-light);

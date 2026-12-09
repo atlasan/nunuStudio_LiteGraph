@@ -2,6 +2,8 @@
 
 > **Date** 2026-12-07 · **Base** `nunu_litegraph` @ `81752030`, vendoring LiteGraph `LG/dev` @ `2405b437`
 
+**State (2026-12-09):** N1–N12, N16, N17 and N19 are done, and N5 is partial. N13–N15 and N18 are open. Vendored: LiteGraph `66243274` (`LG/dev_pack_flavors`).
+
 This is a read-only review of how nunuStudio hosts LiteGraph: what is done, what nunuStudio works around, and what to do next. It has two counterparts in the LiteGraph repository (sibling checkout `../litegraph.js`), covering the LiteGraph side:
 
 - the [nunuStudio host integration audit](https://github.com/atlasan/litegraph.js/blob/LG/dev/agents/audits/2026-12-07-nunustudio-host-integration.md) (findings **A1–A16**);
@@ -20,7 +22,7 @@ This is a read-only review of how nunuStudio hosts LiteGraph: what is done, what
 
 **What nunuStudio uses from LiteGraph:**
 - **Document APIs:** `validateGraphData`, `configureValidated`, `transact`, typed `events`, `getMissingNodes`, `getExecutionBlockReason`, `start(0, {manual: true})`, `onHook`, `menus.register`, subgraph definitions.
-- **Extension seams:** none (packs, `static def`, `declareCapabilities`, link styles, search providers, value types).
+- **Extension seams:** packs and flavours (N12). Not yet: `static def`, `declareCapabilities`, link styles, search providers, value types.
 
 ## Workarounds that wait on LiteGraph
 
@@ -61,7 +63,7 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 | N9 | The script graph tab had no node palette (the ES5 editor had one) | done: **Nodes** in the toolbar opens `GraphNodePalette`, built on `LiteGraph.palette`. It lists Recent, nunuStudio nodes by catalog category and the LiteGraph library by pack, with search and favourites. Drag or double-click adds a node as one undoable edit; shader-only types are left out |
 | N10 | Node ids mixed namespaces: `nunu/material` vs `nunu/materials`, `nunu/object` vs `nunu/objects`, `objects/proximity` vs `query/proximity`, and top-level ids such as `nunu/keyboard` | done: every type follows `nunu/<domain>/<name>`. 24 renames in `LiteGraphNodeRenames.js` load old types as new ones through automatic LiteGraph replacements; `scripts/migrate-litegraph-node-types.mjs` migrated the examples and catalogs. The Material/Materials and Transform/Transforms categories were merged |
 | N11 | Older nodes overlapped newer ones: Scene Events vs phases, Keyboard/Mouse vs Input Action, Set Position vs Set Transform | done, by sharing code instead of deprecating. Each node keeps what only it offers (Scene Events: stopped, resized, app data; Keyboard and Mouse: direct keys, pointer position, wheel). Set Position, the new Set Rotation and Set Scale, and Set Transform write through one `writeTransform`. Keyboard, Mouse and Input Action fire transitions through `emitInputTransitions`, and `validObject` uses `canBindObject`. Descriptions point between the overlapping nodes. The Proving Ground beacons now also turn and pulse, and its generator gives build-generated ids stable values, so rebuilding is byte-identical |
-| N12 | About 200 vendored node types (html, midi, network…) appear in script graphs unfiltered | open: needs a decision on which packs a game script should offer |
+| N12 | About 200 vendored node types (html, midi, network…) appear in script graphs unfiltered | done with LiteGraph pack flavours (plan B5, `LG/dev_pack_flavors`). `LiteGraphNodePacks.js` groups the nunuStudio types into built-in packs, one per domain (`nunu/<domain>`, plus `nunu/texture`), and makes the *nunuStudio game* flavour the default. A script graph's palette offers 243 types instead of 311. The palette's Packs view picks the flavour and turns packs on or off, and the search box and canvas menu follow. Packs outside the flavour still load; `is:all` lists them. The editor now persists LiteGraph settings, including favourites, search history and tunings |
 | N13 | Capability notes repeat for every tagged node | open. The Proving Ground spec pins the current notes |
 | N14 | `BehaviorTemplates` wraps `dispose`, `update` and `setBuffer` on instance objects and repeats `Scene.initialize`'s start sequence | open. Deliberate and covered by specs; revisit with A2 and A4 |
 | N15 | `BehaviorEdit` snapshots every LiteGraph script in the project on each inspector edit | open |
@@ -87,7 +89,9 @@ Run `npm start`, open **File → Examples → LiteGraph Starters → Graph Provi
    - Pause, Step frame, toggle a breakpoint, Apply runtime values.
    - Double-click a **Proof row** on the Proof board, select an inner node, then **Up**.
    - Switch scripts with the picker, then **Focus preview**.
-4. **Node palette:** click **Nodes**, search, star a node, double-click one and drag another onto the graph, then undo and redo.
+4. **Node palette:**
+   - Click **Nodes**, search, star a node, double-click one and drag another onto the graph, then undo and redo.
+   - Click **▤**, turn on LiteGraph **Audio**: audio nodes appear in the palette and the canvas menu. **Reset to the flavour** hides them again. Reload: favourites and tunings persist.
 5. **Script inspector:** change Tick interval and toggle Tick enabled; the graph's rate follows. **Make local** on a behavior instance.
 6. **Phase errors:** a node that throws in a phase stops only its script. Its spawns and owned material copies are released, and the console names the script and node.
 7. **Save and reopen:** the project reopens with the same graphs, and Play runs them.

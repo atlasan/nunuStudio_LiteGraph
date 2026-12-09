@@ -1,8 +1,11 @@
-import {LGraphCanvas} from "../../../../lib/litegraph/litegraph.mini.js";
+import {LGraphCanvas, LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import "../../../../lib/litegraph/litegraph.css";
 import {FileSystem} from "../../../../core/FileSystem.js";
 import {Canvas} from "../../../components/Canvas.js";
 import {TabComponent} from "../../../components/tabs/TabComponent.js";
+
+// The editor keeps LiteGraph's settings between sessions: node favourites and search history, the pack flavour and tunings.
+LiteGraph.persistPlatformState();
 
 /**
  * Base for editor tabs that show a LiteGraph graph on a canvas, such as the LiteGraph script and Shader Graph editors.

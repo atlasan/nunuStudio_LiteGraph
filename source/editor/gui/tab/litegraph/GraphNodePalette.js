@@ -17,6 +17,9 @@ let paletteOpen = false;
  * recents are shared with LiteGraph's search box. Drag an entry onto the graph, or double-click it, to add the node as
  * one undoable edit.
  *
+ * The Packs view picks the LiteGraph flavour (which packs are offered; nunuStudio's default is its game flavour) and
+ * turns single packs on or off. The search box and the canvas menu follow the same choice.
+ *
  * @class GraphNodePalette
  * @param {Element} container Element that holds the palette, positioned over the graph canvas.
  * @param {LGraphCanvas} graphCanvas Canvas that receives the nodes.
@@ -29,6 +32,14 @@ class GraphNodePalette
 		this.graphCanvas = graphCanvas;
 		this.query = "";
 		this.favoritesOnly = false;
+
+		/**
+		 * Whether the palette shows the Packs view instead of the node list.
+		 *
+		 * @attribute packsView
+		 * @type {boolean}
+		 */
+		this.packsView = false;
 
 		/**
 		 * Sections the user opened or closed, by key, kept across renders.
@@ -62,7 +73,7 @@ class GraphNodePalette
 		this.search.addEventListener("input", () =>
 		{
 			this.query = this.search.value.trim();
-			this.render();
+			this.setPacksView(false);
 		});
 		header.appendChild(this.search);
 
@@ -81,6 +92,15 @@ class GraphNodePalette
 		});
 		header.appendChild(this.favoritesButton);
 
+		this.packsButton = document.createElement("button");
+		this.packsButton.type = "button";
+		this.packsButton.title = Locale.nodePacksHint;
+		this.packsButton.setAttribute("aria-label", Locale.nodePacks);
+		this.packsButton.setAttribute("aria-pressed", "false");
+		this.packsButton.textContent = "▤";
+		this.packsButton.addEventListener("click", () => {return this.setPacksView(!this.packsView);});
+		header.appendChild(this.packsButton);
+
 		const close = document.createElement("button");
 		close.type = "button";
 		close.title = Locale.closeNodePalette;
@@ -96,6 +116,8 @@ class GraphNodePalette
 		// Stars and recents changed in LiteGraph's search box show here too.
 		const usage = LiteGraph.nodeSearch && LiteGraph.nodeSearch.usage;
 		this.unsubscribe = usage && typeof usage.subscribe === "function" ? usage.subscribe(() => {return this.renderSoon();}) : null;
+		// A flavour or pack changed here, in another graph tab or from code.
+		this.unsubscribeOffers = LiteGraph.packs && typeof LiteGraph.packs.subscribeOffers === "function" ? LiteGraph.packs.subscribeOffers(() => {return this.renderSoon();}) : null;
 
 		this.setOpen(paletteOpen);
 	}
@@ -128,6 +150,19 @@ class GraphNodePalette
 		return !this.element.hidden;
 	}
 
+	/**
+	 * Show the Packs view (flavour and packs) or the node list.
+	 *
+	 * @method setPacksView
+	 * @param {boolean} packsView Whether the Packs view is shown.
+	 */
+	setPacksView(packsView)
+	{
+		this.packsView = packsView;
+		this.packsButton.setAttribute("aria-pressed", String(packsView));
+		this.render();
+	}
+
 	renderSoon()
 	{
 		if (this.renderQueued)
@@ -151,6 +186,12 @@ class GraphNodePalette
 		this.list.replaceChildren();
 		if (!palette || !this.isOpen())
 		{
+			return;
+		}
+
+		if (this.packsView)
+		{
+			this.renderPacks();
 			return;
 		}
 
@@ -249,6 +290,90 @@ class GraphNodePalette
 			empty.textContent = this.favoritesOnly && this.query === "" ? Locale.noFavoriteNodes : Locale.noMatchingNodes;
 			this.list.appendChild(empty);
 		}
+	}
+
+	/**
+	 * The Packs view: the flavour, then every pack with a switch. A pack changed from the flavour is marked, and Reset
+	 * goes back to the flavour.
+	 *
+	 * @method renderPacks
+	 */
+	renderPacks()
+	{
+		const packs = LiteGraph.packs;
+		const flavorRow = document.createElement("label");
+		flavorRow.className = "graph-node-packs-flavor";
+		flavorRow.append(Locale.nodeFlavor + " ");
+		const flavor = document.createElement("select");
+		const active = packs.activeFlavor();
+		for (const entry of packs.listFlavors())
+		{
+			const option = document.createElement("option");
+			option.value = entry.id;
+			option.textContent = entry.title;
+			option.title = entry.description;
+			option.selected = active !== null && entry.id === active.id;
+			flavor.appendChild(option);
+		}
+		flavor.title = active ? active.description : "";
+		flavor.addEventListener("change", () => {return LiteGraph.settings.set("LiteGraph.Packs.Flavor", flavor.value);});
+		flavorRow.appendChild(flavor);
+		this.list.appendChild(flavorRow);
+
+		const offers = packs.describeOffers();
+		const engine = offers.filter((offer) => {return offer.id.startsWith("nunu/");});
+		const library = offers.filter((offer) => {return !offer.id.startsWith("nunu/");});
+		for (const [key, title, group] of [["packs:engine", Locale.nunuStudioNodes, engine], ["packs:library", Locale.liteGraphLibrary, library]])
+		{
+			if (group.length === 0)
+			{
+				continue;
+			}
+			const section = this.section(this.list, key, title, true);
+			for (const offer of group.sort((a, b) => {return a.title.localeCompare(b.title);}))
+			{
+				section.appendChild(this.packRow(offer));
+			}
+		}
+
+		if (offers.some((offer) => {return offer.tuned !== null;}))
+		{
+			const reset = document.createElement("button");
+			reset.type = "button";
+			reset.className = "graph-node-packs-reset";
+			reset.textContent = Locale.resetNodePacks;
+			reset.addEventListener("click", () => {return LiteGraph.settings.reset("LiteGraph.Packs.Tunings");});
+			this.list.appendChild(reset);
+		}
+	}
+
+	/**
+	 * One pack in the Packs view: a switch, its title and how many node types it has.
+	 *
+	 * @method packRow
+	 * @param {Object} offer Pack offer from LiteGraph.packs.describeOffers().
+	 * @return {Element} The row.
+	 */
+	packRow(offer)
+	{
+		const row = document.createElement("label");
+		row.className = "graph-node-packs-item";
+		row.classList.toggle("graph-node-packs-tuned", offer.tuned !== null);
+		row.title = (offer.description ? offer.description + " " : "") + (offer.tuned !== null ? Locale.nodePackTuned : "");
+
+		const toggle = document.createElement("input");
+		toggle.type = "checkbox";
+		toggle.checked = offer.offered;
+		toggle.addEventListener("change", () => {return LiteGraph.packs.setOffered(offer.id, toggle.checked);});
+
+		const title = document.createElement("span");
+		title.textContent = offer.title.replace(/^nunuStudio /, "");
+		const count = document.createElement("span");
+		count.className = "graph-node-packs-count";
+		count.textContent = String(offer.types);
+
+		row.append(toggle, title, count);
+		return row;
 	}
 
 	/**
@@ -376,6 +501,10 @@ class GraphNodePalette
 		if (typeof this.unsubscribe === "function")
 		{
 			this.unsubscribe();
+		}
+		if (typeof this.unsubscribeOffers === "function")
+		{
+			this.unsubscribeOffers();
 		}
 		this.container.classList.remove("graph-node-palette-open");
 		this.element.remove();

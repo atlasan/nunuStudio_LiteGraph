@@ -57,6 +57,16 @@ for (const [oldType, newType] of Object.entries(renamedNodeTypes))
 	LiteGraph.registerNodeReplacement(mapping);
 }
 
+/**
+ * Every node type registered through registerNunuNode, in registration order.
+ *
+ * @return {Array} Node types.
+ */
+function getNunuNodeTypes()
+{
+	return Array.from(catalog.keys());
+}
+
 /** Portable, detached copies: safe for UI, docs and exported catalog JSON. */
 function getNunuNodeCatalog()
 {
@@ -75,4 +85,4 @@ function getNunuNodeCatalog()
 	}).sort(function(a, b) { return a.category.localeCompare(b.category) || a.title.localeCompare(b.title); });
 }
 
-export {registerNunuNode, getNunuNodeDefinition, getNunuNodeCatalog, nodeCapabilities};
+export {registerNunuNode, getNunuNodeDefinition, getNunuNodeTypes, getNunuNodeCatalog, nodeCapabilities};
