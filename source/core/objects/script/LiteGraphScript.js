@@ -103,7 +103,7 @@ class NunuObject
 
 registerNunuNode("nunu/object/binding", NunuObject, {category: "Scene", accepts: "Object3D", effect: "read"});
 
-/** Fixes the validated loader made to each graph, shown until the project is saved and reopened. */
+/** What loading changed in each graph, as diagnostics shown until the project is saved and reopened. */
 const loadIssues = new WeakMap();
 
 /** Call a function for every node of a graph and its subgraphs. */
@@ -194,8 +194,20 @@ class LiteGraphScript extends Group
 				const issue = result.report.issues.find((entry) => entry.severity === "error");
 				throw new Error("Invalid LiteGraph script: " + (issue ? issue.message : "graph validation failed"));
 			}
+			// Renamed node types load as their new types; a slot the rename cannot place loses its link.
+			const dropped = [];
+			graph.events.on("configured", ({detail}) =>
+			{
+				for (const entry of detail.replaced || [])
+				{
+					for (const link of entry.dropped)
+					{
+						dropped.push({severity: "warning", message: "Link dropped when loading: " + entry.from + " became " + entry.to + ", which has no " + link.kind + " named " + link.name + "."});
+					}
+				}
+			}, {once: true});
 			graph.configure(result.data);
-			loadIssues.set(graph, result.report.issues.map(({message}) => "Repaired when loaded: " + message));
+			loadIssues.set(graph, result.report.issues.map(({message}) => {return {severity: "info", message: "Repaired when loaded: " + message};}).concat(dropped));
 		}
 		return graph;
 	}
@@ -449,10 +461,7 @@ class LiteGraphScript extends Group
 				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " refers to an object that is not in this scene."});
 			}
 		});
-		for (const message of loadIssues.get(this.graph) ?? [])
-		{
-			issues.push({severity: "info", message});
-		}
+		issues.push(...(loadIssues.get(this.graph) ?? []));
 		return issues;
 	}
 

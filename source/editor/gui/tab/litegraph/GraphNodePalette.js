@@ -128,20 +128,6 @@ class GraphNodePalette
 		return !this.element.hidden;
 	}
 
-	/**
-	 * Whether a node type belongs in this canvas's graph: shader-only types stay in material graphs.
-	 *
-	 * @method accepts
-	 * @param {Object} definition LiteGraph node definition.
-	 * @return {boolean} True when the palette offers the type.
-	 */
-	accepts(definition)
-	{
-		const constructor = LiteGraph.registered_node_types[definition.type];
-		const filter = this.graphCanvas.graph ? this.graphCanvas.graph.filter : undefined;
-		return constructor !== undefined && (constructor.filter === undefined || constructor.filter === filter);
-	}
-
 	renderSoon()
 	{
 		if (this.renderQueued)
@@ -177,9 +163,9 @@ class GraphNodePalette
 
 		if (this.query !== "")
 		{
-			for (const group of palette.searchGroups({query: this.query, favoritesOnly: this.favoritesOnly}))
+			for (const group of palette.searchGroups({query: this.query, favoritesOnly: this.favoritesOnly, graph: this.graphCanvas.graph}))
 			{
-				const items = group.items.filter((definition) => {return this.accepts(definition);});
+				const items = group.items;
 				if (items.length === 0)
 				{
 					continue;
@@ -193,7 +179,8 @@ class GraphNodePalette
 		}
 		else
 		{
-			const definitions = palette.list({favoritesOnly: this.favoritesOnly}).filter((definition) => {return this.accepts(definition);});
+			// With the graph, LiteGraph leaves out types that belong to other graphs, such as shader nodes.
+			const definitions = palette.list({favoritesOnly: this.favoritesOnly, graph: this.graphCanvas.graph});
 			if (!this.favoritesOnly)
 			{
 				const recent = palette.recent().map((type) => {return definitions.find((definition) => {return definition.type === type;});}).filter(Boolean);

@@ -1306,6 +1306,20 @@ function buildGraphs({specs, proofs})
 		}
 	}
 
+	// Seed the ids LiteGraph gives new subgraph definitions and boundary slots, so rebuilding writes the same project.
+	let nextId = 0;
+	const previousSource = LiteGraph.setIdSource(() => "9a7e5000-0000-4000-9000-" + String(++nextId).padStart(12, "0"));
+	try
+	{
+		return buildAll();
+	}
+	finally
+	{
+		LiteGraph.setIdSource(previousSource);
+	}
+
+	function buildAll()
+	{
 	return specs.map((spec) =>
 	{
 		const graph = new LiteGraph.LGraph();
@@ -1383,6 +1397,7 @@ function buildGraphs({specs, proofs})
 		}
 		return graph.serialize();
 	});
+	}
 }
 
 /** Find an object by its builder key anywhere under a list of children. */
@@ -1445,7 +1460,7 @@ try
 	sprites.forEach((sprite, index) => {sprite.scale[0] = Math.round(ratios[index] * sprite.scale[1] * 1e4) / 1e4;});
 
 	const sceneId = uuid("Scene");
-	let project = {
+	const project = {
 		metadata: {version: 4.5, type: "Object", generator: "Object3D.toJSON"},
 		geometries,
 		materials,
@@ -1474,20 +1489,6 @@ try
 		(entry.children || []).forEach(unique);
 	};
 	unique(project.object);
-
-	// LiteGraph gives new subgraph definitions and their boundary slots random ids. Replace every UUID that uuid() did not
-	// make, in document order, so rebuilding only changes what the builder changed. These keys come last and leave earlier
-	// UUIDs in place.
-	const stableIds = new Set(uuids.values());
-	const generatedIds = new Map();
-	let text = JSON.stringify(project);
-	text = text.replace(/"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"/g, (match, id) =>
-	{
-		if (stableIds.has(id)) {return match;}
-		if (!generatedIds.has(id)) {generatedIds.set(id, uuid("generated " + generatedIds.size));}
-		return JSON.stringify(generatedIds.get(id));
-	});
-	project = JSON.parse(text);
 
 	// Check that the editor loads it with every node type available before writing anything. Capability notes
 	// (audio, gpu, storage, xr) are information; any warning or error fails the build.
