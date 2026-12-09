@@ -44,6 +44,22 @@ import "./litegraph_nodes/LiteGraphTextureGlow.js";
 import "./litegraph_nodes/LiteGraphDepthTextureNodes.js";
 import "./litegraph_nodes/LiteGraphDepthEffects.js";
 
+/**
+ * One diagnostics note for the nodes of a graph that need a runtime capability, such as audio or gpu.
+ *
+ * Names up to four distinct node titles, then how many more.
+ *
+ * @param {string} capability Capability name.
+ * @param {Array} nodes Nodes that need it.
+ * @return {string} The note.
+ */
+function capabilityNote(capability, nodes)
+{
+	const titles = Array.from(new Set(nodes.map((node) => {return node.title || node.type;})));
+	const named = titles.slice(0, 4).join(", ");
+	return "Uses " + capability + ": " + named + (titles.length > 4 ? " and " + (titles.length - 4) + " more" : "") + ".";
+}
+
 function getSceneObject(node, uuid)
 {
 	const {scene} = scriptContext(node);
@@ -427,9 +443,10 @@ class LiteGraphScript extends Group
 	}
 
 	/**
-	 * Problems that keep the graph from running as authored, without running it.
+	 * Problems that keep the graph from running as authored, without running it, and one note per runtime capability
+	 * the graph needs (with the nodes that need it).
 	 *
-	 * @return {{severity: string, message: string, node?: LGraphNode}[]}
+	 * @return {{severity: string, message: string, node?: LGraphNode, nodes?: LGraphNode[]}[]}
 	 */
 	getDiagnostics()
 	{
@@ -449,11 +466,17 @@ class LiteGraphScript extends Group
 			issues.push({severity: "error", message: "Unavailable node type " + type + (count > 1 ? " (" + count + " nodes)" : "") + "."});
 		}
 		const scene = this.getScene();
+		// Nodes by what they need from the runtime, for one note per capability
+		const users = new Map();
 		visitNodes(this.graph, (node) =>
 		{
 			if (node.operationError) issues.push({severity: "error", node, message: node.operationError});
-			const capabilities = nodeCapabilities(node.type).filter((value) => value !== "scene");
-			if (capabilities.length) issues.push({severity: "info", node, message: (node.title || node.type) + " uses " + capabilities.join(", ") + "."});
+			for (const capability of nodeCapabilities(node.type))
+			{
+				if (capability === "scene") continue;
+				if (!users.has(capability)) users.set(capability, []);
+				users.get(capability).push(node);
+			}
 			if (node.type !== "nunu/object/binding") return;
 			if (!node.properties.nunu_uuid)
 			{
@@ -464,6 +487,10 @@ class LiteGraphScript extends Group
 				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " refers to an object that is not in this scene."});
 			}
 		});
+		for (const [capability, nodes] of users)
+		{
+			issues.push({severity: "info", node: nodes[0], nodes, message: capabilityNote(capability, nodes)});
+		}
 		issues.push(...(loadIssues.get(this.graph) ?? []));
 		return issues;
 	}

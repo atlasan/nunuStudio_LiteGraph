@@ -57,13 +57,14 @@ const rows = [...core, ...gameplay];
 const automatic = [...core.slice(0, 4), gameplay[0], gameplay[2], gameplay[3], "Scanner · overlap sphere"];
 const total = rows.length;
 // Capability notes are information, not problems; any other diagnostic fails
+// One note per capability a graph needs, naming its nodes
 const capabilities = {
-	"Pylon A · Signal pylon": ["Set glow uniform uses gpu."],
-	"Pylon B · Signal pylon": ["Set glow uniform uses gpu."],
-	"Drone bay": ["Instantiate helper uses audio, gpu."],
-	"Media monitor": ["Chime at half volume uses audio.", "Chime state uses audio."],
-	"Wing display": ["Save the run uses storage.", "Load the last run uses storage."],
-	"XR probe": ["Right controller ray uses xr.", "Pulse uses xr."]
+	"Pylon A · Signal pylon": ["Uses gpu: Set glow uniform."],
+	"Pylon B · Signal pylon": ["Uses gpu: Set glow uniform."],
+	"Drone bay": ["Uses audio: Instantiate helper.", "Uses gpu: Instantiate helper."],
+	"Media monitor": ["Uses audio: Chime at half volume, Chime state."],
+	"Wing display": ["Uses storage: Save the run, Load the last run."],
+	"XR probe": ["Uses xr: Right controller ray, Pulse."]
 };
 
 function visibleText(page, text)

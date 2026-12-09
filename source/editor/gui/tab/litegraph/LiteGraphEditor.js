@@ -274,7 +274,7 @@ class LiteGraphEditor extends GraphCanvasTab
 		}
 		this.status.replaceChildren();
 		if (this.message) this.status.appendChild(document.createTextNode(this.message + "\n"));
-		for (const {severity, message, node} of issues)
+		for (const {severity, message, node, nodes} of issues)
 		{
 			if (filter && !message.toLowerCase().includes(filter) && !JSON.stringify(node?.properties || {}).toLowerCase().includes(filter)) continue;
 			const entry = document.createElement(node ? "button" : "div");
@@ -282,7 +282,8 @@ class LiteGraphEditor extends GraphCanvasTab
 			if (node) entry.onclick = () =>
 			{
 				if (this.graphCanvas.graph !== node.graph) this.graphCanvas.setGraph(node.graph);
-				this.graphCanvas.selectNode(node);
+				// A note about several nodes selects those in the same graph as the first
+				this.graphCanvas.selectNodes(nodes ? nodes.filter((other) => {return other.graph === node.graph;}) : [node]);
 				this.graphCanvas.centerOnNode(node);
 			};
 			this.status.appendChild(entry);

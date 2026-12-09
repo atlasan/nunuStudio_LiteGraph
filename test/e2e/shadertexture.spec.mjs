@@ -862,9 +862,9 @@ test("imports, edits and exports a WebGLStudio texture graph from the LiteGraph 
 	expect(await graphState()).toEqual(original);
 
 	await importGraph("green-screen-outline.GRAPH.json");
-	// Texture nodes add a "uses gpu" capability note below the import message.
+	// The texture nodes add one "Uses gpu" capability note below the import message.
 	await expect(status).toContainText("Imported green-screen-outline.GRAPH.json");
-	await expect(status).toContainText("Matte uses gpu.");
+	await expect(status).toContainText(/Uses gpu: [^\n]*Matte/);
 	await expect(status).not.toContainText(/Error:|Warning:/);
 	const imported = {attached: true, types: ["texture/shader", "texture/matte", "texture/edges", "texture/blur", "texture/preview"]};
 	expect(await graphState()).toEqual(imported);
