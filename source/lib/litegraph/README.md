@@ -3,7 +3,7 @@
 For reusable behavior definitions, input actions, explicit tick phases, controllers
 and the interaction playground, see the [gameplay integration guide](GAMEPLAY.md).
 
-The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.1 development build (`2405b437` on `LG/dev`). Its MIT license is included here.
+The editor and standalone nunuStudio runtime use the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.1 development build (`46e86409` on `LG/dev`). Its MIT license is included here.
 
 The build embeds the full [LiteGraph MIT notice](LICENSE) in the editor and standalone runtime JavaScript. Project exports carry the notice in the runtime script they copy.
 

@@ -66,6 +66,8 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 | N14 | `BehaviorTemplates` wraps `dispose`, `update` and `setBuffer` on instance objects and repeats `Scene.initialize`'s start sequence | open. Deliberate and covered by specs; revisit with A2 and A4 |
 | N15 | `BehaviorEdit` snapshots every LiteGraph script in the project on each inspector edit | open |
 | N16 | Untested editor paths need a manual checklist (see below) | done |
+| N17 | LiteGraph `LG/dev` merged the node base series (`b6e7a37`). It changes no API nunuStudio calls, but Events Delay, Counter and Timer now order their outputs differently | done: `46e86409` is vendored, and 141 of 142 LiteGraph and shader tests passed. The Proving Ground gate step timed out once under load and passed twice alone; its 5 s poll is tight on a busy machine |
+| N18 | LiteGraph's node base `glshaders.js` pass (in progress on `LG/dev_node_base`) adds `math/func` signature slots, `samplerCube` uniforms, per-stage functions (`addFunction(name, code, destinations)`) and `round` | open: when it lands, remove the matching patches in `shader-material-nodes.js` and the `addFunction` override in `ShaderGraphMaterial.js`, then vendor and run the shader suites |
 
 ## Manual checklist for untested paths
 
