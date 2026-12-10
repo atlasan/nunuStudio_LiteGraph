@@ -3,12 +3,29 @@ import {ObjectInspector} from "./ObjectInspector.js";
 import {Component} from "../../../../components/Component.js";
 import {Action} from "../../../../history/action/Action.js";
 import {Editor} from "../../../../Editor.js";
+import {Locale} from "../../../../locale/LocaleManager.js";
 import {parameterTypes, resolveBehavior, createBehavior, attachBehavior, makeBehaviorLocal, setBehaviorOverride, validateBehavior} from "../../../../../core/objects/script/BehaviorGraph.js";
 
-function stateOf(script)
+/**
+ * Snapshot of what an inspector edit can change, for undo.
+ *
+ * Holds the script and the project's definitions. Only Update Definition rewrites other scripts, so only that edit
+ * asks for the graphs of the other instances of the script's definition.
+ *
+ * @param {LiteGraphScript} script Script being edited.
+ * @param {boolean} shared Whether to include the other instances of the script's definition.
+ * @return {string} The snapshot, as JSON.
+ */
+function stateOf(script, shared)
 {
 	const instances = [];
-	script.getProgram().traverse((object) => { if (object.type === "LiteGraphScript") instances.push({uuid: object.uuid, graph: object.graph.serialize()}); });
+	if (shared && script.behaviorId)
+	{
+		script.getProgram().traverse((object) =>
+		{
+			if (object !== script && object.type === "LiteGraphScript" && object.behaviorId === script.behaviorId) instances.push({uuid: object.uuid, graph: object.graph.serialize()});
+		});
+	}
 	return JSON.stringify({definitions: script.getProgram().behaviors || [], behaviorId: script.behaviorId || "", overrides: script.behaviorOverrides || {},
 		referenceRemap: script.behaviorReferenceRemap || {}, instances, ownerUuid: script.ownerUuid || "", tickEnabled: script.tickEnabled, tickInterval: script.tickInterval, localBehavior: script.localBehavior || null, graph: script.graph.serialize()});
 }
@@ -57,13 +74,20 @@ class LiteGraphScriptInspector extends ObjectInspector
 		this.renderBehavior();
 	}
 
-	edit(callback)
+	/**
+	 * Apply an inspector change as one undoable edit.
+	 *
+	 * @method edit
+	 * @param {Function} callback Makes the change; an error is shown instead of recorded.
+	 * @param {boolean} shared True when the change also rewrites the other instances of the script's definition.
+	 */
+	edit(callback, shared = false)
 	{
-		const before = stateOf(this.object);
+		const before = stateOf(this.object, shared);
 		try
 		{
 			callback();
-			const after = stateOf(this.object);
+			const after = stateOf(this.object, shared);
 			if (before !== after) Editor.addAction(new BehaviorEdit(this.object, before, after), {alreadyApplied: true});
 			this.signature = "";
 			this.renderBehavior();
@@ -82,7 +106,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 		const panel = this.behaviorPanel.element;
 		panel.replaceChildren();
 		const heading = document.createElement("h3");
-		heading.textContent = "Behavior";
+		heading.textContent = Locale.behaviorHeading;
 		panel.appendChild(heading);
 		let section = panel;
 		const disclosure = (title, state) =>
@@ -109,13 +133,13 @@ class LiteGraphScriptInspector extends ObjectInspector
 			section.appendChild(row);
 			return element;
 		};
-		const button = (label, callback) =>
+		const button = (label, callback, shared = false) =>
 		{
 			const element = document.createElement("button");
 			element.type = "button";
 			element.textContent = label;
 			element.style.cssText = "margin:3px;padding:4px;";
-			element.onclick = () => this.edit(callback);
+			element.onclick = () => this.edit(callback, shared);
 			section.appendChild(element);
 			return element;
 		};
@@ -126,8 +150,8 @@ class LiteGraphScriptInspector extends ObjectInspector
 			element.value = value;
 			return add(label, element);
 		};
-		const select = add("Definition", document.createElement("select"));
-		for (const definition of [{id: "", name: "Local graph"}, ...definitions])
+		const select = add(Locale.behaviorDefinition, document.createElement("select"));
+		for (const definition of [{id: "", name: Locale.behaviorLocalGraph}, ...definitions])
 		{
 			const option = document.createElement("option");
 			option.value = definition.id;
@@ -136,12 +160,12 @@ class LiteGraphScriptInspector extends ObjectInspector
 		}
 		select.value = script.behaviorId || "";
 		select.onchange = () => this.edit(() => select.value ? attachBehavior(script, select.value) : makeBehaviorLocal(script));
-		const name = input("New behavior name", script.name);
-		button("Create Behavior", () => createBehavior(script, name.value || script.name));
+		const name = input(Locale.behaviorNewName, script.name);
+		button(Locale.behaviorCreate, () => createBehavior(script, name.value || script.name));
 		if (script.behaviorId)
 		{
-			button("Make Local Copy", () => makeBehaviorLocal(script));
-			button("Update Definition", () =>
+			button(Locale.behaviorMakeLocal, () => makeBehaviorLocal(script));
+			button(Locale.behaviorUpdateDefinition, () =>
 			{
 				const definition = resolveBehavior(script);
 				const replacement = Object.assign({}, definition, {graph: script.graph.serialize()});
@@ -151,7 +175,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 				{
 					if (object !== script && object.type === "LiteGraphScript" && object.behaviorId === definition.id) object.graph.configure(JSON.parse(JSON.stringify(replacement.graph)));
 				});
-			});
+			}, true);
 		}
 		let definition;
 		try { definition = resolveBehavior(script); } catch (error) { definition = null; }
@@ -160,7 +184,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 			if (definition.parameters?.length)
 			{
 				const legend = document.createElement("h4");
-				legend.textContent = "Instance parameters";
+				legend.textContent = Locale.behaviorInstanceParameters;
 				panel.appendChild(legend);
 			}
 			for (const parameter of definition.parameters || [])
@@ -172,7 +196,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 				if (parameter.type === "object" || parameter.type === "asset")
 				{
 					field = document.createElement("select");
-					const options = [{uuid: "", name: "None"}];
+					const options = [{uuid: "", name: Locale.behaviorNone}];
 					if (parameter.type === "object") script.getScene()?.traverse((object) => { if (!parameter.targetType || object.type === parameter.targetType) options.push(object); });
 					else for (const library of ["textures", "materials", "geometries", "images", "videos", "audio", "fonts", "resources"]) options.push(...Object.values(script.getProgram()[library] || {}));
 					for (const object of options)
@@ -193,11 +217,11 @@ class LiteGraphScriptInspector extends ObjectInspector
 						parameter.type === "boolean" ? field.checked : parameter.type === "number" ? field.valueAsNumber :
 							parameter.type === "string" ? field.value : JSON.parse(field.value)));
 				}
-				add(label + (overridden ? " (override)" : " (default)"), field);
+				add(label + " " + (overridden ? Locale.behaviorOverridden : Locale.behaviorDefaulted), field);
 				if (parameter.description) field.title = parameter.description;
-				if (overridden) button("Reset " + label, () => { const overrides = Object.assign({}, script.behaviorOverrides); delete overrides[parameter.name]; script.behaviorOverrides = overrides; });
+				if (overridden) button(Locale.behaviorReset + " " + label, () => { const overrides = Object.assign({}, script.behaviorOverrides); delete overrides[parameter.name]; script.behaviorOverrides = overrides; });
 			}
-			section = disclosure("Edit shared definition", "definitionExpanded");
+			section = disclosure(Locale.behaviorEditShared, "definitionExpanded");
 			this.definitionSection = section;
 			renderBehaviorDeclarations(section, definition, (key, change) => this.edit(() =>
 			{
@@ -213,7 +237,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 				const label = parameter.label || parameter.name;
 				if (!["object", "asset"].includes(parameter.type))
 				{
-					const editable = add("Allow runtime edits to " + label, document.createElement("input"));
+					const editable = add(Locale.behaviorAllowRuntimeEdits + " " + label, document.createElement("input"));
 					editable.type = "checkbox";
 					editable.checked = parameter.runtimeEditable === true;
 					editable.onchange = () => this.edit(() =>
@@ -224,7 +248,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 						else script.localBehavior = replacement;
 					});
 				}
-				const defaultField = input(label + " shared default", parameter.type === "string" ? parameter.default : JSON.stringify(parameter.default));
+				const defaultField = input(label + " " + Locale.behaviorSharedDefault, parameter.type === "string" ? parameter.default : JSON.stringify(parameter.default));
 				defaultField.onchange = () => this.edit(() =>
 				{
 					const value = parameter.type === "string" ? defaultField.value : JSON.parse(defaultField.value);
@@ -234,15 +258,15 @@ class LiteGraphScriptInspector extends ObjectInspector
 					else script.localBehavior = replacement;
 				});
 			}
-			const parameterName = input("Parameter name", "speed");
-			const parameterType = add("Parameter type", document.createElement("select"));
+			const parameterName = input(Locale.behaviorParameterName, "speed");
+			const parameterType = add(Locale.behaviorParameterType, document.createElement("select"));
 			for (const type of parameterTypes)
 			{
 				const option = document.createElement("option"); option.value = type; option.textContent = type; parameterType.appendChild(option);
 			}
 			parameterType.value = "number";
-			const parameterDefault = input("Default (JSON; strings as text)", "1");
-			button("Add Parameter", () =>
+			const parameterDefault = input(Locale.behaviorParameterDefault, "1");
+			button(Locale.behaviorAddParameter, () =>
 			{
 				const type = parameterType.value;
 				const replacement = Object.assign({}, definition, {parameters: [...(definition.parameters || []), {name: parameterName.value, type,
@@ -252,20 +276,20 @@ class LiteGraphScriptInspector extends ObjectInspector
 				else script.localBehavior = replacement;
 			});
 		}
-		section = disclosure("Runtime settings", "runtimeExpanded");
-		const tickEnabled = add("Tick enabled", document.createElement("input"));
+		section = disclosure(Locale.behaviorRuntimeSettings, "runtimeExpanded");
+		const tickEnabled = add(Locale.behaviorTickEnabled, document.createElement("input"));
 		tickEnabled.type = "checkbox"; tickEnabled.checked = script.tickEnabled !== false;
 		tickEnabled.onchange = () => this.edit(() => { script.tickEnabled = tickEnabled.checked; });
-		const tickInterval = input("Tick interval (seconds)", script.tickInterval || 0);
+		const tickInterval = input(Locale.behaviorTickInterval, script.tickInterval || 0);
 		tickInterval.type = "number"; tickInterval.min = "0"; tickInterval.step = "0.01";
 		tickInterval.onchange = () => this.edit(() =>
 		{
 			const value = Number(tickInterval.value);
-			if (!Number.isFinite(value) || value < 0) throw new Error("Use a finite nonnegative tick interval.");
+			if (!Number.isFinite(value) || value < 0) throw new Error(Locale.behaviorTickIntervalInvalid);
 			script.tickInterval = value;
 		});
-		const owner = add("Owner", document.createElement("select"));
-		const ownerOptions = [{uuid: "", name: "Script parent"}];
+		const owner = add(Locale.behaviorOwner, document.createElement("select"));
+		const ownerOptions = [{uuid: "", name: Locale.behaviorScriptParent}];
 		script.getScene()?.traverse((object) => { if (object !== script && object !== script.getScene()) ownerOptions.push(object); });
 		for (const object of ownerOptions)
 		{
@@ -280,7 +304,7 @@ class LiteGraphScriptInspector extends ObjectInspector
 		try
 		{
 			if (script.behaviorId) resolveBehavior(script);
-			this.message.textContent = script.behaviorId ? "Shared definition. Update Definition refreshes every attached editor instance and future runs." : "Local graph. Create Behavior to reuse it in this project.";
+			this.message.textContent = script.behaviorId ? Locale.behaviorSharedMessage : Locale.behaviorLocalMessage;
 		}
 		catch (error) { this.message.textContent = error.message; }
 	}
