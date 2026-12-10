@@ -3,7 +3,7 @@ import {Color, Texture, Camera, Raycaster, Vector2, Scene as TScene, Object3D, F
 import {PointOctree} from "sparse-octree";
 import {WebGLStudioFog} from "../materials/WebGLStudioFog.js";
 import {Program} from "./Program.js";
-import {BehaviorRuntime} from "./script/BehaviorRuntime.js";
+import {BehaviorRuntime, startScripts} from "./script/BehaviorRuntime.js";
 
 /**
  * Scenes allow you to set up what and where is to be rendered by the engine.
@@ -18,6 +18,48 @@ import {BehaviorRuntime} from "./script/BehaviorRuntime.js";
  * @module Core
  * @extends {Scene}
  */
+/**
+ * Visit an object and its descendants, like traverse(), except a subtree whose root has a lifecycle owner that is not
+ * active: the scene neither updates nor phases it. Template instances use this while their scripts start.
+ *
+ * A lifecycle owner is an object {active(): boolean, dispose(): void} assigned to object.lifecycleOwner.
+ *
+ * @param {Object3D} object Root of the walk.
+ * @param {Function} callback Called with each live object.
+ */
+function traverseLive(object, callback)
+{
+	if (object.lifecycleOwner && !object.lifecycleOwner.active())
+	{
+		return;
+	}
+	callback(object);
+	for (const child of object.children)
+	{
+		traverseLive(child, callback);
+	}
+}
+
+/**
+ * Dispose an object and its descendants. A subtree with a lifecycle owner is disposed by the owner instead.
+ *
+ * @param {Object3D} object Root of the subtree.
+ */
+function disposeTree(object)
+{
+	if (object.lifecycleOwner)
+	{
+		object.lifecycleOwner.dispose();
+		return;
+	}
+	object.dispose();
+	// Disposing can remove children, such as template instances; walk a copy
+	for (const child of object.children.slice())
+	{
+		disposeTree(child);
+	}
+}
+
 class Scene extends TScene
 {
 	constructor()
@@ -196,24 +238,17 @@ class Scene extends TScene
 		const scripts = [];
 		this.traverse((object) => { if (object.type === "LiteGraphScript") scripts.push(object); });
 		const runtime = this.behaviorRuntime;
-		const starts = scripts.map((script) =>
-		{
-			try
-			{
-				const result = script.startBehavior();
-				return result instanceof Promise ? result.catch((error) => { script.dispose(); runtime.diagnose(script.name + ": " + error.message); }) : result;
-			}
-			catch (error) { script.dispose(); runtime.diagnose(script.name + ": " + error.message); return false; }
-		});
+		// A script that fails to start stops alone; the others still get Ready
+		const started = startScripts(scripts, (script, error) => { script.dispose(); runtime.diagnose(script.name + ": " + error.message); });
 		const ready = () =>
 		{
 			if (runtime.closed) return;
 			runtime.ready = true;
 			for (const script of scripts) script.dispatchPhase("ready", 0);
 		};
-		if (starts.some((value) => value instanceof Promise))
+		if (started instanceof Promise)
 		{
-			Promise.all(starts).then(ready).catch((error) => { runtime.diagnose(error.message); });
+			started.then(ready).catch((error) => { runtime.diagnose(error.message); });
 		}
 		else ready();
 	}
@@ -262,7 +297,7 @@ class Scene extends TScene
 
 		for (var i = 0; i < this.children.length; i++)
 		{
-			this.children[i].traverse(function(children)
+			traverseLive(this.children[i], function(children)
 			{
 				children.update(delta);
 			});
@@ -275,7 +310,7 @@ class Scene extends TScene
 	{
 		const runtime = this.behaviorRuntime;
 		const objects = [];
-		this.traverse((object) => { if (object !== this) objects.push(object); });
+		traverseLive(this, (object) => { if (object !== this) objects.push(object); });
 		const scripts = objects.filter((object) => object.type === "LiteGraphScript");
 		const phase = (name, step) =>
 		{
@@ -353,12 +388,9 @@ class Scene extends TScene
 
 	dispose()
 	{
-		for (var i = 0; i < this.children.length; i++)
+		for (const child of this.children.slice())
 		{
-			this.children[i].traverse(function(children)
-			{
-				children.dispose();
-			});
+			disposeTree(child);
 		}
 		if (this.behaviorRuntime) this.behaviorRuntime.dispose();
 	}

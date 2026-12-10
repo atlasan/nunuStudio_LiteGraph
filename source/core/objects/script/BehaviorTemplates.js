@@ -2,6 +2,7 @@ import {Group, MathUtils, Matrix4, Object3D, Vector3} from "three";
 import {ObjectLoader} from "../../loaders/ObjectLoader.js";
 import {ResourceContainer} from "../../resources/ResourceContainer.js";
 import {PhysicsObject} from "../physics/PhysicsObject.js";
+import {startScripts} from "./BehaviorRuntime.js";
 
 const supported = new Set(["Group", "Mesh", "Physics", "LiteGraphScript", "PerspectiveCamera", "OrthographicCamera", "Audio", "PositionalAudio"]);
 const sessions = new WeakMap();
@@ -79,7 +80,7 @@ function disposePart(entry, object)
 		// Mesh.dispose owns geometry/material in the regular engine. Template meshes
 		// borrow project assets, so dispose only their instance animation state.
 		if (object.isMesh) Object3D.prototype.dispose.call(object);
-		else entry.disposers.get(object).call(object);
+		else object.dispose();
 	}
 	catch (error) {entry.runtime.diagnose("Template cleanup: " + error.message);}
 	finally
@@ -166,7 +167,7 @@ async function instantiateTemplate(script, source, {offset = [0, 0, 0], limit = 
 	root.updateMatrix();
 	container.add(root);
 	root.updateWorldMatrix(true, true);
-	const entry = {script, scene, runtime, session, root, objects, container, scope, closed: false, disposed: new Set(), disposers: new Map(), forget: () => {}, cancelReady: () => {}};
+	const entry = {script, scene, runtime, session, root, objects, container, scope, closed: false, ready: false, disposed: new Set(), forget: () => {}, cancelReady: () => {}};
 	const cancelled = new Promise((resolve, reject) => {entry.cancelReady = reject;});
 	// Cancellation may precede the Promise.race below if initialization throws.
 	cancelled.catch(() => {});
@@ -176,19 +177,9 @@ async function instantiateTemplate(script, source, {offset = [0, 0, 0], limit = 
 	const forgetOwner = scope.add(() => destroy(entry));
 	const forgetTask = taskScope ? taskScope.add(() => destroy(entry)) : () => {};
 	entry.forget = () => {forgetOwner(); forgetTask();};
-	for (const object of objects)
-	{
-		ownedParts.set(object, entry);
-		entry.disposers.set(object, object.dispose);
-		object.dispose = () => object === root ? destroy(entry) : disposePart(entry, object);
-		const update = object.update;
-		object.update = function(delta) {if (entry.ready && !entry.closed && !entry.disposed.has(object)) update.call(this, delta);};
-		if (object.type === "Audio" || object.type === "PositionalAudio")
-		{
-			const setBuffer = object.setBuffer;
-			object.setBuffer = function(buffer) {if (!entry.closed && !entry.disposed.has(object)) return setBuffer.call(this, buffer); return this;};
-		}
-	}
+	for (const object of objects) ownedParts.set(object, entry);
+	// The scene updates and phases the instance only once its scripts are ready, and disposes it through destroy()
+	root.lifecycleOwner = {active: () => entry.ready && !entry.closed, dispose: () => destroy(entry)};
 	try
 	{
 		for (const object of objects) if (object.type === "LiteGraphScript") object.remapReferences(uuids);
@@ -205,8 +196,11 @@ async function instantiateTemplate(script, source, {offset = [0, 0, 0], limit = 
 		}
 		const scripts = objects.filter((object) => object.type === "LiteGraphScript");
 		for (const object of scripts) object.initialize({deferStart: true});
-		const starts = scripts.map((object) => object.startBehavior());
-		const results = await Promise.race([Promise.all(starts), cancelled]);
+		// All or nothing: the first script that fails to start fails the instance
+		let failure = null;
+		const started = startScripts(scripts, (object, error) => {failure = failure || error;});
+		const results = await Promise.race([Promise.resolve(started), cancelled]);
+		if (failure) throw failure;
 		if (entry.closed || scope.closed || !runtime.live(root) || results.some((result) => result === false)) throw new Error("Template scripts did not start or the instance was removed before readiness.");
 		entry.ready = true;
 		for (const object of scripts) object.dispatchPhase("ready", 0);

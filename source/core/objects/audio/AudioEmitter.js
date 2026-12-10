@@ -122,6 +122,14 @@ class AudioEmitter extends Object3D
 		this.hasPlaybackControl = true;
 
 		this.filters = [];
+
+		/**
+		 * True after dispose until the next initialize. A buffer that finishes loading meanwhile is ignored.
+		 *
+		 * @property disposed
+		 * @type {boolean}
+		 */
+		this.disposed = false;
 	}
 
 	/**
@@ -198,6 +206,8 @@ class AudioEmitter extends Object3D
 	 */
 	initialize()
 	{
+		this.disposed = false;
+
 		if (this.audio !== null)
 		{
 			var self = this;
@@ -227,6 +237,12 @@ class AudioEmitter extends Object3D
 	 */
 	setBuffer(audioBuffer)
 	{
+		// A buffer that finishes decoding after dispose must not start playback
+		if (this.disposed === true)
+		{
+			return this;
+		}
+
 		this.buffer = audioBuffer;
 		this.sourceType = "buffer";
 
@@ -533,6 +549,8 @@ class AudioEmitter extends Object3D
 	 */
 	dispose()
 	{
+		this.disposed = true;
+
 		if (this.isPlaying)
 		{
 			this.stop();

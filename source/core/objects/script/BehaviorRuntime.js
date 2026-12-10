@@ -273,4 +273,38 @@ class BehaviorRuntime
 	}
 }
 
-export {LifetimeScope, BehaviorRuntime};
+/**
+ * Start visual scripts, the shared first step of a scene start and a template instance.
+ *
+ * A script that throws or rejects counts as not started, and onFailure(script, error) is told. Ready is left to the
+ * caller, after every script has started.
+ *
+ * @method startScripts
+ * @param {Array} scripts LiteGraph scripts to start.
+ * @param {Function} onFailure Called with the script and the error when one fails to start.
+ * @return {Array|Promise} Each script's start result (false when it did not start), or a promise of them when one
+ * starts asynchronously.
+ */
+function startScripts(scripts, onFailure)
+{
+	const fail = (script, error) =>
+	{
+		onFailure(script, error);
+		return false;
+	};
+	const results = scripts.map((script) =>
+	{
+		try
+		{
+			const result = script.startBehavior();
+			return result instanceof Promise ? result.catch((error) => {return fail(script, error);}) : result;
+		}
+		catch (error)
+		{
+			return fail(script, error);
+		}
+	});
+	return results.some((result) => {return result instanceof Promise;}) ? Promise.all(results) : results;
+}
+
+export {LifetimeScope, BehaviorRuntime, startScripts};
