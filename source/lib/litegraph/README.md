@@ -7,6 +7,8 @@ The maintained editor and standalone runtime source import the same vendored Lit
 
 The [0.18.3-rc.0 integration](RC0-COMPATIBILITY.md) records the versioned session/output policies, import choice, owner disposal and exact bundle provenance. The [independent completion review](RC0-REVIEW.md) identifies the remaining canonical behavior-definition adoption and host generated-output publication work; source acceptance does not certify the older tracked editor/runtime payloads.
 
+The [canonical behavior adoption repair](2026-12-11-canonical-behavior-compatibility.md) closes R1 for shared, unused and local definitions; tracked-output publication remains a separate acceptance step.
+
 The earlier `node-base-compat-2026-12-11` compatibility checkpoint is identified by its exact bundle hash in [compatibility verification](COMPATIBILITY.md); the source revision above identifies the committed upstream implementation. That record cross-links the upstream contracts and identifies the completed node-base source stabilization, N18 integration and preserved parallel source.
 
 The build embeds the full [LiteGraph MIT notice](LICENSE) in the editor and standalone runtime JavaScript. Project exports carry the notice in the runtime script they copy.

@@ -29,6 +29,7 @@ import {ResourceContainer} from "../resources/ResourceContainer.js";
 import {Scene} from "../objects/Scene.js";
 import {Script} from "../objects/script/Script.js";
 import {LiteGraphScript} from "../objects/script/LiteGraphScript.js";
+import {prepareObjectCompatibility} from "./LiteGraphCompatibility.js";
 import {NodeScript} from "../objects/script/NodeScript.js";
 import {SkinnedMesh} from "../objects/mesh/SkinnedMesh.js";
 import {Sky} from "../objects/misc/Sky.js";
@@ -108,6 +109,7 @@ class ObjectLoader extends ResourceContainer
 	{
 		// A resolver choice belongs to this project parse, never the next project.
 		this._resolvedCompatibilityProfile = undefined;
+		json = Object.assign({}, json, {object: this._prepareCompatibility(json.object)});
 		this.parseResources(json.resources);
 		this.parseShape(json.shapes);
 		this.parseImages(json.images);
@@ -118,7 +120,7 @@ class ObjectLoader extends ResourceContainer
 		this.parseTextures(json.textures);
 		this.parseMaterials(json.materials);
 
-		var object = this.parseObject(json.object);
+		var object = this._parseObject(json.object);
 
 		// Bind sekeletons
 		if (json.skeletons !== undefined)
@@ -423,12 +425,43 @@ class ObjectLoader extends ResourceContainer
 		});
 	}
 
+	_resolveCompatibility(request)
+	{
+		if (this._resolvedCompatibilityProfile)
+		{
+			return this._resolvedCompatibilityProfile;
+		}
+		const resolver = this.compatibilityResolver || ObjectLoader.compatibilityResolver;
+		const profile = resolver ? resolver(request) : null;
+		if (profile === "legacy" || profile === "current")
+		{
+			this._resolvedCompatibilityProfile = profile;
+			return profile;
+		}
+		return null;
+	}
+
+	_prepareCompatibility(data)
+	{
+		return prepareObjectCompatibility(data, {compatibilityProfile: this.compatibilityProfile, resolve: (request) =>
+		{
+			return this._resolveCompatibility(request);
+		}});
+	}
+
 	/**
-	 * Parse objects from json data,
+	 * Parse a serialized object subtree after canonical graph preflight.
 	 *
-	 * @method parseObjects
+	 * @method parseObject
 	 */
 	parseObject(data)
+	{
+		// Direct subtree imports (including templates) have the same canonical graph boundary.
+		this._resolvedCompatibilityProfile = undefined;
+		return this._parseObject(this._prepareCompatibility(data));
+	}
+
+	_parseObject(data)
 	{
 		var object;
 
@@ -831,18 +864,7 @@ class ObjectLoader extends ResourceContainer
 					compatibilityProfile: this.compatibilityProfile,
 					resolve: (request) =>
 					{
-						if (this._resolvedCompatibilityProfile)
-						{
-							return this._resolvedCompatibilityProfile;
-						}
-						const resolver = this.compatibilityResolver || ObjectLoader.compatibilityResolver;
-						const profile = resolver ? resolver(request) : null;
-						if (profile === "legacy" || profile === "current")
-						{
-							this._resolvedCompatibilityProfile = profile;
-							return profile;
-						}
-						return null;
+						return this._resolveCompatibility(request);
 					}
 				});
 				object.behaviorId = data.behaviorId || "";
@@ -1042,7 +1064,7 @@ class ObjectLoader extends ResourceContainer
 		{
 			for (var child in data.children)
 			{
-				object.add(this.parseObject(data.children[child]));
+				object.add(this._parseObject(data.children[child]));
 			}
 		}
 
