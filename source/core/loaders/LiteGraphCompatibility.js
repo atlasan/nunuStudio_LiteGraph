@@ -18,7 +18,7 @@ function prepareObjectCompatibility(data, options = {})
 		{
 			return value;
 		}
-		const copy = Object.assign({}, value);
+		const copy = {...value};
 		graphField(copy, "graph", path + ".graph");
 		return copy;
 	};
@@ -35,7 +35,7 @@ function prepareObjectCompatibility(data, options = {})
 		active.add(object);
 		try
 		{
-			const copy = Object.assign({}, object);
+			const copy = {...object};
 			if (object.type === "Program" && Array.isArray(object.behaviors))
 			{
 				copy.behaviors = object.behaviors.map((value, index) =>

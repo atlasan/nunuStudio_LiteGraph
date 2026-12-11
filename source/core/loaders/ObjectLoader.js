@@ -109,7 +109,7 @@ class ObjectLoader extends ResourceContainer
 	{
 		// A resolver choice belongs to this project parse, never the next project.
 		this._resolvedCompatibilityProfile = undefined;
-		json = Object.assign({}, json, {object: this._prepareCompatibility(json.object)});
+		json = {...json, object: this._prepareCompatibility(json.object)};
 		this.parseResources(json.resources);
 		this.parseShape(json.shapes);
 		this.parseImages(json.images);
