@@ -347,3 +347,5 @@ Run `npm run test:shader-parity` to compare fresh Operation, Painted Tiles, Copp
 The command defaults to the sibling `webglstudio.js` checkout, the Atlasan classic build at `../litegraph.js/.lg/classic-build/litegraph.classic.js`, and Playwright’s Chromium. Override those locations with `--webglstudio`, `--classic`, or `--chromium` after `--`. Pass `--output DIR` to keep the exports, case manifests, and WebGLStudio reports under that directory. The command prints the new results folder.
 
 To include another export, tag its browser test `@shader-parity` and write a uniquely named `*.material-case.json` beside the exported graph and its textures.
+
+The shared annotated `node-base-compat-2026-12-11` checkpoint relates this host to upstream publication [`fed4f71d`](https://github.com/atlasan/litegraph.js/commit/fed4f71df540b909949b7a7a193ce369c214155a). See [committed checkpoint relationship](COMPATIBILITY.md#committed-checkpoint-relationship) for immutable component/host links and final tag proof.
