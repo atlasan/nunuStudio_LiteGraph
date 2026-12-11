@@ -257,12 +257,6 @@ class MaterialShaderContext extends LGShaderContext
 		this.sceneFog = false;
 	}
 
-	addFunction(name, code)
-	{
-		// Three.js uses GLSL ES 3, where round already exists.
-		if (name !== "round") super.addFunction(name, code);
-	}
-
 	addCode(hook, code, destinations)
 	{
 		if (!destinations || Object.keys(destinations).length)

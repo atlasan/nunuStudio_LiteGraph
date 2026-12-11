@@ -2,7 +2,7 @@
 
 > **Date** 2026-12-07 · **Base** `nunu_litegraph` @ `81752030`, vendoring LiteGraph `LG/dev` @ `2405b437`
 
-**State (2026-12-10):** N1–N17 and N19 are done. N18 is open: it waits on LiteGraph's `glshaders.js` pass, still uncommitted on `LG/dev_node_base`. Vendored: LiteGraph `LG/dev` `15a53431`, which has the host seams and pack flavours merged.
+**State (2026-12-11):** N1–N17 and N19 are done. N18 is implemented in the `node-base-compat-2026-12-11` checkpoint. The full candidate passed 142 existing LiteGraph/shader cases; after the final nested cleanup error-path fix, the exact final bundle passed all 52 affected LiteGraph host cases and upstream native WebGL 1/2 checks. [Exact hashes, acceptance boundaries and reciprocal upstream closure links](COMPATIBILITY.md). Vendored source: LiteGraph `LG/dev` `40e2ac96`, with exact hash and component commits in the linked provenance. Host shader adapter source is unchanged from the full run. The original shader topic is preserved separately; the initial working-tree verification is now followed by documented component commits.
 
 This is a read-only review of how nunuStudio hosts LiteGraph: what is done, what nunuStudio works around, and what to do next. It has two counterparts in the LiteGraph repository (sibling checkout `../litegraph.js`), covering the LiteGraph side:
 
@@ -45,7 +45,7 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 | Breakpoints on `onHook`; own trace | `BehaviorRuntime.js` | E2 debugger |
 | Reads `output._data` and `link.data` | `LiteGraphSpawnContext.js` | A6 |
 | Re-registers about 46 vendored texture, fx and `math3d` ids; reads private GLSL fields | `litegraph_nodes/LiteGraphTexture*.js` | B4 |
-| Global patches to `math/func`, `input/uniform`, `output/fragcolor`, `Shaders.computeMaterialMask`; uniforms added by regex | `core/materials/shader-material-nodes.js`, `ShaderGraphMaterial.js` | G codegen |
+| Host argument labels, fragment/material masks and host-specific shader nodes | `core/materials/shader-material-nodes.js`, `ShaderGraphMaterial.js` | G typed material codegen; portable N18 generators now upstream |
 | Event bus, scoped variables, state machine, tween, delay, interfaces | `BehaviorRuntime.js`, `BehaviorGraph.js`, `LiteGraphBehaviorNodes.js` | F behavior pack (moves upstream) |
 
 ## Tasks that do not wait on LiteGraph
@@ -69,7 +69,7 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 | N15 | `BehaviorEdit` snapshots every LiteGraph script in the project on each inspector edit | done: an edit snapshots the script and the definitions; only Update Definition adds the graphs of the definition's other instances |
 | N16 | Untested editor paths need a manual checklist (see below) | done |
 | N17 | LiteGraph `LG/dev` merged the node base series (`b6e7a37`). It changes no API nunuStudio calls, but Events Delay, Counter and Timer now order their outputs differently | done: `46e86409` is vendored, and 141 of 142 LiteGraph and shader tests passed. The Proving Ground gate step timed out once under load and passed twice alone; its 5 s poll is tight on a busy machine |
-| N18 | LiteGraph's node base `glshaders.js` pass (in progress on `LG/dev_node_base`) adds `math/func` signature slots, `samplerCube` uniforms, per-stage functions (`addFunction(name, code, destinations)`) and `round` | open: when it lands, remove the matching patches in `shader-material-nodes.js` and the `addFunction` override in `ShaderGraphMaterial.js`, then vendor and run the shader suites |
+| N18 | Use upstream GLSL signatures, cubemap uniforms, stage functions and round; preserve this host’s saved argument labels | implemented at the compatibility checkpoint: redundant generators/override removed, narrow label adapter retained; [candidate/full and final/affected acceptance](COMPATIBILITY.md) |
 | N19 | LiteGraph `LG/dev_host_seams` (`6df2f8f5`, merged into `LG/dev` in `2263dcc3` after clean-clone CI) adds three host seams: the palette `graph` option (plan D4), `LiteGraph.setIdSource` (C6), and load warnings for links an automatic replacement drops (C5) | done: `GraphNodePalette` asks the palette with `{graph}` instead of its own filter. The Proving Ground generator seeds `setIdSource` instead of rewriting ids, and rebuilds stay byte-identical. `LiteGraphScript` lists dropped links from `configured {replaced}` as warnings in the diagnostics bar. `LG/dev` `34f49651` is vendored; its bundle is byte-identical to the tested `6df2f8f5` build |
 
 ## Manual checklist for untested paths
