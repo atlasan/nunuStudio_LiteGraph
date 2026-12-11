@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "92f484ed1caa5318e0980ff799830b7806d6df0e",
+  "profile": "current",
+  "reason": "Assets verified under current semantics by the preceding checkpoint; explicit curation, not an import heuristic.",
+  "files": {
+    "source/files/examples/litegraph-proving-ground.isp": {
+      "beforeSha256": "a2d0369ed625c89e3827c9d5d16f0949cf7b0d6629cfd06f4cf4fb1b2a84a3eb",
+      "graphMarkers": 29,
+      "insertedFragments": [
+        "\"litegraph_compatibility\":{\"version\":1,\"profile\":\"current\"},",
+        "\"litegraph_compatibility\":{\"version\":1,\"profile\":\"current\"}"
+      ]
+    },
+    "test/harness/texture-upload.GRAPH.json": {
+      "beforeSha256": "1797f4a101ad0447c4185a51a05dfef7505d3211b49bf47ccb3c7404c67e30eb",
+      "graphMarkers": 1,
+      "insertedFragments": [
+        "\"litegraph_compatibility\":{\"version\":1,\"profile\":\"current\"}"
+      ]
+    }
+  }
+}

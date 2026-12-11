@@ -106,6 +106,8 @@ class ObjectLoader extends ResourceContainer
 	 */
 	parse(json, onLoad)
 	{
+		// A resolver choice belongs to this project parse, never the next project.
+		this._resolvedCompatibilityProfile = undefined;
 		this.parseResources(json.resources);
 		this.parseShape(json.shapes);
 		this.parseImages(json.images);
@@ -825,7 +827,24 @@ class ObjectLoader extends ResourceContainer
 				break;
 
 			case "LiteGraphScript":
-				object = new LiteGraphScript(data.graph, data.graphVersion);
+				object = new LiteGraphScript(data.graph, data.graphVersion, {
+					compatibilityProfile: this.compatibilityProfile,
+					resolve: (request) =>
+					{
+						if (this._resolvedCompatibilityProfile)
+						{
+							return this._resolvedCompatibilityProfile;
+						}
+						const resolver = this.compatibilityResolver || ObjectLoader.compatibilityResolver;
+						const profile = resolver ? resolver(request) : null;
+						if (profile === "legacy" || profile === "current")
+						{
+							this._resolvedCompatibilityProfile = profile;
+							return profile;
+						}
+						return null;
+					}
+				});
 				object.behaviorId = data.behaviorId || "";
 				object.behaviorOverrides = JSON.parse(JSON.stringify(data.behaviorOverrides || {}));
 				object.localBehavior = data.localBehavior ? JSON.parse(JSON.stringify(data.localBehavior)) : null;

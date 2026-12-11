@@ -44,3 +44,8 @@ A different source/bundle hash needs proportionate fresh acceptance. This is a s
 The host runtime/vendor integration is [`a7cdbcb247e6e17066d099257a15c10fb012ae7c`](https://github.com/atlasan/nunuStudio_LiteGraph/commit/a7cdbcb247e6e17066d099257a15c10fb012ae7c). The upstream publication commit is [`fed4f71df540b909949b7a7a193ce369c214155a`](https://github.com/atlasan/litegraph.js/commit/fed4f71df540b909949b7a7a193ce369c214155a), with all five independent component clean-clone pass summaries in its [publication ledger](https://github.com/atlasan/litegraph.js/blob/fed4f71df540b909949b7a7a193ce369c214155a/agents/executions/2026-12-11-node-base-publication.md). That publication commit changes documents only; vendored implementation source remains `40e2ac96` and the bundle hash above is unchanged.
 
 The annotated `node-base-compat-2026-12-11` tags in both repositories carry both final commit IDs and the final exact-upstream-target CI summary. This avoids circular commit-hash references. The existing affected host suite is rerun on this committed checkout before pushing; its 52-case final result is recorded in both annotations. Tags identify a development integration checkpoint, not a package version release.
+
+
+## Successor: 0.18.3-rc.0
+
+The [RC0 integration record](RC0-COMPATIBILITY.md) supersedes this checkpoint for the current vendored bundle. Its explicit saved policies and import boundary implement NBC-4/5. This record retains the earlier checkpoint hashes and verification scope.

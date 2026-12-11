@@ -9859,7 +9859,7 @@
           ]
         ],
         "groups": [],
-        "config": {},
+        "config": {"litegraph_compatibility":{"version":1,"profile":"current"}},
         "extra": {
           "label": "Pylon glow"
         },
@@ -10344,7 +10344,7 @@
             ]
           ],
           "groups": [],
-          "config": {
+          "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
             "align_to_grid": true,
             "links_ontop": false,
             "execution": "ancestors"
@@ -11858,7 +11858,7 @@
             ]
           ],
           "groups": [],
-          "config": {
+          "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
             "align_to_grid": true,
             "links_ontop": false,
             "execution": "ancestors"
@@ -13600,7 +13600,7 @@
             ]
           ],
           "groups": [],
-          "config": {
+          "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
             "align_to_grid": true,
             "links_ontop": false,
             "execution": "ancestors"
@@ -16640,7 +16640,7 @@
                         ]
                       ],
                       "groups": [],
-                      "config": {
+                      "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                         "align_to_grid": true,
                         "links_ontop": false,
                         "execution": "ancestors"
@@ -17145,7 +17145,7 @@
                         ]
                       ],
                       "groups": [],
-                      "config": {
+                      "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                         "align_to_grid": true,
                         "links_ontop": false,
                         "execution": "ancestors"
@@ -18948,7 +18948,7 @@
                     ]
                   ],
                   "groups": [],
-                  "config": {
+                  "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                     "align_to_grid": true,
                     "links_ontop": false,
                     "execution": "ancestors"
@@ -20476,7 +20476,7 @@
                     ]
                   ],
                   "groups": [],
-                  "config": {
+                  "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                     "align_to_grid": true,
                     "links_ontop": false,
                     "execution": "ancestors"
@@ -22170,7 +22170,7 @@
                     ]
                   ],
                   "groups": [],
-                  "config": {
+                  "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                     "align_to_grid": true,
                     "links_ontop": false,
                     "execution": "ancestors"
@@ -22628,7 +22628,7 @@
                         ]
                       ],
                       "groups": [],
-                      "config": {
+                      "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                         "align_to_grid": true,
                         "links_ontop": false,
                         "execution": "ancestors"
@@ -24267,7 +24267,7 @@
                     ]
                   ],
                   "groups": [],
-                  "config": {
+                  "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                     "align_to_grid": true,
                     "links_ontop": false,
                     "execution": "ancestors"
@@ -25620,7 +25620,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -27403,7 +27403,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -30386,7 +30386,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -31286,7 +31286,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -31935,7 +31935,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -33073,7 +33073,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -33424,7 +33424,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -33879,7 +33879,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -38698,7 +38698,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -40492,7 +40492,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -41656,7 +41656,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -42894,7 +42894,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -43263,7 +43263,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -45377,7 +45377,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -45970,7 +45970,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -46392,7 +46392,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -46884,7 +46884,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"
@@ -47884,7 +47884,7 @@
                 ]
               ],
               "groups": [],
-              "config": {
+              "config": {"litegraph_compatibility":{"version":1,"profile":"current"},
                 "align_to_grid": true,
                 "links_ontop": false,
                 "execution": "ancestors"

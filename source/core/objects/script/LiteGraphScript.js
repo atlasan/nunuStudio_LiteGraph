@@ -166,13 +166,14 @@ function setGraphFrame(graph, time, delta, program)
  */
 class LiteGraphScript extends Group
 {
-	constructor(data, graphVersion = 1)
+	constructor(data, graphVersion = 1, compatibilityOptions = {})
 	{
 		super();
 
 		this.type = "LiteGraphScript";
 		this.name = "LiteGraph Script";
 		this.graphVersion = graphVersion;
+		this.compatibilityOptions = compatibilityOptions;
 		this.engineTime = 0;
 		this.viewportSize = null;
 		this.behaviorId = "";
@@ -192,6 +193,8 @@ class LiteGraphScript extends Group
 	createGraph(data)
 	{
 		const graph = new LGraph();
+		graph.unmarkedCompatibilityProfile = this.compatibilityOptions.compatibilityProfile;
+		graph.compatibilityResolver = this.compatibilityOptions.resolve;
 		owners.set(graph, this);
 		graph.events.on("execution-state", ({detail}) =>
 		{
@@ -234,6 +237,24 @@ class LiteGraphScript extends Group
 	initialize(options = {})
 	{
 		super.initialize();
+		if (this.started)
+		{
+			try
+			{
+				this.graph.stop({dropQueued: true});
+			}
+			finally
+			{
+				try
+				{
+					this.graph.releaseResources();
+				}
+				finally
+				{
+					this.lifetime.dispose();
+				}
+			}
+		}
 		this.started = false;
 		this.startResult = undefined;
 		this.lifetime.dispose();
@@ -243,7 +264,12 @@ class LiteGraphScript extends Group
 		this.tickElapsed = 0;
 		try
 		{
-			if (this.behaviorId) this.graph = this.createGraph(instantiateBehavior(this));
+			if (this.behaviorId)
+			{
+				this.graph.stop({dropQueued: true});
+				this.graph.releaseResources();
+				this.graph = this.createGraph(instantiateBehavior(this));
+			}
 			for (const event of resolveBehavior(this)?.events || []) this.getScene()?.behaviorRuntime?.declareEvent(this.lifetime, event.name, event.type);
 		}
 		catch (error)
@@ -337,6 +363,14 @@ class LiteGraphScript extends Group
 	 */
 	releaseAfterError(node, error)
 	{
+		try
+		{
+			this.graph.releaseResources();
+		}
+		catch (cleanupError)
+		{
+			console.error("nunuStudio: Visual script resource cleanup failed.", cleanupError);
+		}
 		this.lifetime.dispose();
 		releaseScriptMaterials(this);
 		releaseSpawns(this);
@@ -416,11 +450,19 @@ class LiteGraphScript extends Group
 		}
 		finally
 		{
-			this.started = false;
-			this.lifetime.dispose();
-			releaseScriptMaterials(this);
-			releaseSpawns(this);
-			super.dispose();
+			try
+			{
+				// Owner disposal releases resources even when legacy ordinary Stop retains them.
+				this.graph.releaseResources();
+			}
+			finally
+			{
+				this.started = false;
+				this.lifetime.dispose();
+				releaseScriptMaterials(this);
+				releaseSpawns(this);
+				super.dispose();
+			}
 		}
 	}
 

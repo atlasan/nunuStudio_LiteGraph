@@ -56,6 +56,13 @@ function Editor() {}
  */
 Editor.initialize = function()
 {
+	// Runtime-only import policy: ObjectLoader caches a choice for one project parse.
+	ObjectLoader.compatibilityResolver = function()
+	{
+		const answer = Editor.prompt(Locale.graphCompatibilityPrompt, "");
+		return answer ? answer.trim().toLowerCase() : null;
+	};
+
 	// Check WebGL Support
 	if (!Nunu.webGLAvailable())
 	{

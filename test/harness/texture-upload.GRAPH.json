@@ -223,6 +223,6 @@
     ]
   ],
   "groups": [],
-  "config": {},
+  "config": {"litegraph_compatibility":{"version":1,"profile":"current"}},
   "version": 0.4
 }

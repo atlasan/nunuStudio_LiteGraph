@@ -5,6 +5,8 @@
  * @class LocaleEN
  */
 var LocaleEN = {
+	graphCompatibilityPrompt: "This project has visual graphs without a session/output semantics marker. Enter legacy for pre-node-base behavior or current for the node-base checkpoint. Cancel leaves the import unchanged.",
+
 	// Metadata
 	meta:
 	{
