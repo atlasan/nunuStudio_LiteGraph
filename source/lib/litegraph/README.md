@@ -357,3 +357,5 @@ To include another export, tag its browser test `@shader-parity` and write a uni
 The shared annotated `node-base-compat-2026-12-11` checkpoint relates this host to upstream publication [`fed4f71d`](https://github.com/atlasan/litegraph.js/commit/fed4f71df540b909949b7a7a193ce369c214155a). See [committed checkpoint relationship](COMPATIBILITY.md#committed-checkpoint-relationship) for immutable component/host links and final tag proof.
 
 RC1 production acceptance: [distribution, save/reopen and ZIP playback](2026-12-12-rc1-distribution-acceptance.md); [emitted asset manifest](RC1-ARTIFACTS.json).
+
+Final linked closure: [upstream RC1 ledger](https://github.com/atlasan/litegraph.js/blob/258a3548/agents/executions/2026-12-12-rc1-closure.md), with host publication `b725afaf731f514ffd9c6f1d7ffe1e08ec3149cc`. The committed publication bytes match all 277 manifest hashes; RC0 tags remain fixed.
