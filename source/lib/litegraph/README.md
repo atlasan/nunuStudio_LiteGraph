@@ -361,3 +361,5 @@ RC1 production acceptance: [distribution, save/reopen and ZIP playback](2026-12-
 Final linked closure: [upstream RC1 ledger](https://github.com/atlasan/litegraph.js/blob/258a3548/agents/executions/2026-12-12-rc1-closure.md), with host publication `b725afaf731f514ffd9c6f1d7ffe1e08ec3149cc`. The committed publication bytes match all 277 manifest hashes; RC0 tags remain fixed.
 
 Post-RC1 public loader compatibility: [restored overrides with canonical preflight](2026-12-12-loader-dispatch-compatibility.md). This branch fix follows the unchanged RC0/RC1 tag payloads; its production publication is recorded separately.
+
+Post-RC1 production acceptance: [loader override/save/reopen/ZIP verification](2026-12-12-loader-dispatch-publication.md); [current emitted asset manifest](LOADER-DISPATCH-ARTIFACTS.json). Historical RC0/RC1 tag payloads and their records remain fixed.
