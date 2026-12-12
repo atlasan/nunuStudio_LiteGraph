@@ -9,7 +9,7 @@ The [0.18.3-rc.0 integration](RC0-COMPATIBILITY.md) records the versioned sessio
 
 The [canonical behavior adoption repair](2026-12-11-canonical-behavior-compatibility.md) closes R1 for shared, unused and local definitions; tracked-output publication remains a separate acceptance step. The canonical import copier preserves own serialized foreign keys without installing them as object prototypes.
 
-The [RC1 source bridge](2026-12-12-rc1-source-integration.md) identifies the repaired kept-owner runtime and canonical import fixes. Production output and exported playback are verified separately.
+The [RC1 source bridge](2026-12-12-rc1-source-integration.md) identifies the repaired kept-owner runtime and canonical import fixes. Production output and exported playback are verified separately. Runtime exports also retain the minifier notice sidecar referenced by the generated script.
 
 The earlier `node-base-compat-2026-12-11` compatibility checkpoint is identified by its exact bundle hash in [compatibility verification](COMPATIBILITY.md); the source revision above identifies the committed upstream implementation. That record cross-links the upstream contracts and identifies the completed node-base source stabilization, N18 integration and preserved parallel source.
 

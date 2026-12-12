@@ -11,6 +11,16 @@ import {Editor} from "./Editor.js";
  * @static
  * @class Exporters
  */
+function copyRuntime(dir)
+{
+	FileSystem.copyFile(Global.RUNTIME_PATH + "nunu.min.js", dir + "/nunu.min.js");
+	const notices = Global.RUNTIME_PATH + "nunu.min.js.LICENSE.txt";
+	if (FileSystem.fileExists(notices))
+	{
+		FileSystem.copyFile(notices, dir + "/nunu.min.js.LICENSE.txt");
+	}
+}
+
 function ProjectExporters() {}
 
 ProjectExporters.ANDROID_RUN = 100;
@@ -41,7 +51,7 @@ ProjectExporters.exportCordovaProject = function(dir)
 	FileSystem.makeDirectory(dir);
 	FileSystem.copyFile(Global.RUNTIME_PATH + "logo.png", dir + "/logo.png");
 	FileSystem.copyFile(Global.RUNTIME_PATH + "cordova.html", dir + "/index.html");
-	FileSystem.copyFile(Global.RUNTIME_PATH + "nunu.min.js", dir + "/nunu.min.js");
+	copyRuntime(dir);
 	Editor.saveProgram(dir + "/app.nsp", true, true, true);
 };
 
@@ -62,7 +72,7 @@ ProjectExporters.exportWebProject = function(dir)
 	FileSystem.copyFile(Global.RUNTIME_PATH + "fullscreen.png", dir + "/fullscreen.png");
 	FileSystem.copyFile(Global.RUNTIME_PATH + "logo.png", dir + "/logo.png");
 	FileSystem.copyFile(Global.RUNTIME_PATH + "index.html", dir + "/index.html");
-	FileSystem.copyFile(Global.RUNTIME_PATH + "nunu.min.js", dir + "/nunu.min.js");
+	copyRuntime(dir);
 	Editor.saveProgram(dir + "/app.nsp", true, true, true);
 };
 
@@ -79,7 +89,12 @@ ProjectExporters.exportWebProjectZip = function(fname)
 {
 	var zip = new JSZip();
 	zip.file("index.html", FileSystem.readFile(Global.RUNTIME_PATH + "index.html"));
-	zip.file("nunu.min.js", FileSystem.readFile(Global.RUNTIME_PATH + "nunu.min.js"));
+	const runtime = FileSystem.readFile(Global.RUNTIME_PATH + "nunu.min.js");
+	zip.file("nunu.min.js", runtime);
+	if (runtime.includes("nunu.min.js.LICENSE.txt"))
+	{
+		zip.file("nunu.min.js.LICENSE.txt", FileSystem.readFile(Global.RUNTIME_PATH + "nunu.min.js.LICENSE.txt"));
+	}
 
 	var pson = new StaticPair();
 	var data = pson.toArrayBuffer(Editor.program.toJSON());
