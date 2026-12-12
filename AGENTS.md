@@ -95,7 +95,7 @@ Use the Node version in `.nvmrc` (currently Node 22). Install root dependencies 
 
 For focused JavaScript changes, lint the changed files with the installed ESLint executable rather than applying repository-wide fixes. `npm run lint-fix` rewrites both core and editor, so keep its use scoped to intended changes.
 
-`npm run build` is a release-style command: it runs `npm version --no-commit-hooks patch` before building, which changes the package version and can create a Git commit/tag. Use the narrower build commands for ordinary verification.
+`npm run build` calls the runtime and editor builds without changing the package version. `npm run release` runs `npm version --no-commit-hooks patch` before building. Use the narrower build commands for focused verification and keep version changes deliberate.
 
 ## Verification policy
 
