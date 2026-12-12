@@ -363,3 +363,5 @@ Final linked closure: [upstream RC1 ledger](https://github.com/atlasan/litegraph
 Post-RC1 public loader compatibility: [restored overrides with canonical preflight](2026-12-12-loader-dispatch-compatibility.md). This branch fix follows the unchanged RC0/RC1 tag payloads; its production publication is recorded separately.
 
 Post-RC1 production acceptance: [loader override/save/reopen/ZIP verification](2026-12-12-loader-dispatch-publication.md); [current emitted asset manifest](LOADER-DISPATCH-ARTIFACTS.json). Historical RC0/RC1 tag payloads and their records remain fixed.
+
+Final post-RC1 follow-up: [upstream compatibility/verification ledger](https://github.com/atlasan/litegraph.js/blob/44a03ed59d2b6bd46baff296d35aa1e30e08699e/agents/executions/2026-12-12-loader-dispatch-followup.md). Loader source `aff61795f` and verified publication `fb605d436` follow the immutable RC0/RC1 tags.
