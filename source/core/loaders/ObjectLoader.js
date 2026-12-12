@@ -29,7 +29,6 @@ import {ResourceContainer} from "../resources/ResourceContainer.js";
 import {Scene} from "../objects/Scene.js";
 import {Script} from "../objects/script/Script.js";
 import {LiteGraphScript} from "../objects/script/LiteGraphScript.js";
-import {prepareObjectCompatibility} from "./LiteGraphCompatibility.js";
 import {NodeScript} from "../objects/script/NodeScript.js";
 import {SkinnedMesh} from "../objects/mesh/SkinnedMesh.js";
 import {Sky} from "../objects/misc/Sky.js";
@@ -42,6 +41,7 @@ import {TextFile} from "../resources/TextFile.js";
 import {TextMesh} from "../objects/text/TextMesh.js";
 import {TextSprite} from "../objects/text/TextSprite.js";
 import {BillboardGroup} from "../objects/misc/BillboardGroup";
+import {prepareObjectCompatibility} from "./LiteGraphCompatibility.js";
 import {MaterialLoader} from "./MaterialLoader.js";
 import {ImageLoader} from "./ImageLoader.js";
 import {GeometryLoader} from "./GeometryLoader.js";
@@ -107,9 +107,14 @@ class ObjectLoader extends ResourceContainer
 	 */
 	parse(json, onLoad)
 	{
-		// A resolver choice belongs to this project parse, never the next project.
-		this._resolvedCompatibilityProfile = undefined;
-		json = {...json, object: this._prepareCompatibility(json.object)};
+		return this._withCompatibility(json.object, (object) =>
+		{
+			return this._parseProject({...json, object: object}, onLoad);
+		});
+	}
+
+	_parseProject(json, onLoad)
+	{
 		this.parseResources(json.resources);
 		this.parseShape(json.shapes);
 		this.parseImages(json.images);
@@ -120,7 +125,7 @@ class ObjectLoader extends ResourceContainer
 		this.parseTextures(json.textures);
 		this.parseMaterials(json.materials);
 
-		var object = this._parseObject(json.object);
+		var object = this.parseObject(json.object);
 
 		// Bind sekeletons
 		if (json.skeletons !== undefined)
@@ -384,7 +389,7 @@ class ObjectLoader extends ResourceContainer
 			const bones = Object.create(null);
 			object.traverse((child) =>
 			{
-				if (child.isBone) bones[child.uuid] = child;
+				if (child.isBone) {bones[child.uuid] = child;}
 			});
 			for (const data of json)
 			{
@@ -443,10 +448,49 @@ class ObjectLoader extends ResourceContainer
 
 	_prepareCompatibility(data)
 	{
-		return prepareObjectCompatibility(data, {compatibilityProfile: this.compatibilityProfile, resolve: (request) =>
+		return prepareObjectCompatibility(data, {
+			compatibilityProfile: this.compatibilityProfile,
+			resolve: (request) =>
+			{
+				return this._resolveCompatibility(request);
+			}
+		});
+	}
+
+	/** Scope one preflight to its prepared objects, including nested/reentrant imports. */
+	_withCompatibility(data, parse)
+	{
+		const previousObjects = this._compatibilityObjects;
+		const previousProfile = this._resolvedCompatibilityProfile;
+		this._resolvedCompatibilityProfile = undefined;
+		try
 		{
-			return this._resolveCompatibility(request);
-		}});
+			const prepared = this._prepareCompatibility(data);
+			const objects = new WeakSet();
+			const visit = (object) =>
+			{
+				if (!object || typeof object !== "object" || objects.has(object))
+				{
+					return;
+				}
+				objects.add(object);
+				if (Array.isArray(object.children))
+				{
+					for (const child of object.children)
+					{
+						visit(child);
+					}
+				}
+			};
+			visit(prepared);
+			this._compatibilityObjects = objects;
+			return parse(prepared);
+		}
+		finally
+		{
+			this._compatibilityObjects = previousObjects;
+			this._resolvedCompatibilityProfile = previousProfile;
+		}
 	}
 
 	/**
@@ -456,9 +500,15 @@ class ObjectLoader extends ResourceContainer
 	 */
 	parseObject(data)
 	{
-		// Direct subtree imports (including templates) have the same canonical graph boundary.
-		this._resolvedCompatibilityProfile = undefined;
-		return this._parseObject(this._prepareCompatibility(data));
+		if (this._compatibilityObjects?.has(data))
+		{
+			return this._parseObject(data);
+		}
+		// An unrelated subtree gets its own preflight, even during another import's override.
+		return this._withCompatibility(data, (prepared) =>
+		{
+			return this._parseObject(prepared);
+		});
 	}
 
 	_parseObject(data)
@@ -730,7 +780,7 @@ class ObjectLoader extends ResourceContainer
 				if (data.world !== undefined)
 				{
 					object.world.gravity.set(data.world.gravity.x, data.world.gravity.y, data.world.gravity.z);
-					if (Number.isFinite(data.world.friction) && data.world.friction >= 0) object.world.defaultContactMaterial.friction = data.world.friction;
+					if (Number.isFinite(data.world.friction) && data.world.friction >= 0) {object.world.defaultContactMaterial.friction = data.world.friction;}
 					object.world.quatNormalizeSkip = data.world.quatNormalizeSkip;
 					object.world.quatNormalizeFast = data.world.quatNormalizeFast;
 
@@ -871,7 +921,7 @@ class ObjectLoader extends ResourceContainer
 				object.behaviorOverrides = JSON.parse(JSON.stringify(data.behaviorOverrides || {}));
 				object.localBehavior = data.localBehavior ? JSON.parse(JSON.stringify(data.localBehavior)) : null;
 				object.ownerUuid = data.ownerUuid || "";
-				object.behaviorReferenceRemap = {...(data.behaviorReferenceRemap || {})};
+				object.behaviorReferenceRemap = {...data.behaviorReferenceRemap || {}};
 				object.tickEnabled = data.tickEnabled !== false;
 				object.tickInterval = Number.isFinite(data.tickInterval) && data.tickInterval >= 0 ? data.tickInterval : 0;
 				break;
@@ -1064,7 +1114,7 @@ class ObjectLoader extends ResourceContainer
 		{
 			for (var child in data.children)
 			{
-				object.add(this._parseObject(data.children[child]));
+				object.add(this.parseObject(data.children[child]));
 			}
 		}
 
@@ -1088,7 +1138,7 @@ class ObjectLoader extends ResourceContainer
 		// Resolve cameras without changing the project's serialized UUID list.
 		else if (data.type === "Scene")
 		{
-			object.cameras = object.cameras.map((uuid) => object.getCamera(uuid)).filter(Boolean);
+			object.cameras = object.cameras.map((uuid) => {return object.getCamera(uuid);}).filter(Boolean);
 		}
 		// LOD objects
 		else if (data.type === "LOD")
