@@ -1,0 +1,1481 @@
+{
+  "materials": [
+    {
+      "uuid": "8fbd2542-f5d3-4b5b-8cbb-70a1d5f64f4c",
+      "type": "ShaderGraphMaterial",
+      "name": "copper-finish",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {
+        "u_surface_metallic": {
+          "value": 0.35
+        },
+        "u_surface_roughness": {
+          "value": 0.48
+        },
+        "u_pbr_light_direction": {
+          "value": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "lights": false,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [
+          {
+            "name": "surface_metallic",
+            "type": "float",
+            "value": 0
+          },
+          {
+            "name": "surface_roughness",
+            "type": "float",
+            "value": 0.6
+          },
+          {
+            "name": "pbr_light_direction",
+            "type": "vec3",
+            "value": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "id": "f8032d94-612b-4140-82eb-f4a6525d6ab0",
+        "revision": 0,
+        "last_node_id": 6,
+        "last_link_id": 5,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::const/const",
+            "pos": [
+              60,
+              65
+            ],
+            "size": [
+              140,
+              158
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "",
+                "type": "vec4",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "Copper base color",
+            "properties": {
+              "type": "vec4",
+              "value": [
+                0.78,
+                0.31,
+                0.08,
+                1
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::input/uniform",
+            "pos": [
+              60,
+              235
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float surface_metallic",
+                "type": "float",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "surface_metallic",
+            "properties": {
+              "name": "surface_metallic",
+              "type": "float"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::input/uniform",
+            "pos": [
+              60,
+              330
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float surface_roughness",
+                "type": "float",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "surface_roughness",
+            "properties": {
+              "name": "surface_roughness",
+              "type": "float"
+            }
+          },
+          {
+            "id": 4,
+            "type": "shader::input/uniform",
+            "pos": [
+              60,
+              425
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vec3 pbr_light_direction",
+                "type": "vec3",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "title": "pbr_light_direction",
+            "properties": {
+              "name": "pbr_light_direction",
+              "type": "vec3"
+            }
+          },
+          {
+            "id": 5,
+            "type": "shader::lighting/pbr_metallic_roughness",
+            "pos": [
+              345,
+              180
+            ],
+            "size": [
+              170.28399658203125,
+              130
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "base color",
+                "type": "vec4",
+                "link": 1
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": null
+              },
+              {
+                "name": "metallic",
+                "type": "float",
+                "link": 2
+              },
+              {
+                "name": "roughness",
+                "type": "float",
+                "link": 3
+              },
+              {
+                "name": "light direction",
+                "type": "vec3",
+                "link": 4
+              },
+              {
+                "name": "light intensity",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 6,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              610,
+              215
+            ],
+            "size": [
+              122.90799713134766,
+              30
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 5
+              }
+            ],
+            "outputs": [],
+            "title": "Fragment Color",
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            5,
+            0,
+            "vec4"
+          ],
+          [
+            2,
+            2,
+            0,
+            5,
+            2,
+            "float"
+          ],
+          [
+            3,
+            3,
+            0,
+            5,
+            3,
+            "float"
+          ],
+          [
+            4,
+            4,
+            0,
+            5,
+            4,
+            "vec3"
+          ],
+          [
+            5,
+            5,
+            0,
+            6,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Copper Finish"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.0-dev.2",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 6,
+          "lastLinkId": 5,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "3b308591-f2a2-4bc5-92e7-3891307fa134",
+      "type": "ShaderGraphMaterial",
+      "name": "ridged-ceramic",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {
+        "u_ridge_normal": {
+          "type": "t",
+          "value": "53bdca3b-c4d7-45f5-a075-f50792c48a2f"
+        },
+        "u_normal_strength": {
+          "value": 1
+        },
+        "u_light_direction": {
+          "value": [
+            0.65,
+            0,
+            0.76
+          ]
+        },
+        "u_surface_ambient": {
+          "value": 0.2
+        }
+      },
+      "lights": false,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [
+          {
+            "name": "ridge_normal",
+            "type": "texture",
+            "value": "fixtures/ceramic-ridges-normal.png"
+          },
+          {
+            "name": "normal_strength",
+            "type": "float",
+            "value": 1
+          },
+          {
+            "name": "light_direction",
+            "type": "vec3",
+            "value": [
+              0.65,
+              0,
+              0.76
+            ]
+          },
+          {
+            "name": "surface_ambient",
+            "type": "float",
+            "value": 0.2
+          }
+        ],
+        "id": "e98dfdbf-24ac-415e-8340-85b3b4be4921",
+        "revision": 0,
+        "last_node_id": 8,
+        "last_link_id": 7,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::input/uniform",
+            "pos": [
+              45,
+              65
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "texture ridge_normal",
+                "type": "sampler2D",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "ridge_normal",
+            "properties": {
+              "name": "ridge_normal",
+              "type": "texture"
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::input/uniform",
+            "pos": [
+              45,
+              150
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float normal_strength",
+                "type": "float",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "normal_strength",
+            "properties": {
+              "name": "normal_strength",
+              "type": "float"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::lighting/normal_map",
+            "pos": [
+              270,
+              80
+            ],
+            "size": [
+              132.9080047607422,
+              70
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "map",
+                "type": "sampler2D",
+                "link": 1
+              },
+              {
+                "name": "uv",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "strength",
+                "type": "float",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "normal",
+                "type": "vec3",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Ridge normal",
+            "properties": {}
+          },
+          {
+            "id": 4,
+            "type": "shader::const/const",
+            "pos": [
+              270,
+              235
+            ],
+            "size": [
+              140,
+              158
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "",
+                "type": "vec4",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "title": "Ceramic albedo",
+            "properties": {
+              "type": "vec4",
+              "value": [
+                0.72,
+                0.48,
+                0.28,
+                1
+              ]
+            }
+          },
+          {
+            "id": 5,
+            "type": "shader::input/uniform",
+            "pos": [
+              270,
+              440
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "vec3 light_direction",
+                "type": "vec3",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "title": "light_direction",
+            "properties": {
+              "name": "light_direction",
+              "type": "vec3"
+            }
+          },
+          {
+            "id": 6,
+            "type": "shader::input/uniform",
+            "pos": [
+              270,
+              525
+            ],
+            "size": [
+              81.4540023803711,
+              30
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "float surface_ambient",
+                "type": "float",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "title": "surface_ambient",
+            "properties": {
+              "name": "surface_ambient",
+              "type": "float"
+            }
+          },
+          {
+            "id": 7,
+            "type": "shader::lighting/lambert",
+            "pos": [
+              520,
+              160
+            ],
+            "size": [
+              168.44000244140625,
+              90
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "albedo",
+                "type": "vec4",
+                "link": 4
+              },
+              {
+                "name": "normal",
+                "type": "vec3",
+                "link": 3
+              },
+              {
+                "name": "light direction",
+                "type": "vec3",
+                "link": 5
+              },
+              {
+                "name": "ambient",
+                "type": "float",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "color",
+                "type": "vec4",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "Key light",
+            "properties": {}
+          },
+          {
+            "id": 8,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              745,
+              160
+            ],
+            "size": [
+              122.90799713134766,
+              30
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 7
+              }
+            ],
+            "outputs": [],
+            "title": "Fragment Color",
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            3,
+            0,
+            "sampler2D"
+          ],
+          [
+            2,
+            2,
+            0,
+            3,
+            2,
+            "float"
+          ],
+          [
+            3,
+            3,
+            0,
+            7,
+            1,
+            "vec3"
+          ],
+          [
+            4,
+            4,
+            0,
+            7,
+            0,
+            "vec4"
+          ],
+          [
+            5,
+            5,
+            0,
+            7,
+            2,
+            "vec3"
+          ],
+          [
+            6,
+            6,
+            0,
+            7,
+            3,
+            "float"
+          ],
+          [
+            7,
+            7,
+            0,
+            8,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Ridged ceramic"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.0-dev.2",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 8,
+          "lastLinkId": 7,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    },
+    {
+      "uuid": "06b7d7fe-29db-4d4a-87d8-6ace5e616958",
+      "type": "ShaderGraphMaterial",
+      "name": "view-angle-glaze",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {},
+      "lights": false,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [],
+        "id": "e53f47d3-9220-45e1-9058-c0c915d2581d",
+        "revision": 0,
+        "last_node_id": 3,
+        "last_link_id": 3,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::input/camera",
+            "pos": [
+              35,
+              60
+            ],
+            "size": [
+              132.9080047607422,
+              50
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "world position",
+                "type": "vec3",
+                "links": [
+                  1
+                ]
+              },
+              {
+                "name": "view direction",
+                "type": "vec3",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 2,
+            "type": "shader::utils/snippet",
+            "pos": [
+              285,
+              60
+            ],
+            "size": [
+              140,
+              106
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "",
+                "link": 1
+              },
+              {
+                "name": "B",
+                "type": "",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Glaze rim and camera tint",
+            "properties": {
+              "code": "C = vec4(\n    0.18 + 0.55 * (1.0 - clamp(dot(normalize(v_normal), B), 0.0, 1.0)),\n    0.25 + 0.20 * abs(u_view[2].z),\n    0.38 + 0.10 * min(abs((u_viewprojection * vec4(B, 0.0)).w), 1.0)\n         + 0.08 * min(abs(A.x + u_camera_eye.x), 1.0), 1.0)",
+              "type": "vec4"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              595,
+              60
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 3
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "vec3"
+          ],
+          [
+            2,
+            1,
+            1,
+            2,
+            1,
+            "vec3"
+          ],
+          [
+            3,
+            2,
+            0,
+            3,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "View Angle Glaze"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.0-dev.2",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 3,
+          "lastLinkId": 3,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "53bdca3b-c4d7-45f5-a075-f50792c48a2f",
+      "name": "ceramic-ridges-normal",
+      "category": "Image",
+      "mapping": 300,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "type": 1009,
+      "colorSpace": "",
+      "channel": 0,
+      "generateMipmaps": true,
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "premultiplyAlpha": false,
+      "unpackAlignment": 4,
+      "image": "153aaf2a-658d-4d96-8cff-fa7669a24393"
+    }
+  ],
+  "images": [
+    {
+      "name": "image",
+      "uuid": "153aaf2a-658d-4d96-8cff-fa7669a24393",
+      "type": "Image",
+      "width": -1,
+      "height": -1,
+      "encoding": "png",
+      "format": "base64",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAAS0lEQVR4nO3QMQ0AMAgAQQzVIxpxgJIigqFJc8Pvn4uTfTfV47b/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwPMATC/UtSrjoJAAAAAElFTkSuQmCC"
+    }
+  ],
+  "metadata": {
+    "version": 4.5,
+    "type": "Object",
+    "generator": "Object3D.toJSON"
+  },
+  "object": {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "type": "Program",
+    "name": "Shader Material Lab",
+    "layers": 1,
+    "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "children": [
+      {
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "type": "Scene",
+        "name": "Shader Material Lab",
+        "layers": 1,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "children": [
+          {
+            "uuid": "2845d1c4-a7c9-4981-96a5-7b8e9bf35dc1",
+            "type": "PerspectiveCamera",
+            "name": "Camera",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              8,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "fov": 40,
+            "zoom": 1,
+            "near": 0.1,
+            "far": 40,
+            "focus": 10,
+            "aspect": 1.6,
+            "filmGauge": 35,
+            "filmOffset": 0
+          },
+          {
+            "uuid": "2536fe5d-5aad-4931-9825-5b8018462fbd",
+            "type": "TextSprite",
+            "name": "Title",
+            "visible": true,
+            "text": "Shader Material Lab",
+            "color": "#edf5ff",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              2.27,
+              0
+            ],
+            "scale": [
+              4.788,
+              0.4,
+              1
+            ]
+          },
+          {
+            "uuid": "7bea16f8-0ae7-42f4-bcbb-ac9272d6205f",
+            "type": "Mesh",
+            "name": "Copper PBR",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -2.55,
+              0.35,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "605e580d-bd2e-40ef-8fb5-da2524290a58",
+            "material": "8fbd2542-f5d3-4b5b-8cbb-70a1d5f64f4c"
+          },
+          {
+            "uuid": "f37f7a34-acd6-413d-a788-625a1362a26d",
+            "type": "TextSprite",
+            "name": "Copper PBR label",
+            "visible": true,
+            "text": "Copper PBR",
+            "color": "#c2d3e9",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              -2.55,
+              -1.08,
+              0
+            ],
+            "scale": [
+              1.4490000000000003,
+              0.23,
+              1
+            ]
+          },
+          {
+            "uuid": "7d7f5334-0a6d-44e9-853c-13fecad2fd72",
+            "type": "Mesh",
+            "name": "Ridged ceramic",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0.35,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "cfc5fedf-582a-4b9e-a1c7-60f0f0ca8316",
+            "material": "3b308591-f2a2-4bc5-92e7-3891307fa134"
+          },
+          {
+            "uuid": "81e3044c-6538-490c-b739-2c9cc4a0a2f2",
+            "type": "TextSprite",
+            "name": "Ridged ceramic label",
+            "visible": true,
+            "text": "Ridged ceramic",
+            "color": "#c2d3e9",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              -1.08,
+              0
+            ],
+            "scale": [
+              2.0286,
+              0.23,
+              1
+            ]
+          },
+          {
+            "uuid": "cbb26915-2151-4a9d-922e-cca112ae2135",
+            "type": "Mesh",
+            "name": "View-angle glaze",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2.55,
+              0.35,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "c690bd0d-9209-4336-ad9e-db4fe24a3e1f",
+            "material": "06b7d7fe-29db-4d4a-87d8-6ace5e616958"
+          },
+          {
+            "uuid": "b3f70c4d-8d20-4c3e-942e-2e7989782803",
+            "type": "TextSprite",
+            "name": "View-angle glaze label",
+            "visible": true,
+            "text": "View-angle glaze",
+            "color": "#c2d3e9",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              2.55,
+              -1.08,
+              0
+            ],
+            "scale": [
+              2.3184,
+              0.23,
+              1
+            ]
+          },
+          {
+            "uuid": "59d6bc56-3e75-43ca-908f-e3542ea7ae09",
+            "type": "DirectionalLight",
+            "name": "Key light",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -3,
+              4,
+              5,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "color": 16773088,
+            "intensity": 2.9,
+            "shadow": {
+              "intensity": 1,
+              "bias": 0,
+              "normalBias": 0,
+              "radius": 1,
+              "blurSamples": 8,
+              "mapSize": [
+                512,
+                512
+              ],
+              "mapType": 1009,
+              "camera": {
+                "uuid": "4e21b079-776e-4208-a41c-42037cf148b5",
+                "type": "OrthographicCamera",
+                "name": "",
+                "castShadow": false,
+                "receiveShadow": false,
+                "visible": true,
+                "frustumCulled": true,
+                "renderOrder": 0,
+                "static": false,
+                "matrixAutoUpdate": true,
+                "layers": 1,
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "zoom": 1,
+                "left": -5,
+                "right": 5,
+                "top": 5,
+                "bottom": -5,
+                "near": 0.5,
+                "far": 500
+              }
+            },
+            "target": "33e4a444-96ab-4586-acd6-7994b064a64a"
+          },
+          {
+            "uuid": "a7692f62-d518-4dbc-8d9d-c1383ec4449b",
+            "type": "AmbientLight",
+            "name": "",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "color": 11982068,
+            "intensity": 0.65
+          },
+          {
+            "uuid": "f055d05b-4a81-4565-9afa-a353c2f58cd7",
+            "type": "TextSprite",
+            "name": "Edit the material graphs to tune each finish label",
+            "visible": true,
+            "text": "Edit the material graphs to tune each finish",
+            "color": "#7ce3d5",
+            "outline": false,
+            "outlineWidth": 1,
+            "outlineColor": "#111928",
+            "resolution": 96,
+            "align": "center",
+            "font": "system-ui",
+            "position": [
+              0,
+              -1.7,
+              0
+            ],
+            "scale": [
+              6.0984,
+              0.22,
+              1
+            ]
+          }
+        ],
+        "background": 1055273,
+        "visible": true,
+        "matrixAutoUpdate": true,
+        "usePhysics": false,
+        "cameras": [
+          "2845d1c4-a7c9-4981-96a5-7b8e9bf35dc1"
+        ]
+      }
+    ],
+    "visible": true,
+    "matrixAutoUpdate": true,
+    "author": "nunuStudio",
+    "description": "Compare copper PBR, ridged normal mapping, and view-angle glaze. Open each material to inspect and tune its graph.",
+    "version": "1.0.0",
+    "ar": false,
+    "vr": false,
+    "vrScale": 1,
+    "rendererConfig": {
+      "backgroundColor": null,
+      "backend": 2,
+      "autoClear": true,
+      "autoClearColor": true,
+      "autoClearDepth": true,
+      "autoClearStencil": true,
+      "antialiasing": true,
+      "shadows": false,
+      "stencil": true,
+      "shadowsType": 2,
+      "shadowsAutoUpdate": true,
+      "toneMapping": 0,
+      "toneMappingExposure": 1,
+      "sortObjects": true,
+      "checkShaderErrors": true,
+      "gammaFactor": 2,
+      "precision": "highp",
+      "alpha": true,
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance",
+      "logarithmicDepthBuffer": false,
+      "physicallyCorrectLights": false,
+      "maxMorphTargets": 8,
+      "maxMorphNormals": 4
+    }
+  },
+  "geometries": [
+    {
+      "uuid": "605e580d-bd2e-40ef-8fb5-da2524290a58",
+      "type": "SphereGeometry",
+      "name": "",
+      "radius": 0.98,
+      "widthSegments": 48,
+      "heightSegments": 24,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    },
+    {
+      "uuid": "cfc5fedf-582a-4b9e-a1c7-60f0f0ca8316",
+      "type": "SphereGeometry",
+      "name": "",
+      "radius": 0.98,
+      "widthSegments": 48,
+      "heightSegments": 24,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    },
+    {
+      "uuid": "c690bd0d-9209-4336-ad9e-db4fe24a3e1f",
+      "type": "SphereGeometry",
+      "name": "",
+      "radius": 0.98,
+      "widthSegments": 48,
+      "heightSegments": 24,
+      "phiStart": 0,
+      "phiLength": 6.283185307179586,
+      "thetaStart": 0,
+      "thetaLength": 3.141592653589793
+    }
+  ]
+}

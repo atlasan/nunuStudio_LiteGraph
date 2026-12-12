@@ -355,3 +355,5 @@ The command defaults to the sibling `webglstudio.js` checkout, the Atlasan class
 To include another export, tag its browser test `@shader-parity` and write a uniquely named `*.material-case.json` beside the exported graph and its textures.
 
 The shared annotated `node-base-compat-2026-12-11` checkpoint relates this host to upstream publication [`fed4f71d`](https://github.com/atlasan/litegraph.js/commit/fed4f71df540b909949b7a7a193ce369c214155a). See [committed checkpoint relationship](COMPATIBILITY.md#committed-checkpoint-relationship) for immutable component/host links and final tag proof.
+
+RC1 production acceptance: [distribution, save/reopen and ZIP playback](2026-12-12-rc1-distribution-acceptance.md); [emitted asset manifest](RC1-ARTIFACTS.json).

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "examples": [
+    {"title": "Interaction Playground — Rover Service Bay", "json": "interaction-playground.isp"}
+  ]
+}

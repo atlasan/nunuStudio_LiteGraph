@@ -1,0 +1,5841 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "type": "nunu/animation/playback",
+      "title": "Animation Playback",
+      "description": "Control an object's animation clips while running: play, pause, toggle, stop (rewinds), restart, or set speed (negative plays backwards). With a clip name, play and restart run only that clip and speed applies only to it.",
+      "since": 1,
+      "targetTypes": [
+        "Animated"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Animation",
+      "accepts": "Animated",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "speed",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "playing",
+          "type": "boolean"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "operation": "toggle",
+        "clip": "",
+        "speed": 1
+      }
+    },
+    {
+      "type": "nunu/animation/state",
+      "title": "Animation State",
+      "description": "Discover clip names and observe live playback, mixer time, completed clips and loop events. Listeners detach on Stop, removal, or target changes.",
+      "since": 1,
+      "targetTypes": [
+        "Animated"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Animation",
+      "accepts": "Animated",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clips",
+          "type": "array"
+        },
+        {
+          "name": "playing",
+          "type": "boolean"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        },
+        {
+          "name": "completed",
+          "type": -1
+        },
+        {
+          "name": "clip",
+          "type": "string"
+        },
+        {
+          "name": "looped",
+          "type": -1
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/audio/playback",
+      "title": "Audio Playback",
+      "description": "Play, restart, pause, stop or toggle an audio emitter. Play resumes a paused sound and leaves a playing one running; audio must have finished loading.",
+      "since": 1,
+      "targetTypes": [
+        "Audio"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Audio",
+      "accepts": "Audio",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "playing",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "operation": "play"
+      }
+    },
+    {
+      "type": "nunu/audio/settings",
+      "title": "Audio Settings",
+      "description": "Set non-negative volume or seek a loaded audio buffer in seconds. Seeking preserves playing/paused state and requires a position before the buffer end.",
+      "since": 1,
+      "targetTypes": [
+        "Audio"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "audio"
+      ],
+      "deprecated": false,
+      "category": "Audio",
+      "accepts": "Audio",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "volume",
+          "type": "number"
+        },
+        {
+          "name": "seconds",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "operation": "volume",
+        "volume": 1,
+        "seconds": 0
+      }
+    },
+    {
+      "type": "nunu/audio/state",
+      "title": "Audio State",
+      "description": "Observe buffer readiness, playback, duration, and volume. Loaded fires once per readiness transition; ended reports a natural end of a monitored non-looping source, not Pause or Stop.",
+      "since": 1,
+      "targetTypes": [
+        "Audio"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "audio"
+      ],
+      "deprecated": false,
+      "category": "Audio",
+      "accepts": "Audio",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ready",
+          "type": "boolean"
+        },
+        {
+          "name": "playing",
+          "type": "boolean"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "volume",
+          "type": "number"
+        },
+        {
+          "name": "loaded",
+          "type": -1
+        },
+        {
+          "name": "ended",
+          "type": -1
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/behavior/owner",
+      "title": "Get Behavior Owner",
+      "description": "The configured receiver of this behavior; defaults to the script's parent.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Behavior",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "owner",
+          "type": "nunu_object"
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/behavior/parameter",
+      "title": "Get Parameter",
+      "description": "Read an exposed typed parameter, using this instance's override or the shared default.",
+      "since": 1,
+      "targetTypes": [
+        "Behavior"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Behavior",
+      "accepts": "Behavior",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": 0
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "name": "speed"
+      }
+    },
+    {
+      "type": "nunu/behavior/parameter_set",
+      "title": "Set Runtime Parameter",
+      "description": "Change a parameter marked runtime-editable. Graph Debug can apply the change to the authored instance.",
+      "since": 1,
+      "targetTypes": [
+        "Behavior"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Behavior",
+      "accepts": "Behavior",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": "value"
+      }
+    },
+    {
+      "type": "nunu/camera/activate",
+      "title": "Activate Camera",
+      "description": "Activate a scene camera, optionally replacing the active camera list. Deactivate removes only this camera; the scene default is used when no cameras remain.",
+      "since": 1,
+      "targetTypes": [
+        "Camera"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Camera",
+      "accepts": "Camera",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "exclusive": true,
+        "active": true
+      }
+    },
+    {
+      "type": "nunu/camera/projection",
+      "title": "Camera Projection",
+      "description": "Set perspective FOV (degrees) and clipping planes. Orthographic cameras accept clipping only; projection matrices update atomically.",
+      "since": 1,
+      "targetTypes": [
+        "Camera"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Camera",
+      "accepts": "Camera",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "fov",
+          "type": "number"
+        },
+        {
+          "name": "near",
+          "type": "number"
+        },
+        {
+          "name": "far",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "fov": 50,
+        "near": 0.1,
+        "far": 100
+      }
+    },
+    {
+      "type": "nunu/behavior/move",
+      "title": "Drive Possessed Object",
+      "description": "Drive using world velocity, or a 2D movement action mapped to X/Z at the configured speed. Send zero when input ends.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Controllers",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "controller",
+          "type": "nunu_object"
+        },
+        {
+          "name": "velocity",
+          "type": "vec3"
+        },
+        {
+          "name": "move input",
+          "type": "vec2"
+        },
+        {
+          "name": "speed",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "speed": 3
+      }
+    },
+    {
+      "type": "nunu/behavior/possess",
+      "title": "Possess Object",
+      "description": "Transfer player or AI ownership, optionally hand off the active camera. Stop and target removal release possession and held commands.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Controllers",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "controller",
+          "type": "nunu_object"
+        },
+        {
+          "name": "target",
+          "type": "nunu_object"
+        },
+        {
+          "name": "release",
+          "type": -1
+        },
+        {
+          "name": "camera",
+          "type": "nunu_object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "target",
+          "type": "nunu_object"
+        }
+      ],
+      "properties": {
+        "motor": "simple"
+      }
+    },
+    {
+      "type": "nunu/data/get",
+      "title": "Get Object Data",
+      "description": "Read an own userData field without invoking inherited properties; fallback defaults to zero.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": 0
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "key": "health",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "nunu/behavior/variable",
+      "title": "Get Variable",
+      "description": "Read a runtime variable. Instance is private to this behavior; Owner, Scene and Play Session share values in their respective scopes.",
+      "since": 1,
+      "targetTypes": [
+        "Behavior"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Behavior",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "properties": {
+        "name": "value",
+        "scope": "graph",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "nunu/save/slot",
+      "title": "Save Slot",
+      "description": "Explicit versioned browser-local save/load/delete, namespaced by project UUID. Data is a bounded plain record of finite scalars and vectors; live objects and nested records are refused. Version changes require explicit migration.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "storage"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Program",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "data",
+          "type": "object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "type": "object"
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "operation": "save",
+        "slot": "checkpoint",
+        "version": 1,
+        "data": {}
+      }
+    },
+    {
+      "type": "nunu/data/set",
+      "title": "Set Object Data",
+      "description": "Set a userData field to a JSON scalar (finite number, string, boolean or null). This is not arbitrary object-property reflection.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "key": "health",
+        "value": 100
+      }
+    },
+    {
+      "type": "nunu/behavior/variable_set",
+      "title": "Set Variable",
+      "description": "Write a runtime variable in Instance, Owner, Scene or Play Session scope. Variables reset when their scope ends.",
+      "since": 1,
+      "targetTypes": [
+        "Behavior"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Data",
+      "accepts": "Behavior",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": "value",
+        "scope": "graph"
+      }
+    },
+    {
+      "type": "nunu/behavior/call",
+      "title": "Call Behavior Interface",
+      "description": "Call a declared synchronous interface on a live scene object. Unsupported targets and invalid types fail explicitly.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Events",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "target",
+          "type": "nunu_object"
+        },
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "result",
+          "type": 0
+        }
+      ],
+      "properties": {
+        "name": "Interact"
+      }
+    },
+    {
+      "type": "nunu/behavior/emit",
+      "title": "Emit Behavior Event",
+      "description": "Queue a scene-scoped event for the next scheduler boundary. Listeners are owned by their running behavior.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Events",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "value",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": "interact"
+      }
+    },
+    {
+      "type": "nunu/behavior/interface",
+      "title": "Expose Function Interface",
+      "description": "At Ready, expose a synchronous Function node on the behavior owner. Its first data input and output form the interface.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Events",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "registered",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "name": "Interact",
+        "functionNode": "",
+        "input": "number",
+        "output": "number"
+      }
+    },
+    {
+      "type": "nunu/behavior/receive",
+      "title": "On Behavior Event",
+      "description": "Listen to a queued scene event; stop automatically removes this subscription.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Events",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "received",
+          "type": -1
+        },
+        {
+          "name": "value",
+          "type": 0
+        },
+        {
+          "name": "sender",
+          "type": "nunu_object"
+        }
+      ],
+      "properties": {
+        "name": "interact"
+      }
+    },
+    {
+      "type": "nunu/behavior/delay",
+      "title": "Behavior Delay",
+      "description": "Game-time delay, cancelled on Stop or owner removal. A new apply replaces the pending delay.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Flow",
+      "accepts": "Scene",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "cancel",
+          "type": -1
+        },
+        {
+          "name": "seconds",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "cancelled",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "seconds": 1
+      }
+    },
+    {
+      "type": "nunu/behavior/state",
+      "title": "Behavior State",
+      "description": "An isolated state with entered, exited and active tick flows. Transition through the enter and exit ports.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Flow",
+      "accepts": "Scene",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "enter",
+          "type": -1
+        },
+        {
+          "name": "exit",
+          "type": -1
+        },
+        {
+          "name": "guard",
+          "type": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entered",
+          "type": -1
+        },
+        {
+          "name": "exited",
+          "type": -1
+        },
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "initial": false,
+        "name": "Idle"
+      }
+    },
+    {
+      "type": "nunu/behavior/state_machine",
+      "title": "Behavior State Machine",
+      "description": "Run one declared state at a time. Use the transition input and an optional boolean guard.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Flow",
+      "accepts": "Scene",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "transition",
+          "type": -1
+        },
+        {
+          "name": "target",
+          "type": "string"
+        },
+        {
+          "name": "guard",
+          "type": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entered",
+          "type": -1
+        },
+        {
+          "name": "exited",
+          "type": -1
+        },
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "active",
+          "type": "string"
+        },
+        {
+          "name": "rejected",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "name": "Movement"
+      }
+    },
+    {
+      "type": "nunu/behavior/tween",
+      "title": "Behavior Tween",
+      "description": "Cancellable scalar timeline in game seconds. Update carries the current value; completion and cancellation are separate flows.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Flow",
+      "accepts": "Scene",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "cancel",
+          "type": -1
+        },
+        {
+          "name": "from",
+          "type": "number"
+        },
+        {
+          "name": "to",
+          "type": "number"
+        },
+        {
+          "name": "seconds",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "update",
+          "type": -1
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "cancelled",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "from": 0,
+        "to": 1,
+        "seconds": 1
+      }
+    },
+    {
+      "type": "nunu/input/action",
+      "title": "Input Action",
+      "description": "Read a named boolean, scalar or vector action from the program's shared input frame. Actions are bound to keys, buttons and gamepads in the project's input mappings; for one fixed key or the mouse position, use Keyboard or Mouse.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "action name",
+          "type": "string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean,number,vec2"
+        },
+        {
+          "name": "down",
+          "type": "boolean"
+        },
+        {
+          "name": "pressed",
+          "type": -1
+        },
+        {
+          "name": "released",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "action": "Interact",
+        "context": ""
+      }
+    },
+    {
+      "type": "nunu/input/keyboard",
+      "title": "Keyboard",
+      "description": "Read one key directly from nunuStudio's frame-synchronized input. 32 = Space, 65 = A, 87 = W. For controls players can rebind, or a gamepad, use Input Action.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "down",
+          "type": "boolean"
+        },
+        {
+          "name": "pressed",
+          "type": -1
+        },
+        {
+          "name": "released",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "key": 32
+      }
+    },
+    {
+      "type": "nunu/input/monitor",
+      "title": "Keyboard and Mouse Monitor",
+      "description": "Observe every key and mouse button in this run, as well as movement and scrolling.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "keyboard status",
+          "type": "string"
+        },
+        {
+          "name": "buttons status",
+          "type": "string"
+        },
+        {
+          "name": "pointer status",
+          "type": "string"
+        },
+        {
+          "name": "key pressed",
+          "type": -1
+        },
+        {
+          "name": "key released",
+          "type": -1
+        },
+        {
+          "name": "button pressed",
+          "type": -1
+        },
+        {
+          "name": "button released",
+          "type": -1
+        },
+        {
+          "name": "pointer moved",
+          "type": -1
+        },
+        {
+          "name": "scrolled",
+          "type": -1
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/input/mouse",
+      "title": "Mouse",
+      "description": "Read the running program's mouse; position and movement use canvas pixels. For rebindable buttons, use Input Action; to hover or click an object, use Pointer.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "position",
+          "type": "vec2"
+        },
+        {
+          "name": "delta",
+          "type": "vec2"
+        },
+        {
+          "name": "wheel",
+          "type": "number"
+        },
+        {
+          "name": "down",
+          "type": "boolean"
+        },
+        {
+          "name": "pressed",
+          "type": -1
+        },
+        {
+          "name": "released",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "button": 0
+      }
+    },
+    {
+      "type": "nunu/input/pointer",
+      "title": "Pointer",
+      "description": "Hover and click on an object (or any of its children) with the mouse, through the scene's active camera. Objects in front block the pointer; hidden objects are ignored. Point is the world-space hit.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hovering",
+          "type": "boolean"
+        },
+        {
+          "name": "point",
+          "type": "vec3"
+        },
+        {
+          "name": "distance",
+          "type": "number"
+        },
+        {
+          "name": "entered",
+          "type": -1
+        },
+        {
+          "name": "exited",
+          "type": -1
+        },
+        {
+          "name": "clicked",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "button": 0
+      }
+    },
+    {
+      "type": "nunu/input/context",
+      "title": "Set Input Context",
+      "description": "Enable or disable an authored mapping context on the next input sample. Higher-priority consuming contexts suppress lower mappings.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "context": "Gameplay",
+        "enabled": true
+      }
+    },
+    {
+      "type": "nunu/xr/haptic",
+      "title": "XR Haptic Pulse",
+      "description": "Pulse a supported XR input. Failed reports unsupported devices or rejected pulses.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "xr"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "hand": "right",
+        "intensity": 0.5,
+        "milliseconds": 100
+      }
+    },
+    {
+      "type": "nunu/xr/pose",
+      "title": "XR Input Pose",
+      "description": "Read a controller ray or grip pose in the current XR reference space.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "xr"
+      ],
+      "deprecated": false,
+      "category": "Input",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tracked",
+          "type": "boolean"
+        },
+        {
+          "name": "position",
+          "type": "vec3"
+        },
+        {
+          "name": "orientation",
+          "type": "vec4"
+        }
+      ],
+      "properties": {
+        "hand": "right",
+        "space": "ray"
+      }
+    },
+    {
+      "type": "nunu/query/proximity",
+      "title": "On Proximity",
+      "description": "Emit Entered and Exited when a target crosses a world-space radius around the behavior owner. Requires phased scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {
+        "radius": "scene units"
+      },
+      "phase": "late",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Interaction",
+      "accepts": "Object3D",
+      "effect": "events",
+      "inputs": [
+        {
+          "name": "target",
+          "type": "nunu_object"
+        },
+        {
+          "name": "center",
+          "type": "nunu_object"
+        },
+        {
+          "name": "radius",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "entered",
+          "type": -1
+        },
+        {
+          "name": "exited",
+          "type": -1
+        },
+        {
+          "name": "inside",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "radius": 1,
+        "hysteresis": 0.15
+      }
+    },
+    {
+      "type": "nunu/phase/afterPhysics",
+      "title": "After Physics",
+      "description": "Engine afterPhysics phase. Physics and late phases require phased scene scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "afterPhysics",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "interval": 0
+      }
+    },
+    {
+      "type": "nunu/phase/beforePhysics",
+      "title": "Before Physics",
+      "description": "Engine beforePhysics phase. Physics and late phases require phased scene scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "beforePhysics",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "interval": 0
+      }
+    },
+    {
+      "type": "nunu/object/delete",
+      "title": "Delete Spawned Object",
+      "description": "Delete a live primitive or copy owned by this visual script and free its allocated geometry/materials. Authored objects, other scripts' objects and objects with children are rejected. Repeat deletion fails safely.",
+      "since": 1,
+      "targetTypes": [
+        "Spawned Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Spawned Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/object/destroy_template",
+      "title": "Destroy Template",
+      "description": "Remove only a template root owned by this script, disposing instance state in reverse initialization order while retaining shared project assets.",
+      "since": 1,
+      "targetTypes": [
+        "Owned Template"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Owned Template",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/phase/frame",
+      "title": "Frame Tick",
+      "description": "Engine frame phase. Physics and late phases require phased scene scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "interval": 0
+      }
+    },
+    {
+      "type": "nunu/object/instantiate",
+      "title": "Instantiate Template",
+      "description": "Create an owned authored subtree with isolated LiteGraph behaviors, physics, basic cameras and audio. Done fires after Ready. Stop or node removal cancels pending instances and removes live ones. Unsupported object types fail explicitly.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene",
+        "audio",
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "source",
+          "type": "nunu_object"
+        },
+        {
+          "name": "offset",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        }
+      ],
+      "properties": {
+        "limit": 16,
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "nunu/phase/late",
+      "title": "Late Tick",
+      "description": "Engine late phase. Physics and late phases require phased scene scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "late",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "interval": 0
+      }
+    },
+    {
+      "type": "nunu/phase/ready",
+      "title": "Ready",
+      "description": "Engine ready phase. Physics and late phases require phased scene scheduling.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "ready",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Scene",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tick",
+          "type": -1
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "interval": 0
+      }
+    },
+    {
+      "type": "nunu/script/events",
+      "title": "Scene Events",
+      "description": "Engine lifecycle: started, update once per frame, stopped, resized and app data; delta and time are seconds. Ready and Frame Tick give the same start and update with an interval, and the physics and late phases.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Program",
+      "effect": "events",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "started",
+          "type": -1
+        },
+        {
+          "name": "update",
+          "type": -1
+        },
+        {
+          "name": "stopped",
+          "type": -1
+        },
+        {
+          "name": "resized",
+          "type": -1
+        },
+        {
+          "name": "app data",
+          "type": -1
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        },
+        {
+          "name": "size",
+          "type": "vec2"
+        },
+        {
+          "name": "data",
+          "type": 0
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/object/spawn_copy",
+      "title": "Spawn Copy",
+      "description": "Copy an authored object (meshes, groups, lights) into this running script. The copy keeps the source's world rotation and scale, is placed at a world offset from it (stacked per live copy), shares its geometry and materials, and is removed on stop. Objects with scripts, physics, audio or cameras are rejected.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "source",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "offset",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        }
+      ],
+      "properties": {
+        "offset": [
+          1.5,
+          0,
+          0
+        ],
+        "stack": true,
+        "limit": 8
+      }
+    },
+    {
+      "type": "nunu/object/spawn",
+      "title": "Spawn Primitive",
+      "description": "Spawn a box, sphere or group owned by this running script. Position is script-local, or a world offset from a connected anchor. Cleans up on stop; runtime objects are not saved. Per-node limit 1–128, per-script cap 128.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Lifecycle",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "anchor",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "position",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        }
+      ],
+      "properties": {
+        "shape": "box",
+        "name": "Spawned object",
+        "position": [
+          2,
+          0,
+          0
+        ],
+        "size": 1,
+        "color": "#ffbb55",
+        "limit": 32
+      }
+    },
+    {
+      "type": "nunu/light/settings",
+      "title": "Light Settings",
+      "description": "Set a light's finite non-negative intensity and color (#RRGGBB or normalized RGB). Does not alter shadow configuration.",
+      "since": 1,
+      "targetTypes": [
+        "Light"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Light",
+      "accepts": "Light",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "intensity",
+          "type": "number"
+        },
+        {
+          "name": "color",
+          "type": "color,vec3,string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "intensity": 2,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "type": "nunu/material/color",
+      "title": "Mesh Color",
+      "description": "Tint a mesh's color-capable materials. By default clone once per object; opt in to modifying shared materials.",
+      "since": 1,
+      "targetTypes": [
+        "Mesh"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Mesh",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "color",
+          "type": "color,vec3,string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "color": "#55dd88",
+        "shared": false
+      }
+    },
+    {
+      "type": "nunu/material/uniform_apply",
+      "title": "Set Material Uniform",
+      "description": "Set a declared float/vector Shader Graph uniform by name on one material slot. Uses owned per-object copies by default; Stop restores the original material. Texture uniforms use existing texture binding nodes.",
+      "since": 1,
+      "targetTypes": [
+        "Mesh"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu",
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Mesh",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "value",
+          "type": "number,vec2,vec3,vec4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": "",
+        "slot": 0,
+        "value": 1,
+        "shared": false
+      }
+    },
+    {
+      "type": "texture/blur",
+      "title": "Blur",
+      "description": "Apply a separable nine-tap blur with progressively wider passes.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "Iterations",
+          "type": "number"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Blurred",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "intensity": 1,
+        "iterations": 1,
+        "preserve_aspect": false,
+        "scale": [
+          1,
+          1
+        ],
+        "precision": 2
+      }
+    },
+    {
+      "type": "fx/bokeh",
+      "title": "Bokeh",
+      "description": "Blend masked blur and add shaped highlights above the threshold.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "Blurred",
+          "type": "texture"
+        },
+        {
+          "name": "Mask",
+          "type": "texture"
+        },
+        {
+          "name": "Threshold",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "shape": "",
+        "size": 10,
+        "alpha": 1,
+        "threshold": 1,
+        "high_precision": false
+      }
+    },
+    {
+      "type": "nunu/camera/depth_texture",
+      "title": "Camera Depth Texture",
+      "description": "Capture the scene depth from the active or connected camera.",
+      "since": 1,
+      "targetTypes": [
+        "Camera"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Camera",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "camera",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "type": "fx/lens",
+      "title": "Camera Lens",
+      "description": "Distort the image, separate color channels, and soften the edges of mipmapped textures.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "Aberration",
+          "type": "number"
+        },
+        {
+          "name": "Distortion",
+          "type": "number"
+        },
+        {
+          "name": "Blur",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "aberration": 1,
+        "distortion": 1,
+        "blur": 1,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/motionBlur",
+      "title": "Camera Motion Blur",
+      "description": "Reproject the depth texture through the previous camera to blur camera movement.",
+      "since": 1,
+      "targetTypes": [
+        "Camera"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Camera",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "color",
+          "type": "texture"
+        },
+        {
+          "name": "depth",
+          "type": "texture"
+        },
+        {
+          "name": "camera",
+          "type": "nunu_object,object,camera"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "intensity": 1,
+        "ghosting_mitigation": true,
+        "ghosting_threshold": 0.4,
+        "freeze_camera": false,
+        "low_quality": false,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/canvas2DfromScript",
+      "title": "Canvas2D from Script",
+      "description": "Draw a live texture with JavaScript from a project text asset.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Program",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "v",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "width": 512,
+        "height": 512,
+        "clear": true,
+        "precision": 2,
+        "use_html_canvas": true,
+        "filename": ""
+      }
+    },
+    {
+      "type": "texture/canvas2D",
+      "title": "Canvas2D Texture",
+      "description": "Draw a live texture with Canvas2D JavaScript when the project runs.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Program",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "v",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "code": "//vars: canvas,ctx,time\nctx.fillStyle='red';\nctx.fillRect(0,0,50,50);\n",
+        "width": 512,
+        "height": 512,
+        "clear": true,
+        "precision": 2,
+        "use_html_canvas": true
+      }
+    },
+    {
+      "type": "texture/channelsTexture",
+      "title": "Channels to Texture",
+      "description": "Pack the red channel of four textures into a single RGBA texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "R",
+          "type": "texture"
+        },
+        {
+          "name": "G",
+          "type": "texture"
+        },
+        {
+          "name": "B",
+          "type": "texture"
+        },
+        {
+          "name": "A",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 2,
+        "R": 1,
+        "G": 1,
+        "B": 1,
+        "A": 1
+      }
+    },
+    {
+      "type": "texture/color",
+      "title": "Color Texture",
+      "description": "Generate a one-pixel RGBA texture.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Program",
+      "effect": "render",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "color": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/cubemapToTexture2D",
+      "title": "Cubemap to Texture 2D",
+      "description": "Project a cubemap into a 2:1 equirectangular texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "yaw",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "yaw": 0,
+        "precision": 2
+      }
+    },
+    {
+      "type": "fx/DOF",
+      "title": "Depth of Field",
+      "description": "Blur a color texture according to linear camera distance.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "texture"
+        },
+        {
+          "name": "Linear Depth",
+          "type": "texture"
+        },
+        {
+          "name": "Camera",
+          "type": "nunu_object,object,camera,component"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "focus_distance": 5,
+        "max_blur": 8,
+        "far": 0,
+        "high_precision": false
+      }
+    },
+    {
+      "type": "texture/depth_range",
+      "title": "Depth Range",
+      "description": "Build a focus mask using distance and range, or output linear depth.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "Distance",
+          "type": "number"
+        },
+        {
+          "name": "Range",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "distance": 100,
+        "range": 50,
+        "only_depth": false,
+        "high_precision": false
+      }
+    },
+    {
+      "type": "texture/reproj.depth",
+      "title": "Depth Reprojection",
+      "description": "Reconstruct points or a mesh from a source camera’s color and depth textures.",
+      "since": 1,
+      "targetTypes": [
+        "Camera"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Camera",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "color",
+          "type": "texture"
+        },
+        {
+          "name": "depth",
+          "type": "texture"
+        },
+        {
+          "name": "camera",
+          "type": "nunu_object,object,camera,component"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "enabled": true,
+        "pointSize": 1,
+        "offset": 0,
+        "factor": 1,
+        "triangles": false,
+        "depth_is_linear": false,
+        "skip_center": false,
+        "layers": 255
+      }
+    },
+    {
+      "type": "texture/depthaware_upscale",
+      "title": "Depth-Aware Upscale",
+      "description": "Upscale color to match a high-resolution depth guide while preserving depth edges.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "tex",
+          "type": "texture"
+        },
+        {
+          "name": "lowdepth",
+          "type": "texture"
+        },
+        {
+          "name": "highdepth",
+          "type": "texture"
+        },
+        {
+          "name": "camera",
+          "type": "nunu_object,object,camera,component"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "depth_sharpness": 64,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/edges",
+      "title": "Edges",
+      "description": "Detect color changes between adjacent texels while preserving the source alpha.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Tex.",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edges",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "invert": true,
+        "threshold": false,
+        "factor": 1,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/fxstack",
+      "title": "FX Stack",
+      "description": "Apply an ordered stack of color, depth, and sampling effects to a texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "texture"
+        },
+        {
+          "name": "Depth",
+          "type": "texture"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Final",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "intensity": 1,
+        "preserve_aspect": true
+      }
+    },
+    {
+      "type": "texture/glow",
+      "title": "Glow",
+      "description": "Spread bright texels across a multiscale glow and composite it over the source.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "dirt",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        },
+        {
+          "name": "glow",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "intensity": 1,
+        "persistence": 0.99,
+        "iterations": 16,
+        "threshold": 0,
+        "scale": 1,
+        "dirt_factor": 0.5,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/shader",
+      "title": "GLSL Texture Shader",
+      "description": "Render fragment GLSL or a WebGLStudio FX pass into a texture. Uniform declarations become inputs.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "u_value",
+          "type": "number"
+        },
+        {
+          "name": "u_color",
+          "type": "vec4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "code": "precision highp float;\nvarying vec2 v_coord;\nuniform float time;\nuniform vec4 texSize;\nuniform float u_value;\nuniform vec4 u_color;\nvoid main() {\n\tgl_FragColor = vec4(v_coord, 0.0, 1.0);\n}",
+        "u_value": 1,
+        "u_color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "width": 512,
+        "height": 512,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/gradient",
+      "title": "Gradient Texture",
+      "description": "Render a two-color ramp at the chosen angle and scale.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Program",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "color"
+        },
+        {
+          "name": "B",
+          "type": "color"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "angle": 0,
+        "scale": 1,
+        "A": [
+          0,
+          0,
+          0
+        ],
+        "B": [
+          1,
+          1,
+          1
+        ],
+        "texture_size": 32
+      }
+    },
+    {
+      "type": "texture/imageToTexture",
+      "title": "Image to Texture",
+      "description": "Upload an image, canvas, or video frame as a 2D texture.",
+      "since": 1,
+      "targetTypes": [
+        "Image"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Image",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "texture"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "texture/kuwahara",
+      "title": "Kuwahara Filter",
+      "description": "Smooth color inside regions while retaining strong edges.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filtered",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "intensity": 1,
+        "radius": 5,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/lensfx",
+      "title": "Lens FX",
+      "description": "Apply barrel distortion and chromatic aberration to a texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "f",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "factor": 1,
+        "precision": 3
+      }
+    },
+    {
+      "type": "texture/linear_avg_smooth",
+      "title": "Linear Average Smooth",
+      "description": "Average a rolling window of center texels. Connect a Texture Average for whole-image luminance.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "avg",
+          "type": "texture"
+        },
+        {
+          "name": "array",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "samples": 64,
+        "frames_interval": 1,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/linear_depth",
+      "title": "Linear Depth",
+      "description": "Convert camera depth into a normalized grayscale texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 2,
+        "invert": false
+      }
+    },
+    {
+      "type": "texture/matte",
+      "title": "Matte",
+      "description": "Replace alpha with a soft mask based on the selected key color.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "key_color": [
+          0,
+          1,
+          0
+        ],
+        "threshold": 0.8,
+        "slope": 0.2,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/perlin",
+      "title": "Perlin Noise",
+      "description": "Generate a seeded, opaque noise texture from layered value noise.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "width": 512,
+        "height": 512,
+        "seed": 0,
+        "persistence": 0.1,
+        "octaves": 8,
+        "scale": 1,
+        "offset": [
+          0,
+          0
+        ],
+        "amplitude": 1,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/save",
+      "title": "Save Texture",
+      "description": "Publish a live texture by name for other graph nodes in this program.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tex",
+          "type": "texture"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": "",
+        "generate_mipmaps": false
+      }
+    },
+    {
+      "type": "nunu/material/texture_set",
+      "title": "Set Material Texture",
+      "description": "Apply a texture to a mesh material or a named texture uniform.",
+      "since": 1,
+      "targetTypes": [
+        "Mesh"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Mesh",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "uniform": ""
+      }
+    },
+    {
+      "type": "nunu/material/uniform_set",
+      "title": "Set Material Uniform",
+      "description": "Drive a float or vector uniform of a mesh's Shader Graph material while the script runs. Takes numbers, arrays, vectors and colors; the material's value comes back when the script stops.",
+      "since": 1,
+      "targetTypes": [
+        "Mesh"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Mesh",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "value",
+          "type": "number,vec2,vec3,vec4,color,array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "applied",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "uniform": ""
+      }
+    },
+    {
+      "type": "texture/shaderGraph",
+      "title": "Shader Graph Texture",
+      "description": "Render an embedded shader graph to a texture using the program renderer.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "width": 0,
+        "height": 0,
+        "alpha": false,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/SSAO",
+      "title": "SSAO",
+      "description": "Produce a screen-space ambient occlusion mask from a camera depth texture.",
+      "since": 1,
+      "targetTypes": [
+        "Camera"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Camera",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "depth",
+          "type": "texture"
+        },
+        {
+          "name": "camera",
+          "type": "nunu_object,object,camera,component"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "intensity": 1,
+        "radius": 5,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/temporal_smooth",
+      "title": "Temporal Smooth",
+      "description": "Blend each new texture with the previous result.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "factor",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "factor": 0.5,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/texture",
+      "title": "Texture Asset",
+      "description": "Read a project texture by name or UUID.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Program",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tex",
+          "type": "texture"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "name": ""
+      }
+    },
+    {
+      "type": "texture/average",
+      "title": "Texture Average",
+      "description": "Estimate the average RGBA and luminance of a 2D texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tex",
+          "type": "texture"
+        },
+        {
+          "name": "avg",
+          "type": "vec4"
+        },
+        {
+          "name": "lum",
+          "type": "number"
+        }
+      ],
+      "properties": {
+        "use_previous_frame": true,
+        "high_quality": false,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/copy",
+      "title": "Texture Copy",
+      "description": "Copy a texture to its original dimensions or a square target.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 2,
+        "size": 0,
+        "generate_mipmaps": false
+      }
+    },
+    {
+      "type": "texture/curve",
+      "title": "Texture Curve",
+      "description": "Remap texture colors using a shared RGB curve or separate channel curves.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 3,
+        "split_channels": false
+      }
+    },
+    {
+      "type": "texture/downsample",
+      "title": "Texture Downsample",
+      "description": "Halve each dimension per pass using the legacy four-sample filter.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "iterations": 1,
+        "generate_mipmaps": false,
+        "precision": 2
+      }
+    },
+    {
+      "type": "fx/generic",
+      "title": "Texture Effects",
+      "description": "Apply halftone, pixelation, palette reduction, film grain, or gamma.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "value1",
+          "type": "number"
+        },
+        {
+          "name": "value2",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "fx": "halftone",
+        "value1": 1,
+        "value2": 1,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/encode",
+      "title": "Texture Encode",
+      "description": "Replace image blocks with tiles from an atlas, selected by source brightness.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "Atlas",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "num_row_symbols": 4,
+        "symbol_size": 16,
+        "brightness": 1,
+        "colorize": false,
+        "filter": false,
+        "invert": false,
+        "precision": 2,
+        "generate_mipmaps": false,
+        "texture": null
+      }
+    },
+    {
+      "type": "texture/exposition",
+      "title": "Texture Exposure",
+      "description": "Multiply the RGB channels by an exposure gain.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "exp",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "exposition": 1,
+        "precision": 3
+      }
+    },
+    {
+      "type": "texture/fromdata",
+      "title": "Texture from Data",
+      "description": "Pack a numeric buffer into grayscale, RGB, or RGBA texels.",
+      "since": 1,
+      "targetTypes": [
+        "Array"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Array",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 3,
+        "width": 0,
+        "height": 0,
+        "channels": 1
+      }
+    },
+    {
+      "type": "texture/histogram",
+      "title": "Texture Histogram",
+      "description": "Measure per-channel color frequencies and draw them over the viewport.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "scale": 0.5,
+        "position": [
+          0,
+          0
+        ],
+        "size": [
+          1,
+          1
+        ],
+        "show_overlay": true
+      }
+    },
+    {
+      "type": "texture/LUT",
+      "title": "Texture LUT",
+      "description": "Grade an RGBA texture using a 512×512 lookup atlas.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "LUT",
+          "type": "texture"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "intensity": 1,
+        "precision": 2,
+        "texture": null
+      }
+    },
+    {
+      "type": "texture/minmax",
+      "title": "Texture Min/Max",
+      "description": "Measure the per-channel minimum, maximum, and average of a texture.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min",
+          "type": "vec4"
+        },
+        {
+          "name": "max",
+          "type": "vec4"
+        },
+        {
+          "name": "avg",
+          "type": "vec4"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "texture/mix",
+      "title": "Texture Mix",
+      "description": "Blend two textures with a scalar or an RGBA mask.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "texture"
+        },
+        {
+          "name": "B",
+          "type": "texture"
+        },
+        {
+          "name": "Mixer",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "factor": 0.5,
+        "size_from_biggest": true,
+        "invert": false,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/operation",
+      "title": "Texture Operation",
+      "description": "Composite two textures with a preset or custom GLSL expressions.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        },
+        {
+          "name": "TextureB",
+          "type": "texture"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "value": 1,
+        "pixelcode": "color + colorB * value",
+        "uvcode": "",
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/preview",
+      "title": "Texture Preview",
+      "description": "Inspect a live 2D texture in Graph Debug.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "flipY": false
+      }
+    },
+    {
+      "type": "texture/resize",
+      "title": "Texture Resize",
+      "description": "Resample a texture at the chosen width and height.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 2,
+        "size": [
+          512,
+          512
+        ],
+        "generate_mipmaps": false
+      }
+    },
+    {
+      "type": "texture/scaleOffset",
+      "title": "Texture Scale / Offset",
+      "description": "Scale and offset the input texture coordinates.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "scale",
+          "type": "vec2"
+        },
+        {
+          "name": "offset",
+          "type": "vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 2,
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "texture/textureChannels",
+      "title": "Texture to Channels",
+      "description": "Extract the red, green, blue, and alpha channels as separate grayscale textures.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "R",
+          "type": "texture"
+        },
+        {
+          "name": "G",
+          "type": "texture"
+        },
+        {
+          "name": "B",
+          "type": "texture"
+        },
+        {
+          "name": "A",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/toviewport",
+      "title": "Texture to Viewport",
+      "description": "Draw a texture over the rendered scene within a normalized viewport rectangle.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "additive": false,
+        "antialiasing": false,
+        "filter": true,
+        "disable_alpha": false,
+        "gamma": 1,
+        "viewport": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "type": "texture/tonemapping",
+      "title": "Texture Tone Mapping",
+      "description": "Apply luminance-based tone mapping with a white point and gamma.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "avg",
+          "type": "number,texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "scale": 1,
+        "gamma": 1,
+        "average_lum": 1,
+        "lum_white": 1,
+        "precision": 3
+      }
+    },
+    {
+      "type": "texture/warp",
+      "title": "Texture Warp",
+      "description": "Use the red and green channels of another texture to offset the UVs.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "in",
+          "type": "texture"
+        },
+        {
+          "name": "warp",
+          "type": "texture"
+        },
+        {
+          "name": "factor",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "factor": 0.01,
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "precision": 2
+      }
+    },
+    {
+      "type": "fx/vigneting",
+      "title": "Vignette",
+      "description": "Fade the image toward the corners or invert the fade to darken the center.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Tex.",
+          "type": "texture"
+        },
+        {
+          "name": "intensity",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "intensity": 1,
+        "invert": false,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/volumetric_light",
+      "title": "Volumetric Light",
+      "description": "Scatter a spot or directional light through the visible depth using its shadow map.",
+      "since": 1,
+      "targetTypes": [
+        "Camera and Light"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Camera and Light",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "color",
+          "type": "texture"
+        },
+        {
+          "name": "depth",
+          "type": "texture"
+        },
+        {
+          "name": "camera",
+          "type": "nunu_object,object,camera,component"
+        },
+        {
+          "name": "light",
+          "type": "nunu_object,object,light,component"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "enabled": true,
+        "intensity": 1,
+        "attenuation": 2,
+        "precision": 2
+      }
+    },
+    {
+      "type": "texture/webcam",
+      "title": "Webcam Texture",
+      "description": "Capture a live webcam texture during project playback.",
+      "since": 1,
+      "targetTypes": [
+        "Program"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Program",
+      "effect": "render",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Webcam",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "texture_name": "",
+        "facingMode": "user"
+      }
+    },
+    {
+      "type": "texture/xDoG",
+      "title": "XDoG Ink Filter",
+      "description": "Turn the source red channel into a grayscale ink image using an extended difference of Gaussians.",
+      "since": 1,
+      "targetTypes": [
+        "Texture"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "gpu"
+      ],
+      "deprecated": false,
+      "category": "Materials",
+      "accepts": "Texture",
+      "effect": "render",
+      "inputs": [
+        {
+          "name": "Texture",
+          "type": "texture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filtered",
+          "type": "texture"
+        }
+      ],
+      "properties": {
+        "sigma": 1.4,
+        "k": 1.6,
+        "p": 21.7,
+        "epsilon": 79,
+        "phi": 0.017,
+        "precision": 2
+      }
+    },
+    {
+      "type": "math3d/operation",
+      "title": "Operation",
+      "description": "Component-wise vector arithmetic, dot and cross products, available in editor and standalone playback.",
+      "since": 1,
+      "targetTypes": [
+        "number,vec3"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [],
+      "deprecated": false,
+      "category": "Math",
+      "accepts": "number,vec3",
+      "effect": "pure",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "number,vec3"
+        },
+        {
+          "name": "B",
+          "type": "number,vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "=",
+          "type": "number,vec3"
+        }
+      ],
+      "properties": {
+        "OP": "+"
+      }
+    },
+    {
+      "type": "nunu/physics/collision",
+      "title": "Collision",
+      "description": "Contacts of a physics object from the last physics step. Began/ended fire once per touching body; other is the last body that began touching; impact is its approach speed (m/s). Connect other to only watch one object.",
+      "since": 1,
+      "targetTypes": [
+        "Physics"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Physics",
+      "accepts": "Physics",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "other",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "touching",
+          "type": "boolean"
+        },
+        {
+          "name": "other",
+          "type": "nunu_object"
+        },
+        {
+          "name": "impact",
+          "type": "number"
+        },
+        {
+          "name": "began",
+          "type": -1
+        },
+        {
+          "name": "ended",
+          "type": -1
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/query/overlap_sphere",
+      "title": "Overlap Sphere (Bounds)",
+      "description": "Find visible meshes whose world bounding boxes intersect a sphere. This is a conservative render-bounds query, not an exact physics overlap. Returns at most 128 objects.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Physics",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "center",
+          "type": "vec3"
+        },
+        {
+          "name": "radius",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "objects",
+          "type": "array"
+        },
+        {
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "name": "truncated",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "radius": 1,
+        "limit": 128
+      }
+    },
+    {
+      "type": "nunu/physics/body",
+      "title": "Physics Body",
+      "description": "Drive a dynamic physics object's body: apply an impulse at its center (N·s, divided by mass), set or add linear velocity (m/s). Needs scene physics running; static and kinematic bodies are rejected.",
+      "since": 1,
+      "targetTypes": [
+        "Physics"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Physics",
+      "accepts": "Physics",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "vector",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "operation": "apply impulse",
+        "vector": [
+          0,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "type": "nunu/query/raycast",
+      "title": "Scene Raycast",
+      "description": "Query visible render geometry in world space. Optional object input limits the root; layer mask uses Three.js layers. A miss is a successful query with hit=false.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Physics",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "origin",
+          "type": "vec3"
+        },
+        {
+          "name": "direction",
+          "type": "vec3"
+        },
+        {
+          "name": "distance",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "hit",
+          "type": "boolean"
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        },
+        {
+          "name": "point",
+          "type": "vec3"
+        },
+        {
+          "name": "distance",
+          "type": "number"
+        },
+        {
+          "name": "normal",
+          "type": "vec3"
+        }
+      ],
+      "properties": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "distance": 100,
+        "layers": 4294967295
+      }
+    },
+    {
+      "type": "nunu/behavior/scene",
+      "title": "Change Scene Safely",
+      "description": "Change scenes after the current update finishes, outside active graph dispatch.",
+      "since": 1,
+      "targetTypes": [
+        "Scene"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Scene",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "scene": ""
+      }
+    },
+    {
+      "type": "nunu/object/find",
+      "title": "Find Object",
+      "description": "Find exact names under a root (default: current scene). First match and all matches; UUID bindings are more stable.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "root",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "object",
+          "type": "nunu_object"
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        },
+        {
+          "name": "matches",
+          "type": "array"
+        }
+      ],
+      "properties": {
+        "name": "Spinning box"
+      }
+    },
+    {
+      "type": "nunu/object/info",
+      "title": "Object Info",
+      "description": "Read identity and hierarchy of an object in this scene. Children is a copied list; hierarchy is not changed.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "name": "uuid",
+          "type": "string"
+        },
+        {
+          "name": "parent",
+          "type": "nunu_object"
+        },
+        {
+          "name": "children",
+          "type": "array"
+        },
+        {
+          "name": "visible",
+          "type": "boolean"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/query/distance",
+      "title": "Proximity",
+      "description": "World-space distance between two objects. Entered/exited fire once when the distance crosses the radius; a missing object counts as outside.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "b",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "radius",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distance",
+          "type": "number"
+        },
+        {
+          "name": "inside",
+          "type": "boolean"
+        },
+        {
+          "name": "entered",
+          "type": -1
+        },
+        {
+          "name": "exited",
+          "type": -1
+        }
+      ],
+      "properties": {
+        "radius": 2
+      }
+    },
+    {
+      "type": "nunu/object/binding",
+      "title": "Scene Object",
+      "description": "Resolve a scene object by its saved UUID.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "object",
+          "type": "nunu_object"
+        },
+        {
+          "name": "found",
+          "type": "boolean"
+        }
+      ],
+      "properties": {
+        "nunu_uuid": ""
+      }
+    },
+    {
+      "type": "nunu/script/context",
+      "title": "Script Context",
+      "description": "Objects belonging to this running script, never the editor preview.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "self",
+          "type": "nunu_object"
+        },
+        {
+          "name": "parent",
+          "type": "nunu_object"
+        },
+        {
+          "name": "scene",
+          "type": "nunu_object"
+        },
+        {
+          "name": "program",
+          "type": "object"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/text/display",
+      "title": "Set Text Sprite",
+      "description": "Set a scene TextSprite when Apply fires. Leave Apply disconnected for a live text binding.",
+      "since": 1,
+      "targetTypes": [
+        "TextSprite"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "TextSprite",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "text object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "apply",
+          "type": -1
+        }
+      ],
+      "outputs": [],
+      "properties": {}
+    },
+    {
+      "type": "nunu/object/visibility",
+      "title": "Visibility",
+      "description": "Toggle visibility, or set it from the boolean input/widget. Hidden objects remain in the hierarchy and scripts still run.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Scene",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "visible",
+          "type": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "operation": "toggle",
+        "visible": true
+      }
+    },
+    {
+      "type": "nunu/transform/toggle_slide",
+      "title": "Toggle Slide",
+      "description": "Slide from the starting position by a local travel vector. Trigger again to reverse. Defaults to the behavior owner; also supports local kinematic bodies in phased physics scenes.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {
+        "travel": "scene units",
+        "seconds": "s"
+      },
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "toggle",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object"
+        },
+        {
+          "name": "travel",
+          "type": "vec3"
+        },
+        {
+          "name": "seconds",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "opened",
+          "type": -1
+        },
+        {
+          "name": "closed",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "travel": [
+          0,
+          2,
+          0
+        ],
+        "seconds": 0.6
+      }
+    },
+    {
+      "type": "nunu/transform/get",
+      "title": "Get Transform",
+      "description": "Read local position, Euler rotation in radians, scale and visibility.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "position",
+          "type": "vec3"
+        },
+        {
+          "name": "rotation",
+          "type": "vec3"
+        },
+        {
+          "name": "scale",
+          "type": "vec3"
+        },
+        {
+          "name": "visible",
+          "type": "boolean"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/object/look_at",
+      "title": "Look At",
+      "description": "Face a world-space target. Uses Three.js camera/object forward conventions; non-uniformly scaled parents are not supported.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "target",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "nunu/transform/rotate",
+      "title": "Rotate",
+      "description": "On apply, integrate velocity using delta seconds (engine delta if unconnected). Local Euler rotation, radians/sec.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "velocity",
+          "type": "vec3"
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "velocity": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "type": "nunu/transform/position_set",
+      "title": "Set Position",
+      "description": "Set a scene object's local position from a three-component vector. Writes every step; for several fields at once on an event, use Set Transform.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "position",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/transform/rotation_set",
+      "title": "Set Rotation",
+      "description": "Set a scene object's local Euler rotation, in radians, from a three-component vector. Writes every step; for several fields at once on an event, use Set Transform.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "rotation",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/transform/scale_set",
+      "title": "Set Scale",
+      "description": "Set a scene object's local scale from a three-component vector. Writes every step; for several fields at once on an event, use Set Transform.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "scale",
+          "type": "vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/transform/set",
+      "title": "Set Transform",
+      "description": "On apply, set connected local transform values. Rotation is radians; unconnected fields stay unchanged. To keep one field following a value every step, use Set Position, Set Rotation or Set Scale.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "position",
+          "type": "vec3"
+        },
+        {
+          "name": "rotation",
+          "type": "vec3"
+        },
+        {
+          "name": "scale",
+          "type": "vec3"
+        },
+        {
+          "name": "visible",
+          "type": "boolean"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "type": "nunu/transform/translate",
+      "title": "Translate",
+      "description": "On apply, integrate velocity using delta seconds (engine delta if unconnected). Position in parent axes, units/sec.",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "write",
+      "inputs": [
+        {
+          "name": "apply",
+          "type": -1
+        },
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        },
+        {
+          "name": "velocity",
+          "type": "vec3"
+        },
+        {
+          "name": "delta",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "done",
+          "type": -1
+        },
+        {
+          "name": "failed",
+          "type": -1
+        },
+        {
+          "name": "success",
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "properties": {
+        "velocity": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "type": "nunu/object/world_transform",
+      "title": "World Transform",
+      "description": "Read parent-aware world position, quaternion, scale and forward direction (camera looks along -Z).",
+      "since": 1,
+      "targetTypes": [
+        "Object3D"
+      ],
+      "units": {},
+      "phase": "frame",
+      "capabilities": [
+        "scene"
+      ],
+      "deprecated": false,
+      "category": "Transforms",
+      "accepts": "Object3D",
+      "effect": "read",
+      "inputs": [
+        {
+          "name": "object",
+          "type": "nunu_object,object"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "position",
+          "type": "vec3"
+        },
+        {
+          "name": "quaternion",
+          "type": "vec4"
+        },
+        {
+          "name": "scale",
+          "type": "vec3"
+        },
+        {
+          "name": "forward",
+          "type": "vec3"
+        }
+      ],
+      "properties": {}
+    }
+  ]
+}

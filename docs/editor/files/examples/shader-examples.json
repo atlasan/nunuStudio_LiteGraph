@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "examples": [
+    {
+      "title": "Shader Material Lab",
+      "json": "shader-material-lab.isp"
+    },
+    {
+      "title": "ShaderCode Gallery",
+      "json": "shadercode-gallery.isp"
+    },
+    {
+      "title": "Shadow Filter Studio",
+      "json": "shader-shadow-studio.isp"
+    },
+    {
+      "title": "Depth Effects Workbench",
+      "json": "shader-depth-workbench.isp"
+    },
+    {
+      "title": "Scene Lighting Lab",
+      "json": "shader-scene-lighting.isp"
+    }
+  ]
+}

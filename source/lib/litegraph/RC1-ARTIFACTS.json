@@ -1,0 +1,1392 @@
+{
+  "hostSourceCommit": "6b1242f1ec35e69e4064f5552c647937533c4819",
+  "litegraphCommit": "1f8877b045d1ddfbcfab5eda984f3602f712e864",
+  "litegraphVersion": "0.18.3-rc.1",
+  "assets": [
+    {
+      "path": "docs/editor/102b8e275f350888f121.js",
+      "bytes": 57992,
+      "sha256": "102b8e275f350888f121e59f59316592dcbae45e718302a7cbfee60c5b576a41"
+    },
+    {
+      "path": "docs/editor/157666b80120227ce10c.js",
+      "bytes": 626326,
+      "sha256": "157666b80120227ce10ce7e040e0b7159377d06ac7be8dc4ccb3dd8b9e77eb8b"
+    },
+    {
+      "path": "docs/editor/a680d927bed9cb864ddb.wasm",
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    {
+      "path": "docs/editor/acorn.js",
+      "bytes": 137073,
+      "sha256": "0bfd67867660d6ba389a4a9935b98f20137baf6e5a95a4635dfefbb98800781c"
+    },
+    {
+      "path": "docs/editor/bundle.js",
+      "bytes": 5333173,
+      "sha256": "c7ae776528c8818bbea3c600d8b2e98cc8483095326abf9fc3754192e8853b3f"
+    },
+    {
+      "path": "docs/editor/bundle.js.LICENSE.txt",
+      "bytes": 1280,
+      "sha256": "4c69b812e7e0ba647c460d575acac46a238865647228f73b34a5c508c198f566"
+    },
+    {
+      "path": "docs/editor/c55a594e8ffd18426d36.wasm",
+      "bytes": 285747,
+      "sha256": "c55a594e8ffd18426d36b27fea9618af3df5e173640a3e56d46f09d76f0574f2"
+    },
+    {
+      "path": "docs/editor/codemirror.css",
+      "bytes": 183733,
+      "sha256": "113eced81a4850cf1468362724bed04b0edb6e85ec046a41bf0c76a174cd5f58"
+    },
+    {
+      "path": "docs/editor/codemirror.js",
+      "bytes": 403890,
+      "sha256": "95fce4310da18309c2e821cf9059d65c43caaf769fda76e9fcb7df099d278410"
+    },
+    {
+      "path": "docs/editor/draco_encoder.js",
+      "bytes": 826701,
+      "sha256": "ffd9a06e05a60766cf9f9335ed3a5dae459a6971e342a3c49b821f7513ca9732"
+    },
+    {
+      "path": "docs/editor/fd7448eda5bb8bfcf28c.js",
+      "bytes": 58299,
+      "sha256": "fd7448eda5bb8bfcf28c01bb8891d2d6563fc2fe803054c49c07ec995621f8bd"
+    },
+    {
+      "path": "docs/editor/files/alpha.png",
+      "bytes": 27765,
+      "sha256": "a05dffefede7c6ee1c549d9558f8d5126054370f101814f820893d4f672fe87c"
+    },
+    {
+      "path": "docs/editor/files/camera/cube.psd",
+      "bytes": 88409,
+      "sha256": "05461738cfcb6aa5a307a7941c7a8b536b3aa2d1a49c57cb9fe3ee9c1b69a4ea"
+    },
+    {
+      "path": "docs/editor/files/camera/xNeg.png",
+      "bytes": 21202,
+      "sha256": "66f446e7923c5059d0046568e2e6fbc9f36c5ab2bbb2a8d8c45d348a68fee4ad"
+    },
+    {
+      "path": "docs/editor/files/camera/xPos.png",
+      "bytes": 21230,
+      "sha256": "2074afacd6f8eeb9ffa00d18e5c6ffd5f62e3b7c97f031840c7e31fc7ca6636e"
+    },
+    {
+      "path": "docs/editor/files/camera/yNeg.png",
+      "bytes": 20887,
+      "sha256": "716e9aba73d0b9ceb07a2fde8ac799cb606c34f2c177180cf4d410eba4d797d6"
+    },
+    {
+      "path": "docs/editor/files/camera/yPos.png",
+      "bytes": 20945,
+      "sha256": "1f637e2301909fd2f588ed4f082fc15a3c5423ed47202a207184724abec19201"
+    },
+    {
+      "path": "docs/editor/files/camera/zNeg.png",
+      "bytes": 20555,
+      "sha256": "09ded3082010cef4a5f21beff0e70b049354de00a2105b2c4c886840a889d06c"
+    },
+    {
+      "path": "docs/editor/files/camera/zPos.png",
+      "bytes": 20613,
+      "sha256": "8f73a3a97d169f6cee3790d2c2b155ec67c81d8237356c322f42cea5a1c6ef7a"
+    },
+    {
+      "path": "docs/editor/files/default.json",
+      "bytes": 101908,
+      "sha256": "9e6cb3a158a49aebb567cc9c40884943758480f10bb2c7355dd8c7c70f1e22e3"
+    },
+    {
+      "path": "docs/editor/files/default.mp3",
+      "bytes": 116546,
+      "sha256": "016d957f516a4113ee96e44a882b9b8e46e254d080a7c5150d50d505ec331022"
+    },
+    {
+      "path": "docs/editor/files/default.png",
+      "bytes": 52799,
+      "sha256": "faaa298137ced55c8437bb3c23336a312deb4f4d2e41d91c707cc429103944ba"
+    },
+    {
+      "path": "docs/editor/files/default.webm",
+      "bytes": 150605,
+      "sha256": "f05e1db7581b3f9ac70375ec083cae2b2329e0ddf943182cb883f2f1b5cb19bb"
+    },
+    {
+      "path": "docs/editor/files/equirectangular_grid.png",
+      "bytes": 834601,
+      "sha256": "b62989b1973df4e98eda232c499f4c98ba56715c0c6409a81aff26e687e5755d"
+    },
+    {
+      "path": "docs/editor/files/equirectangular_test.jpg",
+      "bytes": 591926,
+      "sha256": "aa6462242c06e35225893abbdb622e07acc6d296a2b2c50d1d57d10dc0fd6307"
+    },
+    {
+      "path": "docs/editor/files/examples/ar.nsp",
+      "bytes": 243990,
+      "sha256": "b5b9e3db927980a8cc33dd3d3c85162b2fe3d68e2fa9d2d1acc3dd50ce39ac22"
+    },
+    {
+      "path": "docs/editor/files/examples/behavior-examples.json",
+      "bytes": 140,
+      "sha256": "f6ce8c32b9ad585ba3dcea490c7f474ccf0a32db4116ff3288989d02801119ac"
+    },
+    {
+      "path": "docs/editor/files/examples/boids.nsp",
+      "bytes": 114372,
+      "sha256": "5354db21549df2dc182f793dab71ca61d640f4411998058ecd5ed5b4f19bdf5c"
+    },
+    {
+      "path": "docs/editor/files/examples/camera.nsp",
+      "bytes": 508869,
+      "sha256": "1a0df4bbba69b8557b4db8de67b5ddd8a6b451c698348d4467347c5651bbab78"
+    },
+    {
+      "path": "docs/editor/files/examples/flappy.nsp",
+      "bytes": 153760,
+      "sha256": "b71e19b2ad50f93a3ae03f7d92a91040c0b644d737b0ce67e1819a4af58dba12"
+    },
+    {
+      "path": "docs/editor/files/examples/interaction-playground.isp",
+      "bytes": 389795,
+      "sha256": "81a189d8d25786a96f00589f4212b9e01f096649b535d4fb4cf8f1be36e63ae5"
+    },
+    {
+      "path": "docs/editor/files/examples/litegraph-proving-ground.isp",
+      "bytes": 1357240,
+      "sha256": "5b1217bbc414633f158402d8b2c02940b61fdbc2daa8ab735663cf6c82fad10a"
+    },
+    {
+      "path": "docs/editor/files/examples/litegraph-proving-ground.nsp",
+      "bytes": 301380,
+      "sha256": "014974b8d5763784247546e504d51a146a6d1c33d53e2a6a02263dc228d3574d"
+    },
+    {
+      "path": "docs/editor/files/examples/littlevoxelisland.nsp",
+      "bytes": 2533977,
+      "sha256": "845e726a7d73822f1ff557c108df2bf25b56ce8f5d3232fcc107df7ec861e0da"
+    },
+    {
+      "path": "docs/editor/files/examples/nunu.nsp",
+      "bytes": 1560673,
+      "sha256": "1cfee3c0e9b3b48faf4b7175b542cb4b0c47a5479f84049c298ff7dd2d0852b3"
+    },
+    {
+      "path": "docs/editor/files/examples/paint.nsp",
+      "bytes": 13317,
+      "sha256": "c21de3847491b884d412b2a9fcc461b4e96a52270674b7ffffc5f268f2d7b47c"
+    },
+    {
+      "path": "docs/editor/files/examples/pbr.nsp",
+      "bytes": 24122742,
+      "sha256": "b03438711a4efcfa7c45e55f1608d458170a5d9bfa53bcd83f347af6d0744103"
+    },
+    {
+      "path": "docs/editor/files/examples/pong.nsp",
+      "bytes": 355634,
+      "sha256": "d0d92d09c725c111885feeb4b5dd54a1094a9181bd286e6cba675c20bc0c9b72"
+    },
+    {
+      "path": "docs/editor/files/examples/portal.nsp",
+      "bytes": 1699697,
+      "sha256": "7456ae63d046928923d31618db1f247f19c84cebda1bf85d32b682269ec20431"
+    },
+    {
+      "path": "docs/editor/files/examples/rollercoaster.nsp",
+      "bytes": 1410107,
+      "sha256": "84741b2fe0ae36ffca591731d130041fcbaedc12da3054aaffb9555010814bcf"
+    },
+    {
+      "path": "docs/editor/files/examples/shader-depth-workbench.isp",
+      "bytes": 28513,
+      "sha256": "9fc12a6917541e61fe78104355a29cc91be5fd66a9c04e0380933c06fa217ea5"
+    },
+    {
+      "path": "docs/editor/files/examples/shader-examples.json",
+      "bytes": 502,
+      "sha256": "51996ee13398f16d03958d7bd48e3e3bbcf8d740fec75ac986e248e933165393"
+    },
+    {
+      "path": "docs/editor/files/examples/shader-material-lab.isp",
+      "bytes": 34574,
+      "sha256": "67f19c78837142e1fae8e5a865ddc3d885e3093040e2cb86e6b0ee19ae55ad66"
+    },
+    {
+      "path": "docs/editor/files/examples/shader-scene-lighting.isp",
+      "bytes": 85333,
+      "sha256": "f7b1dcd53cd35eed78016685ffacb2cb4d27c260f7ef977684636851bc4df41a"
+    },
+    {
+      "path": "docs/editor/files/examples/shader-shadow-studio.isp",
+      "bytes": 20520,
+      "sha256": "7ac5f1b84fac5d9558809a550ffe10be7289f1f33a70cba344c9dbc489dda164"
+    },
+    {
+      "path": "docs/editor/files/examples/shadercode-gallery.isp",
+      "bytes": 31952,
+      "sha256": "fc90ac2d5d6190c05694bd29ab302db1303d86dbb15c043e306ec879a838d3c3"
+    },
+    {
+      "path": "docs/editor/files/examples/spine.nsp",
+      "bytes": 1616226,
+      "sha256": "88f8cc19196a4c4d24cbf1bdb6b841350fa1d216ab3db4b002e268356486684f"
+    },
+    {
+      "path": "docs/editor/files/examples/starwars.nsp",
+      "bytes": 5306379,
+      "sha256": "ed3d1411863ec57eacfafe47babeba31ece5c2e0eb492e5af26ceab4676b5fb4"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-animation.isp",
+      "bytes": 29586,
+      "sha256": "ee25aa210b2446991a6651edba531f73140c6517bca04fb6ab2fea14b30971a8"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-animation.nsp",
+      "bytes": 11491,
+      "sha256": "db752af4fd2315681d2472857dfbc8c93e2b7d251504a154573867a6fff99c30"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-camera.isp",
+      "bytes": 42894,
+      "sha256": "1cf666b06925b2b326ccc254a34962cd0d0effd3414fccaf1c1bb53e03350d04"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-camera.nsp",
+      "bytes": 15893,
+      "sha256": "2284a3be568900d7b6181bfc0df6124030fb43f6972965c77416ccaeb87398f0"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-catalog.json",
+      "bytes": 126290,
+      "sha256": "6f78b4cab91ccf14ca6a2ae82cfbface3aa5044e6ae9248fad4f460536211770"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-click-copy.isp",
+      "bytes": 44425,
+      "sha256": "5306c538580dc754ed34c304522cd4a94e2af46ddc09597a20303ab32834a880"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-click-copy.nsp",
+      "bytes": 16461,
+      "sha256": "b4b3118433ee128151c125ed951d90b9efdd05f0f2235b97a89e7f95c0645749"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-examples.json",
+      "bytes": 7619,
+      "sha256": "534b7efc93f6deed1c07c01149a800012e8afc3c6b1ce30b63ccb58e0ef7c28e"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-hover-highlight.isp",
+      "bytes": 28415,
+      "sha256": "73b06ce79735b3b3501656dde1b3eddcafe124ec166cd66de87923ff631be2e8"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-hover-highlight.nsp",
+      "bytes": 11061,
+      "sha256": "81ff21e4d1317d4c61028283a518f3a6b5664cb78611f1160d9084da6bd9c97e"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-input-monitor.isp",
+      "bytes": 73065,
+      "sha256": "a84e982f2775be530bfe7905e2d0683d25e27baed36d6f79196afe2b7de16775"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-input-monitor.nsp",
+      "bytes": 22190,
+      "sha256": "51bf525f379ef2ec349b8855bb3b8cf9b08781bb08ac3014691b8f8c20ccf678"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-jump.isp",
+      "bytes": 39993,
+      "sha256": "2b5b00a4bada00e8d581c41a2894524b2a26589fe8e1528c80846bb5d27dda2e"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-jump.nsp",
+      "bytes": 14361,
+      "sha256": "4ee22a5646f0d04652c5f8e70264ded439345243a51503a4189b5b057f8220fb"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-light.isp",
+      "bytes": 31538,
+      "sha256": "dad38e58bc8236986dc34f8c7b93143d1ae4a9a3b68e9528adbf36ded3685b12"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-light.nsp",
+      "bytes": 12706,
+      "sha256": "c1ee45f55b50cfdd9127d2c21fe40b688a9d552542ee8d2604f0728544f17450"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-move.isp",
+      "bytes": 72523,
+      "sha256": "096e59c3cc1b350829328d553d5ef984c854299f552df166224a87cfe484249e"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-move.nsp",
+      "bytes": 23438,
+      "sha256": "dba0df07c2f0cc006dec285e94ed5c18b54d8f7052b54db723c3a19ceff14855"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-sound.isp",
+      "bytes": 45920,
+      "sha256": "2598c2c93b0bd06989fd4e6aeefdc55d2ce0e741d8303c2666434f7c622c060f"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-sound.nsp",
+      "bytes": 18546,
+      "sha256": "a6485c489b11708760d7a3af664e87a5f4c1d20941c6cd6d6686d3d84778be40"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-spawn-delete.isp",
+      "bytes": 34734,
+      "sha256": "d6b9fab99f9ac0e2196173c2360dde0f5e1690e5adfc42150642e63d9135e039"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-spawn-delete.nsp",
+      "bytes": 12918,
+      "sha256": "b7883ab92d7e77a02b243170ee2b397a85c1d7a12d43052567c41dd6af1113f1"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-spawn.isp",
+      "bytes": 32628,
+      "sha256": "428dd2d6ed33e823886406fea24cbe9fade6c17f3c9d7d915b71f883f46bfb90"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-spawn.nsp",
+      "bytes": 12466,
+      "sha256": "2cf6ce71fddb9ee01ac08f6bdd257c70680eac8a1ae1e12b22f26d58e2fb5aa5"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-spin.isp",
+      "bytes": 31160,
+      "sha256": "fe7dbc50fe52c29bea91cdbebe647835b0bdcaac49200c443fa89e16ef3950c5"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-spin.nsp",
+      "bytes": 12140,
+      "sha256": "039abc24bff559f31c51588df60bb4fb5648f11a45f86a5e13c6da273d51b72e"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-tint.isp",
+      "bytes": 27828,
+      "sha256": "22a17d2884dd6268edad672e2b36eef835ecc28da7ecd2b5ab0fb081a959d9f4"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-tint.nsp",
+      "bytes": 10787,
+      "sha256": "13666b1b67c269da862ab3948ca941c404427dce9711aa07e9faf8438e076ccf"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-visibility.isp",
+      "bytes": 26074,
+      "sha256": "92b2ffa6a9aab745268273c6a133c4f5cee0a1306a6d0163b3a2178b9e2cddde"
+    },
+    {
+      "path": "docs/editor/files/examples/visual-script-visibility.nsp",
+      "bytes": 10105,
+      "sha256": "449c714d7dfcf5251877140a30c87fcfe117f74257174834e2c920c1c2def691"
+    },
+    {
+      "path": "docs/editor/files/icon.ico",
+      "bytes": 24522,
+      "sha256": "d028e55e4ff832252e867463520fed10e3d7da691c8f0d322586617a3d989e4c"
+    },
+    {
+      "path": "docs/editor/files/icon.png",
+      "bytes": 98488,
+      "sha256": "78541243d344db34252bb6897e302fe9788463f5121a8777a90bd554544f0bd9"
+    },
+    {
+      "path": "docs/editor/files/icons/camera/camera.png",
+      "bytes": 1183,
+      "sha256": "6c4c17663312f61f6b05e8fc6d3b5c6ce98f1234de93addb6f79de22526684d8"
+    },
+    {
+      "path": "docs/editor/files/icons/camera/orthographic.png",
+      "bytes": 431,
+      "sha256": "7efc492a8f6f321c6e86310575b2dc90722933aec8259ddd4f89489721de27d7"
+    },
+    {
+      "path": "docs/editor/files/icons/camera/prespective.png",
+      "bytes": 1638,
+      "sha256": "e686214553905e97350e1a348201129e478a0e56b325f06146ca204550546965"
+    },
+    {
+      "path": "docs/editor/files/icons/gltf.png",
+      "bytes": 18136,
+      "sha256": "ade91ed49425c0cdf4606fa8c90c61962cbe93492f511345c2d9b1ca58c9d56f"
+    },
+    {
+      "path": "docs/editor/files/icons/hw/hw.png",
+      "bytes": 712,
+      "sha256": "8461493df012a695d494ca7867ca86946532ad5c3f1d464e98e6d3afe15dea3b"
+    },
+    {
+      "path": "docs/editor/files/icons/hw/kinect.png",
+      "bytes": 16541,
+      "sha256": "981df37af80b8ea78fee00e4d92c25fa08ec641ba985c88ad46090467b1bb382"
+    },
+    {
+      "path": "docs/editor/files/icons/hw/leap.png",
+      "bytes": 32887,
+      "sha256": "92e401e4f4d5162ef0d6cf77d64206033ccfc7b24e30cddf9b3516c08a950fcc"
+    },
+    {
+      "path": "docs/editor/files/icons/hw/qr.png",
+      "bytes": 532,
+      "sha256": "13d82c9c9761a469d99309c1b0ff58a665c7f13713f2ff1c816f0b85c0eb44b2"
+    },
+    {
+      "path": "docs/editor/files/icons/hw/webcam.png",
+      "bytes": 1425,
+      "sha256": "051af3f09bc76a3ae77ee92e5a5e5b0b5e3d473cee5a287de3d7806f3a6d536d"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/ambient.png",
+      "bytes": 1126,
+      "sha256": "9ccff83d61f54e653368321509071525bcc50f0a65d8290994c4b5e1ac04e8a6"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/directional.png",
+      "bytes": 1257,
+      "sha256": "7b3f587d9618b151281eadbfd5724fde870b627973a0cbe54e0b666e7b28afd7"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/hemisphere.png",
+      "bytes": 894,
+      "sha256": "cff78a8416a0df50732999fd3f01af3542f501c016124801987a1cd9de34973a"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/point.png",
+      "bytes": 1655,
+      "sha256": "4566ab5b2db6a06da9f5f746d74b402f72734c82d3862186dd755d2875057b15"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/rectarea.png",
+      "bytes": 15154,
+      "sha256": "42618b0aa68b3896bf45fa96b5f5cadc92681468df118d3bca158236f54c1390"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/sky.png",
+      "bytes": 1530,
+      "sha256": "43c95e0f25ac7b49501eec964378ef6ceff459e55ea15d44d2bb6c3071bf6c36"
+    },
+    {
+      "path": "docs/editor/files/icons/lights/spot.png",
+      "bytes": 1772,
+      "sha256": "d819bc7dfb358359b38eda8b5676f5dd5adb2df8d61944c5b52f77b2c84e4658"
+    },
+    {
+      "path": "docs/editor/files/icons/math/divide.png",
+      "bytes": 20917,
+      "sha256": "8124980ab722d06102953f1731479f8959095ad30a84153b6aa1082ace269c7c"
+    },
+    {
+      "path": "docs/editor/files/icons/math/multiply.png",
+      "bytes": 20676,
+      "sha256": "492965b6d7234c9c052a436228544e1535b988be4eff8a350bff60ce9533a2cd"
+    },
+    {
+      "path": "docs/editor/files/icons/math/percent.png",
+      "bytes": 24718,
+      "sha256": "119805e8776d562abf00f4e63d8c8b1abb5b6866b2c04e4b8e87e8452ed7ffe5"
+    },
+    {
+      "path": "docs/editor/files/icons/math/plus.png",
+      "bytes": 18304,
+      "sha256": "826dbf3e9e6c8c8e73e57b09c9459b3783e0d763db545b4b3533b01258068d71"
+    },
+    {
+      "path": "docs/editor/files/icons/math/subtract.png",
+      "bytes": 17038,
+      "sha256": "eb7ccbcd099779c40e4806a69626e557c814899df6cc7e645d67afe47dbdd32b"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/2d.png",
+      "bytes": 26500,
+      "sha256": "e14e04581ff3febe6916147dfad9f430675da0f1dc0bb190809ea5bc3289b913"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/3d.png",
+      "bytes": 23811,
+      "sha256": "a334b1bd1902499814a8d28f9e81fef37f076aff6913be8efc2d2488393a8507"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/about.png",
+      "bytes": 1018,
+      "sha256": "699f588d65ae31d01e25d60fc463b0348e49b28e3b666c9bb709d6e9ac5b0fcb"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/add.png",
+      "bytes": 720,
+      "sha256": "5fa755756e51b4744313ad8d1db6fa844c82b7786d500b357a31e57aabd910d4"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/animation.png",
+      "bytes": 1222,
+      "sha256": "5a7ec9338c9daccf219dce5e162fbbf4c49832d5e4b5f344a36bf1e46658b6b5"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/ar.png",
+      "bytes": 5684,
+      "sha256": "f87128652583b918c39fe63fe824a13d0aa3a3884e3fb3ca5398323f127b08bd"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/arrow_down.png",
+      "bytes": 573,
+      "sha256": "066f14196eec2f0ceee5948cde9549ff7c31c5ec3ff6bf16702ba56c045292c8"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/arrow_left.png",
+      "bytes": 533,
+      "sha256": "9c9521cf893687a9285cbad1f2e198319b4bde689a843a09f2b73adc3e106537"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/arrow_right.png",
+      "bytes": 457,
+      "sha256": "113df7ff13fa26e04a4853de957794a847052daf6fd02a26e9557e2ef26f6918"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/audio.png",
+      "bytes": 935,
+      "sha256": "f8041b89c82fd03a061a04dbcf2e65a9aa9c49c42ac5665559777107ce4431fe"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/audio_positional.png",
+      "bytes": 2035,
+      "sha256": "799c43ac79a6c269bc5a3dc2a82feeac7e9ed41275f10814a044cbff6119c2d3"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/bone.png",
+      "bytes": 1178,
+      "sha256": "bc78f02736a948ab90b2dc613c5cef0aa311f5df9d1456b1040d094deee36828"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/canvas.png",
+      "bytes": 1326,
+      "sha256": "4019fe067994977464383a477a99ee871c67177ee1fc6cd836a9756a40187a64"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/check.png",
+      "bytes": 650,
+      "sha256": "b24b12e5d9cdbad33a79c36d4b3edd674d5c2ccefbfedcceadd7d8e96f45d5f1"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/close.png",
+      "bytes": 777,
+      "sha256": "e43b60cbf877bf1aaf17e180e519757958d32fb83dba2af2b2f12acca9c00fd6"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/code.png",
+      "bytes": 1105,
+      "sha256": "9c23714db8ddb15e232f0533c3a6112bc168dcfc1670804134d19b6b55db3358"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/connection.png",
+      "bytes": 1328,
+      "sha256": "cdb8384e70162a55566ecfafffe0e931166bc1b6edf538a65f48a508111fdaa2"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/console.png",
+      "bytes": 906,
+      "sha256": "4ae1ccce8c2b11ec75c68b4d70e367795dcf0812ab5f1bf0dc553f2de56cb7f4"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/container.png",
+      "bytes": 1340,
+      "sha256": "6ad76545c2df6e44bf80608a7af166a628647cc47efbe81177dcffc2ee7c5402"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/controller.png",
+      "bytes": 1876,
+      "sha256": "ac704da50dc1c5c7a16705590c821b96e485831df667e66a671b293c5a30a22a"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/copy.png",
+      "bytes": 697,
+      "sha256": "622530a0c726084d78006e09a8e50a4e23e94cbae581a5a2dc88360434b57ada"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/crosshair.png",
+      "bytes": 1294,
+      "sha256": "d96927ea792f223bb0d017ebc46073ca5bd18edbdab1ce7eb2156207a2b1c82f"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/cube.png",
+      "bytes": 1034,
+      "sha256": "99fef1f402a966b6f05769188c15f91c546747b1b0b7ce78770e52dcf5fd5e12"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/cut.png",
+      "bytes": 1459,
+      "sha256": "629d01c0c62b69c2c735d76c286896891d105a80132475a00316a352f72a4dea"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/delete.png",
+      "bytes": 783,
+      "sha256": "b19a53936e4b71efdc46955b52e3c56a09310dfcc9ee4c3d66ead43f01c9857b"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/exit.png",
+      "bytes": 589,
+      "sha256": "bd409da1d678c7cdc9bf1be00821519a05b607b0094547ee5a4dbe5a1733e465"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/export.png",
+      "bytes": 845,
+      "sha256": "f0ac77fe54ac5e9913f7eca64b93f4f2a6728ac153f3248bc0b904f89f12b505"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/file.png",
+      "bytes": 1068,
+      "sha256": "78cdadb842623e4b39e4f2c58bb99b719cb26a29d45427b274aa0227873991e8"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/flare.png",
+      "bytes": 1358,
+      "sha256": "f663b40721e00654bb74b6eb7f3d2e15b8fd2fda5e968a3ac5dd5ca71b9adce7"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/focus.png",
+      "bytes": 6840,
+      "sha256": "ea1c83b95ffa97a11b7181b5c69e60f619d971c1f69b027aa53f00cc2a4abb0a"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/folder.png",
+      "bytes": 1117,
+      "sha256": "520a17af1262ab1fee507feda38cb983ded5a7a14b251a67c5313c53f1f433a5"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/font.png",
+      "bytes": 1374,
+      "sha256": "558126d15ba4a05f79217d291de655c8b9bf603cf7af98bfb5182e4668eea9e2"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/freemove.png",
+      "bytes": 22517,
+      "sha256": "00c3b7c50113ecde159281c8d97ccbc73200731e1fe739d0b1c1b70750a43a9b"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/fullscreen.png",
+      "bytes": 634,
+      "sha256": "8bc179845a98934f887f0938444a94d8d65bb0ae3cd102c98500e98414883bba"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/grid.png",
+      "bytes": 641,
+      "sha256": "05ed730b74c8fe7afeac2b5e127176479f72963f89a3686e37f20a154abcf498"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/hierarchy.png",
+      "bytes": 565,
+      "sha256": "4ba7eb4b0660d3e4f9109351ead107d79d198bb243f2cfc6756003ed67abe064"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/image.png",
+      "bytes": 885,
+      "sha256": "f8dcda6ad72542ca26d24b441e06a60c613f46befa716dd970cbac681466c75f"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/import.png",
+      "bytes": 15096,
+      "sha256": "5e8b6e3c5f843e8226daf2e57313514c4637b83e5dbfd016aeea81da4e6e65e0"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/interface.png",
+      "bytes": 1225,
+      "sha256": "38deb6ec46f08443250596d16eb0682abe137b0c2c7818b04eb7d7bf60dfde80"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/intersect.png",
+      "bytes": 218,
+      "sha256": "f6c2c1646786946c510484d9dda5dbcc0f6625b99c924f3720ea0590b7709b3b"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/js.png",
+      "bytes": 982,
+      "sha256": "0e5454ef29e79ab4a0ad0a5b3eb3a9b8cfb81ce731a60001f3ac9ae5695ea761"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/layout.png",
+      "bytes": 447,
+      "sha256": "3adb04a000dcb8e14b701157a428007bc9c2aaa047d2ff5986307d34a808c6a6"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/load.png",
+      "bytes": 15126,
+      "sha256": "3710343e267b4165ff02d261652b732f3b48926ab1c8e90fcc60a78564f082ae"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/lod.png",
+      "bytes": 15893,
+      "sha256": "1dbecaeb73b2375e3624ea0a6e956193ee16100059798ac52c2953634eed213c"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/magnifier.png",
+      "bytes": 2240,
+      "sha256": "72ecdad1a72e09b09ddc01cc068b00ffbb913d224e75089d072cf4668c75df5b"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/material.png",
+      "bytes": 1539,
+      "sha256": "427dafa37098c943eaf0366b24d4ef7e7dcd3b5bc2343d47a57c71fd9f51b870"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/menu.png",
+      "bytes": 506,
+      "sha256": "2e45f556e8cc3e3c875fad95cc82e574eca9ba45a59b12e21fbc1f33f8bf48ab"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/mic.png",
+      "bytes": 1078,
+      "sha256": "580eec626bfab8171a9e05461fe6af708426e3cc07e64a3d8b6c47f07da28031"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/mirror.png",
+      "bytes": 1732,
+      "sha256": "7259354a7c1794a5469227b3b3301bef18145105fa5200fcf2523f9b56ede152"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/more.png",
+      "bytes": 15559,
+      "sha256": "7dd7d23abeafbd6d393ad20b27d7089ef9d60e8266af3b9a7c87c2426ff70f40"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/new.png",
+      "bytes": 581,
+      "sha256": "0d07d9d0b5388f8f6f2cad48c1647251bb20cb0c80f3948b295ac1bd3d491a02"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/nodes.png",
+      "bytes": 3189,
+      "sha256": "7f08c7f2e6a6dd0c0991791488cc5ad3ee74dfe65068537678172fbe5f4a0eb9"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/orbit.png",
+      "bytes": 1531,
+      "sha256": "5fb6befef07f7d912dea44a1889aed2164eae5c971a791f3f267cb26fd25fa72"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/padlock.png",
+      "bytes": 833,
+      "sha256": "dcb12b515d0b48f7887ce9a364c910b94f590152a276430a66e98f7649ed1ac2"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/particles.png",
+      "bytes": 1514,
+      "sha256": "b69dcb848e8ee7ccf15015bec597c01f295ef0e7896fc64bebdf533dcaff5783"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/paste.png",
+      "bytes": 751,
+      "sha256": "deaeb83078df3f30f2499e30b5b0bc2687cb655056e20843c2bcd6230dea45a9"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/pause.png",
+      "bytes": 453,
+      "sha256": "743a4115d4190882f37331fc905add3431e2375829f4836f57c29d0e3ab6009c"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/physics.png",
+      "bytes": 15767,
+      "sha256": "089da04ff2774c5b0d1e5bc48cb51506e20f8c984c0ac61a86ae7eefa0638dfc"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/play.png",
+      "bytes": 778,
+      "sha256": "94c7d18c08c01d1e0252c9516382b7c33e291564b09a0fc05c203d7e8a3e6ad2"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/probe.png",
+      "bytes": 1187,
+      "sha256": "c702b739e941da57a7ec85fc1639f0afd4222bbc603bf8d175be7ffa6ac38d5d"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/publish.png",
+      "bytes": 14946,
+      "sha256": "1b6baa734af0f00be5a271e471dff2b4aa2311ec6d0be82a69046670acc9b8a3"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/question.png",
+      "bytes": 1000,
+      "sha256": "4794b5e0192f06dbe506cbc74f25365e331e95978e2f7034c651d15aba259d2d"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/redo.png",
+      "bytes": 1021,
+      "sha256": "a8eb44d455c989ffafcfde9cf5cdaf0f8e9c70a3429ad5a1f0bbb213ab68c361"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/rotate.png",
+      "bytes": 4401,
+      "sha256": "3244871977f16e4f91a858be1f739ab1d3e115719889df79d81035751a1fbe59"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/ruler.png",
+      "bytes": 16285,
+      "sha256": "4bbfc4642f0884679684ab038e87882b08f03964fbf1be04f2480d8714133e36"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/save.png",
+      "bytes": 585,
+      "sha256": "6bf5bca9ea059b1c4c066e47f9190837de61ef5c0984b56bcfffed859f71570b"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/scene.png",
+      "bytes": 1504,
+      "sha256": "79c0f4a76db698ae6fbc50dc1bf4c1afbf4bc3bca3cc5370e5cb87f70e4775dc"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/search.png",
+      "bytes": 1214,
+      "sha256": "a102e2969b59eaf96109505118161acbc69dee0ee5a316f59bc4f3bccc0c6074"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/settings.png",
+      "bytes": 1302,
+      "sha256": "93a7ec31a2746da72031cc9c6410ae7ada5d793f5d2bcd9a5671c40b99c03e3c"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/skeleton.png",
+      "bytes": 1235,
+      "sha256": "719701af060319ad7eb0d94e31db403b8e556b213e8b798ac5da4e9356ad3a45"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/speedometer.png",
+      "bytes": 1186,
+      "sha256": "dee18e5600dbf6fc134cc068ce16ff0634d29dccef918e403a45da20307516e1"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/spine.png",
+      "bytes": 19481,
+      "sha256": "388d7b098ae4c927385353463b2e68060f7c5c08a1f6bddfe45c7049f69361a3"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/sprite.png",
+      "bytes": 885,
+      "sha256": "f8dcda6ad72542ca26d24b441e06a60c613f46befa716dd970cbac681466c75f"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/subdivide.png",
+      "bytes": 27085,
+      "sha256": "6a4df34c6dc7a2e377b1e21c11e8bbdf413f5c02f32e9f84e4989227fcec7ac2"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/subtract.png",
+      "bytes": 226,
+      "sha256": "a62c2c50da83e514398e167a77f4586e8f1dd4610618cd5a1200c0c144008c1d"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/texture.png",
+      "bytes": 901,
+      "sha256": "8c02afa318cb18f5cc897bdafe213cdbda2ffc453ae6a87e04e653bb3c0485a4"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/tool.png",
+      "bytes": 1425,
+      "sha256": "e06a24d53b539b78b5a5fe3f7057ffabe2a8537d8cc8505d00d2c89ad7ebb7d2"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/undo.png",
+      "bytes": 958,
+      "sha256": "c5ce2e1eec5dc15dfa7c38b6743d1692b70b4eeae3bc9d5c2d3504ef7b2552bd"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/union.png",
+      "bytes": 284,
+      "sha256": "a952fe54faf56fb084b034e975bb553ab626fe442160e2ef70a30c20764c6f6f"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/video.png",
+      "bytes": 1334,
+      "sha256": "c8fb6621fce3fe7c4854136125a3c3e26ca4802b448c5abda635bd588c9fda0d"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/vr.png",
+      "bytes": 16196,
+      "sha256": "88c2237000204b727557772e26e2f879bc95c22d7b2777793ed6f6cdf1617004"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/waves.png",
+      "bytes": 1573,
+      "sha256": "59521dd304df39e544913467003e77aff0d4d9aa77801fa9b832ae8d6a8cf9ba"
+    },
+    {
+      "path": "docs/editor/files/icons/misc/web.png",
+      "bytes": 3984,
+      "sha256": "aa3f7e9f7a72e5cb1251b7a15a1a98a72ba97e160ec4933141d64bf8e27d083a"
+    },
+    {
+      "path": "docs/editor/files/icons/models/capsule.png",
+      "bytes": 16994,
+      "sha256": "200e844a274466956874aa7b0dafd2c9fbba0bd01102aae1230032092b0c2742"
+    },
+    {
+      "path": "docs/editor/files/icons/models/circle.png",
+      "bytes": 1091,
+      "sha256": "69d1bd0b08b780d2a0fb334def6aced6602717008a83e283169cfc2be900ea6c"
+    },
+    {
+      "path": "docs/editor/files/icons/models/cone.png",
+      "bytes": 27654,
+      "sha256": "dec20f29cda09794dec241fd22d76207b5361146e5cb80ae0708d4ec5f9cca48"
+    },
+    {
+      "path": "docs/editor/files/icons/models/cube.png",
+      "bytes": 1364,
+      "sha256": "7367c83a1d376117ed78e8e54db4a728cea91a93015f8dc27c59481f15a8c980"
+    },
+    {
+      "path": "docs/editor/files/icons/models/cubes.png",
+      "bytes": 16670,
+      "sha256": "de98e24443866f547775d15adcf8a894ae109afb77e2764db52f0829ef48e52c"
+    },
+    {
+      "path": "docs/editor/files/icons/models/cylinder.png",
+      "bytes": 25660,
+      "sha256": "193275ed0230384d2a09572114c23e6cf360bc9ab7fc8d58c677517dbf6295dd"
+    },
+    {
+      "path": "docs/editor/files/icons/models/dodecahedron.png",
+      "bytes": 2093,
+      "sha256": "f7b07dae568374616980eb6ab51418627f204f9dc6d4346a970084709e0f88fa"
+    },
+    {
+      "path": "docs/editor/files/icons/models/figures.png",
+      "bytes": 1238,
+      "sha256": "808aa225f604da09b3e40c277e014de1a4b077f58049d195658acd138ea184b9"
+    },
+    {
+      "path": "docs/editor/files/icons/models/hexagonalprism.png",
+      "bytes": 25677,
+      "sha256": "7bbfa9a09c52983ef812fe1135a0da81df3af42d7022a62f9d4d09d0673aef55"
+    },
+    {
+      "path": "docs/editor/files/icons/models/icosahedron.png",
+      "bytes": 17432,
+      "sha256": "249c06a585710f8ec895bbc24b189e1596c7460d7cb039ae0633afab6a743054"
+    },
+    {
+      "path": "docs/editor/files/icons/models/models.png",
+      "bytes": 1504,
+      "sha256": "79c0f4a76db698ae6fbc50dc1bf4c1afbf4bc3bca3cc5370e5cb87f70e4775dc"
+    },
+    {
+      "path": "docs/editor/files/icons/models/octahedron.png",
+      "bytes": 16100,
+      "sha256": "38e7a2bb2c29f2b5e5105b98b8ec51a268ff286f5aa7e2f28bcf65cc9bf7e19a"
+    },
+    {
+      "path": "docs/editor/files/icons/models/plane.png",
+      "bytes": 15486,
+      "sha256": "d8223c4c12fef0cfe2086ba17d913eef8c7954df1852c37c8eed537fd7c8a890"
+    },
+    {
+      "path": "docs/editor/files/icons/models/point.png",
+      "bytes": 14862,
+      "sha256": "48e56a4b7275a40011e9e09ea8198c0e0c2dd442974c9d949a4889494f4323c1"
+    },
+    {
+      "path": "docs/editor/files/icons/models/points.png",
+      "bytes": 1386,
+      "sha256": "d4ccd619d2b11d07386ccb0da2f72f120c3e33a763cde22ea2ab4595d96ad1e6"
+    },
+    {
+      "path": "docs/editor/files/icons/models/pyramid.png",
+      "bytes": 1334,
+      "sha256": "1c5990112403e1325205797f870f7e4cc2a13eb9cd3a9654c6cb15417c17cc7e"
+    },
+    {
+      "path": "docs/editor/files/icons/models/rectangularprism.png",
+      "bytes": 22902,
+      "sha256": "ed36c405987a77dc65da827de62cb25ae72345a73cedaf2b9eb52e6232b95240"
+    },
+    {
+      "path": "docs/editor/files/icons/models/ring.png",
+      "bytes": 2049,
+      "sha256": "a1b54f265b8e7b2601eec90ddcd2df505f6c09931210d6dead562a32fdbd965d"
+    },
+    {
+      "path": "docs/editor/files/icons/models/roundedcube.png",
+      "bytes": 25801,
+      "sha256": "7392c54fd4ec5ceb25864126efabc5760054d5b590ce228f58db252dbe255bda"
+    },
+    {
+      "path": "docs/editor/files/icons/models/sphere.png",
+      "bytes": 1785,
+      "sha256": "16ddee0c79d9b270559ccf5c4d25019e3f489980b5b5b1e147de42ef475e68b9"
+    },
+    {
+      "path": "docs/editor/files/icons/models/spherea.png",
+      "bytes": 31081,
+      "sha256": "0cb9236e7fcbce53ba629d088bf01163655f0c11746c0c0e73d0987aed6187ac"
+    },
+    {
+      "path": "docs/editor/files/icons/models/spline.png",
+      "bytes": 1194,
+      "sha256": "5fd52bbde87c179575f1278919ff7d0cbde817aca04e0654a7272482f23c6fcf"
+    },
+    {
+      "path": "docs/editor/files/icons/models/terrain.png",
+      "bytes": 908,
+      "sha256": "71f084661a12a6652325e2e9fe0b06b7030cb9f23fbe4f9b1b6e75ef25b1dc66"
+    },
+    {
+      "path": "docs/editor/files/icons/models/torus.png",
+      "bytes": 1329,
+      "sha256": "a1378f080ad2faba03af44e459dad8b87025547a59219aded9288526114130e3"
+    },
+    {
+      "path": "docs/editor/files/icons/models/torusknot.png",
+      "bytes": 18640,
+      "sha256": "9e1743a1851e2b8ee42acd8f1a958a7e8d6327bf1e333e1306ac5150cf7eccc9"
+    },
+    {
+      "path": "docs/editor/files/icons/models/triangle.png",
+      "bytes": 24506,
+      "sha256": "69d4d8e621f5a166e9c36813b690967ab89f46a144fe8b8fb85cadd621b3b3e3"
+    },
+    {
+      "path": "docs/editor/files/icons/models/twist.png",
+      "bytes": 23629,
+      "sha256": "ba4ff4703cbb698ea288052e65876dd6c4c941aaefde96187a49aac71ba5b7b9"
+    },
+    {
+      "path": "docs/editor/files/icons/platform/android.png",
+      "bytes": 1095,
+      "sha256": "18e49283c86803052bcfea1a942430f768b8ed17ce7fa900ddba08c3d7a51c1d"
+    },
+    {
+      "path": "docs/editor/files/icons/platform/linux.png",
+      "bytes": 1679,
+      "sha256": "270e4b88033e2ad039f69c29eddf7e0e58e879afc9aeae75074b21f638676276"
+    },
+    {
+      "path": "docs/editor/files/icons/platform/nunu.png",
+      "bytes": 16388,
+      "sha256": "144f16692df980e0fb3e38e53ea822b1b159452ae4756fac9a32b8b1a370a06f"
+    },
+    {
+      "path": "docs/editor/files/icons/platform/osx.png",
+      "bytes": 1157,
+      "sha256": "4499b4a63d51165964e2457b330d592a14703c03f49d1732584e3903bf6d5df5"
+    },
+    {
+      "path": "docs/editor/files/icons/platform/web.png",
+      "bytes": 1416,
+      "sha256": "7aa5959c421bb585c98bbc568677f83400d3a96dd8da3436b12eae10fb0bc886"
+    },
+    {
+      "path": "docs/editor/files/icons/platform/windows.png",
+      "bytes": 669,
+      "sha256": "c86a7e3aa6b3e56cffabcce59271d1698ed44c204d83c75f989fb148969545e3"
+    },
+    {
+      "path": "docs/editor/files/icons/script/javascript.png",
+      "bytes": 7995,
+      "sha256": "13f9f24569b8759e9f4aa3c754e6d8f1e15bab5e2a814931f561f3fb88413309"
+    },
+    {
+      "path": "docs/editor/files/icons/script/python.png",
+      "bytes": 4987,
+      "sha256": "2b0836628f06c6c67f7eb87ffb59aed8bafc387dedd034baccad58d77dad7242"
+    },
+    {
+      "path": "docs/editor/files/icons/script/script.png",
+      "bytes": 1023,
+      "sha256": "ee76f110a002eef726c7855a72dcb60eea44f87984698b1156abd058b826a241"
+    },
+    {
+      "path": "docs/editor/files/icons/script/workflow.png",
+      "bytes": 20237,
+      "sha256": "cfe60ca7301e9a14dd6cbc157eab74014de329c3805421ee31a521544b4589c9"
+    },
+    {
+      "path": "docs/editor/files/icons/text/text.png",
+      "bytes": 1599,
+      "sha256": "588da6431c37981b5c71972062b72f8b7cd40b4b1f97d6049cfb4da496f1a5da"
+    },
+    {
+      "path": "docs/editor/files/icons/text/textcanvas.png",
+      "bytes": 21129,
+      "sha256": "b814b170f21b353e703fe223f4ee409a71ac1676722282cb18ebb121bd7f3f99"
+    },
+    {
+      "path": "docs/editor/files/icons/text/textmesh.png",
+      "bytes": 17889,
+      "sha256": "69c69191098f39104c72b089731262cc02dfee62bf24ff877b4d6c163b5dd897"
+    },
+    {
+      "path": "docs/editor/files/icons/tools/move.png",
+      "bytes": 896,
+      "sha256": "395d16194923f1e52c12ae90c834e3541c0d99494dee2ac88a99d5a85ce15afe"
+    },
+    {
+      "path": "docs/editor/files/icons/tools/resize.png",
+      "bytes": 1196,
+      "sha256": "bebd16d13088a6dac2f6764064a5a3f4a0a0b529ba83cc14f8ee4885fc713df0"
+    },
+    {
+      "path": "docs/editor/files/icons/tools/rotate.png",
+      "bytes": 1348,
+      "sha256": "b50a692f9c2116ed792168a6f19f45348576bca6906053514d1a06fed9d618e4"
+    },
+    {
+      "path": "docs/editor/files/icons/tools/select.png",
+      "bytes": 1167,
+      "sha256": "0d576a86b00c9afcef39a9f623a27b9aece97f7913d5ec518c33a9a0dbdce318"
+    },
+    {
+      "path": "docs/editor/files/lensflare/LICENSE.txt",
+      "bytes": 533,
+      "sha256": "fc0093fc700915c3e7c91a414349adc5c8be981468239a5592d8d6397abb7733"
+    },
+    {
+      "path": "docs/editor/files/lensflare/hexangle.png",
+      "bytes": 1816,
+      "sha256": "0c2f584d5c61da3c6c4d81deca7dcc109ee3000839ffe2329c3ab301b746a7eb"
+    },
+    {
+      "path": "docs/editor/files/lensflare/lensflare0.png",
+      "bytes": 78758,
+      "sha256": "cc6aae5d2f1868280211a2f102c8b3faefc441e588afba54f7d5968cbc9403e3"
+    },
+    {
+      "path": "docs/editor/files/lensflare/lensflare1.png",
+      "bytes": 2512,
+      "sha256": "f08470c9c136c28b5930dbcdc0bb8bfefe6a36a7a0564efba00f3ad913c19ee0"
+    },
+    {
+      "path": "docs/editor/files/lensflare/lensflare2.png",
+      "bytes": 2107,
+      "sha256": "582adb92597726150b33129024d1071b31df32546646842d06d466ba9ba87993"
+    },
+    {
+      "path": "docs/editor/files/lensflare/lensflare3.png",
+      "bytes": 4822,
+      "sha256": "b777765d416dc57f3595074332d3d6d6d24c627074494c85c2f94f78bfc87866"
+    },
+    {
+      "path": "docs/editor/files/loading.png",
+      "bytes": 4103,
+      "sha256": "dd09959583251a6c81e034c59e4701c51fb21ed34ddd0089567f1a843c32c8df"
+    },
+    {
+      "path": "docs/editor/files/logo/codemirror.png",
+      "bytes": 9310,
+      "sha256": "78234e273c369976e4885386d682939cdbaf069ac3fcbd74ed614282c6712cf2"
+    },
+    {
+      "path": "docs/editor/files/logo/js.jpg",
+      "bytes": 4724,
+      "sha256": "391895bba7cc8431190f399b976dafe1bb28cfc2cfd3c02435e37071de4b6d87"
+    },
+    {
+      "path": "docs/editor/files/logo/jshint.png",
+      "bytes": 14340,
+      "sha256": "356cc3f97fc9b7b05cb073b4a84ff251e6ae9b5eeb294648de337fc51abf560a"
+    },
+    {
+      "path": "docs/editor/files/logo/nwjs.png",
+      "bytes": 22593,
+      "sha256": "0f1643f16302b2e7de66fdf91ae370a65c3811052e0c43a2908d49f60ee5a5e4"
+    },
+    {
+      "path": "docs/editor/files/logo/pson.png",
+      "bytes": 3929,
+      "sha256": "a27ab82e4add61c3ff89fabb5e51785e5e93ea096f4715bd721f5ab850dbb514"
+    },
+    {
+      "path": "docs/editor/files/logo/threejs.png",
+      "bytes": 26103,
+      "sha256": "75dcb049266e08a5e4444865a90eb44dd2e520ed19d6b509332bf62cf3ba1e5d"
+    },
+    {
+      "path": "docs/editor/files/logo/webgl.png",
+      "bytes": 39544,
+      "sha256": "34d2eead4aafa37a5d7a193ac084cc8ad817f9df34263aefba933d30759f55e5"
+    },
+    {
+      "path": "docs/editor/files/logo.png",
+      "bytes": 31641,
+      "sha256": "999ed49a39681dfb59a376656d9cd65c4bf4d807c8757c2971fa9e37fc6924eb"
+    },
+    {
+      "path": "docs/editor/files/miptest.dds",
+      "bytes": 349680,
+      "sha256": "e6647739269e08c43cb061a18d4eef2bf0a14b5e76bd066154ac51f6ddadce03"
+    },
+    {
+      "path": "docs/editor/files/nunu.c4d",
+      "bytes": 525502,
+      "sha256": "360e2cf9a36ee8d3cc4376317ee19643b6f582d3b1bbc96de595fe2de396a832"
+    },
+    {
+      "path": "docs/editor/files/nunu.dae",
+      "bytes": 307317,
+      "sha256": "b6882b30307a0efaccb62b1b0fad3a35ee4bd33c34ab43ea676a2824ac321b62"
+    },
+    {
+      "path": "docs/editor/files/particle.png",
+      "bytes": 8018,
+      "sha256": "450011a13de558ce51341efc9f3589c26a92811aef6656c4cfd7e896a0a67757"
+    },
+    {
+      "path": "docs/editor/files/runtime/ar.png",
+      "bytes": 5684,
+      "sha256": "f87128652583b918c39fe63fe824a13d0aa3a3884e3fb3ca5398323f127b08bd"
+    },
+    {
+      "path": "docs/editor/files/runtime/cordova.html",
+      "bytes": 1735,
+      "sha256": "f60a649fbc0e8b1fed34fcc87e1f02d5bdf3cb5a2040bbf9e4b53f2ce33934c6"
+    },
+    {
+      "path": "docs/editor/files/runtime/fullscreen.png",
+      "bytes": 634,
+      "sha256": "8bc179845a98934f887f0938444a94d8d65bb0ae3cd102c98500e98414883bba"
+    },
+    {
+      "path": "docs/editor/files/runtime/index.html",
+      "bytes": 3391,
+      "sha256": "e638734b645c46ac84891f6d6c5202c1605cea45b10064ed43631926a9a58071"
+    },
+    {
+      "path": "docs/editor/files/runtime/logo.png",
+      "bytes": 31356,
+      "sha256": "82b0d4a375cc64dbcdfeda429fe3a4183cf4693d72ee8926f251c60b3091e76b"
+    },
+    {
+      "path": "docs/editor/files/runtime/nunu.min.js",
+      "bytes": 3819514,
+      "sha256": "43b897366a76e9f10bef1a564dbf1a75e4c989f485c57e8e9848ddad5061819c"
+    },
+    {
+      "path": "docs/editor/files/runtime/nunu.min.js.LICENSE.txt",
+      "bytes": 679,
+      "sha256": "334883dd103b85d9e059a3b2a02c92f4938380ff3e66576dca538254dd68916c"
+    },
+    {
+      "path": "docs/editor/files/runtime/vr.png",
+      "bytes": 16196,
+      "sha256": "88c2237000204b727557772e26e2f879bc95c22d7b2777793ed6f6cdf1617004"
+    },
+    {
+      "path": "docs/editor/files/sdf/roboto-bold.json",
+      "bytes": 21951,
+      "sha256": "7b49678d37218960e0743b38d061eee1b628707d692df8562fd901820f51341a"
+    },
+    {
+      "path": "docs/editor/files/sdf/roboto-bold.png",
+      "bytes": 129801,
+      "sha256": "6f4858b720fae901cbc459df8e12391d0cf4925cf017d239ab627d2d37099dd5"
+    },
+    {
+      "path": "docs/editor/files/sdf/roboto-msdf.json",
+      "bytes": 31510,
+      "sha256": "217b4e06b3a9caf5d07c72deb8aeefd95e99176467b2a06199c3b7dee319be04"
+    },
+    {
+      "path": "docs/editor/files/sdf/roboto-msdf.png",
+      "bytes": 80743,
+      "sha256": "b738616df3178050bb52f980b7ecebd15b91f2269612812408103498eb862ebd"
+    },
+    {
+      "path": "docs/editor/files/spritesheet.png",
+      "bytes": 8789,
+      "sha256": "a8dec8343c8787c190e191d336f53906b9b89887ed189419983e9fbca795649a"
+    },
+    {
+      "path": "docs/editor/files/tern/browser.json",
+      "bytes": 174068,
+      "sha256": "c3b36033280c7b566e6f857dd4b9859c1379f9d6559255b9c2867e8fdd5a6991"
+    },
+    {
+      "path": "docs/editor/files/tern/ecmascript.json",
+      "bytes": 108219,
+      "sha256": "586bd9a5f15c6d721e9403004d1091503e295bbf26d04f8ff04a8612b2a40e0c"
+    },
+    {
+      "path": "docs/editor/files/tern/threejs.json",
+      "bytes": 232251,
+      "sha256": "7e4c8cdac9a85faf47749cbd1162a8f309ba5a84012aa274dacc4758feab5b34"
+    },
+    {
+      "path": "docs/editor/files/terrain.png",
+      "bytes": 96092,
+      "sha256": "e99bd0d08d87a63eab25b6eb4155fc72c5f730d80ae6b5ce082f8ce0b065a06e"
+    },
+    {
+      "path": "docs/editor/files/uv_color.jpg",
+      "bytes": 650948,
+      "sha256": "ff9a9b3df51230b3fb92c302058263c449ba093e18497684be73a895190da20a"
+    },
+    {
+      "path": "docs/editor/files/uv_simple.jpg",
+      "bytes": 94276,
+      "sha256": "bb2a953788a2b1fdefbbbdf0ca425301652c6c2f09489cf6e186ff7d2455208a"
+    },
+    {
+      "path": "docs/editor/files/wasm/basis/README.md",
+      "bytes": 1555,
+      "sha256": "05a369cc4cdc8d2a5f5abb0872e4aa24090c6a85dbff17363259fb360b9b4070"
+    },
+    {
+      "path": "docs/editor/files/wasm/basis/basis_transcoder.js",
+      "bytes": 44154,
+      "sha256": "fdfa288a857e43639fdd04a1ae6d0c29210b374e7806b8e4e41f0631b3fa2c64"
+    },
+    {
+      "path": "docs/editor/files/wasm/basis/basis_transcoder.wasm",
+      "bytes": 217809,
+      "sha256": "48294ab7fcc57dfa9030ccb3e8bd1916fc6a0114d83e0250657fbf883651f674"
+    },
+    {
+      "path": "docs/editor/files/wasm/draco/draco_decoder.wasm",
+      "bytes": 285747,
+      "sha256": "c55a594e8ffd18426d36b27fea9618af3df5e173640a3e56d46f09d76f0574f2"
+    },
+    {
+      "path": "docs/editor/files/wasm/draco/draco_wasm_wrapper.js",
+      "bytes": 58299,
+      "sha256": "fd7448eda5bb8bfcf28c01bb8891d2d6563fc2fe803054c49c07ec995621f8bd"
+    },
+    {
+      "path": "docs/editor/index.html",
+      "bytes": 866,
+      "sha256": "fa83e2644227537d325abedd5aade4322d7c91054021ef5e4a9e1f4fd9c26aa8"
+    },
+    {
+      "path": "docs/editor/jshint.js",
+      "bytes": 513805,
+      "sha256": "bdab9fd341c39cd11f382a5f500fd68886c2aedc3de50b6cb02ddbbddf289b77"
+    },
+    {
+      "path": "docs/editor/jshint.js.LICENSE.txt",
+      "bytes": 1309,
+      "sha256": "ef491df09d8d4e9e0c02db71af010a67697703940419c06d04e0be30d469473f"
+    },
+    {
+      "path": "docs/editor/package.json",
+      "bytes": 5215,
+      "sha256": "273f71393edb7d08e827a3313f3cd6b955202ee0ea1a08a33aa9fdbd0b49f556"
+    },
+    {
+      "path": "docs/editor/styles.css",
+      "bytes": 5478,
+      "sha256": "009403b81a4d91855b380b1b20b0fb676bcf9ace60c38e3d3854f75f6d080965"
+    },
+    {
+      "path": "docs/editor/tern.js",
+      "bytes": 85175,
+      "sha256": "c1e0824e4a741aa3b0f8c9729919d46b2d8d879cfdb04b958c742fab7f2f7152"
+    }
+  ]
+}
