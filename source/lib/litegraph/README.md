@@ -377,3 +377,5 @@ The immutable [RC2 source closure](https://github.com/atlasan/litegraph.js/blob/
 The [post-RC2 dependency repair](2026-12-13-host-dependency-repair.md) resolves the 13 recorded production findings, rebuilds browser JSHint from patched sources and tracks the root dependency lock. Use `npm ci --ignore-scripts` to reproduce that tree. Historical release records and tags remain unchanged.
 
 The [render-case budget correction](2026-12-13-render-case-budgets.md) closes Portal/Star Wars verification timeouts with two explicit slow annotations; the stock example selection now passes without a CLI timeout override. Rendering and compatibility assertions remain unchanged.
+
+The [Tentone upstream review](2026-12-13-tentone-upstream-review.md) inventories 11 newer commits through December 10. It recommends selective bitmap-text/postprocessing repairs and separate editor feature work, while preserving ISP and historical NodeScript compatibility. No blanket upstream merge is applied.
