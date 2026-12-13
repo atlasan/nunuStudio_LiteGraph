@@ -3,7 +3,7 @@
 For reusable behavior definitions, input actions, explicit tick phases, controllers
 and the interaction playground, see the [gameplay integration guide](GAMEPLAY.md).
 
-The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.1 development build (`1f8877b0` on `LG/dev`). Its MIT license is included here.
+The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.2 milestone build (`ca6dd1c0` on `LG/dev`). Its MIT license is included here.
 
 The [0.18.3-rc.0 integration](RC0-COMPATIBILITY.md) records the versioned session/output policies, import choice, owner disposal and exact bundle provenance. The [independent completion review](RC0-REVIEW.md) identifies the remaining canonical behavior-definition adoption and host generated-output publication work; source acceptance does not certify the older tracked editor/runtime payloads.
 
@@ -365,3 +365,5 @@ Post-RC1 public loader compatibility: [restored overrides with canonical preflig
 Post-RC1 production acceptance: [loader override/save/reopen/ZIP verification](2026-12-12-loader-dispatch-publication.md); [current emitted asset manifest](LOADER-DISPATCH-ARTIFACTS.json). Historical RC0/RC1 tag payloads and their records remain fixed.
 
 Final post-RC1 follow-up: [upstream compatibility/verification ledger](https://github.com/atlasan/litegraph.js/blob/44a03ed59d2b6bd46baff296d35aa1e30e08699e/agents/executions/2026-12-12-loader-dispatch-followup.md). Loader source `aff61795f` and verified publication `fb605d436` follow the immutable RC0/RC1 tags.
+
+RC2 source checkpoint: [exact vendored milestone and verification scope](2026-12-13-rc2-source-integration.md). Final production publication and linked tag proof follow separately; RC0/RC1 payloads remain immutable.
