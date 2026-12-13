@@ -369,3 +369,5 @@ Final post-RC1 follow-up: [upstream compatibility/verification ledger](https://g
 RC2 source checkpoint: [exact vendored milestone and verification scope](2026-12-13-rc2-source-integration.md). Final production publication and linked tag proof follow separately; RC0/RC1 payloads remain immutable.
 
 The [RC2 export inventory correction](2026-12-13-rc2-export-inventory.md) keeps the required runtime notice sidecar in the existing ZIP playback check. The initial full-suite and isolated outcomes are recorded explicitly; production acceptance follows separately.
+
+The [RC2 publication and closure](2026-12-13-rc2-publication.md) links the 277-file artifact manifest, complete functional case coverage, exact production NSP save/reopen and ZIP playback, and the explicit timing/dependency/platform qualifications. RC0 and RC1 tags remain unchanged.

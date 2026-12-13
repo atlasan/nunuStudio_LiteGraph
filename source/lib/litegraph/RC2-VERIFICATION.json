@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-13",
+  "hostSourceCommit": "e7850026deb86e1e2f139fbefbd8a6ded78e18d6",
+  "litegraphCommit": "ca6dd1c0a0bf4f52d6ce1ba44cdde67443c884fd",
+  "litegraphVersion": "0.18.3-rc.2",
+  "hostPackageVersion": "0.98.48",
+  "staticFilesChecked": 481,
+  "loaderProbeScenariosPerRuntimeOutput": 12,
+  "runtimeOutputsProbed": [
+    "dist/nunu.min.js",
+    "dist/nunu.module.min.js"
+  ],
+  "standardSourceCoverage": {
+    "uniqueCases": 163,
+    "passedWithinStandardBudget": 161,
+    "remaining": [
+      "test/e2e/examples.spec.mjs:35:2 › example portal",
+      "test/e2e/examples.spec.mjs:35:2 › example starwars"
+    ],
+    "runs": [
+      {
+        "selection": "full current suite, standard timeout",
+        "passed": 158,
+        "failed": 5
+      },
+      {
+        "selection": "isolated examples, shader examples and corrected ZIP case, standard timeout",
+        "passed": 19,
+        "failed": 2
+      }
+    ]
+  },
+  "heavyExampleDiagnosticComparison": {
+    "standardCaseTimeoutMs": 60000,
+    "diagnosticCaseTimeoutMs": 180000,
+    "assertions": "existing rendering, serialize/parse, unchanged screenshot baselines and strict console checks",
+    "runs": {
+      "previous-post-RC1": {
+        "status": "passed",
+        "tests": [
+          {
+            "title": "example portal",
+            "status": "passed",
+            "duration": 77669,
+            "errors": []
+          },
+          {
+            "title": "example starwars",
+            "status": "passed",
+            "duration": 82118,
+            "errors": []
+          }
+        ],
+        "exitCode": 0
+      },
+      "rc2": {
+        "status": "passed",
+        "tests": [
+          {
+            "title": "example portal",
+            "status": "passed",
+            "duration": 74197,
+            "errors": []
+          },
+          {
+            "title": "example starwars",
+            "status": "passed",
+            "duration": 88215,
+            "errors": []
+          }
+        ],
+        "exitCode": 0
+      }
+    }
+  },
+  "previousPublicationCommit": "07a83144a00f388af406d518ae52abe4dd920d0b",
+  "previousRuntimeSha256": "1f803e7735282376a4b7cd3cff459e1da8552bde77589f1a4af5b09a3f33254f",
+  "fullyAssertedDistinctCases": 163,
+  "productionStandaloneCasesPassed": 23,
+  "productionSaveReopenAndZIP": {
+    "choiceCount": 1,
+    "saved": {
+      "shared": "legacy",
+      "unused": "legacy",
+      "local": "legacy",
+      "preview": "current",
+      "canonicalTopology": "unchanged",
+      "libraryVersion": "0.18.3-rc.2"
+    },
+    "runtimeSha256": "7416b6658b2ab9989029a1a8cd0c0df0c71e7f346a512009f5b9eac2eb917abc",
+    "noticeSha256": "334883dd103b85d9e059a3b2a02c92f4938380ff3e66576dca538254dd68916c",
+    "zipSha256": "b10a6681e96afe9228b3c4d4490e2e0a8b6a1e4a858e40a9f4c8bbfe989784b9",
+    "rotationBefore": [
+      0,
+      0.21080000000074506,
+      0,
+      "XYZ"
+    ],
+    "rotationAfter": [
+      0,
+      1.401,
+      0,
+      "XYZ"
+    ],
+    "playbackProfile": "legacy",
+    "version": "0.18.3-rc.2",
+    "errors": [],
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "All unsaved changes to the project will be lost! Load project from file?"
+      },
+      {
+        "type": "prompt",
+        "message": "This project has visual graphs without a session/output semantics marker. Enter legacy for pre-node-base behavior or current for the node-base checkpoint. Cancel leaves the import unchanged."
+      },
+      {
+        "type": "alert",
+        "message": "Project loaded"
+      },
+      {
+        "type": "prompt",
+        "message": "Save As"
+      },
+      {
+        "type": "alert",
+        "message": "Project saved."
+      },
+      {
+        "type": "confirm",
+        "message": "All unsaved changes to the project will be lost! Load project from file?"
+      },
+      {
+        "type": "alert",
+        "message": "Project loaded"
+      },
+      {
+        "type": "prompt",
+        "message": "Save As"
+      },
+      {
+        "type": "alert",
+        "message": "Project exported"
+      }
+    ]
+  },
+  "noticeVerification": {
+    "completeNoticeTexts": 2,
+    "targetsVerified": 5,
+    "exportedSidecarMatchesPublication": true
+  },
+  "cleanBuild": {
+    "emittedFiles": 277,
+    "errors": 0,
+    "webpackWarnings": 0,
+    "workingTreeAssetsMatchCleanBuild": true
+  },
+  "dependencyReview": "RC2-DEPENDENCY-REVIEW.json",
+  "limits": [
+    "Two stock 60-second heavy-example cases time out; both pass unchanged assertions with explicit 180-second diagnostic allowance on previous and RC2 publications.",
+    "Existing host audit: 13 flagged package entries, four high and nine moderate. Host ignored lockfile does not provide committed clean-install reproducibility.",
+    "External paired WebGLStudio verifier absent. Physical devices, real external services and native/mobile packaging not certified."
+  ]
+}
