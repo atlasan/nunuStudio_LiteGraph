@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-13",
+  "sourceCommit": "2088caa01464060d0d11831a5336975b2f756c8e",
+  "sourceAndPublicationInputsMatch": [
+    "package.json",
+    "package-lock.json",
+    "webpack.jshint.js",
+    "webpack.config.js",
+    "webpack.dev.js",
+    "webpack.prod.js",
+    "test/e2e/examples.spec.mjs"
+  ],
+  "sourceStaticFilesChecked": 481,
+  "focusedBrowserCasesPassed": 14,
+  "productionStandaloneCasesPassed": 23,
+  "productionAuditFindings": 0,
+  "lockedCleanInstall": true,
+  "primaryInstallMatchesLock": true,
+  "runtimeByteIdenticalToRC2": true,
+  "loaderScenariosPerRuntimeOutput": 12,
+  "productionTools": {
+    "valid": true,
+    "invalid": false,
+    "diagnostics": 2,
+    "invalidMarks": 2,
+    "validMarks": 0,
+    "tokens": [
+      {
+        "text": "uniform",
+        "style": "keyword"
+      },
+      {
+        "text": "vec3",
+        "style": "keyword"
+      },
+      {
+        "text": "tint",
+        "style": "word"
+      },
+      {
+        "text": ";",
+        "style": "bracket"
+      },
+      {
+        "text": "void",
+        "style": "keyword"
+      },
+      {
+        "text": "main",
+        "style": "word"
+      },
+      {
+        "text": "(",
+        "style": "bracket"
+      },
+      {
+        "text": ")",
+        "style": "bracket"
+      },
+      {
+        "text": "{",
+        "style": "bracket"
+      },
+      {
+        "text": "gl_FragColor",
+        "style": "keyword"
+      },
+      {
+        "text": "=",
+        "style": "operator"
+      },
+      {
+        "text": "vec4",
+        "style": "keyword"
+      },
+      {
+        "text": "(",
+        "style": "bracket"
+      },
+      {
+        "text": "tint",
+        "style": "word"
+      },
+      {
+        "text": ",",
+        "style": "bracket"
+      },
+      {
+        "text": "1.0",
+        "style": "number"
+      },
+      {
+        "text": ")",
+        "style": "bracket"
+      },
+      {
+        "text": ";",
+        "style": "bracket"
+      },
+      {
+        "text": "}",
+        "style": "bracket"
+      }
+    ],
+    "type": "number"
+  },
+  "saveReopenAndZIP": {
+    "choiceCount": 1,
+    "saved": {
+      "shared": "legacy",
+      "unused": "legacy",
+      "local": "legacy",
+      "preview": "current",
+      "canonicalTopology": "unchanged",
+      "libraryVersion": "0.18.3-rc.2"
+    },
+    "runtimeSha256": "7416b6658b2ab9989029a1a8cd0c0df0c71e7f346a512009f5b9eac2eb917abc",
+    "noticeSha256": "334883dd103b85d9e059a3b2a02c92f4938380ff3e66576dca538254dd68916c",
+    "zipSha256": "ad30a38f340e34dbeb3d112883209d48c56e6493e3ab8f28cc649dfab4393a42",
+    "rotationBefore": [
+      0,
+      0.20980000000074506,
+      0,
+      "XYZ"
+    ],
+    "rotationAfter": [
+      0,
+      1.4230000000000005,
+      0,
+      "XYZ"
+    ],
+    "playbackProfile": "legacy",
+    "version": "0.18.3-rc.2",
+    "errors": [],
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "All unsaved changes to the project will be lost! Load project from file?"
+      },
+      {
+        "type": "prompt",
+        "message": "This project has visual graphs without a session/output semantics marker. Enter legacy for pre-node-base behavior or current for the node-base checkpoint. Cancel leaves the import unchanged."
+      },
+      {
+        "type": "alert",
+        "message": "Project loaded"
+      },
+      {
+        "type": "prompt",
+        "message": "Save As"
+      },
+      {
+        "type": "alert",
+        "message": "Project saved."
+      },
+      {
+        "type": "confirm",
+        "message": "All unsaved changes to the project will be lost! Load project from file?"
+      },
+      {
+        "type": "alert",
+        "message": "Project loaded"
+      },
+      {
+        "type": "prompt",
+        "message": "Save As"
+      },
+      {
+        "type": "alert",
+        "message": "Project exported"
+      }
+    ]
+  },
+  "completeNoticesVerified": true,
+  "nodeCLI": {
+    "jshintValidExit": 0,
+    "jshintInvalidExit": 2,
+    "ternEagerGlobAndTypeInference": true
+  },
+  "dependencySecurityAndCompatibility": {
+    "productionAuditFindings": 0,
+    "lodash": "4.18.1",
+    "unsafeTemplateImportsRejected": true,
+    "prototypeDeletionBlocked": true,
+    "globBracedRootIgnoreEnforced": true,
+    "legacySynchronousGlobAndMinimatchAPIs": true,
+    "zipDeflateRoundTrip": true,
+    "paletteDataUnchanged": true,
+    "glslModeSourceUnchanged": true,
+    "codeMirror": "5.64.0",
+    "browserJSHintGlobalAndDiagnostics": true,
+    "patchedLodashBundledFromSource": true
+  },
+  "completeSourceBrowserGate": {
+    "passed": 163,
+    "failed": 0,
+    "skipped": 0,
+    "workers": 1,
+    "retries": 0,
+    "snapshotUpdates": "none",
+    "globalTimeoutMs": 60000,
+    "slowCaseTimeoutMs": 180000,
+    "slowCases": [
+      "example portal",
+      "example starwars"
+    ],
+    "duration": "19.3m",
+    "command": "npm run test:e2e -- --workers=1 --retries=0 --update-snapshots=none",
+    "observedSlowCases": [
+      "✓   15 [current] › test/e2e/examples.spec.mjs:38:2 › example portal (24.9s)",
+      "✓   18 [current] › test/e2e/examples.spec.mjs:38:2 › example starwars (29.7s)"
+    ]
+  },
+  "productionAuditSnapshots": {
+    "cleanCandidate": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "cleanPublication": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "primaryCheckout": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "lockfileSha256": "29e3f20769e4ee52ffa1ead28b80fbee991e615f3bd9268b7ffbc1e368ba8dd1",
+  "productionJSHintSourceBuild": {
+    "staleDistIncluded": false,
+    "helperEmitCount": 1,
+    "version": "2.13.6",
+    "lodash": "4.18.1",
+    "events": "3.3.0"
+  }
+}

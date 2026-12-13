@@ -55,7 +55,7 @@ See the [LiteGraph integration guide](source/lib/litegraph/README.md) for projec
 The project uses [Webpack](https://webpack.js.org/) to build and bundle its code base, and [YuiDocs](https://yui.github.io/yuidoc/) for the API documentation.
 
 1. Install [Node.js](https://nodejs.org/en/) 22 (see `.nvmrc`) and NPM.
-2. Install dependencies by running `npm install --legacy-peer-deps`.
+2. Install the pinned root dependencies with `npm ci --ignore-scripts`. Legacy peer resolution is configured in `.npmrc`.
 3. Install the dependencies for the project webpage running `cd source/page && npm install`.
 4. Building/running
     1. Running: to start the editor locally for development and testing run `npm start`

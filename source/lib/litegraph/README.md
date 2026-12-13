@@ -379,3 +379,5 @@ The [post-RC2 dependency repair](2026-12-13-host-dependency-repair.md) resolves 
 The [render-case budget correction](2026-12-13-render-case-budgets.md) closes Portal/Star Wars verification timeouts with two explicit slow annotations; the stock example selection now passes without a CLI timeout override. Rendering and compatibility assertions remain unchanged.
 
 The [Tentone upstream review](2026-12-13-tentone-upstream-review.md) inventories 11 newer commits through December 10. It recommends selective bitmap-text/postprocessing repairs and separate editor feature work, while preserving ISP and historical NodeScript compatibility. No blanket upstream merge is applied.
+
+The [post-RC2 host-gap closure](2026-12-13-host-gap-closure.md) records zero production findings from locked installs, the complete 163/163 source gate, patched production editor tools, actual NSP save/reopen/ZIP playback and the exact 277-file publication. The runtime remains byte-identical to RC2; release tags and parallel work are unchanged.
