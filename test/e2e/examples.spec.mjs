@@ -16,6 +16,7 @@ const examples = fs.readdirSync("docs/examples").filter((f) => f.endsWith(".nsp"
 //  skip: reason       not run at all
 //  fails: reason      known issue, runs as an expected failure (Playwright reports it when it starts passing, remove the entry then)
 //  self: reason       compared with a render of this branch (name.self.png) instead of the old runtime, not rendered with the old runtime
+//  slow: reason       software rendering/readback needs three times the normal case budget
 //  fixedStep: true    steps physics every 16 ms and clears the framebuffer before capturing
 //  maxDiffPixelRatio  example specific screenshot tolerance
 const randomEngine = "uses three.js random helpers or particles, which draw from the engine random stream, frames cannot match the old runtime";
@@ -24,6 +25,8 @@ const quirks = {
 	// Repeated captures vary slightly as the physics objects and rain move.
 	nunu: {fixedStep: true, maxDiffPixelRatio: 0.04},
 	paint: {self: randomEngine},
+	portal: {slow: "Software WebGL rendering and round-trip readback exceed 60 seconds on prior and current runtimes"},
+	starwars: {slow: "Software WebGL frame readback exceeds 60 seconds on prior and current runtimes"},
 	spine: {self: "the old runtime cannot load it (Spine 3.8 data with the 4.0 runtime, upgraded by SpineJson now)"}
 };
 
@@ -35,6 +38,7 @@ for (const name of examples)
 	test(`example ${name}`, {tag: quirks[name]?.self !== undefined ? "@self" : []}, async ({page, runtime}) =>
 	{
 		const quirk = quirks[name] || {};
+		test.slow(quirk.slow !== undefined, quirk.slow);
 		test.skip(quirk.skip !== undefined, quirk.skip);
 		test.skip(runtime !== current && quirk.self !== undefined, "not rendered with the old runtime");
 		test.fail(runtime === current && quirk.fails !== undefined, quirk.fails);
