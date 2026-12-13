@@ -381,3 +381,5 @@ The [render-case budget correction](2026-12-13-render-case-budgets.md) closes Po
 The [Tentone upstream review](2026-12-13-tentone-upstream-review.md) inventories 11 newer commits through December 10. It recommends selective bitmap-text/postprocessing repairs and separate editor feature work, while preserving ISP and historical NodeScript compatibility. No blanket upstream merge is applied.
 
 The [post-RC2 host-gap closure](2026-12-13-host-gap-closure.md) records zero production findings from locked installs, the complete 163/163 source gate, patched production editor tools, actual NSP save/reopen/ZIP playback and the exact 277-file publication. The runtime remains byte-identical to RC2; release tags and parallel work are unchanged.
+
+The immutable [source-side host-gap closure](https://github.com/atlasan/litegraph.js/blob/c60634cd9123eb62ecfbcd8f4ef1a65028e55384/agents/executions/2026-12-13-host-dependency-render-checks.md) pins host publication `ee033a985c9a1d3a7cb7188895e434ce06f7e9f0` and the verified 277 committed asset blobs. Both branch follow-ups preserve the exact RC0/RC1/RC2 tag objects/targets and independent parallel source work.
