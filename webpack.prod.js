@@ -19,5 +19,6 @@ module.exports = [
 			})
 		]
 	}),
-	common[1]
+	common[1],
+	...common.slice(2)
 ];

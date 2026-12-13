@@ -39,5 +39,6 @@ module.exports = [
 		]
 	}),
 	// The editor reads this URL when it packages a web project.
-	merge(common[1], {output: {publicPath: "/files/runtime/"}})
+	merge(common[1], {output: {publicPath: "/files/runtime/"}}),
+	...common.slice(2)
 ];

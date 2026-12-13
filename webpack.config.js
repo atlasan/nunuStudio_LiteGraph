@@ -7,6 +7,7 @@ const CopyPlugin = require("copy-webpack-plugin");
 const {merge} = require("webpack-merge");
 const common = require("./webpack.common.js");
 const runtime = require("./webpack.runtime.js");
+const jshint = require("./webpack.jshint.js");
 
 const source = Path.resolve(__dirname, "source");
 const output = Path.resolve(__dirname, "docs/editor");
@@ -67,9 +68,6 @@ module.exports = [
 					"draco_encoder.js": [
 						"source/lib/draco_encoder.js"
 					],
-					"jshint.js": [
-						"node_modules/jshint/dist/jshint.js"
-					],
 					"acorn.js": [
 						"node_modules/acorn/dist/acorn.js",
 						"node_modules/acorn-loose/dist/acorn-loose.js",
@@ -126,5 +124,6 @@ module.exports = [
 			})
 		]
 	}),
-	merge(runtime[0], {output: {path: output + "/files/runtime"}})
+	merge(runtime[0], {output: {path: output + "/files/runtime"}}),
+	jshint
 ];

@@ -1,6 +1,7 @@
 *.db
 *.log
 package-lock.json
+!/package-lock.json
 /bun.lock
 node_modules/
 nwjs/

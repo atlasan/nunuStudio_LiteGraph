@@ -81,7 +81,7 @@ function updateObject(object)
 
 ## Development commands
 
-Use the Node version in `.nvmrc` (currently Node 22). Install root dependencies with `npm install --legacy-peer-deps`; the Angular website also needs its own dependencies installed from `source/page/`.
+Use the Node version in `.nvmrc` (currently Node 22). Install the committed root dependency lock with `npm ci --ignore-scripts`; `.npmrc` preserves the legacy peer resolution used by this project. The Angular website also needs its own dependencies installed from `source/page/`.
 
 | Command | Purpose |
 | --- | --- |
