@@ -367,3 +367,5 @@ Post-RC1 production acceptance: [loader override/save/reopen/ZIP verification](2
 Final post-RC1 follow-up: [upstream compatibility/verification ledger](https://github.com/atlasan/litegraph.js/blob/44a03ed59d2b6bd46baff296d35aa1e30e08699e/agents/executions/2026-12-12-loader-dispatch-followup.md). Loader source `aff61795f` and verified publication `fb605d436` follow the immutable RC0/RC1 tags.
 
 RC2 source checkpoint: [exact vendored milestone and verification scope](2026-12-13-rc2-source-integration.md). Final production publication and linked tag proof follow separately; RC0/RC1 payloads remain immutable.
+
+The [RC2 export inventory correction](2026-12-13-rc2-export-inventory.md) keeps the required runtime notice sidecar in the existing ZIP playback check. The initial full-suite and isolated outcomes are recorded explicitly; production acceptance follows separately.

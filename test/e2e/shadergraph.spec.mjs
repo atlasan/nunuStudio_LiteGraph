@@ -3014,7 +3014,7 @@ test("preserves shader texture sampling across projects and in the standalone pl
 	await exported.saveAs(archivePath);
 	const archive = await JSZip.loadAsync(await readFile(archivePath));
 	expect(Object.keys(archive.files).sort()).toEqual([
-		"app.nsp", "ar.png", "fullscreen.png", "index.html", "logo.png", "nunu.min.js", "vr.png"
+		"app.nsp", "ar.png", "fullscreen.png", "index.html", "logo.png", "nunu.min.js", "nunu.min.js.LICENSE.txt", "vr.png"
 	]);
 
 	const base = "/shader-export/";
