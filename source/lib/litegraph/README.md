@@ -387,3 +387,5 @@ The immutable [source-side host-gap closure](https://github.com/atlasan/litegrap
 The [RC3 exact source bridge](2026-12-14-rc3-source-integration.md) identifies the committed milestone and byte-for-byte vendor verification. New production acceptance follows separately; prior tagged records remain historical.
 
 The [RC3 host release closure](2026-12-14-rc3-closure.md) links the exact 277-file production manifest, fresh embedded-version/save/reopen/ZIP proof and full upstream release CI. New annotated RC3 tags preserve the existing RC0–RC2 payloads.
+
+The immutable [RC3 source release closure](https://github.com/atlasan/litegraph.js/blob/68e57df5949015fd3be05a51f48633fadc6274d3/agents/executions/2026-12-14-rc3-closure.md) pins host publication `89bbe52d9e1e73a6e0dfb3f0075e2e52f393bd92` and the exact verified LiteGraph build. All 277 committed assets match the clean RC3 manifest. Paired annotated RC3 tags cross-link final targets; RC0–RC2 and independent parallel source work remain unchanged.
