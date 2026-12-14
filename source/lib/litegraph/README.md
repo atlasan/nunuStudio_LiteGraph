@@ -3,7 +3,7 @@
 For reusable behavior definitions, input actions, explicit tick phases, controllers
 and the interaction playground, see the [gameplay integration guide](GAMEPLAY.md).
 
-The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.2 milestone build (`ca6dd1c0` on `LG/dev`). Its MIT license is included here.
+The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.3 milestone build (`19c47ec8` on `LG/dev`). Its MIT license is included here.
 
 The [0.18.3-rc.0 integration](RC0-COMPATIBILITY.md) records the versioned session/output policies, import choice, owner disposal and exact bundle provenance. The [independent completion review](RC0-REVIEW.md) identifies the remaining canonical behavior-definition adoption and host generated-output publication work; source acceptance does not certify the older tracked editor/runtime payloads.
 
@@ -383,3 +383,5 @@ The [Tentone upstream review](2026-12-13-tentone-upstream-review.md) inventories
 The [post-RC2 host-gap closure](2026-12-13-host-gap-closure.md) records zero production findings from locked installs, the complete 163/163 source gate, patched production editor tools, actual NSP save/reopen/ZIP playback and the exact 277-file publication. The runtime remains byte-identical to RC2; release tags and parallel work are unchanged.
 
 The immutable [source-side host-gap closure](https://github.com/atlasan/litegraph.js/blob/c60634cd9123eb62ecfbcd8f4ef1a65028e55384/agents/executions/2026-12-13-host-dependency-render-checks.md) pins host publication `ee033a985c9a1d3a7cb7188895e434ce06f7e9f0` and the verified 277 committed asset blobs. Both branch follow-ups preserve the exact RC0/RC1/RC2 tag objects/targets and independent parallel source work.
+
+The [RC3 exact source bridge](2026-12-14-rc3-source-integration.md) identifies the committed milestone and byte-for-byte vendor verification. New production acceptance follows separately; prior tagged records remain historical.
