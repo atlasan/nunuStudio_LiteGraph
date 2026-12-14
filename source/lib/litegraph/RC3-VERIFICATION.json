@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-14",
+  "librarySourceCommit": "19c47ec846dac33a638a6819c40c2cb4da664556",
+  "hostSourceCommit": "bf0a18a7df7c7f0768705c42c32dcf5a53a497c0",
+  "libraryVersion": "0.18.3-rc.3",
+  "vendorSha256": "ccff67c0d295845f6dccaad7f1b42718a977a18a1e778bf62d7daa931865f52e",
+  "versionOnlyLibraryProof": {
+    "baseCommit": "c60634cd9123eb62ecfbcd8f4ef1a65028e55384",
+    "oldVersion": "0.18.3-rc.2",
+    "newVersion": "0.18.3-rc.3",
+    "bundles": [
+      {
+        "path": "build/litegraph.core.js",
+        "sha256": "2239cd2d75bfc065f4dd50187094bc67e8b54685febbc92081f2bde67a4f1b08",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build/litegraph.full.js",
+        "sha256": "0a7b271895c2e4e3a1e1e3a86ccbd7db7d2bd826a94b734c45e2454b93e913fd",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build/litegraph.full.mini.js",
+        "sha256": "09ea10e1a5c936d4622fc4c288fa7b10d73dd240ce1953ced03197c855a9c004",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build/litegraph.js",
+        "sha256": "05f23b26341bac78c29ff9f1469e2aa1af03a6943dadf1e145a6007d683500a6",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build/litegraph.mini.js",
+        "sha256": "ccff67c0d295845f6dccaad7f1b42718a977a18a1e778bf62d7daa931865f52e",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build/litegraph_nodejs.full.js",
+        "sha256": "83e9b3ac88c810e66aacf25634d05b94a67709cb2f24c0004dacec2bc1b6b766",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build_node/litegraph.cjs",
+        "sha256": "ffd68aa5c89fc768593b0c2a67a2e7c99e4f2676bf0e4da3e285989d633239cc",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build_node/litegraph.core.cjs",
+        "sha256": "23e6b134a42d634d6df51ce0f00b918fc9e1bf199420d8c678ccdf79ce35fec6",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build_node/litegraph.full.cjs",
+        "sha256": "81e0eebb4afa2c6088118b6e2aeaaaf784ce2845a1b7ff27b735c6b6bbb98c2b",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build_node/litegraph.full.mini.cjs",
+        "sha256": "041594e1f943664b6ac78f680528160a9690bc07421043aaa5bfd98466030059",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build_node/litegraph.mini.cjs",
+        "sha256": "22c3b3404ed50aaf0a504a40d4ad5fb049b96c3e778943bfcdd335d548912c13",
+        "onlyVersionChanged": true
+      },
+      {
+        "path": "build_node/litegraph_nodejs.full.cjs",
+        "sha256": "0ade1b261310564ee310138352a8a58161bff06471a37de0932a832e9bd9062f",
+        "onlyVersionChanged": true
+      }
+    ]
+  },
+  "hostRuntimeOnlyVersionChangedFromRC2": true,
+  "freshCoreReleaseCI": "Local-CI: pass 19c47ec node22.23.4 jest 1649/1649 int 224/224 browser 38/38 execution parity 5/5 snapshot ok audit 0 pack bun 11/11, node 11/11 comfy 79/79 bun 224/224",
+  "freshHostStaticFiles": 481,
+  "freshLoaderScenariosPerRuntimeOutput": 12,
+  "freshProductionStandaloneCases": 23,
+  "productionAuditFindings": 0,
+  "lockedInstallSha256": "29e3f20769e4ee52ffa1ead28b80fbee991e615f3bd9268b7ffbc1e368ba8dd1",
+  "freshProductionTools": {
+    "valid": true,
+    "invalid": false,
+    "diagnostics": 2,
+    "invalidMarks": 2,
+    "validMarks": 0,
+    "tokens": [
+      {
+        "text": "uniform",
+        "style": "keyword"
+      },
+      {
+        "text": "vec3",
+        "style": "keyword"
+      },
+      {
+        "text": "tint",
+        "style": "word"
+      },
+      {
+        "text": ";",
+        "style": "bracket"
+      },
+      {
+        "text": "void",
+        "style": "keyword"
+      },
+      {
+        "text": "main",
+        "style": "word"
+      },
+      {
+        "text": "(",
+        "style": "bracket"
+      },
+      {
+        "text": ")",
+        "style": "bracket"
+      },
+      {
+        "text": "{",
+        "style": "bracket"
+      },
+      {
+        "text": "gl_FragColor",
+        "style": "keyword"
+      },
+      {
+        "text": "=",
+        "style": "operator"
+      },
+      {
+        "text": "vec4",
+        "style": "keyword"
+      },
+      {
+        "text": "(",
+        "style": "bracket"
+      },
+      {
+        "text": "tint",
+        "style": "word"
+      },
+      {
+        "text": ",",
+        "style": "bracket"
+      },
+      {
+        "text": "1.0",
+        "style": "number"
+      },
+      {
+        "text": ")",
+        "style": "bracket"
+      },
+      {
+        "text": ";",
+        "style": "bracket"
+      },
+      {
+        "text": "}",
+        "style": "bracket"
+      }
+    ],
+    "type": "number"
+  },
+  "freshNativeSaveReopenZIP": {
+    "choiceCount": 1,
+    "saved": {
+      "shared": "legacy",
+      "unused": "legacy",
+      "local": "legacy",
+      "preview": "current",
+      "canonicalTopology": "unchanged",
+      "libraryVersion": "0.18.3-rc.3"
+    },
+    "runtimeSha256": "ab1403306e5ef8679c28ea63a0c1cbc95cbdaa19a46a288fa6aa431e45c2c393",
+    "noticeSha256": "334883dd103b85d9e059a3b2a02c92f4938380ff3e66576dca538254dd68916c",
+    "zipSha256": "5fb3823e7f81cabadb75e47d3876d8ec15b06456044d20bb58131023e4ef99f5",
+    "rotationBefore": [
+      0,
+      0.10250000000000001,
+      0,
+      "XYZ"
+    ],
+    "rotationAfter": [
+      0,
+      1.2965999999940392,
+      0,
+      "XYZ"
+    ],
+    "playbackProfile": "legacy",
+    "version": "0.18.3-rc.3",
+    "errors": [],
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "All unsaved changes to the project will be lost! Load project from file?"
+      },
+      {
+        "type": "prompt",
+        "message": "This project has visual graphs without a session/output semantics marker. Enter legacy for pre-node-base behavior or current for the node-base checkpoint. Cancel leaves the import unchanged."
+      },
+      {
+        "type": "alert",
+        "message": "Project loaded"
+      },
+      {
+        "type": "prompt",
+        "message": "Save As"
+      },
+      {
+        "type": "alert",
+        "message": "Project saved."
+      },
+      {
+        "type": "confirm",
+        "message": "All unsaved changes to the project will be lost! Load project from file?"
+      },
+      {
+        "type": "alert",
+        "message": "Project loaded"
+      },
+      {
+        "type": "prompt",
+        "message": "Save As"
+      },
+      {
+        "type": "alert",
+        "message": "Project exported"
+      }
+    ]
+  },
+  "previousFullHostGate": {
+    "casesPassed": 163,
+    "record": "2026-12-13-host-gap-closure.md",
+    "freshRC3Full163Run": false
+  },
+  "assets": {
+    "count": 277,
+    "changedPaths": [
+      "docs/editor/bundle.js",
+      "docs/editor/files/runtime/nunu.min.js",
+      "docs/editor/index.html"
+    ],
+    "manifest": "RC3-ARTIFACTS.json"
+  },
+  "completeNoticesVerified": true
+}

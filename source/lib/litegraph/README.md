@@ -385,3 +385,5 @@ The [post-RC2 host-gap closure](2026-12-13-host-gap-closure.md) records zero pro
 The immutable [source-side host-gap closure](https://github.com/atlasan/litegraph.js/blob/c60634cd9123eb62ecfbcd8f4ef1a65028e55384/agents/executions/2026-12-13-host-dependency-render-checks.md) pins host publication `ee033a985c9a1d3a7cb7188895e434ce06f7e9f0` and the verified 277 committed asset blobs. Both branch follow-ups preserve the exact RC0/RC1/RC2 tag objects/targets and independent parallel source work.
 
 The [RC3 exact source bridge](2026-12-14-rc3-source-integration.md) identifies the committed milestone and byte-for-byte vendor verification. New production acceptance follows separately; prior tagged records remain historical.
+
+The [RC3 host release closure](2026-12-14-rc3-closure.md) links the exact 277-file production manifest, fresh embedded-version/save/reopen/ZIP proof and full upstream release CI. New annotated RC3 tags preserve the existing RC0–RC2 payloads.
