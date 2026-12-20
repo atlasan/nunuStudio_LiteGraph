@@ -11,6 +11,8 @@
 	--box-color:#444444;
 	--panel-color:#333333;
 	--bar-color:#222222;
+	/* Accent for focus, active toggles and highlights */
+	--color-accent:#44CCFF;
 
 	--color-black:#000000;
 	--color-black-alpha-20:#00000033;

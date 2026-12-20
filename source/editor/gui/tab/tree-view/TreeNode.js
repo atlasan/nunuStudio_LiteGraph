@@ -223,6 +223,13 @@ class TreeNode extends Component
 					{
 						context.addOption(Locale.particleEditor, openParticleTab);
 					}
+					else if (self.object instanceof LiteGraphScript)
+					{
+						context.addOption(Locale.graphEditor, function()
+						{
+							LiteGraphEditor.open(self.object);
+						});
+					}
 				}
 
 				if (self.object instanceof LightProbe)
@@ -713,7 +720,7 @@ class TreeNode extends Component
 				}
 				else if (self.object instanceof LiteGraphScript)
 				{
-					openTab(LiteGraphEditor, self.object);
+					LiteGraphEditor.open(self.object);
 				}
 				else if (self.object instanceof NodeScript)
 				{

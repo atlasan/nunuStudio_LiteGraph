@@ -1,11 +1,45 @@
 import {LGraphCanvas, LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import "../../../../lib/litegraph/litegraph.css";
+import {registerBundledExtensions} from "../../../../lib/litegraph/litegraph.extensions.mini.js";
 import {FileSystem} from "../../../../core/FileSystem.js";
 import {Canvas} from "../../../components/Canvas.js";
 import {TabComponent} from "../../../components/tabs/TabComponent.js";
+import {Locale} from "../../../locale/LocaleManager.js";
 
 // The editor keeps LiteGraph's settings between sessions: node favourites and search history, the pack flavour and tunings.
 LiteGraph.persistPlatformState();
+
+// Editor-only LiteGraph extensions: reroutes, link tools, keyboard helper, node pin and the others; the runtime does not load them.
+// Play and Stop run the graph, so the graph status chip is left out, and removing "unused" subgraph definitions could drop shared behavior definitions.
+registerBundledExtensions({except: ["litegraph.graph_status", "litegraph.subgraph_tools"]});
+
+// nunuStudio defaults for LiteGraph settings. A value the user changed in Options still wins.
+// LiteGraph names its settings file fields in snake case.
+LiteGraph.settings.load({
+	litegraph_settings: 1, // eslint-disable-line camelcase
+	values: {
+		// Hold a key and click empty canvas to place a node.
+		"LiteGraph.Canvas.QuickNodes": {
+			"1": "basic/const",
+			"2": "basic/boolean",
+			"3": "basic/string",
+			"4": "basic/watch",
+			"5": "basic/console",
+			"6": "nunu/object/binding",
+			"7": "nunu/script/events",
+			"8": "nunu/input/keyboard",
+			"9": "nunu/transform/get"
+		},
+		// Highlight the selection's links and dim links of other types while connecting.
+		"LiteGraph.Canvas.LinkStyles": ["labelled", "spotlight", "dim-by-type"],
+		// A node dropped on a wire is inserted into that link.
+		"LiteGraph.Canvas.Reroute.NodeOnWire": "insert",
+		// Show each node's mode and a short glow after it runs, useful while a project plays.
+		"LiteGraph.Node.PinStyle": "modes",
+		// The script editor reports missing node types in its status bar.
+		"LiteGraph.Nodes.ShowMissingOnLoad": false
+	}
+}, {asDefaults: true});
 
 /**
  * Base for editor tabs that show a LiteGraph graph on a canvas, such as the LiteGraph script and Shader Graph editors.
@@ -48,14 +82,58 @@ class GraphCanvasTab extends TabComponent
 		this.graphCanvas = new LGraphCanvas(this.canvas.element, null, {skip_render: true}); // eslint-disable-line camelcase
 
 		/**
-		 * Toolbar shown over the top right of the graph.
+		 * Toolbar along the top of the tab, above the graph.
 		 *
 		 * @attribute toolbar
 		 * @type {Element}
 		 */
 		this.toolbar = document.createElement("div");
 		this.toolbar.className = "graph-tab-toolbar";
+		this.toolbar.setAttribute("role", "toolbar");
+		this.toolbar.setAttribute("aria-label", title);
 		this.element.appendChild(this.toolbar);
+	}
+
+	/**
+	 * Add the toolbar buttons shared by graph editors: LiteGraph's options and settings, and its keyboard shortcuts.
+	 *
+	 * @method addGraphToolbarButtons
+	 */
+	addGraphToolbarButtons()
+	{
+		const spacer = document.createElement("span");
+		spacer.className = "graph-tab-toolbar-spacer";
+		this.toolbar.appendChild(spacer);
+		this.addToolbarButton(Locale.graphOptions, Locale.graphOptionsHint, () => {return this.graphCanvas.showShowGraphOptionsPanel();});
+		this.addToolbarButton(Locale.graphShortcuts, Locale.graphShortcutsHint, () => {return this.graphCanvas.showKeyboardShortcuts();});
+	}
+
+	/**
+	 * Add a separator between groups of toolbar controls.
+	 *
+	 * @method addToolbarSeparator
+	 */
+	addToolbarSeparator()
+	{
+		const separator = document.createElement("span");
+		separator.className = "graph-tab-toolbar-separator";
+		separator.setAttribute("role", "separator");
+		this.toolbar.appendChild(separator);
+	}
+
+	/**
+	 * Add a status bar over the bottom of the graph, hidden while it is empty.
+	 *
+	 * @method addStatusBar
+	 * @return {Element} The status bar.
+	 */
+	addStatusBar()
+	{
+		const status = document.createElement("div");
+		status.className = "graph-tab-status";
+		status.setAttribute("role", "status");
+		this.element.appendChild(status);
+		return status;
 	}
 
 	/**
@@ -111,7 +189,9 @@ class GraphCanvasTab extends TabComponent
 	updateSize()
 	{
 		super.updateSize();
-		this.canvas.size.copy(this.size);
+		// The graph starts below the toolbar.
+		this.canvas.position.set(0, GraphCanvasTab.TOOLBAR_HEIGHT);
+		this.canvas.size.set(this.size.x, Math.max(0, this.size.y - GraphCanvasTab.TOOLBAR_HEIGHT));
 		this.canvas.updateInterface();
 		this.graphCanvas.setDirty(true, true);
 	}
@@ -122,5 +202,14 @@ class GraphCanvasTab extends TabComponent
 		super.destroy();
 	}
 }
+
+/**
+ * Height of the toolbar in pixels, the same as the Live Graph controls. Keep it in step with .graph-tab-toolbar in style.css.
+ *
+ * @static
+ * @attribute TOOLBAR_HEIGHT
+ * @type {number}
+ */
+GraphCanvasTab.TOOLBAR_HEIGHT = 34;
 
 export {GraphCanvasTab};

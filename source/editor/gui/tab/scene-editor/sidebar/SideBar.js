@@ -43,6 +43,7 @@ import {Editor} from "../../../../Editor.js";
 import {Text} from "../../../../components/Text.js";
 import {Component} from "../../../../components/Component.js";
 import {ButtonDrawer} from "../../../../components/buttons/ButtonDrawer.js";
+import {LiteGraphEditor} from "../../litegraph/LiteGraphEditor.js";
 import {PythonScript} from "../../../../../core/objects/script/PythonScript.js";
 import {LightConverter} from "../../../../../core/utils/LightConverter.js";
 
@@ -516,7 +517,9 @@ return target.set(x, y, z);`;
 
 		scripts.addOption(Global.FILE_PATH + "icons/script/workflow.png", function()
 		{
-			Editor.addObject(new LiteGraphScript(), self.editor.scene);
+			var script = new LiteGraphScript();
+			Editor.addObject(script, self.editor.scene);
+			LiteGraphEditor.open(script);
 		}, Locale.liteGraphScript);
 
 		scripts.updateOptions();

@@ -1,9 +1,11 @@
 import {renderBehaviorDeclarations} from "../../../form-snippet/BehaviorDeclarations.js";
 import {ObjectInspector} from "./ObjectInspector.js";
+import {ButtonText} from "../../../../components/buttons/ButtonText.js";
 import {Component} from "../../../../components/Component.js";
 import {Action} from "../../../../history/action/Action.js";
 import {Editor} from "../../../../Editor.js";
 import {Locale} from "../../../../locale/LocaleManager.js";
+import {LiteGraphEditor} from "../../litegraph/LiteGraphEditor.js";
 import {parameterTypes, resolveBehavior, createBehavior, attachBehavior, makeBehaviorLocal, setBehaviorOverride, validateBehavior} from "../../../../../core/objects/script/BehaviorGraph.js";
 
 /**
@@ -63,6 +65,13 @@ class LiteGraphScriptInspector extends ObjectInspector
 	constructor(parent, object)
 	{
 		super(parent, object);
+		this.openGraph = new ButtonText(this.form);
+		this.openGraph.setText(Locale.openGraph);
+		this.openGraph.setAltText(Locale.openGraphHint);
+		this.openGraph.size.set(120, 22);
+		this.openGraph.setOnClick(() => LiteGraphEditor.open(this.object));
+		this.form.add(this.openGraph);
+		this.form.nextRow();
 		this.behaviorPanel = new Component(this.form);
 		this.behaviorPanel.element.classList.add("behavior-inspector");
 		this.behaviorPanel.element.style.cssText += ";overflow:auto;font-size:12px;color:var(--color-light);";

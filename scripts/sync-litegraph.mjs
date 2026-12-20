@@ -47,6 +47,16 @@ const target = path.join(root, "source", "lib", "litegraph");
 writeFileSync(path.join(target, "litegraph.mini.js"), readFileSync(bundle));
 writeFileSync(path.join(target, "litegraph.css"), readFileSync(stylesheet));
 
+// The editor extensions module imports litegraph.mini.js and registers nothing on load; the
+// graph editors pick extensions with registerBundledExtensions, so the runtime does not load them.
+const extensionsBundle = path.join(path.dirname(bundle), "litegraph.extensions.mini.js");
+if (!existsSync(extensionsBundle))
+{
+	console.error("Missing " + extensionsBundle + ". This LiteGraph build has no extensions module; use LiteGraph LG/dev from 2026-12-20 or later.");
+	process.exit(1);
+}
+writeFileSync(path.join(target, "litegraph.extensions.mini.js"), readFileSync(extensionsBundle));
+
 // The README names the vendored build; keep that line in step with the copied files.
 const readme = path.join(target, "README.md");
 const pattern = /The build is the Atlasan LiteGraph [^\n]*? build \(`[^`]+` on `[^`]+`\)\./;

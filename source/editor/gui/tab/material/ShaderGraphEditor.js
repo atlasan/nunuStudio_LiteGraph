@@ -114,21 +114,17 @@ class ShaderGraphEditor extends GraphCanvasTab
 			if (actions.length) Editor.addAction(new ActionBundle(actions));
 		});
 		this.applyButton.disabled = true;
+		this.addToolbarSeparator();
 		makeButton(Locale.findNode, Locale.findShaderNodeHint, () => this.openNodeSearch());
+		this.addToolbarSeparator();
 		makeButton(Locale.exportGraph, Locale.exportShaderGraphHint, () => this.exportGraph());
 		makeButton(Locale.exportTunedGraph, Locale.exportTunedGraphHint, () => this.exportGraph(true));
 		this.restoreButton = makeButton(Locale.restoreWorkingGraph, Locale.restoreWorkingGraphHint,
 			() => this.restoreWorkingGraph());
 		this.restoreButton.hidden = true;
+		this.addGraphToolbarButtons();
 
-		this.status = document.createElement("div");
-		this.status.setAttribute("role", "status");
-		Object.assign(this.status.style, {
-			position: "absolute", bottom: "8px", left: "8px", right: "8px", padding: "8px",
-			background: "var(--bar-color)", whiteSpace: "pre-wrap", overflowWrap: "anywhere",
-			maxHeight: "30%", overflow: "auto"
-		});
-		this.element.appendChild(this.status);
+		this.status = this.addStatusBar();
 		this.status.hidden = true;
 	}
 

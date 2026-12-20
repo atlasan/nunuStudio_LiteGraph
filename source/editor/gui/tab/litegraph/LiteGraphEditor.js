@@ -12,6 +12,7 @@ import {dropSceneObject} from "./GraphObjectDrop.js";
 import {resolveBehavior, getBehaviorParameter} from "../../../../core/objects/script/BehaviorGraph.js";
 import {LiteGraphScriptInspector} from "../inspector/objects/LiteGraphScriptInspector.js";
 import {ProgramInspector} from "../inspector/objects/ProgramInspector.js";
+import {SceneEditor} from "../scene-editor/SceneEditor.js";
 
 function graphChanges(before, after)
 {
@@ -41,41 +42,44 @@ class LiteGraphEditor extends GraphCanvasTab
 		this.message = "";
 		// LiteGraph selects a node before opening its menu. Preserve the explorer
 		// selection for Bind Selected; only a normal graph selection reveals it.
-		let openingMenu = false;
-		this.canvas.element.addEventListener("pointerdown", (event) =>
-		{
-			if (event.button !== 2) return;
-			openingMenu = true;
-			queueMicrotask(() => { openingMenu = false; });
-		}, true);
-		this.graphCanvas.onSelectionChange = (selected) =>
+		this.graphCanvas.onSelectionChange = (selected, info) =>
 		{
 			const nodes = Object.values(selected || {});
-			if (!openingMenu && nodes.length === 1 && nodes[0].type === "nunu/object/binding") this.findBoundObject(nodes[0]);
+			if (info?.reason !== "context-menu" && nodes.length === 1 && nodes[0].type === "nunu/object/binding") this.findBoundObject(nodes[0]);
 		};
 		this.palette = new GraphNodePalette(this.element, this.graphCanvas);
 		this.paletteButton = this.addToolbarButton(Locale.nodePalette, Locale.nodePaletteHint, () => this.togglePalette());
 		this.paletteButton.setAttribute("aria-pressed", String(this.palette.isOpen()));
-		for (const [label, title, action] of [
-			[Locale.importGraph, Locale.importGraphHint, () => this.importGraph()],
-			[Locale.exportGraph, Locale.exportScriptGraphHint, () => this.exportGraph()],
-			[Locale.extractSubgraph, Locale.extractSubgraphHint, () => this.extractSubgraph()],
-			[Locale.addFunctionCall, Locale.addFunctionCallHint, () => this.addFunctionCall()],
-			[Locale.compareDefinition, Locale.compareDefinitionHint, () => this.compareDefinition()]
+		// Toolbar groups: files, then subgraphs and definitions, then the diagnostics filter; Options and Keys sit at the end.
+		for (const group of [
+			[
+				[Locale.importGraph, Locale.importGraphHint, () => this.importGraph()],
+				[Locale.exportGraph, Locale.exportScriptGraphHint, () => this.exportGraph()]
+			],
+			[
+				[Locale.extractSubgraph, Locale.extractSubgraphHint, () => this.extractSubgraph()],
+				[Locale.addFunctionCall, Locale.addFunctionCallHint, () => this.addFunctionCall()],
+				[Locale.compareDefinition, Locale.compareDefinitionHint, () => this.compareDefinition()]
+			]
 		])
 		{
-			this.addToolbarButton(label, title, action);
+			this.addToolbarSeparator();
+			for (const [label, title, action] of group)
+			{
+				this.addToolbarButton(label, title, action);
+			}
 		}
+		this.addToolbarSeparator();
 		this.diagnosticFilter = document.createElement("input");
 		this.diagnosticFilter.type = "search";
 		this.diagnosticFilter.placeholder = Locale.findGraphReferences;
+		this.diagnosticFilter.title = Locale.findGraphReferencesLabel;
 		this.diagnosticFilter.setAttribute("aria-label", Locale.findGraphReferencesLabel);
 		this.diagnosticFilter.addEventListener("input", () => this.updateStatus());
 		this.toolbar.appendChild(this.diagnosticFilter);
-		this.status = document.createElement("div");
-		this.status.className = "litegraph-script-status";
-		this.status.setAttribute("role", "status");
-		this.element.appendChild(this.status);
+		this.addGraphToolbarButtons();
+		this.status = this.addStatusBar();
+		this.status.classList.add("litegraph-script-status");
 		this.removeBindingMenu = LiteGraph.menus.register("node", ({canvas, node}) =>
 		{
 			if (canvas !== this.graphCanvas || this.script === null)
@@ -144,6 +148,10 @@ class LiteGraphEditor extends GraphCanvasTab
 				disabled: !this.boundObject(node),
 				callback: () => this.findBoundObject(node)
 			}, {
+				content: Locale.focusBoundObject,
+				disabled: !this.boundObject(node),
+				callback: () => this.focusBoundObject(node)
+			}, {
 				content: Locale.bindSelectedSceneObject,
 				disabled: !object || !scene || scene.getObjectByProperty("uuid", object.uuid) !== object,
 				callback: () => node.graph.transact("bindSceneObject", () =>
@@ -177,6 +185,26 @@ class LiteGraphEditor extends GraphCanvasTab
 		}, true);
 	}
 
+	/**
+	 * Open a script in its graph editor, reusing the tab that already shows it.
+	 *
+	 * @static
+	 * @method open
+	 * @param {LiteGraphScript} script Script to edit.
+	 * @return {LiteGraphEditor} The selected tab.
+	 */
+	static open(script)
+	{
+		let tab = Editor.gui.tab.getTab(LiteGraphEditor, script);
+		if (tab === null)
+		{
+			tab = Editor.gui.tab.addTab(LiteGraphEditor, true);
+			tab.attach(script);
+		}
+		tab.select();
+		return tab;
+	}
+
 	mappedAction(node)
 	{
 		if (node.type !== "nunu/input/action") return "";
@@ -200,6 +228,46 @@ class LiteGraphEditor extends GraphCanvasTab
 		else if (target) target.gui?.node?.expandToRoot();
 	}
 
+	/**
+	 * Select a Scene Object node's object and frame it in the scene editor, opening that tab if needed.
+	 *
+	 * @method focusBoundObject
+	 * @param {LGraphNode} node Scene Object node.
+	 */
+	focusBoundObject(node)
+	{
+		const target = this.boundObject(node);
+		const scene = this.script?.getScene();
+		if (!target || !scene) return;
+		Editor.selectObject(target);
+		let tab = Editor.gui.tab.getTab(SceneEditor, scene);
+		if (tab === null)
+		{
+			tab = Editor.gui.tab.addTab(SceneEditor, true);
+			tab.attach(scene);
+		}
+		tab.select();
+		tab.controls.focusObject(target);
+	}
+
+	/**
+	 * Highlight the Scene Object nodes bound to the objects selected in the scene.
+	 *
+	 * @method highlightSelection
+	 * @param {boolean} reveal Bring the nodes into view when none is on screen and the selection did not come from this graph.
+	 */
+	highlightSelection(reveal)
+	{
+		const canvas = this.graphCanvas;
+		const uuids = new Set(Editor.selection.map((object) => object.uuid));
+		const nodes = canvas.graph && uuids.size > 0 ? canvas.graph._nodes.filter((node) => node.type === "nunu/object/binding" && uuids.has(node.properties.nunu_uuid)) : [];
+		canvas.setHighlight(LiteGraphEditor.SELECTION_HIGHLIGHT, nodes);
+		if (!reveal || nodes.length === 0 || !this.isSelected()) return;
+		const fromGraph = nodes.some((node) => canvas.selected_nodes?.[node.id]);
+		const onScreen = canvas.visible_area?.[2] > 0 && nodes.some((node) => LiteGraph.overlapBounding(canvas.visible_area, node.getBounding()));
+		if (!fromGraph && !onScreen) canvas.revealNodes(nodes);
+	}
+
 	attach(script)
 	{
 		this.script = script;
@@ -216,7 +284,13 @@ class LiteGraphEditor extends GraphCanvasTab
 		this.graph = graph;
 		this.graphCanvas.setGraph(graph);
 		this.stopRecording = recordGraphHistory(graph, this.graphCanvas).stop;
-		this.stopStatus = graph.events.on("graph-changed", () => this.updateStatus());
+		// Rebinding a node or loading a graph changes which nodes match the scene selection.
+		this.stopStatus = graph.events.on("graph-changed", () =>
+		{
+			this.updateStatus();
+			this.highlightSelection(false);
+		});
+		this.highlightSelection(false);
 		this.updateStatus();
 	}
 
@@ -237,6 +311,12 @@ class LiteGraphEditor extends GraphCanvasTab
 	{
 		if (this.script !== null)
 		{
+			// Like the script editor, close when the script left the project (deleted, or its creation undone).
+			if (this.script.parent === null)
+			{
+				this.close();
+				return;
+			}
 			this.setName(this.script.name);
 			// Import and its undo replace the script's graph object.
 			if (this.graph !== this.script.graph)
@@ -251,6 +331,7 @@ class LiteGraphEditor extends GraphCanvasTab
 
 	updateSelection()
 	{
+		this.highlightSelection(true);
 		this.updateStatus();
 	}
 
@@ -439,5 +520,14 @@ class LiteGraphEditor extends GraphCanvasTab
 		super.destroy();
 	}
 }
+
+/**
+ * Owner of the highlight that marks the Scene Object nodes bound to the scene selection.
+ *
+ * @static
+ * @attribute SELECTION_HIGHLIGHT
+ * @type {string}
+ */
+LiteGraphEditor.SELECTION_HIGHLIGHT = "nunu.scene-selection";
 
 export {LiteGraphEditor};

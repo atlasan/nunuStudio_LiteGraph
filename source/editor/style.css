@@ -91,20 +91,16 @@ input[type=number]::-webkit-outer-spin-button
 	height: 34px;
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 4px;
+	padding: 0 6px;
+	background: var(--bar-color);
+	border-bottom: 1px solid var(--box-color);
+	overflow-x: auto;
 }
 
 .live-graph-controls select {
 	min-width: 6em;
-}
-
-.live-graph-controls select,
-.live-graph-controls button {
-	max-width: 55%;
-	color: var(--font-main-color);
-	background: var(--panel-color);
-	border: 1px solid var(--bar-color);
-	padding: 3px 5px;
+	max-width: 40%;
 }
 
 .live-graph-controls span {
@@ -128,24 +124,149 @@ input[type=number]::-webkit-outer-spin-button
 	overflow-x: auto;
 }
 
-.graph-tab-toolbar,
-.litegraph-script-status {
+/* Graph editors (LiteGraph scripts, Shader Graph, Live Graph): one toolbar and control style */
+.graph-tab-toolbar {
 	position: absolute;
-	right: 8px;
+	top: 0;
+	left: 0;
+	right: 0;
+	/* Keep in step with GraphCanvasTab.TOOLBAR_HEIGHT */
+	height: 34px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0 6px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: thin;
+	color: var(--font-main-color);
+	background: var(--bar-color);
+	border-bottom: 1px solid var(--box-color);
+	font: var(--font-main-size) var(--font-main-family), sans-serif;
+	white-space: nowrap;
 }
 
-.graph-tab-toolbar {
-	top: 8px;
-	max-width: calc(100% - 16px);
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: flex-end;
-	gap: 6px;
+.graph-tab-toolbar::-webkit-scrollbar {
+	height: 4px;
+}
+
+.graph-tab-toolbar-separator {
+	flex-shrink: 0;
+	width: 1px;
+	height: 18px;
+	margin: 0 4px;
+	background: var(--box-color);
+}
+
+.graph-tab-toolbar-spacer {
+	flex: 1;
+	min-width: 8px;
+}
+
+.graph-tab-toolbar button,
+.graph-tab-toolbar select,
+.graph-tab-toolbar input,
+.live-graph-controls button,
+.live-graph-controls select,
+.graph-node-palette-header button,
+.graph-node-palette-header input,
+.graph-node-packs-flavor select,
+.graph-node-packs-reset {
+	flex-shrink: 0;
+	box-sizing: border-box;
+	height: 24px;
+	padding: 0 10px;
+	color: var(--font-main-color);
+	background: var(--box-color);
+	border: 1px solid transparent;
+	border-radius: 4px;
+	font: inherit;
+	font-size: var(--font-main-size);
+	cursor: pointer;
+	transition: background-color 0.12s, border-color 0.12s;
+}
+
+.graph-tab-toolbar input,
+.graph-node-palette-header input {
+	width: 180px;
+	padding: 0 8px;
+	background: var(--panel-color);
+	border-color: var(--box-color);
+	cursor: text;
+}
+
+.graph-tab-toolbar select,
+.live-graph-controls select,
+.graph-node-packs-flavor select {
+	padding-right: 6px;
+}
+
+.graph-tab-toolbar button:hover:not(:disabled),
+.live-graph-controls button:hover:not(:disabled),
+.graph-node-palette-header button:hover,
+.graph-node-packs-reset:hover {
+	background: var(--button-over-color);
+}
+
+.graph-tab-toolbar button:active:not(:disabled),
+.live-graph-controls button:active:not(:disabled),
+.graph-node-palette-header button:active {
+	transform: translateY(1px);
+}
+
+.graph-tab-toolbar button[aria-pressed="true"],
+.graph-node-palette-header button[aria-pressed="true"] {
+	background: var(--button-over-color);
+	border-color: var(--color-accent);
+}
+
+.graph-tab-toolbar button:disabled,
+.live-graph-controls button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.graph-tab-toolbar :focus-visible,
+.live-graph-controls :focus-visible,
+.graph-node-palette :focus-visible {
+	outline: 1px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+.graph-tab-toolbar [hidden],
+.live-graph-controls [hidden] {
+	display: none;
+}
+
+.graph-tab-status {
+	position: absolute;
+	bottom: 8px;
+	left: 8px;
+	right: 8px;
+	max-height: 30%;
+	box-sizing: border-box;
+	padding: 6px 10px;
+	overflow: auto;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	color: var(--font-main-color);
+	background: var(--bar-color);
+	border: 1px solid var(--box-color);
+	border-left: 3px solid var(--color-accent);
+	border-radius: 4px;
+	font: var(--font-main-size) var(--font-main-family), sans-serif;
+	opacity: 0.95;
+}
+
+.graph-tab-status:empty,
+.graph-tab-status[hidden] {
+	display: none;
 }
 
 .graph-node-palette {
 	position: absolute;
-	top: 0;
+	top: 34px;
 	bottom: 0;
 	left: 0;
 	z-index: 2;
@@ -163,11 +284,7 @@ input[type=number]::-webkit-outer-spin-button
 	display: none;
 }
 
-.graph-node-palette-open .graph-tab-toolbar {
-	max-width: calc(100% - 256px);
-}
-
-.graph-node-palette-open .litegraph-script-status {
+.graph-node-palette-open .graph-tab-status {
 	left: 248px;
 }
 
@@ -180,7 +297,13 @@ input[type=number]::-webkit-outer-spin-button
 
 .graph-node-palette-header input {
 	flex: 1;
+	width: auto;
 	min-width: 0;
+}
+
+.graph-node-palette-header button {
+	width: 24px;
+	padding: 0;
 }
 
 .graph-node-palette-list {
@@ -273,17 +396,3 @@ input[type=number]::-webkit-outer-spin-button
 	color: var(--color-gray-light);
 }
 
-.litegraph-script-status {
-	bottom: 8px;
-	left: 8px;
-	max-height: 30%;
-	overflow: auto;
-	overflow-wrap: anywhere;
-	white-space: pre-wrap;
-	background: var(--bar-color);
-	padding: 8px;
-}
-
-.litegraph-script-status:empty {
-	display: none;
-}
