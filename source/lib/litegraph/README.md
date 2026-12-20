@@ -3,7 +3,7 @@
 For reusable behavior definitions, input actions, explicit tick phases, controllers
 and the interaction playground, see the [gameplay integration guide](GAMEPLAY.md).
 
-The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.3 development build (`3132ba32` on `LG/dev_host_customization`). Its MIT license is included here.
+The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.3 development build (`78c9ac6c` on `LG/dev`). Its MIT license is included here.
 
 The [0.18.3-rc.0 integration](RC0-COMPATIBILITY.md) records the versioned session/output policies, import choice, owner disposal and exact bundle provenance. The [independent completion review](RC0-REVIEW.md) identifies the remaining canonical behavior-definition adoption and host generated-output publication work; source acceptance does not certify the older tracked editor/runtime payloads.
 
@@ -391,3 +391,5 @@ The [RC3 exact source bridge](2026-12-14-rc3-source-integration.md) identifies t
 The [RC3 host release closure](2026-12-14-rc3-closure.md) links the exact 277-file production manifest, fresh embedded-version/save/reopen/ZIP proof and full upstream release CI. New annotated RC3 tags preserve the existing RC0–RC2 payloads.
 
 The immutable [RC3 source release closure](https://github.com/atlasan/litegraph.js/blob/68e57df5949015fd3be05a51f48633fadc6274d3/agents/executions/2026-12-14-rc3-closure.md) pins host publication `89bbe52d9e1e73a6e0dfb3f0075e2e52f393bd92` and the exact verified LiteGraph build. All 277 committed assets match the clean RC3 manifest. Paired annotated RC3 tags cross-link final targets; RC0–RC2 and independent parallel source work remain unchanged.
+
+The [host customization seams](https://github.com/atlasan/litegraph.js/blob/78c9ac6c74a23c858f69abdaa01221c5058a3dd8/agents/plans/2026-12-20-host-customization-seams.md) (H1–H4, merged into `LG/dev` as `78c9ac6c`) replace the editor's LiteGraph workarounds: quick node keys follow the graph filter, extensions come from `litegraph.extensions.mini.js`, the Scene Object node reads the selection reason, and scene selection is shown with node highlights. Vendored `litegraph.mini.js` SHA-256 `feadce96b15f48112ee47ca2ef14419c7e43faedf9ab2b1cb9211d725de0041e`, `litegraph.extensions.mini.js` SHA-256 `4d1896ff886d051f7853806e0c6844f11e08b0c0376bbbd4791775f86c052103`. The paired `host-seams-2026-12-20` tags cross-link both repositories.
