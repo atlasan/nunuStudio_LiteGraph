@@ -30,11 +30,7 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 
 | Workaround | Where | LiteGraph plan |
 |---|---|---|
-| Swaps the process-wide `LiteGraph.getTime` around `runStep`; writes graph timing fields by hand | `core/objects/script/LiteGraphScript.js` (`setGraphFrame`, `update`) | A1 host clock |
-| Walks `graph._nodes` for duck-typed `onBehaviorPhase` and `sampleRuntimeState`, with different subgraph descent rules | `LiteGraphScript.dispatchPhase`, `update`; `Scene.js` phased scheduling | A2 phases, A6 traversal |
-| A node error stops the graph; the host repeats the cleanup | `LiteGraphScript.createGraph` (`node-error`), `dispatchPhase` | A4 error policy |
-| `owners` WeakMap and `scriptContext()`; reads `graph.ancestorsCall` | `core/objects/script/LiteGraphContext.js` | A3 host context |
-| Side catalog, capabilities guessed by regex, `createNode` to read ports | `core/objects/script/LiteGraphNodeCatalog.js` | B1 metadata, B2 capability probes |
+| Reads `graph.ancestorsCall` so a nested graph samples input once per frame | `core/objects/script/LiteGraphContext.js` (`firstInputFrame`) | not covered by stage 1 (A3 removed the rest of this row) |
 | JSON walk over `properties.nunu_uuid` on paste and instancing | `BehaviorGraph.remapGraphNodes`, `LiteGraphScript.remapReferences` | C1 reference kinds |
 | A full `localBehavior` copy in every instance; definitions, parameters and overrides implemented here | `BehaviorGraph.js`, `LiteGraphScript.toJSON` | C2 definition library |
 | Diagnostics merged from seven sources | `LiteGraphScript.getDiagnostics` | C4 diagnostics store |
@@ -43,7 +39,6 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 | Fakes `_subgraph_node` to open a shader graph from a texture node | `litegraph_nodes/LiteGraphShaderTextureNodes.js` | D3 |
 | `renderLinkPath` override, `link._last_time`, `link_styles = []` | `editor/gui/tab/litegraph/LiveGraphTab.js` | E1 activity link style |
 | Breakpoints on `onHook`; own trace | `BehaviorRuntime.js` | E2 debugger |
-| Reads `output._data` and `link.data` | `LiteGraphSpawnContext.js` | A6 |
 | Re-registers about 46 vendored texture, fx and `math3d` ids; reads private GLSL fields | `litegraph_nodes/LiteGraphTexture*.js` | B4 |
 | Host argument labels, fragment/material masks and host-specific shader nodes | `core/materials/shader-material-nodes.js`, `ShaderGraphMaterial.js` | G typed material codegen; portable N18 generators now upstream |
 | Event bus, scoped variables, state machine, tween, delay, interfaces | `BehaviorRuntime.js`, `BehaviorGraph.js`, `LiteGraphBehaviorNodes.js` | F behavior pack (moves upstream) |
@@ -71,6 +66,7 @@ Each of these needs a LiteGraph core change first; the right column names the pl
 | N17 | LiteGraph `LG/dev` merged the node base series (`b6e7a37`). It changes no API nunuStudio calls, but Events Delay, Counter and Timer now order their outputs differently | done: `46e86409` is vendored, and 141 of 142 LiteGraph and shader tests passed. The Proving Ground gate step timed out once under load and passed twice alone; its 5 s poll is tight on a busy machine |
 | N18 | Use upstream GLSL signatures, cubemap uniforms, stage functions and round; preserve this host’s saved argument labels | implemented at the compatibility checkpoint: redundant generators/override removed, narrow label adapter retained; [candidate/full and final/affected acceptance](COMPATIBILITY.md) |
 | N19 | LiteGraph `LG/dev_host_seams` (`6df2f8f5`, merged into `LG/dev` in `2263dcc3` after clean-clone CI) adds three host seams: the palette `graph` option (plan D4), `LiteGraph.setIdSource` (C6), and load warnings for links an automatic replacement drops (C5) | done: `GraphNodePalette` asks the palette with `{graph}` instead of its own filter. The Proving Ground generator seeds `setIdSource` instead of rewriting ids, and rebuilds stay byte-identical. `LiteGraphScript` lists dropped links from `configured {replaced}` as warnings in the diagnostics bar. `LG/dev` `34f49651` is vendored; its bundle is byte-identical to the tested `6df2f8f5` build |
+| N20 | LiteGraph host runtime contract stage 1 (`LG/dev_host_stage1`) removes five workarounds | done, on `nunu_host_stage1`. **A1:** each script graph has `graph.setClock` on engine time and steps with `graph.step({dt, time})`; the `LiteGraph.getTime` swap and `setGraphFrame` are gone. **A2:** the engine phases are registered LiteGraph phases (`LiteGraphContext.behaviorPhases`); nodes implement `onPhase(name, {dt})`, `registerNunuNode` declares the phases, `dispatchPhase` calls `graph.runPhase` (BYPASS nodes now sit out phases too), and `Scene.updatePhased` uses `LiteGraph.FixedStepper` (`behaviorRuntime.stepper`). **A3:** `graph.host` is the script; the `owners` map is gone and `scriptContext` reads `node.getHost()`. **A4:** `graph-stopped {reason: "error"}` is the one cleanup point; under the default `stop` policy a node error outside a step also stops the script. **A6:** `graph.visitNodes` replaces the `_nodes` walks in `LiteGraphScript`; `outputCarries` reads `node.getOutputValue`. **B1/B2:** the catalog lives in `def.meta.nunu`, ports come from `LiteGraph.getNodeSlots`, capabilities are LiteGraph capabilities (`registerCapability` for `scene`, `gpu`, `code`, `storage`; vendored types through `declareCapabilities`) instead of the regex. `xr` and `webcam` stay unregistered, so the palette never hides them. `BehaviorTemplates`' remaining cleanup is engine work (meshes, bodies, cameras, audio), not a LiteGraph workaround |
 
 ## Manual checklist for untested paths
 

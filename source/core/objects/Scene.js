@@ -317,12 +317,8 @@ class Scene extends TScene
 			runtime.boundary();
 			for (const script of scripts) if (script.getScene() === this) script.dispatchPhase(name, step);
 		};
-		runtime.accumulator += delta;
-		const fixed = 1 / 60;
-		let steps = 0;
-		while (runtime.accumulator + 1e-10 >= fixed && steps < 5)
+		runtime.stepper.advance(delta, (fixed) =>
 		{
-			runtime.fixedTime += fixed;
 			phase("beforePhysics", fixed);
 			runtime.controls.step(fixed, "physics");
 			if (this.usePhysics) this.world.step(fixed);
@@ -336,12 +332,9 @@ class Scene extends TScene
 			}
 			this.updateMatrixWorld(true);
 			phase("afterPhysics", fixed);
-			runtime.accumulator -= fixed;
-			steps++;
-		}
-		if (runtime.accumulator >= fixed)
+		});
+		if (runtime.stepper.dropped > 0)
 		{
-			runtime.accumulator %= fixed;
 			runtime.diagnose("Fixed simulation catch-up limited to five steps; excess time dropped.");
 		}
 		runtime.advance(delta);

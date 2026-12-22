@@ -1,6 +1,6 @@
 import {Group} from "three";
 import {LGraph, LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
-import {owners, scriptContext, canBindObject} from "./LiteGraphContext.js";
+import {scriptContext, canBindObject} from "./LiteGraphContext.js";
 import {authoredChildren, releaseSpawns} from "./LiteGraphSpawnContext.js";
 import {registerNunuNode, nodeCapabilities} from "./LiteGraphNodeCatalog.js";
 import {registerNunuNodePacks} from "./LiteGraphNodePacks.js";
@@ -125,38 +125,20 @@ registerNunuNodePacks();
 /** What loading changed in each graph, as diagnostics shown until the project is saved and reopened. */
 const loadIssues = new WeakMap();
 
-/** Call a function for every node of a graph and its subgraphs. */
+/** Call a function for every node of a graph and its subgraphs, function bodies included. */
 function visitNodes(graph, callback)
 {
-	for (const node of graph._nodes)
-	{
-		callback(node);
-		if (node.subgraph && node.subgraph !== graph)
-		{
-			visitNodes(node.subgraph, callback);
-		}
-	}
+	graph.visitNodes(function(node) { callback(node); }, {descend: "all"});
 }
 
-function setGraphFrame(graph, time, delta, program)
+/** Publish input values before event nodes can dispatch actions in this step. */
+function sampleInputs(graph, program)
 {
-	graph.starttime = 0;
-	graph.last_update_time = (time - delta) * 1000;
-	graph.globaltime = time;
-	graph.elapsed_time = delta;
-	graph.fixedtime_lapse = delta;
-	for (const node of graph._nodes)
+	if (!program) return;
+	visitNodes(graph, (node) =>
 	{
-		// Publish input values before event nodes can dispatch actions in this step.
-		if (program && node.mode === LiteGraph.ALWAYS && node.samplePreviewInput)
-		{
-			node.samplePreviewInput(program);
-		}
-		if (node.subgraph)
-		{
-			setGraphFrame(node.subgraph, time, delta, program);
-		}
-	}
+		if (node.mode === LiteGraph.ALWAYS && node.samplePreviewInput) node.samplePreviewInput(program);
+	});
 }
 
 /**
@@ -195,15 +177,33 @@ class LiteGraphScript extends Group
 		const graph = new LGraph();
 		graph.unmarkedCompatibilityProfile = this.compatibilityOptions.compatibilityProfile;
 		graph.compatibilityResolver = this.compatibilityOptions.resolve;
-		owners.set(graph, this);
+		graph.host = this;
+		// Graph time is engine time: time nodes and nested graphs read the same simulation clock.
+		graph.setClock({now: () => this.engineTime * 1000});
 		graph.events.on("execution-state", ({detail}) =>
 		{
 			this.getScene()?.behaviorRuntime?.observeNode(this, detail.node, detail.message);
 		});
-		// Execution errors stop the graph. Report them where the project's other script errors appear.
 		graph.events.on("node-error", ({detail}) =>
 		{
 			if (this.graph !== graph) return;
+			// A phase error shows on its node in the diagnostics bar.
+			if (detail.node && LiteGraph.phases.has(detail.phase))
+			{
+				detail.node.operationError = detail.error instanceof Error ? detail.error.message : String(detail.error);
+				this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + detail.node.operationError);
+			}
+			// Under the stop policy any node error stops the script, also one from an event outside a step.
+			if (detail.policy === "stop" && graph.status === LGraph.STATUS_RUNNING)
+			{
+				graph.stop({dropQueued: true, reason: "error", error: detail.error, node: detail.node});
+			}
+		});
+		// Execution and phase errors stop the graph once. Release what it owns and report it where the project's other
+		// script errors appear.
+		graph.events.on("graph-stopped", ({detail}) =>
+		{
+			if (this.graph !== graph || detail.reason !== "error") return;
 			this.releaseAfterError(detail.node, detail.error);
 		});
 		if (data !== undefined)
@@ -300,7 +300,6 @@ class LiteGraphScript extends Group
 			console.warn("nunuStudio: LiteGraph script \"" + this.name + "\" does not run. " + blocked);
 			return false;
 		}
-		setGraphFrame(this.graph, 0, 0);
 		const started = this.graph.start(0, {manual: true});
 		const resize = () =>
 		{
@@ -326,35 +325,22 @@ class LiteGraphScript extends Group
 	dispatchPhase(phase, delta)
 	{
 		if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed || phase !== "ready" && !this.tickEnabled) return;
-		const phaseTime = phase === "beforePhysics" || phase === "afterPhysics" ? this.getScene()?.behaviorRuntime?.fixedTime || 0 : this.engineTime;
-		setGraphFrame(this.graph, phaseTime, delta, this.getProgram());
-		const visit = (graph) =>
+		const phaseTime = phase === "beforePhysics" || phase === "afterPhysics" ? this.getScene()?.behaviorRuntime?.stepper.time || 0 : this.engineTime;
+		sampleInputs(this.graph, this.getProgram());
+		try
 		{
-			for (const node of graph._nodes)
-			{
-				if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
-				if (node.mode === LiteGraph.NEVER) continue;
-				if (node.onBehaviorPhase)
-				{
-					try { node.onBehaviorPhase(phase, delta); }
-					catch (error)
-					{
-						node.operationError = error instanceof Error ? error.message : String(error);
-						this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + node.operationError);
-						this.graph.stop({dropQueued: true});
-						this.releaseAfterError(node, error);
-					}
-				}
-				if (node.subgraph && node.type !== "graph/function" && node.enabled !== false && node.properties?.enabled !== false) visit(node.subgraph);
-			}
-		};
-		visit(this.graph);
+			this.graph.runPhase(phase, {dt: delta, time: phaseTime});
+		}
+		catch (error)
+		{
+			// The graph has stopped and released its resources (graph-stopped); the scene keeps running.
+		}
 	}
 
 	/**
 	 * Release what a failed graph owns and report the failure.
 	 *
-	 * Runs once the graph has stopped, whether a node failed while LiteGraph stepped the graph or during a scene phase.
+	 * Runs once, on graph-stopped, whether a node failed while LiteGraph stepped the graph or during a scene phase.
 	 * Disposes the script lifetime, removes spawned objects and restores owned material copies.
 	 *
 	 * @method releaseAfterError
@@ -419,25 +405,16 @@ class LiteGraphScript extends Group
 			if (!this.tickEnabled || this.tickElapsed < this.tickInterval) { super.update(delta); return; }
 			const tick = this.tickElapsed;
 			this.tickElapsed = 0;
-			setGraphFrame(this.graph, this.engineTime, tick, this.getProgram());
-			// Time nodes and nested graphs read the same simulation clock during this frame.
-			const previousClock = LiteGraph.getTime;
-			LiteGraph.getTime = () => this.engineTime * 1000;
-			try
-			{
-				this.dispatchPhase("frame", tick);
-				if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
-				const begin = performance.now();
-				this.graph.processCallbackHandlers("onBeforeStep", {def_cb: this.graph.onBeforeStep});
-				this.graph.runStep();
-				this.graph.globaltime = this.engineTime;
-				this.graph.processCallbackHandlers("onAfterStep", {def_cb: this.graph.onAfterStep});
-				this.getScene()?.behaviorRuntime?.record("tick", this, {duration: performance.now() - begin, nodes: this.graph._nodes.length});
-			}
-			finally
-			{
-				LiteGraph.getTime = previousClock;
-			}
+			this.dispatchPhase("frame", tick);
+			if (this.graph.status !== LGraph.STATUS_RUNNING || this.lifetime.closed) return;
+			const begin = performance.now();
+			sampleInputs(this.graph, this.getProgram());
+			// One step on engine time: every nested graph reads this tick and time.
+			this.graph.step({dt: tick, time: this.engineTime, fixed_dt: tick});
+			const duration = performance.now() - begin;
+			let nodes = 0;
+			this.graph.visitNodes(() => { nodes++; });
+			this.getScene()?.behaviorRuntime?.record("tick", this, {duration, nodes});
 		}
 		super.update(delta);
 	}

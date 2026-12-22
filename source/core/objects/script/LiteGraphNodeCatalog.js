@@ -1,16 +1,34 @@
 import {LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
 import {renamedNodeTypes, renamedNodeInputs} from "./LiteGraphNodeRenames.js";
+import {behaviorPhases} from "./LiteGraphContext.js";
 
-const catalog = new Map();
-const schemas = new Map();
+/** nunuStudio node types in registration order (packs group them in this order). */
+const nunuTypes = [];
 
-/** One registration path for stable IDs, discovery metadata and executable nodes. */
+// Runtime capabilities nunuStudio nodes declare. LiteGraph checks registered ones in getMissingCapabilities and the
+// palette's supportedOnly; xr and webcam stay unregistered, so authoring them is never hidden.
+LiteGraph.registerCapability("scene", {probe: function() { return true; }, description: "a nunuStudio scene"});
+LiteGraph.registerCapability("gpu", {probe: function() { return typeof WebGLRenderingContext !== "undefined" || typeof WebGL2RenderingContext !== "undefined"; }, description: "WebGL rendering"});
+LiteGraph.registerCapability("code", {probe: function() { return true; }, description: "runs code written in the graph"});
+LiteGraph.registerCapability("storage", {probe: function() { return true; }, description: "project save slots"});
+
+// What vendored LiteGraph types need, in the same terms as the nunuStudio catalog.
+LiteGraph.declareCapabilities(["texture/", "fx/", "shader::"], ["gpu"]);
+LiteGraph.declareCapabilities(["basic/script", "math/formula", "texture/canvas2D", "objects/evaluate"], ["code"]);
+LiteGraph.declareCapabilities(["graphics/webcam", "texture/webcam"], ["webcam"]);
+LiteGraph.declareCapabilities(["basic/file", "basic/download", "texture/texture", "texture/textureChannels", "network/"], ["network"]);
+
+/**
+ * One registration path for stable IDs, discovery metadata and executable nodes.
+ *
+ * The catalog entry is stored in the LiteGraph definition as def.meta.nunu; its capabilities are the definition's.
+ * A node that implements onPhase runs in every engine phase.
+ */
 function registerNunuNode(type, constructor, definition)
 {
-	if (catalog.has(type)) { throw new Error("Duplicate nunu node type: " + type); }
+	if (nunuTypes.includes(type)) { throw new Error("Duplicate nunu node type: " + type); }
 	if (!definition.category || !definition.accepts || !definition.effect) { throw new Error("Incomplete nunu node definition: " + type); }
-	LiteGraph.registerNodeType(type, constructor);
-	catalog.set(type, Object.freeze(Object.assign({
+	const entry = Object.assign({
 		type: type,
 		title: constructor.title,
 		description: constructor.desc,
@@ -20,19 +38,32 @@ function registerNunuNode(type, constructor, definition)
 		phase: "frame",
 		capabilities: type.startsWith("texture/") || type.startsWith("fx/") ? ["gpu"] : ["scene"],
 		deprecated: false
-	}, definition)));
+	}, definition);
+	const own = constructor.def && typeof constructor.def === "object" ? constructor.def : {};
+	const def = Object.assign({}, own, {capabilities: entry.capabilities, meta: Object.assign({}, own.meta, {nunu: entry})});
+	if (typeof constructor.prototype.onPhase === "function")
+	{
+		def.execution = Object.assign({}, own.execution, {phases: behaviorPhases});
+	}
+	constructor.def = def;
+	LiteGraph.registerNodeType(type, constructor);
+	nunuTypes.push(type);
 }
 
-/** Host capability audit includes vendored nodes, not just nunu adapters. */
+/**
+ * Runtime capabilities a node type uses that the diagnostics bar notes: the definition's, without the scene and the
+ * browser environment LiteGraph itself declares.
+ *
+ * @param {string} type Node type.
+ * @return {Array} Capability names.
+ */
 function nodeCapabilities(type)
 {
-	const result = new Set(catalog.get(type)?.capabilities || []);
-	if (/canvas2D|basic\/script|objects\/evaluate|math\/formula/.test(type)) result.add("code");
-	if (/webcam/.test(type)) result.add("webcam");
-	if (/network|websocket|file|download|texture\/texture/.test(type)) result.add("network");
-	if (/^(texture|fx)\//.test(type) || /^shader::/.test(type)) result.add("gpu");
-	return Array.from(result);
+	const definition = LiteGraph.getNodeDefinition(type);
+	return definition ? definition.capabilities.filter(function(capability) { return !environmentCapabilities.has(capability); }) : [];
 }
+
+const environmentCapabilities = new Set(["scene", "browser", "dom", "webgl", "midi", "node", "sys"]);
 
 /**
  * Catalog entry of a nunu node type, without building a node.
@@ -42,7 +73,8 @@ function nodeCapabilities(type)
  */
 function getNunuNodeDefinition(type)
 {
-	return catalog.get(type) || null;
+	const definition = LiteGraph.getNodeDefinition(type);
+	return definition && definition.meta.nunu || null;
 }
 
 // Graphs saved with a renamed type load as the new type.
@@ -64,24 +96,17 @@ for (const [oldType, newType] of Object.entries(renamedNodeTypes))
  */
 function getNunuNodeTypes()
 {
-	return Array.from(catalog.keys());
+	return nunuTypes.slice();
 }
 
-/** Portable, detached copies: safe for UI, docs and exported catalog JSON. */
+/** Portable, detached copies: safe for UI, docs and exported catalog JSON. Ports come from LiteGraph, built once per type. */
 function getNunuNodeCatalog()
 {
-	return Array.from(catalog.values(), function(definition)
+	return nunuTypes.map(function(type)
 	{
-		if (!schemas.has(definition.type))
-		{
-			var node = LiteGraph.createNode(definition.type);
-			function ports(list)
-			{
-				return (list || []).map(function(port) { return {name: port.name, type: port.type}; });
-			}
-			schemas.set(definition.type, {inputs: ports(node.inputs), outputs: ports(node.outputs), properties: node.properties || {}});
-		}
-		return JSON.parse(JSON.stringify(Object.assign({}, definition, schemas.get(definition.type))));
+		const slots = LiteGraph.getNodeSlots(type);
+		const ports = function(list) { return list.map(function(port) { return {name: port.name, type: port.type}; }); };
+		return JSON.parse(JSON.stringify(Object.assign({}, getNunuNodeDefinition(type), {inputs: ports(slots.inputs), outputs: ports(slots.outputs), properties: slots.properties})));
 	}).sort(function(a, b) { return a.category.localeCompare(b.category) || a.title.localeCompare(b.title); });
 }
 

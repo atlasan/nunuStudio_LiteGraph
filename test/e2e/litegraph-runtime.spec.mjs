@@ -61,15 +61,15 @@ test("phased scenes wait for initialization and run fixed physics before frame a
 		const order = [];
 		for (const node of script.graph._nodes)
 		{
-			const original = node.onBehaviorPhase.bind(node);
-			node.onBehaviorPhase = (name, delta) =>
+			const original = node.onPhase.bind(node);
+			node.onPhase = (name, context) =>
 			{
 				if (node.type === "nunu/phase/" + name)
 				{
 					order.push(name);
 					if (name === "ready") readyAfterSibling = initialized;
 				}
-				original(name, delta);
+				original(name, context);
 			};
 		}
 		scene.add(script, sibling);

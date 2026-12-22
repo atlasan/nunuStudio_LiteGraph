@@ -55,7 +55,7 @@ class SlideObject
 		this.setOutputData(3, "");
 	}
 
-	onBehaviorPhase(phase, delta)
+	onPhase(phase, {dt: delta})
 	{
 		const state = this.slide;
 		if (!state?.motion || phase !== (state.target.body ? "beforePhysics" : "frame")) return;
@@ -118,7 +118,7 @@ class OnProximity
 
 	onStart() { this.inside = false; this.setOutputData(2, false); }
 
-	onBehaviorPhase(phase)
+	onPhase(phase)
 	{
 		if (phase !== "late") return;
 		const {self, owner} = scriptContext(this);

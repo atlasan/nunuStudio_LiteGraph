@@ -3,7 +3,7 @@
 For reusable behavior definitions, input actions, explicit tick phases, controllers
 and the interaction playground, see the [gameplay integration guide](GAMEPLAY.md).
 
-The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.3 development build (`78c9ac6c` on `LG/dev`). Its MIT license is included here.
+The maintained editor and standalone runtime source import the same vendored LiteGraph ESM build. The build is the Atlasan LiteGraph 0.18.3-rc.3 development build (`97e922d5` on `LG/dev_host_stage1`). Its MIT license is included here.
 
 The [0.18.3-rc.0 integration](RC0-COMPATIBILITY.md) records the versioned session/output policies, import choice, owner disposal and exact bundle provenance. The [independent completion review](RC0-REVIEW.md) identifies the remaining canonical behavior-definition adoption and host generated-output publication work; source acceptance does not certify the older tracked editor/runtime payloads.
 

@@ -146,17 +146,13 @@ function spawnCopy(node, source)
 }
 
 /**
- * Whether the spawn node's object output still carries this object. The cached
- * output value alone is not enough: LGraphNode.serialize (undo history, project
- * save) deletes it while connected links keep the last value.
+ * Whether the spawn node's object output still carries this object. getOutputValue
+ * reads the connected links when LGraphNode.serialize (undo history, project save)
+ * has cleared the output's own copy.
  */
 function outputCarries(node, object)
 {
-	var output = node.outputs && node.outputs[4];
-	if (!output) { return false; }
-	if (output._data === object) { return true; }
-	var links = node.graph && node.graph.links;
-	return Boolean(links && output.links && output.links.some(function(id) { return links[id] && links[id].data === object; }));
+	return Boolean(node.outputs && node.outputs[4]) && node.getOutputValue(4) === object;
 }
 
 function destroy(session, object)

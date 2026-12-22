@@ -43,7 +43,7 @@ function phaseNode(phase, title)
 			this.elapsed = 0;
 		}
 		onStart() { this.elapsed = 0; }
-		onBehaviorPhase(name, delta)
+		onPhase(name, {dt: delta})
 		{
 			if (name !== phase || !this.properties.enabled) return;
 			this.elapsed += delta;
@@ -168,7 +168,7 @@ class State
 		this.addOutput("active", "boolean");
 	}
 	onStart() { this.active = false; this.setOutputData(3, false); }
-	onBehaviorPhase(phase, delta)
+	onPhase(phase, {dt: delta})
 	{
 		if (phase === "ready" && this.properties.initial) this.onAction("enter");
 		if (phase === "frame" && this.active) this.triggerSlot(2, delta);
@@ -220,7 +220,7 @@ class ExportInterface
 		for (const name of ["input", "output"]) this.addWidget("combo", name, "number", null, {property: name, values: ["boolean", "number", "string", "vec2", "vec3", "vec4", "object"]});
 		this.addOutput("registered", "boolean");
 	}
-	onBehaviorPhase(phase)
+	onPhase(phase)
 	{
 		if (phase !== "ready") return;
 		const {runtime, scope, owner} = context(this);
@@ -300,11 +300,11 @@ class Tween
 			this.from = from; this.to = to; this.seconds = seconds; this.elapsed = 0; this.active = true;
 			this.forget = scope.add(() => { this.active = false; });
 			this.operationError = null;
-			this.onBehaviorPhase("frame", 0);
+			this.onPhase("frame", {dt: 0});
 		}
 		catch (error) { this.active = false; failure(this, error, options); }
 	}
-	onBehaviorPhase(phase, delta)
+	onPhase(phase, {dt: delta})
 	{
 		if (phase !== "frame" || !this.active) return;
 		this.elapsed += delta;
@@ -344,7 +344,7 @@ class StateMachine
 		this.addOutput("rejected", LiteGraph.EVENT);
 	}
 
-	onBehaviorPhase(phase, delta)
+	onPhase(phase, {dt: delta})
 	{
 		if (phase === "ready")
 		{
