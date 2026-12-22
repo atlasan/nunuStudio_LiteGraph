@@ -281,6 +281,7 @@ class LiteGraphEditor extends GraphCanvasTab
 	{
 		if (this.stopRecording) this.stopRecording();
 		if (this.stopStatus) this.stopStatus();
+		if (this.stopDiagnostics) this.stopDiagnostics();
 		this.graph = graph;
 		this.graphCanvas.setGraph(graph);
 		this.stopRecording = recordGraphHistory(graph, this.graphCanvas).stop;
@@ -290,6 +291,8 @@ class LiteGraphEditor extends GraphCanvasTab
 			this.updateStatus();
 			this.highlightSelection(false);
 		});
+		// The bar follows the graph's diagnostics store, also for what happens while the graph runs.
+		this.stopDiagnostics = graph.events.on("diagnostics-changed", () => this.updateStatus());
 		this.highlightSelection(false);
 		this.updateStatus();
 	}
@@ -298,7 +301,8 @@ class LiteGraphEditor extends GraphCanvasTab
 	{
 		if (this.stopRecording) this.stopRecording();
 		if (this.stopStatus) this.stopStatus();
-		this.stopRecording = this.stopStatus = null;
+		if (this.stopDiagnostics) this.stopDiagnostics();
+		this.stopRecording = this.stopStatus = this.stopDiagnostics = null;
 		this.graph = null;
 	}
 
@@ -335,11 +339,17 @@ class LiteGraphEditor extends GraphCanvasTab
 		this.updateStatus();
 	}
 
-	/** Show the last action's message, then whatever keeps the graph from running as authored. */
+	/** Show the last action's message, then the script graph's diagnostics store. */
 	updateStatus()
 	{
 		if (this.script === null) return;
-		const issues = this.script.getDiagnostics();
+		const store = this.script.graph.diagnostics;
+		const issues = this.script.getDiagnostics().map((entry) =>
+		{
+			const node = store.nodeOf(entry);
+			const nodes = entry.nodes || (entry.paths ? entry.paths.map((path) => {return this.script.graph.resolvePath(path);}).filter(Boolean) : null);
+			return {severity: entry.severity, message: entry.message, node, nodes, fix: entry.fix, code: entry.code, data: entry.data};
+		});
 		const filter = this.diagnosticFilter.value.toLowerCase();
 		if (filter)
 		{
@@ -355,7 +365,7 @@ class LiteGraphEditor extends GraphCanvasTab
 		}
 		this.status.replaceChildren();
 		if (this.message) this.status.appendChild(document.createTextNode(this.message + "\n"));
-		for (const {severity, message, node, nodes} of issues)
+		for (const {severity, message, node, nodes, fix, code, data} of issues)
 		{
 			if (filter && !message.toLowerCase().includes(filter) && !JSON.stringify(node?.properties || {}).toLowerCase().includes(filter)) continue;
 			const entry = document.createElement(node ? "button" : "div");
@@ -368,18 +378,22 @@ class LiteGraphEditor extends GraphCanvasTab
 				this.graphCanvas.centerOnNode(node);
 			};
 			this.status.appendChild(entry);
-		}
-		const model = this.graph.execution?.model;
-		if (!filter && model && !this.graph.config.execution)
-		{
-			const migrate = document.createElement("button");
-			migrate.textContent = Locale.applyExecutionModel + ": " + model;
-			migrate.onclick = () =>
+			if (fix && fix.run && !filter)
 			{
-				try { this.graph.setExecutionModel(model); this.setMessage(Locale.appliedExecutionModel + " " + model + "."); }
-				catch (error) { this.setMessage(error.message); }
-			};
-			this.status.appendChild(migrate);
+				const button = document.createElement("button");
+				const legacy = code === "legacy-execution-metadata";
+				button.textContent = legacy ? Locale.applyExecutionModel + ": " + data.model : fix.label;
+				button.onclick = () =>
+				{
+					try
+					{
+						fix.run();
+						this.setMessage(legacy ? Locale.appliedExecutionModel + " " + data.model + "." : fix.label + ".");
+					}
+					catch (error) { this.setMessage(error.message); }
+				};
+				this.status.appendChild(button);
+			}
 		}
 	}
 
