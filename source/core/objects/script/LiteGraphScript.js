@@ -122,9 +122,6 @@ registerNunuNode("nunu/object/binding", NunuObject, {category: "Scene", accepts:
 // Every nunuStudio node type is registered by now: group them into packs and offer the game flavour.
 registerNunuNodePacks();
 
-/** What loading changed in each graph, as diagnostics shown until the project is saved and reopened. */
-const loadIssues = new WeakMap();
-
 /** Call a function for every node of a graph and its subgraphs, function bodies included. */
 function visitNodes(graph, callback)
 {
@@ -184,14 +181,17 @@ class LiteGraphScript extends Group
 		{
 			this.getScene()?.behaviorRuntime?.observeNode(this, detail.node, detail.message);
 		});
+		// One diagnostics store per script graph (LiteGraph C4), read before loading so the load reports into it. It
+		// collects node errors (phase errors included), dropped events, dropped links, missing nodes, execution checks and
+		// missing capabilities; this script adds what only nunuStudio knows as the "nunu" source, once loaded (below).
+		const diagnostics = graph.diagnostics;
 		graph.events.on("node-error", ({detail}) =>
 		{
 			if (this.graph !== graph) return;
-			// A phase error shows on its node in the diagnostics bar.
 			if (detail.node && LiteGraph.phases.has(detail.phase))
 			{
-				detail.node.operationError = detail.error instanceof Error ? detail.error.message : String(detail.error);
-				this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + detail.node.operationError);
+				const message = detail.error instanceof Error ? detail.error.message : String(detail.error);
+				this.getScene()?.behaviorRuntime?.diagnose(this.name + ": " + message);
 			}
 			// Under the stop policy any node error stops the script, also one from an event outside a step.
 			if (detail.policy === "stop" && graph.status === LGraph.STATUS_RUNNING)
@@ -216,21 +216,15 @@ class LiteGraphScript extends Group
 				const issue = result.report.issues.find((entry) => entry.severity === "error");
 				throw new Error("Invalid LiteGraph script: " + (issue ? issue.message : "graph validation failed"));
 			}
-			// Renamed node types load as their new types; a slot the rename cannot place loses its link.
-			const dropped = [];
-			graph.events.on("configured", ({detail}) =>
-			{
-				for (const entry of detail.replaced || [])
-				{
-					for (const link of entry.dropped)
-					{
-						dropped.push({severity: "warning", message: "Link dropped when loading: " + entry.from + " became " + entry.to + ", which has no " + link.kind + " named " + link.name + "."});
-					}
-				}
-			}, {once: true});
+			// Renamed node types load as their new types; the store lists each link a rename could not place.
 			graph.configure(result.data);
-			loadIssues.set(graph, result.report.issues.map(({message}) => {return {severity: "info", message: "Repaired when loaded: " + message};}).concat(dropped));
+			// What validation repaired stays in the store until the project is saved and reopened.
+			for (const {code, message} of result.report.issues)
+			{
+				diagnostics.report({source: "load", code: code || "repaired", key: message, severity: "info", message: "Repaired when loaded: " + message});
+			}
 		}
+		diagnostics.setProvider("nunu", () => this.hostDiagnostics(graph));
 		return graph;
 	}
 
@@ -462,34 +456,46 @@ class LiteGraphScript extends Group
 	}
 
 	/**
-	 * Problems that keep the graph from running as authored, without running it, and one note per runtime capability
-	 * the graph needs (with the nodes that need it).
+	 * The script graph's diagnostics (LiteGraph's store, C4), most severe first, with this host's checks rerun first since
+	 * the scene can change without the graph. Entries carry severity, message, code, source, path and, for a node, node.
 	 *
-	 * @return {{severity: string, message: string, node?: LGraphNode, nodes?: LGraphNode[]}[]}
+	 * @return {Object[]} Store entries.
 	 */
 	getDiagnostics()
 	{
-		const issues = [];
-		if (this.graph.execution?.model && !this.graph.config.execution)
+		const store = this.graph.diagnostics;
+		store.refresh("nunu");
+		return store.list();
+	}
+
+	/**
+	 * The diagnostics only nunuStudio knows, for the "nunu" source of the graph's diagnostics store: behavior bindings,
+	 * Scene Object bindings, node operation errors, legacy execution metadata and one note per runtime capability the
+	 * graph uses (with the nodes that use it). LiteGraph reruns it after each graph change; the editor reruns it when it
+	 * shows the bar, since the scene can change without the graph.
+	 *
+	 * @param {LGraph} graph The script's graph.
+	 * @return {Object[]} Store entries.
+	 */
+	hostDiagnostics(graph)
+	{
+		const entries = [];
+		const model = graph.execution?.model;
+		if (model && !graph.config.execution)
 		{
-			issues.push({severity: "warning", message: "Execution model metadata belongs in config.execution; this document uses legacy execution."});
+			entries.push({code: "legacy-execution-metadata", severity: "warning", path: null, message: "Execution model metadata belongs in config.execution; this document uses legacy execution.",
+				data: {model}, fix: {label: "Apply execution model: " + model, run: () => graph.setExecutionModel(model)}});
 		}
-		issues.push(...behaviorDiagnostics(this));
-		const blocked = this.graph.getExecutionBlockReason();
-		if (blocked)
+		for (const [index, issue] of behaviorDiagnostics(this).entries())
 		{
-			issues.push({severity: "error", message: blocked});
-		}
-		for (const {type, count} of this.graph.getMissingNodes())
-		{
-			issues.push({severity: "error", message: "Unavailable node type " + type + (count > 1 ? " (" + count + " nodes)" : "") + "."});
+			entries.push({code: "behavior", key: String(index), severity: issue.severity, path: null, message: issue.message});
 		}
 		const scene = this.getScene();
 		// Nodes by what they need from the runtime, for one note per capability
 		const users = new Map();
-		visitNodes(this.graph, (node) =>
+		visitNodes(graph, (node) =>
 		{
-			if (node.operationError) issues.push({severity: "error", node, message: node.operationError});
+			if (node.operationError) entries.push({code: "operation-error", severity: "error", node, message: node.operationError});
 			for (const capability of nodeCapabilities(node.type))
 			{
 				if (capability === "scene") continue;
@@ -499,19 +505,18 @@ class LiteGraphScript extends Group
 			if (node.type !== "nunu/object/binding") return;
 			if (!node.properties.nunu_uuid)
 			{
-				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " is not bound to an object."});
+				entries.push({code: "unbound-object", severity: "warning", node, message: (node.title || "Scene Object") + " is not bound to an object."});
 			}
 			else if (scene && !scene.getObjectByProperty("uuid", node.properties.nunu_uuid))
 			{
-				issues.push({severity: "warning", node, message: (node.title || "Scene Object") + " refers to an object that is not in this scene."});
+				entries.push({code: "missing-object", severity: "warning", node, message: (node.title || "Scene Object") + " refers to an object that is not in this scene."});
 			}
 		});
 		for (const [capability, nodes] of users)
 		{
-			issues.push({severity: "info", node: nodes[0], nodes, message: capabilityNote(capability, nodes)});
+			entries.push({code: "uses-capability", key: capability, severity: "info", node: nodes[0], nodes, paths: nodes.map((node) => node.getPath()), message: capabilityNote(capability, nodes)});
 		}
-		issues.push(...(loadIssues.get(this.graph) ?? []));
-		return issues;
+		return entries;
 	}
 
 	toJSON(meta)
