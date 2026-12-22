@@ -1,6 +1,14 @@
-/** Runtime-only ownership and object helpers. */
-const owners = new WeakMap();
+import {LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
+
+/** Runtime-only object helpers. A script graph's host (graph.host) is its LiteGraphScript. */
 const inputFrames = new WeakMap();
+
+/** Engine phases, in the order a phased scene runs them. Nodes that implement onPhase run in all of them. */
+const behaviorPhases = ["ready", "beforePhysics", "afterPhysics", "frame", "late"];
+behaviorPhases.forEach(function(name, index)
+{
+	LiteGraph.registerPhase(name, {order: index * 10, fixed: name === "beforePhysics" || name === "afterPhysics"});
+});
 
 // A nested graph can run more than once during the same program input sample.
 function firstInputFrame(node, program)
@@ -43,7 +51,7 @@ function emitInputTransitions(node, program, state, pressedSlot, releasedSlot, v
 function scriptContext(node)
 {
 	const graph = node.graph && node.graph.rootGraph;
-	const self = graph && owners.get(graph);
+	const self = node.graph ? node.getHost() : null;
 	return {
 		self: self,
 		script: self,
@@ -78,4 +86,4 @@ function updateObjectMatrix(object)
 	object.matrixWorldNeedsUpdate = true;
 }
 
-export {owners, scriptContext, canBindObject, vectorComponents, updateObjectMatrix, firstInputFrame, emitInputTransitions};
+export {behaviorPhases, scriptContext, canBindObject, vectorComponents, updateObjectMatrix, firstInputFrame, emitInputTransitions};

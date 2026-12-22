@@ -1,3 +1,4 @@
+import {LiteGraph} from "../../../lib/litegraph/litegraph.mini.js";
 import {BehaviorControls} from "./BehaviorControls.js";
 import {validParameterValue} from "./BehaviorGraph.js";
 
@@ -38,7 +39,8 @@ class BehaviorRuntime
 		this.scene = scene;
 		this.time = 0;
 		this.paused = false;
-		this.accumulator = 0;
+		// Phased scheduling: 60 Hz fixed steps, catching up at most five per frame.
+		this.stepper = new LiteGraph.FixedStepper({rate: 60, max_steps: 5});
 		this.listeners = new Map();
 		this.queue = [];
 		this.tasks = new Set();
@@ -49,7 +51,6 @@ class BehaviorRuntime
 		this.pendingScene = null;
 		this.closed = false;
 		this.scripts = new Set();
-		this.fixedTime = 0;
 		this.eventTypes = new Map();
 		this.interfaces = new Map();
 		this.callDepth = 0;
