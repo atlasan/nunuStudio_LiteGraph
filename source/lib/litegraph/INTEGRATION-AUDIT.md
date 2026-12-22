@@ -2,6 +2,8 @@
 
 > **Date** 2026-12-07 · **Base** `nunu_litegraph` @ `81752030`, vendoring LiteGraph `LG/dev` @ `2405b437`
 
+**Vendored (2026-12-22):** LiteGraph 0.18.3-rc.4 milestone `c7a4b31b` (`LG/dev` @ `25d5b6e4` plus version and bundles); LiteGraph/shader suites 141/145 with three load timeouts passing alone and one older Import Graph failure, Proving Ground 33/33. [Details](COMPATIBILITY.md#successor-0183-rc4-2026-12-22).
+
 **State (2026-12-11):** N1–N17 and N19 are done. N18 is implemented in the `node-base-compat-2026-12-11` checkpoint. The full candidate passed 142 existing LiteGraph/shader cases; after the final nested cleanup error-path fix, the exact final bundle passed all 52 affected LiteGraph host cases and upstream native WebGL 1/2 checks. [Exact hashes, acceptance boundaries and reciprocal upstream closure links](COMPATIBILITY.md). Vendored source: LiteGraph `LG/dev` `40e2ac96`, with exact hash and component commits in the linked provenance. Host shader adapter source is unchanged from the full run. The original shader topic is preserved separately; the initial working-tree verification is now followed by documented component commits.
 
 This is a read-only review of how nunuStudio hosts LiteGraph: what is done, what nunuStudio works around, and what to do next. It has two counterparts in the LiteGraph repository (sibling checkout `../litegraph.js`), covering the LiteGraph side:
