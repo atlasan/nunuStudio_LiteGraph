@@ -71,14 +71,16 @@ class ShaderGraphEditor extends GraphCanvasTab
 				this.openNodeSearch({...event.detail, resolvedType});
 			}
 		});
+		// Shader graphs have no node search or subgraphs: hide those canvas menu items by their LiteGraph ids.
+		LiteGraph.menus.hide(["canvas.search", "canvas.insert-subgraph", "canvas.convert-to-subgraph"], {canvas: this.graphCanvas});
 		const getOptions = this.graphCanvas.getCanvasMenuOptions.bind(this.graphCanvas);
 		this.graphCanvas.getCanvasMenuOptions = (...args) =>
 		{
 			const canvas = this.graphCanvas;
 			const position = canvas.graph_mouse.slice();
 			const addNode = (type, definition) => this.addNode({type, definition}, position);
-			const unavailable = ["Search", "Insert subgraph", "Convert selection to subgraph"];
-			return getOptions(...args).filter((item) => !item || !unavailable.includes(item.content)).map((item) => item && item.content === "Add Node" ? {
+			return getOptions(...args).map((item) => item && item.id === "canvas.add-node" ? {
+				id: item.id,
 				content: Locale.addShaderNode,
 				has_submenu: true,
 				submenu: {options: Object.entries(shaderNodes).map(([type, label]) => type === attributeNodeType ? {

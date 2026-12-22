@@ -8,9 +8,6 @@ import {RunProject} from "../run/RunProject.js";
 import {ChangeAction} from "../../../history/action/ChangeAction.js";
 import {getApplicableRuntimeParameters} from "../../../../core/objects/script/BehaviorGraph.js";
 
-const pulseLifetime = 450;
-const pulseColor = "#75f8c6";
-
 function displayValue(value)
 {
 	if (value === undefined) {return "—";}
@@ -40,43 +37,15 @@ class LiveGraphCanvas extends LGraphCanvas
 	{
 		super(canvas, null, {skip_events: true, skip_render: true});
 		this.read_only = true;
-		// LiteGraph 0.18.1 labels links by default. The zoomed-out live view cannot show them and redraws every frame.
-		this.link_styles = [];
-		this.activity = new Map();
+		// Only LiteGraph's activity style: links that carried an event or a new value light up, links carrying true stay lit.
+		// Labels stay off: the zoomed-out live view cannot show them and redraws every frame.
+		this.link_styles = ["activity"];
 	}
 
-	sample(now)
+	// Compare what the value shows, so a new vector with the same components does not pulse.
+	getLinkActivityValue(link)
 	{
-		const current = new Map();
-		for (const link of Object.values(this.graph.links))
-		{
-			const previous = this.activity.get(link.id);
-			const time = link._last_time;
-			const value = displayValue(link.data);
-			const changed = previous && (previous.time !== time || previous.value !== value);
-			const until = changed ? now + pulseLifetime : previous ? previous.until : 0;
-			current.set(link.id, {time, value, until, active: link.data === true || until > now});
-		}
-		this.activity = current;
-		this.setDirty(true, true);
-	}
-
-	renderLinkPath(ctx, points, link, skipBorder, flow, color, startDir, endDir)
-	{
-		const activity = link && this.activity.get(link.id);
-		if (skipBorder && link && color === "white") {return;}
-		const highlight = activity && activity.active;
-		const width = this.connections_width;
-		if (highlight) {this.connections_width = Math.max(width, 2 / this.ds.scale);}
-		try
-		{
-			super.renderLinkPath(ctx, points, link, skipBorder, highlight ? 0.7 : flow,
-				highlight ? pulseColor : color, startDir, endDir);
-		}
-		finally
-		{
-			this.connections_width = width;
-		}
+		return link.data === true ? true : displayValue(link.data);
 	}
 }
 
@@ -254,7 +223,6 @@ class LiveGraphTab extends TabComponent
 	{
 		const view = this.graphCanvas;
 		this.node = null;
-		view.activity.clear();
 		view.setGraph(graph);
 		this.fitGraph();
 		view.setDirty(true, true);
@@ -337,7 +305,7 @@ class LiveGraphTab extends TabComponent
 		if (this.status.textContent !== status) {this.status.textContent = status;}
 		if (this.graphCanvas.graph)
 		{
-			this.graphCanvas.sample(performance.now());
+			this.graphCanvas.setDirty(true, true);
 		}
 		const selected = this.node ? this.node.title + "  ·  " +
 			(this.node.outputs || []).map((slot, i) => slot.name + " = " + displayValue(this.node.getOutputData(i))).join("  ·  ") : "";
