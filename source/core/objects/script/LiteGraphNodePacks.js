@@ -42,8 +42,13 @@ const gamePacks = Object.freeze([
 	"litegraph/logic",
 	"litegraph/math",
 	"litegraph/math3d",
+	"litegraph/math-tools",
 	"litegraph/strings",
+	"litegraph/lists",
 	"litegraph/objects",
+	"litegraph/object-tools",
+	"litegraph/scripting",
+	"litegraph/browser",
 	"litegraph/watch",
 	"litegraph/interface",
 	"litegraph/gltextures",
@@ -101,7 +106,7 @@ function registerNunuNodePacks()
 	LiteGraph.packs.registerFlavor({
 		id: "nunu/game",
 		title: "nunuStudio game",
-		description: "nunuStudio nodes with LiteGraph events, logic, math, strings, objects, widgets and WebGL textures.",
+		description: "nunuStudio nodes with LiteGraph events, logic, math, strings, lists, objects, scripting, widgets and WebGL textures.",
 		packs: gamePacks
 	});
 	LiteGraph.packs.setDefaultFlavor("nunu/game");
