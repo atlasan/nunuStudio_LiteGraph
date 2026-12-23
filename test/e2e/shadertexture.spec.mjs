@@ -841,6 +841,8 @@ test("imports, edits and exports a WebGLStudio texture graph from the LiteGraph 
 			if (node.object === script) node.element.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
 		});
 	});
+	// Playwright's pointer starts at (0, 0), over the File menu, which opens on hover and covers the toolbar.
+	await page.mouse.move(700, 300);
 
 	const tab = page.locator(".litegraph-script-editor");
 	const status = tab.getByRole("status");
