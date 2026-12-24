@@ -1,5 +1,5 @@
 import {UniformsUtils, ShaderMaterial} from "three";
-import {FilmShader} from "three/examples/jsm/shaders/FilmShader";
+import {FilmShader} from "../../../lib/three/FilmShader.js";
 import {Pass} from "../Pass.js";
 
 /**

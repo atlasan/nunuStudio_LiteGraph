@@ -1,4 +1,4 @@
-import {WebGLRenderTarget, UniformsUtils, ShaderMaterial, Vector2, Vector3, AdditiveBlending, MeshBasicMaterial, Color} from "three";
+import {WebGLRenderTarget, UniformsUtils, ShaderMaterial, Vector2, Vector3, AdditiveBlending, NoBlending, MeshBasicMaterial, Color} from "three";
 import {LuminosityHighPassShader} from "three/examples/jsm/shaders/LuminosityHighPassShader";
 import {CopyShader} from "three/examples/jsm/shaders/CopyShader";
 import {Pass} from "../Pass.js";
@@ -136,7 +136,7 @@ class UnrealBloomPass extends Pass
 				threshold:
 		{
 			get: function() {return this.highPassUniforms["luminosityThreshold"].value;},
-			set: function(value) {this.highPassUniforms["luminosityThreshold"].value;}
+			set: function(value) {this.highPassUniforms["luminosityThreshold"].value = value;}
 		},
 
 				/**
@@ -148,7 +148,7 @@ class UnrealBloomPass extends Pass
 				smooth:
 		{
 			get: function() {return this.highPassUniforms["smoothWidth"].value;},
-			set: function(value) {this.highPassUniforms["smoothWidth"].value;}
+			set: function(value) {this.highPassUniforms["smoothWidth"].value = value;}
 		},
 
 				/**
@@ -264,16 +264,25 @@ class UnrealBloomPass extends Pass
 		renderer.setRenderTarget(this.renderTargetsHorizontal[0]);
 		renderer.render(this.scene, this.camera);
 
-		// Blend it additively over the input texture
-		this.quad.material = this.materialCopy;
-		this.copyUniforms["tDiffuse"].value = this.renderTargetsHorizontal[0].texture;
-
 		if (maskActive)
 		{
 			renderer.context.enable(renderer.context.STENCIL_TEST);
 		}
 
-		renderer.setRenderTarget(this.renderToScreen ? null : readBuffer);
+		this.quad.material = this.materialCopy;
+		renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
+
+		// Copy the input to the output, the composer swaps the buffers after this pass
+		if (!this.renderToScreen)
+		{
+			this.copyUniforms["tDiffuse"].value = readBuffer.texture;
+			this.materialCopy.blending = NoBlending;
+			renderer.render(this.scene, this.camera);
+		}
+
+		// Blend the bloom additively over the input
+		this.copyUniforms["tDiffuse"].value = this.renderTargetsHorizontal[0].texture;
+		this.materialCopy.blending = AdditiveBlending;
 		renderer.render(this.scene, this.camera);
 	}
 
@@ -289,6 +298,7 @@ class UnrealBloomPass extends Pass
 		data.strength = this.strength;
 		data.radius = this.radius;
 		data.threshold = this.threshold;
+		data.smooth = this.smooth;
 		data.bloomFactors = this.bloomFactors;
 
 		data.bloomTintColors = [];

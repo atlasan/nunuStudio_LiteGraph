@@ -212,10 +212,10 @@ class AdaptiveToneMappingPass extends Pass
 				float fLastLum = max(minLuminance, lastLum.r);\n\
 				float fCurrentLum = max(minLuminance, currentLum.r);\n\
 				\n\
-				// The adaption seems to work better in extreme lighting differences if the input luminance is squared.\
+				// The adaption seems to work better in extreme lighting differences if the input luminance is squared.\n\
 				fCurrentLum *= fCurrentLum;\n\
 				\n\
-				// Adapt the luminance using Pattanaik's technique\
+				// Adapt the luminance using Pattanaik's technique\n\
 				float fAdaptedLum = fLastLum + (fCurrentLum - fLastLum) * (1.0 - exp(-delta * tau));\n\
 				gl_FragColor.r = fAdaptedLum;\n\
 			}"

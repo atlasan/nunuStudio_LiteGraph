@@ -26,6 +26,18 @@ import {DualContainer} from "../../../components/containers/DualContainer.js";
 import {ButtonText} from "../../../components/buttons/ButtonText.js";
 import {PassNode} from "./postprocessing/PassNode.js";
 
+// Pass nodes register themselves in PassNode when imported
+import "./postprocessing/AdaptiveToneMappingPassNode.js";
+import "./postprocessing/AfterimagePassNode.js";
+import "./postprocessing/BokehPassNode.js";
+import "./postprocessing/ColorifyPassNode.js";
+import "./postprocessing/DotScreenPassNode.js";
+import "./postprocessing/FilmPassNode.js";
+import "./postprocessing/HueSaturationPassNode.js";
+import "./postprocessing/SSAONOHPassNode.js";
+import "./postprocessing/SSAOPassNode.js";
+import "./postprocessing/UnrealBloomPassNode.js";
+
 class CameraEditor extends TabComponent 
 {
 	constructor(parent, closeable, container, index) 

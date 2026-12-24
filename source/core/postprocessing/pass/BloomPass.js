@@ -1,4 +1,4 @@
-import {WebGLRenderTarget, UniformsUtils, ShaderMaterial, AdditiveBlending, Vector2} from "three";
+import {WebGLRenderTarget, UniformsUtils, ShaderMaterial, AdditiveBlending, NoBlending, Vector2} from "three";
 import {ConvolutionShader} from "three/examples/jsm/shaders/ConvolutionShader";
 import {CopyShader} from "three/examples/jsm/shaders/CopyShader";
 import {Pass} from "../Pass.js";
@@ -24,20 +24,19 @@ class BloomPass extends Pass
 
 		this.createQuadScene();
 
-		strength = strength !== undefined ? strength : 1;
-		kernelSize = kernelSize !== undefined ? kernelSize : 25;
-		sigma = sigma !== undefined ? sigma : 4.0;
-		resolution = resolution !== undefined ? resolution : 256;
+		this.strength = strength !== undefined ? strength : 1;
+		this.kernelSize = kernelSize !== undefined ? kernelSize : 25;
+		this.sigma = sigma !== undefined ? sigma : 4.0;
+		this.resolution = resolution !== undefined ? resolution : 256;
 
 		// Render targets
-		this.renderTargetX = new WebGLRenderTarget(resolution, resolution, Pass.RGBALinear);
+		this.renderTargetX = new WebGLRenderTarget(this.resolution, this.resolution, Pass.RGBALinear);
 
 		// Render targets
-		this.renderTargetY = new WebGLRenderTarget(resolution, resolution, Pass.RGBALinear);
+		this.renderTargetY = new WebGLRenderTarget(this.resolution, this.resolution, Pass.RGBALinear);
 
 		// Copy material
 		this.copyUniforms = UniformsUtils.clone(CopyShader.uniforms);
-		this.copyUniforms["opacity"].value = strength;
 
 		// Copy material
 		this.materialCopy = new ShaderMaterial(
@@ -46,13 +45,15 @@ class BloomPass extends Pass
 				vertexShader: CopyShader.vertexShader,
 				fragmentShader: CopyShader.fragmentShader,
 				blending: AdditiveBlending,
-				transparent: true
+				transparent: true,
+				depthTest: false,
+				depthWrite: false
 			});
 
 		// Convolution material
 		this.convolutionUniforms = UniformsUtils.clone(ConvolutionShader.uniforms);
 		this.convolutionUniforms["uImageIncrement"].value = BloomPass.blurX;
-		this.convolutionUniforms["cKernel"].value = ConvolutionShader.buildKernel(sigma);
+		this.convolutionUniforms["cKernel"].value = BloomPass.buildKernel(this.sigma);
 		this.materialConvolution = new ShaderMaterial(
 			{
 				uniforms: this.convolutionUniforms,
@@ -60,8 +61,8 @@ class BloomPass extends Pass
 				fragmentShader: ConvolutionShader.fragmentShader,
 				defines:
 {
-	"KERNEL_SIZE_FLOAT": kernelSize.toFixed(1),
-	"KERNEL_SIZE_INT": kernelSize.toFixed(0)
+	"KERNEL_SIZE_FLOAT": this.kernelSize.toFixed(1),
+	"KERNEL_SIZE_INT": this.kernelSize.toFixed(0)
 }
 			});
 	}
@@ -88,16 +89,24 @@ class BloomPass extends Pass
 		renderer.clear(true, true, true);
 		renderer.render(this.scene, this.camera);
 
-		// Render original scene with superimposed blur to texture
-		this.quad.material = this.materialCopy;
-		this.copyUniforms["tDiffuse"].value = this.renderTargetY.texture;
-
 		if (maskActive)
 		{
 			renderer.context.enable(renderer.context.STENCIL_TEST);
 		}
 
+		// Copy original scene to the output
+		renderer.autoClear = false;
 		renderer.setRenderTarget(writeBuffer);
+		this.quad.material = this.materialCopy;
+		this.materialCopy.blending = NoBlending;
+		this.copyUniforms["tDiffuse"].value = readBuffer.texture;
+		this.copyUniforms["opacity"].value = 1.0;
+		renderer.render(this.scene, this.camera);
+
+		// Superimpose blur
+		this.materialCopy.blending = AdditiveBlending;
+		this.copyUniforms["tDiffuse"].value = this.renderTargetY.texture;
+		this.copyUniforms["opacity"].value = this.strength;
 		renderer.render(this.scene, this.camera);
 	}
 
@@ -113,6 +122,39 @@ class BloomPass extends Pass
 		return data;
 	}
 }
+
+/**
+ * Build a normalized gaussian kernel to be used with the convolution shader.
+ *
+ * Was part of the ConvolutionShader, removed from later three.js releases.
+ *
+ * @static
+ * @method buildKernel
+ * @param {number} sigma Standard deviation of the gaussian.
+ * @return {number[]} Kernel values, limited to 25 elements.
+ */
+BloomPass.buildKernel = function(sigma)
+{
+	var kernelSize = Math.min(2 * Math.ceil(sigma * 3.0) + 1, 25);
+	var halfWidth = (kernelSize - 1) * 0.5;
+	var values = [];
+	var sum = 0.0;
+
+	// The sqrt(2 * pi) * sigma term is not required, the values are normalized
+	for (var i = 0; i < kernelSize; i++)
+	{
+		var x = i - halfWidth;
+		values.push(Math.exp(-(x * x) / (2.0 * sigma * sigma)));
+		sum += values[i];
+	}
+
+	for (var j = 0; j < kernelSize; j++)
+	{
+		values[j] /= sum;
+	}
+
+	return values;
+};
 
 BloomPass.blurX = new Vector2(0.001953125, 0.0);
 BloomPass.blurY = new Vector2(0.0, 0.001953125);

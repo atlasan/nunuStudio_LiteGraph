@@ -171,7 +171,11 @@ class SSAONOHPass extends Pass
 			get: function() {return self._kernelSize;},
 			set: function(value)
 			{
-				self._kernelSize = value;
+				// Array size in the shader, has to be a positive integer
+				self._kernelSize = Math.max(1, Math.floor(value));
+				self.ssaoMaterial.defines["KERNEL_SIZE"] = self._kernelSize;
+				self.ssaoMaterial.needsUpdate = true;
+
 				self.generateSampleKernel();
 				self.generateRandomKernelRotations();
 				self.ssaoMaterial.uniforms["tNoise"].value = self.noiseTexture;
@@ -193,6 +197,8 @@ class SSAONOHPass extends Pass
 	 */
 	generateSampleKernel()
 	{
+		this.kernel = [];
+
 		for (var i = 0; i < this._kernelSize; i++)
 		{
 			var sample = new Vector3();
@@ -228,6 +234,11 @@ class SSAONOHPass extends Pass
 			data[i] = simplex.noise3d(x, y, z);
 		}
 
+		if (this.noiseTexture !== null)
+		{
+			this.noiseTexture.dispose();
+		}
+
 		this.noiseTexture = new DataTexture(data, width, height, RedFormat, FloatType);
 		this.noiseTexture.wrapS = RepeatWrapping;
 		this.noiseTexture.wrapT = RepeatWrapping;
@@ -261,7 +272,6 @@ class SSAONOHPass extends Pass
 
 		// Render SSAO
 		this.ssaoMaterial.uniforms["tDepth"].value = this.depthTexture;
-		this.ssaoMaterial.uniforms["tDiffuse"].value = readBuffer.texture;
 		this.ssaoMaterial.uniforms["cameraNear"].value = camera.near;
 		this.ssaoMaterial.uniforms["cameraFar"].value = camera.far;
 		this.ssaoMaterial.uniforms["cameraProjectionMatrix"].value.copy(camera.projectionMatrix);

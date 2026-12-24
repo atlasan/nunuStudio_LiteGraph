@@ -368,11 +368,18 @@ EffectComposer.fromJSON = function(json)
 			pass.strength = data.strength;
 			pass.radius = data.radius;
 			pass.threshold = data.threshold;
+
+			// Not stored in older projects
+			if (data.smooth !== undefined)
+			{
+				pass.smooth = data.smooth;
+			}
+
 			pass.bloomFactors = data.bloomFactors;
 
-			for (var i = 0; i < pass.bloomTintColors.length; i++)
+			for (var j = 0; j < pass.bloomTintColors.length; j++)
 			{
-				pass.bloomTintColors[i].fromArray(data.bloomTintColors[i]);
+				pass.bloomTintColors[j].fromArray(data.bloomTintColors[j]);
 			}
 		}
 		else if (data.type === "Bloom")
