@@ -7,7 +7,8 @@ const sessions = new WeakMap();
 const owners = new WeakMap();
 // Every object inside a spawn (including the spawn itself) maps to the spawned root.
 const roots = new WeakMap();
-const maxObjects = 128;
+// Safety bound: the most runtime objects one running script may own, whatever its nodes' limits.
+const maxObjects = 10000;
 
 function isLiveSession(node)
 {
@@ -20,12 +21,22 @@ function liveObject(context, object)
 	return Boolean(object && object.isObject3D && context.scene.getObjectByProperty("uuid", object.uuid) === object);
 }
 
-/** Validate the shared spawn limits; returns this script's session (or null before the first spawn). */
+/** Whether a node's live limit is valid: 0 (no per-node limit) or 1 to maxObjects. */
+function validLimit(limit)
+{
+	return Number.isInteger(limit) && limit >= 0 && limit <= maxObjects;
+}
+
+/**
+ * Validate the shared spawn limits; returns this script's session (or null before the first spawn).
+ * A node limit of 0 means no per-node limit: only the per-script safety bound (maxObjects) applies.
+ */
 function checkLimit(context, node, limit)
 {
-	if (!Number.isInteger(limit) || limit < 1 || limit > maxObjects) { throw new Error("Use a live limit from 1 to 128."); }
+	if (!validLimit(limit)) { throw new Error("Use a live limit from 0 (no per-node limit) to " + maxObjects + "."); }
 	var session = sessions.get(context.self);
-	if (countOwned(session, node) >= limit || session && session.objects.size >= maxObjects) { throw new Error("Spawn limit reached; delete an owned object before spawning again."); }
+	if (session && session.objects.size >= maxObjects) { throw new Error("Script spawn cap reached (" + maxObjects + " live objects); delete an owned object before spawning again."); }
+	if (limit > 0 && countOwned(session, node) >= limit) { throw new Error("Live limit reached (" + limit + "); delete an owned object or raise the node's live limit."); }
 	return session;
 }
 
@@ -65,7 +76,7 @@ function spawnPrimitive(node)
 	var size = node.properties.size;
 	if (!["box", "sphere", "group"].includes(node.properties.shape) || !position || !Number.isFinite(size) || size <= 0 || !Number.isInteger(node.properties.limit) || typeof node.properties.name !== "string" || !/^#[0-9a-f]{6}$/i.test(node.properties.color))
 	{
-		throw new Error("Use a primitive, finite position, positive size, hex color and a limit from 1 to 128.");
+		throw new Error("Use a primitive, finite position, positive size, hex color and a live limit from 0 (no per-node limit) to " + maxObjects + ".");
 	}
 	var anchor = node.getInputData(1);
 	if (node.isInputConnected(1) && !liveObject(context, anchor))
@@ -128,7 +139,7 @@ function spawnCopy(node, source)
 	var blocker = copyBlocker(context, source);
 	if (blocker) { throw new Error(blocker); }
 	var offset = vectorComponents(node.getInputOrProperty("offset"));
-	if (!offset || typeof node.properties.stack !== "boolean") { throw new Error("Use a finite offset and a live limit from 1 to 128."); }
+	if (!offset || typeof node.properties.stack !== "boolean") { throw new Error("Use a finite offset and a boolean stack option."); }
 	var session = checkLimit(context, node, node.properties.limit);
 	var steps = node.properties.stack ? countOwned(session, node) + 1 : 1;
 	source.updateWorldMatrix(true, false);
@@ -230,4 +241,4 @@ function authoredChildren(script)
 	return session ? script.children.filter(function(child) { return child !== session.container; }) : script.children;
 }
 
-export {spawnPrimitive, spawnCopy, deleteSpawned, releaseSpawns, authoredChildren, trackSpawnMaterials};
+export {spawnPrimitive, spawnCopy, deleteSpawned, releaseSpawns, authoredChildren, trackSpawnMaterials, maxObjects as maxSpawnObjects};

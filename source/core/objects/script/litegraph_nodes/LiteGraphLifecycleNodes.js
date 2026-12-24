@@ -1,7 +1,11 @@
 import {LiteGraph} from "../../../../lib/litegraph/litegraph.mini.js";
 import {registerNunuNode} from "../LiteGraphNodeCatalog.js";
 import {scriptContext} from "../LiteGraphContext.js";
-import {spawnPrimitive, spawnCopy, deleteSpawned, releaseSpawns} from "../LiteGraphSpawnContext.js";
+import {spawnPrimitive, spawnCopy, deleteSpawned, releaseSpawns, maxSpawnObjects} from "../LiteGraphSpawnContext.js";
+
+// The live limit of a spawn node: shared by its widget and its property info.
+const liveLimitTooltip = "How many objects this node may keep alive at once; a spawn past it fails until one is deleted. 0: no per-node limit, only the script's cap of " + maxSpawnObjects + " live objects (a safety bound shared by all spawn nodes of the script).";
+const liveLimitInfo = {type: "number", min: 0, max: maxSpawnObjects, step: 1, precision: 0, tooltip: liveLimitTooltip, description: liveLimitTooltip};
 
 function actionPorts(node)
 {
@@ -70,7 +74,7 @@ class SpawnPrimitive
 		this.addWidget("text", "name", this.properties.name, null, {property: "name"});
 		this.addWidget("number", "size / diameter", 1, null, {property: "size", precision: 2, step: 0.1});
 		this.addWidget("text", "hex color", this.properties.color, null, {property: "color"});
-		this.addWidget("number", "live limit", 32, null, {property: "limit", precision: 0, step: 1});
+		this.addWidget("number", "live limit", 32, null, {property: "limit", precision: 0, step: 1, min: 0, max: maxSpawnObjects, tooltip: liveLimitTooltip});
 		this.positionWidgets = vectorWidgets(this, "position", "position");
 	}
 
@@ -88,8 +92,9 @@ class SpawnPrimitive
 	onRemoved() { releaseSpawns(scriptContext(this).self, this); this.setOutputData(4, null); }
 }
 SpawnPrimitive.title = "Spawn Primitive";
-SpawnPrimitive.desc = "Spawn a box, sphere or group owned by this running script. Position is script-local, or a world offset from a connected anchor. Cleans up on stop; runtime objects are not saved. Per-node limit 1–128, per-script cap 128.";
+SpawnPrimitive.desc = "Spawn a box, sphere or group owned by this running script. Position is script-local, or a world offset from a connected anchor. Cleans up on stop; runtime objects are not saved. Live limit per node (0: none), and at most " + maxSpawnObjects + " live objects per script.";
 SpawnPrimitive.size = [300, 330];
+SpawnPrimitive["@limit"] = liveLimitInfo;
 
 class SpawnCopy
 {
@@ -101,7 +106,7 @@ class SpawnCopy
 		this.addOutput("object", "nunu_object");
 		this.properties = {offset: [1.5, 0, 0], stack: true, limit: 8};
 		this.addWidget("toggle", "stack copies", true, null, {property: "stack"});
-		this.addWidget("number", "live limit", 8, null, {property: "limit", precision: 0, step: 1});
+		this.addWidget("number", "live limit", 8, null, {property: "limit", precision: 0, step: 1, min: 0, max: maxSpawnObjects, tooltip: liveLimitTooltip});
 		this.offsetWidgets = vectorWidgets(this, "offset", "offset");
 	}
 
@@ -117,8 +122,9 @@ class SpawnCopy
 	}
 }
 SpawnCopy.title = "Spawn Copy";
-SpawnCopy.desc = "Copy an authored object (meshes, groups, lights) into this running script. The copy keeps the source's world rotation and scale, is placed at a world offset from it (stacked per live copy), shares its geometry and materials, and is removed on stop. Objects with scripts, physics, audio or cameras are rejected.";
+SpawnCopy.desc = "Copy an authored object (meshes, groups, lights) into this running script. The copy keeps the source's world rotation and scale, is placed at a world offset from it (stacked per live copy), shares its geometry and materials, and is removed on stop. Objects with scripts, physics, audio or cameras are rejected. Live limit per node (0: none), and at most " + maxSpawnObjects + " live objects per script.";
 SpawnCopy.size = [300, 250];
+SpawnCopy["@limit"] = liveLimitInfo;
 SpawnCopy.prototype.onRemoved = SpawnPrimitive.prototype.onRemoved;
 
 class DeleteSpawned
