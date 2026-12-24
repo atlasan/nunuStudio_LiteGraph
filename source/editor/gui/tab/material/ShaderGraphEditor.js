@@ -59,18 +59,20 @@ class ShaderGraphEditor extends GraphCanvasTab
 		{
 			movingLink = detail.moving || !!detail.reroute;
 		});
+		// Shader graphs have their own node search. Claim every drop before LiteGraph's extensions open their menu:
+		// a moved link stays disconnected, and an output of unknown type opens nothing.
 		this.graphCanvas.events.on("link-dropped-on-empty", (event) =>
 		{
+			event.preventDefault();
 			if (movingLink) return;
 			const {input, output, node, slot} = event.detail;
 			const resolvedType = output && this.material.resolveOutputType(node, slot);
 			const knownOutput = outputTypes.has(resolvedType);
 			if ((input && input.link === null) || knownOutput)
 			{
-				event.preventDefault();
 				this.openNodeSearch({...event.detail, resolvedType});
 			}
-		});
+		}, {priority: 1});
 		// Shader graphs have no node search or subgraphs: hide those canvas menu items by their LiteGraph ids.
 		LiteGraph.menus.hide(["canvas.search", "canvas.insert-subgraph", "canvas.convert-to-subgraph"], {canvas: this.graphCanvas});
 		const getOptions = this.graphCanvas.getCanvasMenuOptions.bind(this.graphCanvas);

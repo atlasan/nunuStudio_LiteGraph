@@ -13,6 +13,10 @@ LiteGraph.persistPlatformState();
 // Play and Stop run the graph, so the graph status chip is left out, and removing "unused" subgraph definitions could drop shared behavior definitions.
 registerBundledExtensions({except: ["litegraph.graph_status", "litegraph.subgraph_tools"]});
 
+// A link released on empty canvas opens a menu to add or search for a compatible node (with Shift, the search box).
+// What it opens is set by LiteGraph.LinkRelease.Action in Options; LiteGraph keeps both off unless the host turns them on.
+LiteGraph.release_link_on_empty_shows_menu = true; // eslint-disable-line camelcase
+
 // nunuStudio defaults for LiteGraph settings. A value the user changed in Options still wins.
 // LiteGraph names its settings file fields in snake case.
 LiteGraph.settings.load({
