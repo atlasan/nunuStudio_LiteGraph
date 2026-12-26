@@ -178,11 +178,24 @@ Open **File → Examples → Shader Examples** in nunuStudio to load an editable
 
 | Project | What to try |
 | --- | --- |
-| [Shader Material Lab](../../files/examples/shader-material-lab.isp) | Tune the copper roughness, change **Flute count** on the ceramic, and orbit the iridescent glaze. The backdrop has its own editable graph. |
+| [Shader Material Lab](../../files/examples/shader-material-lab.isp) | Tune the copper roughness, change **Flute count** on the ceramic, and rotate the glaze colors with `film_shift`. The backdrop has its own editable graph. |
 | [ShaderCode Gallery](../../files/examples/shadercode-gallery.isp) | Compare two fog depths, a probe-lit sphere, and a ribbon of perspective point sprites. In the scene editor, select the mint region of the Picking Marker and lower its **Signal** to widen the selectable area. |
 | [Shadow Filter Studio](../../files/examples/shader-shadow-studio.isp) | Move the blue spheres to compare the coral hard filter and cyan soft filter along curved edges. Adjust **Signal** on the receiver to change the fill level. |
 | [Depth Effects Workbench](../../files/examples/shader-depth-workbench.isp) | Run the scene to see the skyline and the curved depth boundary. In the **Depth of field** graph, change focus distance from `4` to `12`. In **Depth-aware upscale**, set depth sharpness to `0` to see bilinear blending at the edge. |
-| [Scene Lighting Lab](../../files/examples/shader-scene-lighting.isp) | Run the scene: every material uses **Scene Lighting** and **Scene Fog**, so the sun casts shadows on the Voronoi floor, the warm point light pools in front, and the back fades into fog. The **Pulse the beacon** logic graph drives the beacon's `glow` uniform with **Set Material Uniform**. Set the pillar's `occlusion` to `0.3` to darken its diffuse light, or the marble's `veins` to move its Fractal Noise veins. Move the **Sun** to swing the shadows. |
+| [Scene Lighting Lab](../../files/examples/shader-scene-lighting.isp) | Run the scene. The floor and four featured materials use **Scene Lighting** and **Scene Fog**, so the sun casts shadows on the Voronoi floor, the warm point light pools in front, and the back fades into fog. The **Pulse the beacon** logic graph drives the beacon's `glow` uniform with **Set Material Uniform**. Set the pillar's `occlusion` to `0.3` to darken its diffuse light, or the marble's `veins` to move its Fractal Noise veins. Move the **Sun** to swing the shadows. |
+
+#### Change the glaze and keep a copy
+
+1. Open **Shader Material Lab** and press **Run** to see the starting colors. Press **Stop** before editing.
+2. In **Assets**, double-click **view-angle-glaze**. On the **Material** tab, change the current value of `film_shift` from `0` to `3.14` and press **Enter**. Leave the default at `0` so **Reset** can restore the original colors.
+3. Switch to **Shader Graph**. Follow the float from **Uniform** to input **A** on the snippet. **Scene Camera** supplies the view direction on **B**. The snippet adds the shift in radians to the cosine palette. A half turn swaps the colors, while a full turn (about `6.28`) brings them back. The white highlight stays in place.
+4. Choose **File → Save as** and give the project a new name. Use **File → Load** to reopen your saved copy, then **Run** to compare the result. Opening the example from the menu again loads the bundled defaults.
+
+#### Compare the other controls
+
+- **Copper and ceramic** — Hold `surface_metallic` at `0.75` and compare `surface_roughness` at `0.15` and `0.65`. The PBR highlight changes independently of the studio reflection added downstream. On **ridged-ceramic**, halve the horizontal tiling from `24` to `12` for wider flutes, or set `normal_strength` to `0` to remove their relief.
+- **Picking and shadows** — On **Picking marker**, compare **Signal** at `0.75` and `0.3`. Try selecting the center in the scene editor after each change. The mint area expands to include it at the lower setting. On **Shadow panel**, **Signal** controls shadow fill instead. Look at the colored fringes around the silhouette to compare the filters.
+- **Depth and lighting** — Run the project to activate the logic graphs. The skyline repeats the same buildings at two depths, so compare the windows on each side. In **Scene Lighting Lab**, change the Scale factor in **Pulse the beacon** from `2.5` to `1.25` to halve the pulse speed. The graph writes `glow` every frame, so a manual change to that uniform will only last until the next update.
 
 ### Standalone WebGLStudio shaders
 
