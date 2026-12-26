@@ -13,16 +13,16 @@
       "glslVersion": null,
       "uniforms": {
         "u_surface_metallic": {
-          "value": 0.35
+          "value": 0.75
         },
         "u_surface_roughness": {
-          "value": 0.48
+          "value": 0.35
         },
         "u_pbr_light_direction": {
           "value": [
-            0,
-            0,
-            1
+            -0.48,
+            0.65,
+            0.6
           ]
         }
       },
@@ -54,8 +54,8 @@
         ],
         "id": "f8032d94-612b-4140-82eb-f4a6525d6ab0",
         "revision": 0,
-        "last_node_id": 6,
-        "last_link_id": 5,
+        "last_node_id": 8,
+        "last_link_id": 7,
         "nodes": [
           {
             "id": 1,
@@ -97,10 +97,10 @@
             "type": "shader::input/uniform",
             "pos": [
               60,
-              235
+              265
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -130,7 +130,7 @@
               330
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -160,7 +160,7 @@
               425
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -243,7 +243,7 @@
             "id": 6,
             "type": "shader::output/fragcolor",
             "pos": [
-              610,
+              930,
               215
             ],
             "size": [
@@ -251,18 +251,90 @@
               30
             ],
             "flags": {},
-            "order": 5,
+            "order": 7,
             "mode": 0,
             "inputs": [
               {
                 "name": "color",
                 "type": "float,vec2,vec3,vec4",
-                "link": 5
+                "link": 7
               }
             ],
             "outputs": [],
             "title": "Fragment Color",
             "properties": {}
+          },
+          {
+            "id": 7,
+            "type": "shader::input/camera",
+            "pos": [
+              400,
+              455
+            ],
+            "size": [
+              132.9080047607422,
+              50
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "world position",
+                "type": "vec3",
+                "links": null
+              },
+              {
+                "name": "view direction",
+                "type": "vec3",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 8,
+            "type": "shader::utils/snippet",
+            "pos": [
+              640,
+              215
+            ],
+            "size": [
+              210,
+              106
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "",
+                "link": 5
+              },
+              {
+                "name": "B",
+                "type": "",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "Copper reflections",
+            "properties": {
+              "code": "vec3 n = normalize(v_normal);\nvec3 ray = reflect(-normalize(B), n);\nfloat edge = 1.0 - clamp(dot(n, normalize(B)), 0.0, 1.0);\nfloat strip = smoothstep(0.78, 0.96, ray.y) * smoothstep(-0.9, 0.1, -ray.x);\nfloat bounce = pow(max(-ray.y, 0.0), 5.0);\nfloat grain = 0.97 + 0.03 * sin(n.y * 236.0);\nvec3 copper = vec3(1.0, 0.46, 0.21);\nvec3 light = copper * (0.13 + 0.38 * smoothstep(-0.1, 0.22, ray.y) + 0.48 * bounce);\nC = vec4(grain * (light + 1.6 * A.rgb) + vec3(1.0, 0.79, 0.56) * strip + 0.62 * edge * edge, 1.0)",
+              "type": "vec4"
+            }
           }
         ],
         "links": [
@@ -302,6 +374,22 @@
             5,
             5,
             0,
+            8,
+            0,
+            "vec4"
+          ],
+          [
+            6,
+            7,
+            1,
+            8,
+            1,
+            "vec3"
+          ],
+          [
+            7,
+            8,
+            0,
             6,
             0,
             "vec4"
@@ -316,8 +404,8 @@
         "litegraph_version": "0.18.0-dev.2",
         "litegraph_modes": 2,
         "state": {
-          "lastNodeId": 6,
-          "lastLinkId": 5,
+          "lastNodeId": 8,
+          "lastLinkId": 7,
           "lastGroupId": 0,
           "lastRerouteId": 0
         }
@@ -340,13 +428,13 @@
           "value": "53bdca3b-c4d7-45f5-a075-f50792c48a2f"
         },
         "u_normal_strength": {
-          "value": 1
+          "value": 0.42
         },
         "u_light_direction": {
           "value": [
-            0.65,
-            0,
-            0.76
+            -0.62,
+            0.55,
+            0.56
           ]
         },
         "u_surface_ambient": {
@@ -386,8 +474,8 @@
         ],
         "id": "e98dfdbf-24ac-415e-8340-85b3b4be4921",
         "revision": 0,
-        "last_node_id": 8,
-        "last_link_id": 7,
+        "last_node_id": 11,
+        "last_link_id": 10,
         "nodes": [
           {
             "id": 1,
@@ -397,7 +485,7 @@
               65
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -427,7 +515,7 @@
               150
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -472,7 +560,7 @@
               {
                 "name": "uv",
                 "type": "vec2",
-                "link": null
+                "link": 10
               },
               {
                 "name": "strength",
@@ -520,9 +608,9 @@
             "properties": {
               "type": "vec4",
               "value": [
+                0.08,
                 0.72,
-                0.48,
-                0.28,
+                0.67,
                 1
               ]
             }
@@ -535,7 +623,7 @@
               440
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -565,7 +653,7 @@
               525
             ],
             "size": [
-              81.4540023803711,
+              170,
               30
             ],
             "flags": {},
@@ -639,7 +727,7 @@
             "id": 8,
             "type": "shader::output/fragcolor",
             "pos": [
-              745,
+              1065,
               160
             ],
             "size": [
@@ -647,18 +735,144 @@
               30
             ],
             "flags": {},
-            "order": 7,
+            "order": 9,
             "mode": 0,
             "inputs": [
               {
                 "name": "color",
                 "type": "float,vec2,vec3,vec4",
-                "link": 7
+                "link": 9
               }
             ],
             "outputs": [],
             "title": "Fragment Color",
             "properties": {}
+          },
+          {
+            "id": 9,
+            "type": "shader::input/camera",
+            "pos": [
+              535,
+              400
+            ],
+            "size": [
+              132.9080047607422,
+              50
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "world position",
+                "type": "vec3",
+                "links": null
+              },
+              {
+                "name": "view direction",
+                "type": "vec3",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {}
+          },
+          {
+            "id": 10,
+            "type": "shader::utils/snippet",
+            "pos": [
+              775,
+              160
+            ],
+            "size": [
+              210,
+              106
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "",
+                "link": 7
+              },
+              {
+                "name": "B",
+                "type": "",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "title": "Porcelain clear coat",
+            "properties": {
+              "code": "vec3 n = normalize(v_normal);\nvec3 ray = reflect(-normalize(B), n);\nfloat edge = 1.0 - clamp(dot(n, normalize(B)), 0.0, 1.0);\nfloat strip = smoothstep(0.78, 0.96, ray.y) * smoothstep(-0.9, 0.1, -ray.x);\nfloat bounce = pow(max(-ray.y, 0.0), 5.0);\nC = vec4(A.rgb + vec3(0.68, 0.96, 1.0) * (0.72 * strip + 0.13 * bounce + 0.65 * edge * edge), 1.0)",
+              "type": "vec4"
+            }
+          },
+          {
+            "id": 11,
+            "type": "shader::math/uv_transform",
+            "pos": [
+              30,
+              270
+            ],
+            "size": [
+              140,
+              218
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "uv",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "tiling",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "offset",
+                "type": "vec2",
+                "link": null
+              },
+              {
+                "name": "degrees",
+                "type": "float",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "uv",
+                "type": "vec2",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "tiling_x": 24,
+              "tiling_y": 1,
+              "offset_x": 0,
+              "offset_y": 0,
+              "rotation": 0
+            },
+            "title": "Flute count"
           }
         ],
         "links": [
@@ -714,9 +928,33 @@
             7,
             7,
             0,
+            10,
+            0,
+            "vec4"
+          ],
+          [
+            8,
+            9,
+            1,
+            10,
+            1,
+            "vec3"
+          ],
+          [
+            9,
+            10,
+            0,
             8,
             0,
             "vec4"
+          ],
+          [
+            10,
+            11,
+            0,
+            3,
+            1,
+            "vec2"
           ]
         ],
         "groups": [],
@@ -728,8 +966,8 @@
         "litegraph_version": "0.18.0-dev.2",
         "litegraph_modes": 2,
         "state": {
-          "lastNodeId": 8,
-          "lastLinkId": 7,
+          "lastNodeId": 11,
+          "lastLinkId": 10,
           "lastGroupId": 0,
           "lastRerouteId": 0
         }
@@ -799,7 +1037,7 @@
               60
             ],
             "size": [
-              140,
+              230,
               106
             ],
             "flags": {},
@@ -828,7 +1066,7 @@
             ],
             "title": "Glaze rim and camera tint",
             "properties": {
-              "code": "C = vec4(\n    0.18 + 0.55 * (1.0 - clamp(dot(normalize(v_normal), B), 0.0, 1.0)),\n    0.25 + 0.20 * abs(u_view[2].z),\n    0.38 + 0.10 * min(abs((u_viewprojection * vec4(B, 0.0)).w), 1.0)\n         + 0.08 * min(abs(A.x + u_camera_eye.x), 1.0), 1.0)",
+              "code": "vec3 n = normalize(v_normal);\nvec3 ray = reflect(-normalize(B), n);\nfloat edge = 1.0 - clamp(dot(n, normalize(B)), 0.0, 1.0);\nfloat strip = smoothstep(0.78, 0.96, ray.y) * smoothstep(-0.9, 0.1, -ray.x);\nfloat bounce = pow(max(-ray.y, 0.0), 5.0);\nfloat phase = 6.4 * edge + 1.4 * n.y + 0.25 * A.x;\nvec3 film = 0.52 + 0.38 * cos(phase + vec3(0.5, 2.7, 4.4));\nvec3 tint = mix(vec3(0.10, 0.055, 0.29), film, 0.23 + 0.65 * sqrt(edge));\nC = vec4(tint + 0.78 * strip + vec3(0.12, 0.30, 0.54) * bounce + 0.45 * edge * edge, 1.0)",
               "type": "vec4"
             }
           },
@@ -898,6 +1136,159 @@
           "lastRerouteId": 0
         }
       }
+    },
+    {
+      "uuid": "bef9402f-1082-471d-b20a-7302805772da",
+      "type": "ShaderGraphMaterial",
+      "name": "Studio cyclorama",
+      "toneMapped": false,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "linewidth": 1,
+      "vertexColors": true,
+      "glslVersion": null,
+      "uniforms": {},
+      "lights": false,
+      "clipping": false,
+      "graph": {
+        "object_class": "GraphCode",
+        "type": 2,
+        "properties": [],
+        "id": "47839a51-9c5c-4c40-bec1-1b1fe46af840",
+        "revision": 0,
+        "last_node_id": 3,
+        "last_link_id": 3,
+        "nodes": [
+          {
+            "id": 1,
+            "type": "shader::input/attribute",
+            "pos": [
+              40,
+              50
+            ],
+            "size": [
+              99.22000122070312,
+              30
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "vec3",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "Local Position",
+            "properties": {
+              "name": "local_pos",
+              "type": "vec3"
+            }
+          },
+          {
+            "id": 2,
+            "type": "shader::utils/snippet",
+            "pos": [
+              285,
+              60
+            ],
+            "size": [
+              230,
+              106
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "A",
+                "type": "",
+                "link": 1
+              },
+              {
+                "name": "B",
+                "type": "",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "C",
+                "type": "vec4",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Pool of light and shadows",
+            "properties": {
+              "code": "vec2 p = A.xy * 0.8;\nvec2 cell = vec2(abs(abs(p.x) - 1.275) - 1.275, p.y - 0.35);\nfloat halo = exp(-0.85 * dot(cell, cell));\nvec2 foot = (cell + vec2(0.0, 1.04)) * vec2(1.6, 12.0);\nfloat shadow = exp(-dot(foot, foot));\nvec3 sky = vec3(0.025, 0.045, 0.095) + vec3(0.095, 0.16, 0.22) * halo;\nC = vec4(sky * (1.0 - 0.85 * shadow), 1.0)",
+              "type": "vec4"
+            }
+          },
+          {
+            "id": 3,
+            "type": "shader::output/fragcolor",
+            "pos": [
+              595,
+              60
+            ],
+            "size": [
+              93.2979965209961,
+              30
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "color",
+                "type": "float,vec2,vec3,vec4",
+                "link": 3
+              }
+            ],
+            "outputs": [],
+            "properties": {}
+          }
+        ],
+        "links": [
+          [
+            1,
+            1,
+            0,
+            2,
+            0,
+            "vec3"
+          ],
+          [
+            3,
+            2,
+            0,
+            3,
+            0,
+            "vec4"
+          ]
+        ],
+        "groups": [],
+        "config": {},
+        "extra": {
+          "label": "Studio cyclorama"
+        },
+        "version": 0.4,
+        "litegraph_version": "0.18.0-dev.2",
+        "litegraph_modes": 2,
+        "state": {
+          "lastNodeId": 3,
+          "lastLinkId": 3,
+          "lastGroupId": 0,
+          "lastRerouteId": 0
+        }
+      }
     }
   ],
   "textures": [
@@ -920,7 +1311,7 @@
       ],
       "rotation": 0,
       "wrap": [
-        1001,
+        1000,
         1001
       ],
       "format": 1023,
@@ -1052,11 +1443,11 @@
             "name": "Title",
             "visible": true,
             "text": "Shader Material Lab",
-            "color": "#edf5ff",
+            "color": "#f1f6ff",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -1114,11 +1505,11 @@
             "name": "Copper PBR label",
             "visible": true,
             "text": "Copper PBR",
-            "color": "#c2d3e9",
+            "color": "#f1f6ff",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -1127,8 +1518,8 @@
               0
             ],
             "scale": [
-              1.4490000000000003,
-              0.23,
+              1.5794100000000004,
+              0.26,
               1
             ]
           },
@@ -1176,11 +1567,11 @@
             "name": "Ridged ceramic label",
             "visible": true,
             "text": "Ridged ceramic",
-            "color": "#c2d3e9",
+            "color": "#f1f6ff",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -1189,8 +1580,8 @@
               0
             ],
             "scale": [
-              2.0286,
-              0.23,
+              2.211174,
+              0.26,
               1
             ]
           },
@@ -1238,11 +1629,11 @@
             "name": "View-angle glaze label",
             "visible": true,
             "text": "View-angle glaze",
-            "color": "#c2d3e9",
+            "color": "#f1f6ff",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -1251,8 +1642,8 @@
               0
             ],
             "scale": [
-              2.3184,
-              0.23,
+              2.5270560000000004,
+              0.26,
               1
             ]
           },
@@ -1380,7 +1771,7 @@
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -1393,6 +1784,44 @@
               0.22,
               1
             ]
+          },
+          {
+            "uuid": "e75898b6-0abd-41ed-abce-1087d9cdf4fb",
+            "type": "Mesh",
+            "name": "Studio backdrop",
+            "castShadow": false,
+            "receiveShadow": false,
+            "visible": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "static": false,
+            "matrixAutoUpdate": true,
+            "layers": 1,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              -2,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "geometry": "53ed36a1-e662-4c36-b99b-a7dd1f8b4eb4",
+            "material": "bef9402f-1082-471d-b20a-7302805772da"
           }
         ],
         "background": 1055273,
@@ -1446,8 +1875,8 @@
       "type": "SphereGeometry",
       "name": "",
       "radius": 0.98,
-      "widthSegments": 48,
-      "heightSegments": 24,
+      "widthSegments": 96,
+      "heightSegments": 64,
       "phiStart": 0,
       "phiLength": 6.283185307179586,
       "thetaStart": 0,
@@ -1458,8 +1887,8 @@
       "type": "SphereGeometry",
       "name": "",
       "radius": 0.98,
-      "widthSegments": 48,
-      "heightSegments": 24,
+      "widthSegments": 96,
+      "heightSegments": 64,
       "phiStart": 0,
       "phiLength": 6.283185307179586,
       "thetaStart": 0,
@@ -1470,12 +1899,20 @@
       "type": "SphereGeometry",
       "name": "",
       "radius": 0.98,
-      "widthSegments": 48,
-      "heightSegments": 24,
+      "widthSegments": 96,
+      "heightSegments": 64,
       "phiStart": 0,
       "phiLength": 6.283185307179586,
       "thetaStart": 0,
       "thetaLength": 3.141592653589793
+    },
+    {
+      "uuid": "53ed36a1-e662-4c36-b99b-a7dd1f8b4eb4",
+      "type": "PlaneGeometry",
+      "width": 32,
+      "height": 16,
+      "widthSegments": 1,
+      "heightSegments": 1
     }
   ]
 }

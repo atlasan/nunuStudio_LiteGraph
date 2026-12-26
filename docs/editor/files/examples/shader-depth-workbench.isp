@@ -102,11 +102,11 @@
             "name": "Title",
             "visible": true,
             "text": "Depth Effects Workbench",
-            "color": "#edf5ff",
+            "color": "#f1f6ff",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -201,12 +201,12 @@
             "type": "TextSprite",
             "name": "Depth of field label",
             "visible": true,
-            "text": "Depth of field · Focus distance",
+            "text": "Focus distance    4 left   /   12 right",
             "color": "#7ce3d5",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -215,8 +215,8 @@
               0
             ],
             "scale": [
-              4.296600000000001,
-              0.22,
+              5.2,
+              0.24,
               1
             ]
           },
@@ -239,7 +239,7 @@
                   ],
                   "mode": 0,
                   "properties": {
-                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(mix(0.125, 0.875, mod(floor(v_coord.x * 64.0), 2.0)), 0.4, 0.6, 0.75);\n}",
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    vec2 p = floor(v_coord * vec2(64.0, 16.0));\n    float x = mod(p.x, 32.0);\n    vec3 sky = mix(vec3(0.97, 0.29, 0.12), vec3(0.12, 0.04, 0.26), p.y / 16.0);\n    if (distance(vec2(x, p.y), vec2(22.0, 10.0)) < 4.1) sky = vec3(1.0, 0.8, 0.33);\n    float tower = floor(x / 4.0);\n    float roof = 3.0 + mod(tower * 5.0, 8.0);\n    float window = step(1.0, mod(x, 2.0)) * step(1.0, mod(p.y, 2.0));\n    vec3 city = mix(vec3(0.015, 0.04, 0.13), vec3(0.25, 0.85, 0.91), window);\n    gl_FragColor = vec4(p.y < roof ? city : sky, 1.0);\n}",
                     "width": 64,
                     "height": 16,
                     "precision": 3
@@ -495,12 +495,12 @@
             "type": "TextSprite",
             "name": "Depth-aware upscale label",
             "visible": true,
-            "text": "Depth-aware upscale · Depth sharpness",
+            "text": "Depth sharpness    64 crisp   /   0 blended",
             "color": "#7ce3d5",
             "outline": false,
             "outlineWidth": 1,
             "outlineColor": "#111928",
-            "resolution": 96,
+            "resolution": 128,
             "align": "center",
             "font": "system-ui",
             "position": [
@@ -509,8 +509,8 @@
               0
             ],
             "scale": [
-              5.1282000000000005,
-              0.22,
+              6,
+              0.24,
               1
             ]
           },
@@ -533,7 +533,7 @@
                   ],
                   "mode": 0,
                   "properties": {
-                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = mix(vec4(220.0, 40.0, 20.0, 100.0), vec4(20.0, 80.0, 220.0, 200.0), step(0.5, v_coord.x)) / 255.0;\n}",
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    vec3 warm = mix(vec3(0.98, 0.24, 0.09), vec3(1.0, 0.72, 0.18), v_coord.y);\n    vec3 cool = mix(vec3(0.04, 0.13, 0.46), vec3(0.05, 0.86, 0.85), v_coord.y);\n    gl_FragColor = vec4(mix(warm, cool, step(0.5, v_coord.x)), 1.0);\n}",
                     "width": 4,
                     "height": 2,
                     "precision": 3
@@ -585,7 +585,7 @@
                   ],
                   "mode": 0,
                   "properties": {
-                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(vec3(mix(0.2, 0.8, step(0.53125, v_coord.x))), 1.0);\n}",
+                    "code": "precision highp float;\nvarying vec2 v_coord;\nvoid main() {\n    gl_FragColor = vec4(vec3(mix(0.2, 0.8, step(0.53125 + 0.075 * sin(6.283185 * v_coord.y), v_coord.x))), 1.0);\n}",
                     "width": 32,
                     "height": 8,
                     "precision": 3
@@ -806,8 +806,8 @@
       "uuid": "8b811157-0806-46f5-90fe-8aaaa46be28d",
       "type": "PlaneGeometry",
       "name": "",
-      "width": 4.78,
-      "height": 1.31,
+      "width": 4.68,
+      "height": 1.21,
       "widthSegments": 1,
       "heightSegments": 1
     },
@@ -824,8 +824,8 @@
       "uuid": "6ec721b6-6df8-4a06-944f-3d7a542a3256",
       "type": "PlaneGeometry",
       "name": "",
-      "width": 4.78,
-      "height": 1.31,
+      "width": 4.68,
+      "height": 1.21,
       "widthSegments": 1,
       "heightSegments": 1
     }
@@ -934,7 +934,7 @@
       "visible": true,
       "toneMapped": true,
       "name": "",
-      "color": 2505558,
+      "color": 3560300,
       "envMapRotation": [
         0,
         0,
@@ -1052,7 +1052,7 @@
       "visible": true,
       "toneMapped": true,
       "name": "",
-      "color": 2505558,
+      "color": 3560300,
       "envMapRotation": [
         0,
         0,

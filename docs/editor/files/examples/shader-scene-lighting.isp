@@ -216,7 +216,7 @@
             "layers": 1,
             "userData": {},
             "color": 7308968,
-            "intensity": 0.35
+            "intensity": 0.85
           },
           {
             "uuid": "5a2b6fdc-0db2-45ef-a61d-99c40b069dcc",
@@ -231,9 +231,9 @@
             "frustumCulled": true,
             "renderOrder": 0,
             "position": [
-              1.1,
-              0.55,
-              2.3
+              0.46,
+              0.65,
+              2.2
             ],
             "quaternion": [
               0,
@@ -249,7 +249,7 @@
             "layers": 1,
             "userData": {},
             "color": 16747068,
-            "intensity": 6,
+            "intensity": 3.6,
             "distance": 6,
             "decay": 2,
             "shadow": {
@@ -289,9 +289,9 @@
               1
             ],
             "scale": [
-              14,
+              42,
               1,
-              14
+              42
             ],
             "layers": 1,
             "userData": {},
@@ -312,7 +312,7 @@
             "renderOrder": 0,
             "position": [
               -2.6,
-              0.9,
+              1.18,
               0
             ],
             "quaternion": [
@@ -345,7 +345,7 @@
             "renderOrder": 0,
             "position": [
               0,
-              0.9,
+              1.18,
               -0.4
             ],
             "quaternion": [
@@ -378,7 +378,7 @@
             "renderOrder": 0,
             "position": [
               2.6,
-              1.1,
+              1.32,
               0
             ],
             "quaternion": [
@@ -411,7 +411,7 @@
             "renderOrder": 0,
             "position": [
               0,
-              0.35,
+              0.563,
               2.1
             ],
             "quaternion": [
@@ -444,7 +444,7 @@
             "renderOrder": 0,
             "position": [
               0,
-              3.15,
+              3.23,
               -0.5
             ],
             "quaternion": [
@@ -463,13 +463,13 @@
             "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
             "material": "a8661d52-eb5d-4889-bae0-f0133d4c62b4",
             "text": "Scene Lighting Lab",
-            "color": "#edf5ff",
-            "outline": true,
-            "outlineColor": "#000000",
-            "outlineWidth": 1,
-            "resolution": 32,
+            "color": "#edf6ff",
+            "outline": false,
+            "outlineColor": "#10192b",
+            "outlineWidth": 4,
+            "resolution": 128,
             "align": "center",
-            "font": "arial"
+            "font": "system-ui"
           },
           {
             "uuid": "fdedb392-688c-4ba2-b391-2c103695391a",
@@ -485,8 +485,8 @@
             "renderOrder": 0,
             "position": [
               0,
-              2.75,
-              -0.5
+              0.19,
+              3.87
             ],
             "quaternion": [
               0,
@@ -495,22 +495,22 @@
               1
             ],
             "scale": [
-              4.848400000000001,
-              0.17,
+              4,
+              0.18,
               1
             ],
             "layers": 1,
             "userData": {},
             "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
             "material": "0a88e0d2-5af2-4e3f-874b-676686cdae34",
-            "text": "Scene lights, shadows and fog on shader graphs",
-            "color": "#7ce3d5",
-            "outline": true,
-            "outlineColor": "#000000",
-            "outlineWidth": 1,
-            "resolution": 32,
+            "text": "Scene lights   /   Shadows   /   Fog",
+            "color": "#8bcede",
+            "outline": false,
+            "outlineColor": "#10192b",
+            "outlineWidth": 4,
+            "resolution": 128,
             "align": "center",
-            "font": "arial"
+            "font": "system-ui"
           },
           {
             "uuid": "4dcff4e1-0cc2-41ca-bde8-f7af7eba767e",
@@ -526,7 +526,7 @@
             "renderOrder": 0,
             "position": [
               -2.6,
-              2.15,
+              2.61,
               0
             ],
             "quaternion": [
@@ -536,8 +536,8 @@
               1
             ],
             "scale": [
-              1.7732,
-              0.22,
+              2.04,
+              0.245,
               1
             ],
             "layers": 1,
@@ -545,13 +545,13 @@
             "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
             "material": "c9731c09-f3af-424c-87c4-6026041507d4",
             "text": "Fresnel glass",
-            "color": "#c2d3e9",
-            "outline": true,
-            "outlineColor": "#000000",
-            "outlineWidth": 1,
-            "resolution": 32,
+            "color": "#edf6ff",
+            "outline": false,
+            "outlineColor": "#10192b",
+            "outlineWidth": 4,
+            "resolution": 128,
             "align": "center",
-            "font": "arial"
+            "font": "system-ui"
           },
           {
             "uuid": "74687b72-f75b-4855-83bb-731fa746c2cd",
@@ -567,7 +567,7 @@
             "renderOrder": 0,
             "position": [
               0,
-              2.15,
+              2.61,
               -0.4
             ],
             "quaternion": [
@@ -577,8 +577,8 @@
               1
             ],
             "scale": [
-              1.9096,
-              0.22,
+              2.04,
+              0.245,
               1
             ],
             "layers": 1,
@@ -586,13 +586,13 @@
             "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
             "material": "9b9e140d-8942-4a7f-a8de-90264efc89d4",
             "text": "Fractal marble",
-            "color": "#c2d3e9",
-            "outline": true,
-            "outlineColor": "#000000",
-            "outlineWidth": 1,
-            "resolution": 32,
+            "color": "#edf6ff",
+            "outline": false,
+            "outlineColor": "#10192b",
+            "outlineWidth": 4,
+            "resolution": 128,
             "align": "center",
-            "font": "arial"
+            "font": "system-ui"
           },
           {
             "uuid": "84f014fc-ef39-4fbe-9edb-280517b94a3e",
@@ -608,7 +608,7 @@
             "renderOrder": 0,
             "position": [
               2.6,
-              2.55,
+              2.61,
               0
             ],
             "quaternion": [
@@ -618,8 +618,8 @@
               1
             ],
             "scale": [
-              2.0460000000000003,
-              0.22,
+              2.04,
+              0.245,
               1
             ],
             "layers": 1,
@@ -627,13 +627,13 @@
             "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
             "material": "19268dda-f920-43ff-b182-a41743037a9b",
             "text": "Triplanar brick",
-            "color": "#c2d3e9",
-            "outline": true,
-            "outlineColor": "#000000",
-            "outlineWidth": 1,
-            "resolution": 32,
+            "color": "#edf6ff",
+            "outline": false,
+            "outlineColor": "#10192b",
+            "outlineWidth": 4,
+            "resolution": 128,
             "align": "center",
-            "font": "arial"
+            "font": "system-ui"
           },
           {
             "uuid": "5b258953-972e-4b77-8c15-6bd1775747a6",
@@ -650,7 +650,7 @@
             "position": [
               0,
               0.1,
-              2.85
+              3.15
             ],
             "quaternion": [
               0,
@@ -659,8 +659,8 @@
               1
             ],
             "scale": [
-              2.5792,
-              0.16,
+              3.1,
+              0.21,
               1
             ],
             "layers": 1,
@@ -668,13 +668,13 @@
             "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
             "material": "bcb495a4-b223-425a-94bb-789449366951",
             "text": "Pulse beacon (logic graph)",
-            "color": "#c2d3e9",
-            "outline": true,
-            "outlineColor": "#000000",
-            "outlineWidth": 1,
-            "resolution": 32,
+            "color": "#edf6ff",
+            "outline": false,
+            "outlineColor": "#10192b",
+            "outlineWidth": 4,
+            "resolution": 128,
             "align": "center",
-            "font": "arial"
+            "font": "system-ui"
           },
           {
             "uuid": "ea24716f-5f6e-4c0c-b9b1-3f2600401d29",
@@ -933,6 +933,270 @@
               }
             },
             "graphVersion": 1
+          },
+          {
+            "uuid": "319b4cc8-70c5-4df3-a43f-9338a8924ece",
+            "type": "Mesh",
+            "name": "Fresnel glass pedestal",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              -2.6,
+              0.11,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.04,
+              0.22,
+              1.04
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "2f1671d4-8e90-4887-b48c-9c4b15a955e4"
+          },
+          {
+            "uuid": "ead3e501-f1df-4027-bdae-21034897bbe5",
+            "type": "Mesh",
+            "name": "Fresnel glass inlay",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              -2.6,
+              0.151,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.045,
+              0.025,
+              1.045
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "07fc0fef-6ba1-4d41-b84d-3792ca2de44f"
+          },
+          {
+            "uuid": "ec7d9cd0-7424-4647-b4c4-e5ddf8218851",
+            "type": "Mesh",
+            "name": "Fractal marble pedestal",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.11,
+              -0.4
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.04,
+              0.22,
+              1.04
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "2f1671d4-8e90-4887-b48c-9c4b15a955e4"
+          },
+          {
+            "uuid": "aa54b3bb-2eda-48a9-a9c1-244f23d76719",
+            "type": "Mesh",
+            "name": "Fractal marble inlay",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.151,
+              -0.4
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.045,
+              0.025,
+              1.045
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "07fc0fef-6ba1-4d41-b84d-3792ca2de44f"
+          },
+          {
+            "uuid": "c722bebe-6c63-4f0a-9bde-26ce0eb44a66",
+            "type": "Mesh",
+            "name": "Triplanar pillar pedestal",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              2.6,
+              0.11,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.04,
+              0.22,
+              1.04
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "2f1671d4-8e90-4887-b48c-9c4b15a955e4"
+          },
+          {
+            "uuid": "73eed077-a5b6-40e9-aa6d-cac2c1996d53",
+            "type": "Mesh",
+            "name": "Triplanar pillar inlay",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              2.6,
+              0.151,
+              0
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1.045,
+              0.025,
+              1.045
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "07fc0fef-6ba1-4d41-b84d-3792ca2de44f"
+          },
+          {
+            "uuid": "91f87413-6cb4-4f7c-8987-be8b0fc2ef7b",
+            "type": "Mesh",
+            "name": "Pulse beacon pedestal",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.11,
+              2.1
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.54,
+              0.22,
+              0.54
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "2f1671d4-8e90-4887-b48c-9c4b15a955e4"
+          },
+          {
+            "uuid": "68edc869-fff9-419a-9262-617984e2f429",
+            "type": "Mesh",
+            "name": "Pulse beacon inlay",
+            "folded": false,
+            "locked": false,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true,
+            "matrixAutoUpdate": true,
+            "frustumCulled": true,
+            "renderOrder": 0,
+            "position": [
+              0,
+              0.151,
+              2.1
+            ],
+            "quaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              0.545,
+              0.025,
+              0.545
+            ],
+            "layers": 1,
+            "userData": {},
+            "geometry": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+            "material": "07fc0fef-6ba1-4d41-b84d-3792ca2de44f"
           }
         ],
         "defaultCamera": {
@@ -1183,6 +1447,19 @@
           ]
         }
       }
+    },
+    {
+      "uuid": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
+      "name": "Display base",
+      "type": "CylinderGeometry",
+      "radiusTop": 1,
+      "radiusBottom": 1,
+      "height": 1,
+      "radialSegments": 96,
+      "heightSegments": 1,
+      "openEnded": false,
+      "thetaStart": 0,
+      "thetaLength": 6.283185307179586
     }
   ],
   "materials": [
@@ -1255,8 +1532,8 @@
               }
             ],
             "properties": {
-              "tiling_x": 16,
-              "tiling_y": 16,
+              "tiling_x": 78,
+              "tiling_y": 78,
               "offset_x": 0,
               "offset_y": 0,
               "rotation": 12
@@ -1351,7 +1628,7 @@
             ],
             "title": "Hue per stone",
             "properties": {
-              "code": "C = (A - 0.5) * 0.08",
+              "code": "C = (A - 0.5) * 0.025",
               "type": "float"
             }
           },
@@ -1383,9 +1660,9 @@
             "properties": {
               "type": "vec4",
               "value": [
-                0.72,
-                0.64,
-                0.56,
+                0.36,
+                0.41,
+                0.5,
                 1
               ]
             }
@@ -1478,7 +1755,7 @@
             ],
             "title": "Darken the joints",
             "properties": {
-              "code": "C = vec4(A.rgb * (1.0 - 0.6 * smoothstep(0.4, 0.62, B)), 1.0)",
+              "code": "C = vec4(A.rgb * (1.0 - 0.32 * smoothstep(0.28, 0.63, B)), 1.0)",
               "type": "vec4"
             }
           },
@@ -1794,7 +2071,7 @@
             ],
             "title": "Rim glow",
             "properties": {
-              "code": "C = vec3(0.35, 0.85, 1.0) * A * 1.6",
+              "code": "float band = 0.5 + 0.5 * sin(13.0 * v_normal.y + 4.0 * v_normal.x);\nvec3 depth = mix(vec3(0.035, 0.07, 0.28), vec3(0.04, 0.48, 0.63), band * band);\nC = depth * (0.87 + A) + vec3(0.24, 0.9, 1.0) * A * 1.6",
               "type": "vec3"
             }
           },
@@ -2226,7 +2503,7 @@
             ],
             "title": "Marble veins",
             "properties": {
-              "code": "C = vec4(mix(vec3(0.93, 0.91, 0.87), vec3(0.18, 0.2, 0.26), pow(1.0 - abs(sin((B.y * 1.5 + A) * 3.14159)), 12.0)), 1.0)",
+              "code": "float seam = abs(sin((B.y * 1.25 + B.x * 0.65 + A) * 3.14159));\nvec3 stone = mix(vec3(0.38, 0.46, 0.58), vec3(0.96, 0.95, 0.91), smoothstep(0.0, 0.6, seam));\nC = vec4(mix(vec3(0.72, 0.42, 0.13), stone, smoothstep(0.015, 0.09, seam)), 1.0)",
               "type": "vec4"
             }
           },
@@ -2873,7 +3150,7 @@
             ],
             "title": "Ember",
             "properties": {
-              "code": "C = vec3(1.0, 0.45, 0.12) * (0.2 + A * 3.0)",
+              "code": "C = vec3(1.0, 0.32, 0.055) * (0.55 + A * 1.85) * (0.6 + 0.4 * v_normal.y)",
               "type": "vec3"
             }
           },
@@ -3182,6 +3459,20 @@
       "rotation": 0,
       "transparent": true,
       "alphaTest": 0.4
+    },
+    {
+      "uuid": "2f1671d4-8e90-4887-b48c-9c4b15a955e4",
+      "type": "MeshStandardMaterial",
+      "name": "Graphite",
+      "color": 3424857,
+      "roughness": 0.38,
+      "metalness": 0.4
+    },
+    {
+      "uuid": "07fc0fef-6ba1-4d41-b84d-3792ca2de44f",
+      "type": "MeshBasicMaterial",
+      "name": "Champagne inlay",
+      "color": 15841911
     }
   ],
   "textures": [

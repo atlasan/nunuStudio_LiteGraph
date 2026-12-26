@@ -178,10 +178,10 @@ Open **File → Examples → Shader Examples** in nunuStudio to load an editable
 
 | Project | What to try |
 | --- | --- |
-| [Shader Material Lab](../../files/examples/shader-material-lab.isp) | Compare copper PBR, ridged ceramic, and view-angle glaze. Open each material graph to edit its controls. |
-| [ShaderCode Gallery](../../files/examples/shadercode-gallery.isp) | Compare two fog depths, a probe-lit sphere, and a ribbon of perspective point sprites. In the scene editor, select the right side of the Picking Marker and lower its **Signal** to widen the selectable area. |
-| [Shadow Filter Studio](../../files/examples/shader-shadow-studio.isp) | Move the caster to compare the hard shadow in red with soft filtering in green. |
-| [Depth Effects Workbench](../../files/examples/shader-depth-workbench.isp) | Run the scene to see both live texture passes. In the **Depth of field** graph, change focus distance from `4` to `12`. In **Depth-aware upscale**, set depth sharpness to `0` to see bilinear blending at the edge. |
+| [Shader Material Lab](../../files/examples/shader-material-lab.isp) | Tune the copper roughness, change **Flute count** on the ceramic, and orbit the iridescent glaze. The backdrop has its own editable graph. |
+| [ShaderCode Gallery](../../files/examples/shadercode-gallery.isp) | Compare two fog depths, a probe-lit sphere, and a ribbon of perspective point sprites. In the scene editor, select the mint region of the Picking Marker and lower its **Signal** to widen the selectable area. |
+| [Shadow Filter Studio](../../files/examples/shader-shadow-studio.isp) | Move the blue spheres to compare the coral hard filter and cyan soft filter along curved edges. Adjust **Signal** on the receiver to change the fill level. |
+| [Depth Effects Workbench](../../files/examples/shader-depth-workbench.isp) | Run the scene to see the skyline and the curved depth boundary. In the **Depth of field** graph, change focus distance from `4` to `12`. In **Depth-aware upscale**, set depth sharpness to `0` to see bilinear blending at the edge. |
 | [Scene Lighting Lab](../../files/examples/shader-scene-lighting.isp) | Run the scene: every material uses **Scene Lighting** and **Scene Fog**, so the sun casts shadows on the Voronoi floor, the warm point light pools in front, and the back fades into fog. The **Pulse the beacon** logic graph drives the beacon's `glow` uniform with **Set Material Uniform**. Set the pillar's `occlusion` to `0.3` to darken its diffuse light, or the marble's `veins` to move its Fractal Noise veins. Move the **Sun** to swing the shadows. |
 
 ### Standalone WebGLStudio shaders
