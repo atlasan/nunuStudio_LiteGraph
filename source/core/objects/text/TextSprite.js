@@ -193,7 +193,8 @@ class TextSprite extends CanvasSprite
 
 	toJSON(meta)
 	{
-		var data = Object3D.prototype.toJSON.call(this, meta);
+		// The constructor rebuilds the quad, material and canvas from the saved text settings.
+		var data = Object3D.prototype.toJSON.call(this, meta, undefined, true, false);
 
 		data.object.text = this.text;
 		data.object.color = this.color;

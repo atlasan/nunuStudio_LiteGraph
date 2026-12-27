@@ -286,9 +286,10 @@ THREE.Object3D.prototype.destroy = function()
  * @param {Object} meta Resource storage passed to all resources toJSON for self storage.
  * @param {Function} resourceAccess Callback method used to access the resources receives (meta, object) as parameters, meta is the resource storage and object is the current serialized status of the object new attributes can be added here.
  * @param {boolean} recursive If true the method will call toJSON for all available children and store the result in children attribute.
+ * @param {boolean} [includeRenderResources=true] Set to false when the loader recreates this object’s geometry and material.
  * @return {Object} json Output JSON will all data serialized, this can be stores in file or transfered to later be loaded using the ObjectLoader.
  */
-THREE.Object3D.prototype.toJSON = function(meta, resourceAccess, recursive)
+THREE.Object3D.prototype.toJSON = function(meta, resourceAccess, recursive, includeRenderResources)
 {
 	var isRootObject = meta === undefined;
 	var output = {};
@@ -331,7 +332,7 @@ THREE.Object3D.prototype.toJSON = function(meta, resourceAccess, recursive)
 	object.userData = this.userData;
 
 	// Geometry data for meshes lines and points
-	if (this.geometry !== undefined)
+	if (includeRenderResources !== false && this.geometry !== undefined)
 	{
 		object.geometry = serialize(meta.geometries, this.geometry);
 
@@ -356,7 +357,7 @@ THREE.Object3D.prototype.toJSON = function(meta, resourceAccess, recursive)
 	}
 
 	// Material
-	if (this.material !== undefined)
+	if (includeRenderResources !== false && this.material !== undefined)
 	{
 		if (this.material instanceof Material)
 		{
