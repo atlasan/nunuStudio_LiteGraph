@@ -460,8 +460,6 @@
             ],
             "layers": 1,
             "userData": {},
-            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-            "material": "a8661d52-eb5d-4889-bae0-f0133d4c62b4",
             "text": "Scene Lighting Lab",
             "color": "#edf6ff",
             "outline": false,
@@ -501,8 +499,6 @@
             ],
             "layers": 1,
             "userData": {},
-            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-            "material": "0a88e0d2-5af2-4e3f-874b-676686cdae34",
             "text": "Scene lights   /   Shadows   /   Fog",
             "color": "#8bcede",
             "outline": false,
@@ -542,8 +538,6 @@
             ],
             "layers": 1,
             "userData": {},
-            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-            "material": "c9731c09-f3af-424c-87c4-6026041507d4",
             "text": "Fresnel glass",
             "color": "#edf6ff",
             "outline": false,
@@ -583,8 +577,6 @@
             ],
             "layers": 1,
             "userData": {},
-            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-            "material": "9b9e140d-8942-4a7f-a8de-90264efc89d4",
             "text": "Fractal marble",
             "color": "#edf6ff",
             "outline": false,
@@ -624,8 +616,6 @@
             ],
             "layers": 1,
             "userData": {},
-            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-            "material": "19268dda-f920-43ff-b182-a41743037a9b",
             "text": "Triplanar brick",
             "color": "#edf6ff",
             "outline": false,
@@ -665,8 +655,6 @@
             ],
             "layers": 1,
             "userData": {},
-            "geometry": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-            "material": "bcb495a4-b223-425a-94bb-789449366951",
             "text": "Pulse beacon (logic graph)",
             "color": "#edf6ff",
             "outline": false,
@@ -1355,98 +1343,6 @@
       "phiLength": 6.283185307179586,
       "thetaStart": 0,
       "thetaLength": 3.141592653589793
-    },
-    {
-      "uuid": "c96443c3-68e4-47a5-b5e8-9c6eab44d615",
-      "type": "BufferGeometry",
-      "name": "",
-      "data": {
-        "attributes": {
-          "position": {
-            "type": "InterleavedBufferAttribute",
-            "data": {
-              "typedArray": {
-                "type": "Float32Array",
-                "array": [
-                  -0.5,
-                  -0.5,
-                  0,
-                  0,
-                  0,
-                  0.5,
-                  -0.5,
-                  0,
-                  1,
-                  0,
-                  0.5,
-                  0.5,
-                  0,
-                  1,
-                  1,
-                  -0.5,
-                  0.5,
-                  0,
-                  0,
-                  1
-                ]
-              },
-              "stride": 5,
-              "count": 4,
-              "usage": 35044
-            },
-            "itemSize": 3,
-            "offset": 0,
-            "normalized": false
-          },
-          "uv": {
-            "type": "InterleavedBufferAttribute",
-            "data": {
-              "typedArray": {
-                "type": "Float32Array",
-                "array": [
-                  -0.5,
-                  -0.5,
-                  0,
-                  0,
-                  0,
-                  0.5,
-                  -0.5,
-                  0,
-                  1,
-                  0,
-                  0.5,
-                  0.5,
-                  0,
-                  1,
-                  1,
-                  -0.5,
-                  0.5,
-                  0,
-                  0,
-                  1
-                ]
-              },
-              "stride": 5,
-              "count": 4,
-              "usage": 35044
-            },
-            "itemSize": 2,
-            "offset": 3,
-            "normalized": false
-          }
-        },
-        "index": {
-          "type": "Uint16Array",
-          "array": [
-            0,
-            1,
-            2,
-            0,
-            2,
-            3
-          ]
-        }
-      }
     },
     {
       "uuid": "d4e5fcd2-deaf-4226-8997-2e2b90490a34",
@@ -3371,96 +3267,6 @@
       }
     },
     {
-      "uuid": "a8661d52-eb5d-4889-bae0-f0133d4c62b4",
-      "type": "SpriteMaterial",
-      "name": "",
-      "toneMapped": true,
-      "depthFunc": 3,
-      "depthTest": true,
-      "depthWrite": true,
-      "color": 16777215,
-      "map": "b08227e4-90e4-4dde-a79d-ba2301f6478c",
-      "sizeAttenuation": true,
-      "rotation": 0,
-      "transparent": true,
-      "alphaTest": 0.4
-    },
-    {
-      "uuid": "0a88e0d2-5af2-4e3f-874b-676686cdae34",
-      "type": "SpriteMaterial",
-      "name": "",
-      "toneMapped": true,
-      "depthFunc": 3,
-      "depthTest": true,
-      "depthWrite": true,
-      "color": 16777215,
-      "map": "8c831f81-4b01-4c7a-8660-1931c3b5ec9b",
-      "sizeAttenuation": true,
-      "rotation": 0,
-      "transparent": true,
-      "alphaTest": 0.4
-    },
-    {
-      "uuid": "c9731c09-f3af-424c-87c4-6026041507d4",
-      "type": "SpriteMaterial",
-      "name": "",
-      "toneMapped": true,
-      "depthFunc": 3,
-      "depthTest": true,
-      "depthWrite": true,
-      "color": 16777215,
-      "map": "782ec4cb-31a2-45ce-9480-71c579cb27d0",
-      "sizeAttenuation": true,
-      "rotation": 0,
-      "transparent": true,
-      "alphaTest": 0.4
-    },
-    {
-      "uuid": "9b9e140d-8942-4a7f-a8de-90264efc89d4",
-      "type": "SpriteMaterial",
-      "name": "",
-      "toneMapped": true,
-      "depthFunc": 3,
-      "depthTest": true,
-      "depthWrite": true,
-      "color": 16777215,
-      "map": "b8c3a6b0-95a2-4470-a986-bee4708d301f",
-      "sizeAttenuation": true,
-      "rotation": 0,
-      "transparent": true,
-      "alphaTest": 0.4
-    },
-    {
-      "uuid": "19268dda-f920-43ff-b182-a41743037a9b",
-      "type": "SpriteMaterial",
-      "name": "",
-      "toneMapped": true,
-      "depthFunc": 3,
-      "depthTest": true,
-      "depthWrite": true,
-      "color": 16777215,
-      "map": "097a2970-aaec-496c-b58d-54fd1020863f",
-      "sizeAttenuation": true,
-      "rotation": 0,
-      "transparent": true,
-      "alphaTest": 0.4
-    },
-    {
-      "uuid": "bcb495a4-b223-425a-94bb-789449366951",
-      "type": "SpriteMaterial",
-      "name": "",
-      "toneMapped": true,
-      "depthFunc": 3,
-      "depthTest": true,
-      "depthWrite": true,
-      "color": 16777215,
-      "map": "8204758a-f60f-46d0-b198-1a04bef17e30",
-      "sizeAttenuation": true,
-      "rotation": 0,
-      "transparent": true,
-      "alphaTest": 0.4
-    },
-    {
       "uuid": "2f1671d4-8e90-4887-b48c-9c4b15a955e4",
       "type": "MeshStandardMaterial",
       "name": "Graphite",
@@ -3510,222 +3316,6 @@
       "premultiplyAlpha": false,
       "unpackAlignment": 4,
       "image": "2e64cd2e-5c96-4ad3-ae76-befdb93d1e00"
-    },
-    {
-      "uuid": "b08227e4-90e4-4dde-a79d-ba2301f6478c",
-      "name": "canvas",
-      "category": "Canvas",
-      "mapping": 300,
-      "repeat": [
-        1,
-        1
-      ],
-      "offset": [
-        0,
-        0
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "rotation": 0,
-      "wrap": [
-        1001,
-        1001
-      ],
-      "format": 1023,
-      "type": 1009,
-      "colorSpace": "",
-      "channel": 0,
-      "generateMipmaps": true,
-      "minFilter": 1008,
-      "magFilter": 1006,
-      "anisotropy": 1,
-      "flipY": true,
-      "premultiplyAlpha": false,
-      "unpackAlignment": 4,
-      "width": 256,
-      "height": 32
-    },
-    {
-      "uuid": "8c831f81-4b01-4c7a-8660-1931c3b5ec9b",
-      "name": "canvas",
-      "category": "Canvas",
-      "mapping": 300,
-      "repeat": [
-        1,
-        1
-      ],
-      "offset": [
-        0,
-        0
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "rotation": 0,
-      "wrap": [
-        1001,
-        1001
-      ],
-      "format": 1023,
-      "type": 1009,
-      "colorSpace": "",
-      "channel": 0,
-      "generateMipmaps": true,
-      "minFilter": 1008,
-      "magFilter": 1006,
-      "anisotropy": 1,
-      "flipY": true,
-      "premultiplyAlpha": false,
-      "unpackAlignment": 4,
-      "width": 1024,
-      "height": 32
-    },
-    {
-      "uuid": "782ec4cb-31a2-45ce-9480-71c579cb27d0",
-      "name": "canvas",
-      "category": "Canvas",
-      "mapping": 300,
-      "repeat": [
-        1,
-        1
-      ],
-      "offset": [
-        0,
-        0
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "rotation": 0,
-      "wrap": [
-        1001,
-        1001
-      ],
-      "format": 1023,
-      "type": 1009,
-      "colorSpace": "",
-      "channel": 0,
-      "generateMipmaps": true,
-      "minFilter": 1008,
-      "magFilter": 1006,
-      "anisotropy": 1,
-      "flipY": true,
-      "premultiplyAlpha": false,
-      "unpackAlignment": 4,
-      "width": 256,
-      "height": 32
-    },
-    {
-      "uuid": "b8c3a6b0-95a2-4470-a986-bee4708d301f",
-      "name": "canvas",
-      "category": "Canvas",
-      "mapping": 300,
-      "repeat": [
-        1,
-        1
-      ],
-      "offset": [
-        0,
-        0
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "rotation": 0,
-      "wrap": [
-        1001,
-        1001
-      ],
-      "format": 1023,
-      "type": 1009,
-      "colorSpace": "",
-      "channel": 0,
-      "generateMipmaps": true,
-      "minFilter": 1008,
-      "magFilter": 1006,
-      "anisotropy": 1,
-      "flipY": true,
-      "premultiplyAlpha": false,
-      "unpackAlignment": 4,
-      "width": 256,
-      "height": 32
-    },
-    {
-      "uuid": "097a2970-aaec-496c-b58d-54fd1020863f",
-      "name": "canvas",
-      "category": "Canvas",
-      "mapping": 300,
-      "repeat": [
-        1,
-        1
-      ],
-      "offset": [
-        0,
-        0
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "rotation": 0,
-      "wrap": [
-        1001,
-        1001
-      ],
-      "format": 1023,
-      "type": 1009,
-      "colorSpace": "",
-      "channel": 0,
-      "generateMipmaps": true,
-      "minFilter": 1008,
-      "magFilter": 1006,
-      "anisotropy": 1,
-      "flipY": true,
-      "premultiplyAlpha": false,
-      "unpackAlignment": 4,
-      "width": 256,
-      "height": 32
-    },
-    {
-      "uuid": "8204758a-f60f-46d0-b198-1a04bef17e30",
-      "name": "canvas",
-      "category": "Canvas",
-      "mapping": 300,
-      "repeat": [
-        1,
-        1
-      ],
-      "offset": [
-        0,
-        0
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "rotation": 0,
-      "wrap": [
-        1001,
-        1001
-      ],
-      "format": 1023,
-      "type": 1009,
-      "colorSpace": "",
-      "channel": 0,
-      "generateMipmaps": true,
-      "minFilter": 1008,
-      "magFilter": 1006,
-      "anisotropy": 1,
-      "flipY": true,
-      "premultiplyAlpha": false,
-      "unpackAlignment": 4,
-      "width": 512,
-      "height": 32
     }
   ],
   "images": [
