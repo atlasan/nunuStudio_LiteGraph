@@ -66,7 +66,7 @@ class GraphCanvasTab extends TabComponent
 	{
 		super(parent, closeable, container, index, title, icon);
 
-		this.element.classList.add("litegraph", className);
+		this.element.classList.add("litegraph", "graph-tab", className);
 
 		/**
 		 * Canvas the graph is drawn on.

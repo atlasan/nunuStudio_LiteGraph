@@ -175,6 +175,8 @@ class LiteGraphScript extends Group
 		graph.unmarkedCompatibilityProfile = this.compatibilityOptions.compatibilityProfile;
 		graph.compatibilityResolver = this.compatibilityOptions.resolve;
 		graph.host = this;
+		// Play runs a clone of the project whose scripts keep their UUID: LiteGraph's Trace panel records that copy too.
+		graph.isRunningCopy = (other) => {return other.host?.uuid === this.uuid;};
 		// Graph time is engine time: time nodes and nested graphs read the same simulation clock.
 		graph.setClock({now: () => this.engineTime * 1000});
 		graph.events.on("execution-state", ({detail}) =>

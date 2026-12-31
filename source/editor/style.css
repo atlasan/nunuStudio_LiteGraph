@@ -151,6 +151,12 @@ input[type=number]::-webkit-outer-spin-button
 	height: 4px;
 }
 
+/* LiteGraph's side panels open over the graph, below the toolbar. */
+.graph-tab > .litegraph.dialog.lg-panel.settings {
+	top: 44px;
+	height: calc(100% - 54px);
+}
+
 .graph-tab-toolbar-separator {
 	flex-shrink: 0;
 	width: 1px;
