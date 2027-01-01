@@ -36,6 +36,8 @@ LiteGraph.settings.load({
 		},
 		// Highlight the selection's links and dim links of other types while connecting.
 		"LiteGraph.Canvas.LinkStyles": ["labelled", "spotlight", "dim-by-type"],
+		// A link dropped on a widget adds the widget's input and connects it.
+		"LiteGraph.Canvas.LinkDropOnWidget": true,
 		// A node dropped on a wire is inserted into that link.
 		"LiteGraph.Canvas.Reroute.NodeOnWire": "insert",
 		// Show each node's mode and a short glow after it runs, useful while a project plays.
