@@ -177,6 +177,23 @@ class LiteGraphScript extends Group
 		graph.host = this;
 		// Play runs a clone of the project whose scripts keep their UUID: LiteGraph's Trace panel records that copy too.
 		graph.isRunningCopy = (other) => {return other.host?.uuid === this.uuid;};
+		// A breakpoint pauses one graph; the scene stands still with it, and steps and goes on with it.
+		const runtime = () => {return this.graph === graph ? this.getScene()?.behaviorRuntime : null;};
+		let paused = null;
+		const goOn = () =>
+		{
+			const host = paused;
+			paused = null;
+			if (host) host.paused = false;
+		};
+		graph.events.on("graph-paused", () =>
+		{
+			paused = runtime();
+			if (paused) paused.paused = true;
+		});
+		graph.events.on("graph-resumed", goOn);
+		graph.events.on("graph-stopped", goOn);
+		graph.debugStep = () => {runtime()?.step();};
 		// Graph time is engine time: time nodes and nested graphs read the same simulation clock.
 		graph.setClock({now: () => this.engineTime * 1000});
 		graph.events.on("execution-state", ({detail}) =>

@@ -69,6 +69,9 @@ are retained. Delay uses game time and pauses with the scene.
 
 Graph Debug provides **Pause simulation**, **Step frame**, and **Toggle breakpoint**
 for the selected node. A breakpoint pauses after the current scene update completes.
+Breakpoints are those of LiteGraph's flow debugger, shared with the graph editor: F9 there, with
+conditions, watches and the values of the stop in its Trace panel (Alt+T). They stay on this
+computer and are never saved in the project. Events that come while stopped wait for the next step.
 Stepping advances the whole scene by 1/60 second, including its fixed phases.
 The bounded trace includes tick duration, scene events, node paths and failures.
 

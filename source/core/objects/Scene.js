@@ -1,6 +1,7 @@
 import {World, NaiveBroadphase, SplitSolver, GSSolver} from "cannon-es";
 import {Color, Texture, Camera, Raycaster, Vector2, Scene as TScene, Object3D, Fog, FogExp2, Vector3, Quaternion} from "three";
 import {PointOctree} from "sparse-octree";
+import {LiteGraph} from "../../lib/litegraph/litegraph.mini.js";
 import {WebGLStudioFog} from "../materials/WebGLStudioFog.js";
 import {Program} from "./Program.js";
 import {BehaviorRuntime, startScripts} from "./script/BehaviorRuntime.js";
@@ -264,6 +265,12 @@ class Scene extends TScene
 	update(delta)
 	{
 		if (this.behaviorRuntime && (this.behaviorRuntime.closed || this.behaviorRuntime.paused || !this.behaviorRuntime.ready)) return;
+		// A breakpoint pauses between frames, so that every graph finishes the one it is in.
+		LiteGraph.runHostFrame(() => {this.updateFrame(delta);});
+	}
+
+	updateFrame(delta)
+	{
 		delta = Number.isFinite(delta) && delta >= 0 ? delta : 0;
 		this.elapsedTime += delta;
 		const width = this.canvas.clientWidth || this.canvas.width;

@@ -1,4 +1,5 @@
 import {LGraph, LGraphCanvas} from "../../../../lib/litegraph/litegraph.mini.js";
+import {documentDebugger} from "../../../../lib/litegraph/litegraph.extensions.mini.js";
 import {Canvas} from "../../../components/Canvas.js";
 import {TabComponent} from "../../../components/tabs/TabComponent.js";
 import {Editor} from "../../../Editor.js";
@@ -87,7 +88,6 @@ class LiveGraphTab extends TabComponent
 			const runtime = run?.program?.scene?.behaviorRuntime;
 			if (!runtime) return;
 			runtime.paused = !runtime.paused;
-			runtime.breakpointHit = null;
 			for (const entry of runtime.controllers.values()) entry.command = [0, 0, 0];
 			run.program.inputActions.reset();
 		};
@@ -96,14 +96,12 @@ class LiveGraphTab extends TabComponent
 		this.step.onclick = () =>
 		{
 			const run = Editor.gui.tab.getTab(RunProject, Editor.program);
-			const program = run?.program;
-			const runtime = program?.scene?.behaviorRuntime;
+			const runtime = run?.program?.scene?.behaviorRuntime;
 			if (!runtime?.paused) return;
-			program.inputFrame++;
-			program.inputActions.sample(program);
-			runtime.paused = false;
-			try { program.scene.update(1 / 60); }
-			finally { runtime.paused = true; }
+			// At a breakpoint the debugger steps: a waiting event first, else a frame.
+			const stopped = this.entries.map((script) => {return this.getDebugger(script);}).find((debug) => {return debug?.paused;});
+			if (stopped) stopped.step();
+			else runtime.step();
 		};
 		header.insertBefore(this.pause, this.status);
 		header.insertBefore(this.step, this.status);
@@ -111,9 +109,9 @@ class LiveGraphTab extends TabComponent
 		this.breakpoint.textContent = Locale.toggleBreakpoint;
 		this.breakpoint.onclick = () =>
 		{
-			const runtime = this.selection?.getScene()?.behaviorRuntime;
-			if (!runtime || !this.node) return;
-			runtime.toggleBreakpoint(this.selection, this.node);
+			if (!this.selection || !this.node) return;
+			const debug = this.getDebugger(this.selection, true);
+			if (!debug.removeBreakpoint(this.node)) debug.addBreakpoint(this.node);
 		};
 		header.insertBefore(this.breakpoint, this.status);
 		this.applyRuntime = document.createElement("button");
@@ -167,6 +165,22 @@ class LiveGraphTab extends TabComponent
 				this.enterSubgraph(node);
 			}
 		});
+	}
+
+	/**
+	 * Breakpoints of a running script: those of the script it is a copy of, which its graph editor shows too.
+	 *
+	 * @method getDebugger
+	 * @param {LiteGraphScript} script Running script.
+	 * @param {boolean} create Make the debugger when there is none yet.
+	 * @return {ExecutionDebugger} The debugger, or null.
+	 */
+	getDebugger(script, create = false)
+	{
+		// A script that takes its graph from a behavior runs an instance, which is no copy of the script's own graph.
+		const source = Editor.program?.getObjectByProperty("uuid", script.uuid);
+		const graph = source?.type === "LiteGraphScript" && !source.behaviorId ? source.graph : script.graph;
+		return documentDebugger(graph, {create: create});
 	}
 
 	/**
@@ -310,9 +324,10 @@ class LiveGraphTab extends TabComponent
 		const selected = this.node ? this.node.title + "  ·  " +
 			(this.node.outputs || []).map((slot, i) => slot.name + " = " + displayValue(this.node.getOutputData(i))).join("  ·  ") : "";
 		const trace = runtime?.trace.slice(-3).map((entry) => entry.kind + " " + (entry.name || entry.node || "") + (entry.duration !== undefined ? " " + entry.duration.toFixed(2) + " ms" : "")).join(" · ");
-		const hit = runtime?.paused && runtime.breakpointHit;
-		const breakpoint = this.node && runtime?.breakpoints.has(this.selection.uuid + ":" + this.node.getPath());
-		const values = selected + (breakpoint ? " · Breakpoint set" : "") + (hit ? " · Breakpoint hit: " + hit.name : "") + (trace ? " | " + trace : "");
+		const debug = this.selection && this.getDebugger(this.selection);
+		const hit = debug?.paused && debug.moment?.hit;
+		const breakpoint = this.node && debug?.getBreakpoint(this.node);
+		const values = selected + (breakpoint ? " · Breakpoint set" : "") + (hit ? " · Breakpoint hit: " + hit.title : "") + (trace ? " | " + trace : "");
 		if (values !== this.values.textContent) {this.values.textContent = values;}
 	}
 

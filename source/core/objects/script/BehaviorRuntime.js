@@ -38,7 +38,7 @@ class BehaviorRuntime
 	{
 		this.scene = scene;
 		this.time = 0;
-		this.paused = false;
+		this._paused = false;
 		// Phased scheduling: 60 Hz fixed steps, catching up at most five per frame.
 		this.stepper = new LiteGraph.FixedStepper({rate: 60, max_steps: 5});
 		this.listeners = new Map();
@@ -54,8 +54,6 @@ class BehaviorRuntime
 		this.eventTypes = new Map();
 		this.interfaces = new Map();
 		this.callDepth = 0;
-		this.breakpoints = new Map();
-		this.breakpointHit = null;
 		this.traceNodes = false;
 	}
 
@@ -135,25 +133,43 @@ class BehaviorRuntime
 		this.record("node", script, {node: node.getPath(), name: node.title, message: message.message});
 	}
 
-	toggleBreakpoint(script, node)
+	/**
+	 * True while the simulation stands still: paused by hand, or by a breakpoint in one of its graphs.
+	 *
+	 * Setting it to false lets the graphs that a breakpoint paused go on too.
+	 *
+	 * @attribute paused
+	 * @type {boolean}
+	 */
+	get paused()
 	{
-		const path = node.getPath();
-		const key = script.uuid + ":" + path;
-		if (this.breakpoints.has(key))
+		return this._paused;
+	}
+
+	set paused(value)
+	{
+		if (this._paused === Boolean(value)) return;
+		this._paused = Boolean(value);
+		if (this._paused) return;
+		for (const {script} of Array.from(this.scripts)) script.graph.resume();
+	}
+
+	/**
+	 * Run one frame while paused, then pause again.
+	 *
+	 * @method step
+	 */
+	step()
+	{
+		const program = this.scene.program;
+		if (program?.inputActions)
 		{
-			this.breakpoints.get(key)();
-			return;
+			program.inputFrame++;
+			program.inputActions.sample(program);
 		}
-		const stopAtBoundary = () =>
-		{
-			this.breakpointHit = {script: script.uuid, node: path, name: node.title};
-			this.paused = true;
-		};
-		const offExecute = node.onHook("onAfterExecuteNode", stopAtBoundary);
-		const offAction = node.onHook("onAfterActionedNode", stopAtBoundary);
-		const cleanup = () => { offExecute(); offAction(); this.breakpoints.delete(key); };
-		const forget = script.lifetime.add(cleanup);
-		if (!script.lifetime.closed) this.breakpoints.set(key, () => { cleanup(); forget(); });
+		this.paused = false;
+		try { this.scene.update(1 / 60); }
+		finally { this.paused = true; }
 	}
 
 	diagnose(message)
@@ -270,7 +286,6 @@ class BehaviorRuntime
 		this.listeners.clear();
 		this.interfaces.clear();
 		this.eventTypes.clear();
-		for (const remove of this.breakpoints.values()) remove();
 	}
 }
 

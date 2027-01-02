@@ -47,6 +47,11 @@ class LiteGraphEditor extends GraphCanvasTab
 			const nodes = Object.values(selected || {});
 			if (info?.reason !== "context-menu" && nodes.length === 1 && nodes[0].type === "nunu/object/binding") this.findBoundObject(nodes[0]);
 		};
+		// A breakpoint stopped Play: show the graph, as LiteGraph shows the node in it.
+		this.graphCanvas.events.on("debug-paused", () =>
+		{
+			if (LiteGraph.settings.get("LiteGraph.Debug.FollowStop") && !this.isSelected()) this.select();
+		});
 		this.palette = new GraphNodePalette(this.element, this.graphCanvas);
 		this.paletteButton = this.addToolbarButton(Locale.nodePalette, Locale.nodePaletteHint, () => this.togglePalette());
 		this.paletteButton.setAttribute("aria-pressed", String(this.palette.isOpen()));
